@@ -80,6 +80,11 @@ WAYS: dict[Way, str] = {
     "any mistake and suggest what to learn next.",
 }
 
+AGAIN = (
+    "Please answer my last question again, in a different and clearer way. "
+    "Do not mention the first answer."
+)
+
 EDUCATION = {
     "secondary": "Lower secondary school",
     "upper_secondary": "Upper secondary school",

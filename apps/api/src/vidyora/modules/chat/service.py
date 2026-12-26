@@ -14,7 +14,7 @@ from vidyora.core.errors import AppError
 from vidyora.modules.ai import gateway
 from vidyora.modules.ai.gateway import AI, COMPANY, SetAside
 from vidyora.modules.ai.shapes import Reply, Turn
-from vidyora.modules.ai.stream import Send
+from vidyora.modules.ai.stream import Listener
 from vidyora.modules.careers import service as careers
 from vidyora.modules.careers.models import Career, CareerFact
 from vidyora.modules.careers.schemas import FactOutput
@@ -23,6 +23,7 @@ from vidyora.modules.chat.facts_tag import FactsFilter
 from vidyora.modules.chat.models import AIPermission, Chat, ChatSettings, ChatTurn
 from vidyora.modules.chat.prompt import KnownCareer
 from vidyora.modules.chat.schemas import (
+    AgainInput,
     ChatFact,
     ChatHome,
     ChatOutput,
@@ -41,6 +42,9 @@ MOST_REMEMBERED = 30_000
 MOST_CAREERS = 4
 
 NOT_AGREED = AppError(403, "ai_not_agreed", "Turn on the AI before you ask.")
+ANSWER_CHANGED = AppError(
+    409, "answer_changed", "This chat has changed. Open it again to see the newest messages."
+)
 NO_CHAT = AppError(404, "chat_not_found", "This chat no longer exists.")
 
 PRACTICE_ANSWER = """\
@@ -70,6 +74,8 @@ class Prepared:
     turns: list[Turn]
     fact_ids: list[str]
     budget: SetAside | None
+    # The answer to replace, when the student asks for another one.
+    again: UUID | None = None
 
 
 def find_permission(session: Session, user_id: UUID, lock: bool = False) -> AIPermission | None:
@@ -129,6 +135,8 @@ def get_chat(session: Session, user_id: UUID, chat_id: UUID) -> ChatOutput:
                 answer=turn.answer,
                 practice=turn.practice,
                 finished=turn.finished,
+                stopped=turn.stopped,
+                helpful=turn.helpful,
                 facts=[facts[name] for name in turn.facts if name in facts],
             )
             for turn in chat.turns
@@ -199,11 +207,11 @@ def known_careers(
     return known, [career.title for career in every]
 
 
-def _remembered(chat: Chat, practice: bool) -> list[tuple[str, str]]:
+def _remembered(turns: Sequence[ChatTurn], practice: bool) -> list[tuple[str, str]]:
     """The latest part of the chat that fits. The real AI never sees practice answers."""
     pairs: list[tuple[str, str]] = []
     room = MOST_REMEMBERED
-    for turn in reversed(chat.turns):
+    for turn in reversed(turns):
         if turn.practice and not practice:
             continue
         room -= len(turn.question) + len(turn.answer)
@@ -214,13 +222,40 @@ def _remembered(chat: Chat, practice: bool) -> list[tuple[str, str]]:
 
 
 def prepare(session: Session, user_id: UUID, ai: AI, data: MessageInput) -> Prepared:
+    turns = _find(session, user_id, data.chat_id).turns if data.chat_id else []
+    return _prepare(session, user_id, ai, data.chat_id, turns, data.text, data.way)
+
+
+def prepare_again(
+    session: Session, user_id: UUID, ai: AI, chat_id: UUID, data: AgainInput
+) -> Prepared:
+    """Only the last answer can be replaced, because later messages build on the others."""
+    turns = _find(session, user_id, chat_id).turns
+    last = turns[-1] if turns else None
+    if last is None or last.id != data.turn_id:
+        raise ANSWER_CHANGED
+    # The AI sees its first answer, so that the new one is different. It never sees a sample.
+    question = last.question if last.practice else prompt.AGAIN
+    earlier = turns[:-1] if last.practice else turns
+    return _prepare(session, user_id, ai, chat_id, earlier, question, data.way, again=last.id)
+
+
+def _prepare(
+    session: Session,
+    user_id: UUID,
+    ai: AI,
+    chat_id: UUID | None,
+    before: Sequence[ChatTurn],
+    question: str,
+    way: Way | None,
+    again: UUID | None = None,
+) -> Prepared:
     """Checks everything that could stop an answer, so problems appear before the first word."""
-    chat_id, question = data.chat_id, data.text
     if not ai.available:
         raise gateway.UNAVAILABLE
     if find_permission(session, user_id) is None:
         raise NOT_AGREED
-    earlier = _remembered(_find(session, user_id, chat_id), ai.practice) if chat_id else []
+    earlier = _remembered(before, ai.practice)
     profile, roadmap = get_profile(session, user_id), get_roadmap(session, user_id)
     known, titles = known_careers(
         session,
@@ -233,32 +268,53 @@ def prepare(session: Session, user_id: UUID, ai: AI, data: MessageInput) -> Prep
         *prompt.about(profile, roadmap),
         *settings.about(session, user_id, settings.read(session, user_id)),
     ]
-    turns = prompt.turns(lines, earlier, question, data.way)
+    turns = prompt.turns(lines, earlier, question, way)
 
     # There is no limit per student. The monthly budget is what stops the costs.
     budget = gateway.set_aside(session, ai, instructions, turns)
     fact_ids = [f"{career.slug}/{fact.key}" for career in known for fact in career.facts]
-    return Prepared(user_id, chat_id, question, data.way, instructions, turns, fact_ids, budget)
+    return Prepared(user_id, chat_id, question, way, instructions, turns, fact_ids, budget, again)
 
 
-def write_answer(session: Session, ai: AI, job: Prepared, send: Send) -> dict[str, Any]:
+def write_answer(session: Session, ai: AI, job: Prepared, listener: Listener) -> dict[str, Any]:
     facts = FactsFilter()
     answer, finished = "", True
+    stopped: dict[str, Any] | None = None
+    # After a stop we still read to the end, because only the end tells us the real cost.
     for part in gateway.write(
         session, ai, job.budget, job.instructions, job.turns, PRACTICE_ANSWER
     ):
         if isinstance(part, Reply):
             finished = part.ending == "finished"
-        elif shown := facts.add(part).replace("\x00", ""):
-            answer += shown
-            send({"type": "text", "text": shown})
+        elif stopped is None and (shown := facts.add(part).replace("\x00", "")):
+            if listener.say(shown):
+                answer += shown
+                continue
+            # Stopping a second try keeps the first answer.
+            keep = bool(answer.strip()) and job.again is None
+            stopped = {"chat_id": _save(session, ai, job, answer, stopped=True) if keep else None}
+            listener.send({"type": "done"} | stopped)
+    if stopped:
+        return stopped
     rest, named = facts.finish()
     if rest:
         answer += rest
-        send({"type": "text", "text": rest})
+        listener.say(rest)
     if not answer.strip():
         raise gateway.NO_ANSWER
+    return {"chat_id": _save(session, ai, job, answer, named, finished)}
 
+
+def _save(
+    session: Session,
+    ai: AI,
+    job: Prepared,
+    answer: str,
+    named: Sequence[str] = (),
+    finished: bool = True,
+    stopped: bool = False,
+) -> str:
+    """Saves the answer and returns the chat's id."""
     # The student may have turned the AI off, deleted the chat or left VIDYORA meanwhile.
     if find_permission(session, job.user_id, lock=True) is None:
         raise NOT_AGREED
@@ -271,21 +327,35 @@ def write_answer(session: Session, ai: AI, job: Prepared, send: Send) -> dict[st
         chat = Chat(user_id=job.user_id, title=title)
         session.add(chat)
         session.flush()
-    chat_id = chat.id
+    chat_id = str(chat.id)
     settings.save(session, job.user_id, way=job.way)
-    session.add(
-        ChatTurn(
-            chat_id=chat_id,
-            user_id=job.user_id,
-            question=job.question,
-            answer=answer.strip(),
-            facts=[name for name in job.fact_ids if name in named],
-            practice=ai.practice,
-            finished=finished,
-        )
-    )
+    if job.again:
+        turn = _find_turn(session, job.user_id, job.again)
+    else:
+        turn = ChatTurn(chat_id=chat.id, user_id=job.user_id, question=job.question)
+        session.add(turn)
+    turn.answer = answer.strip()
+    turn.facts = [name for name in job.fact_ids if name in named]
+    turn.practice = ai.practice
+    turn.finished = finished
+    turn.stopped = stopped
+    turn.helpful = None
     session.commit()
-    return {"chat_id": str(chat_id)}
+    return chat_id
+
+
+def _find_turn(session: Session, user_id: UUID, turn_id: UUID) -> ChatTurn:
+    turn = session.scalar(
+        select(ChatTurn).where(ChatTurn.id == turn_id, ChatTurn.user_id == user_id)
+    )
+    if turn is None:
+        raise NO_CHAT
+    return turn
+
+
+def rate(session: Session, user_id: UUID, turn_id: UUID, helpful: bool | None) -> None:
+    _find_turn(session, user_id, turn_id).helpful = helpful
+    session.commit()
 
 
 def all_chats(session: Session, user_id: UUID) -> Sequence[Chat]:

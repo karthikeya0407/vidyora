@@ -73,4 +73,8 @@ class ChatTurn(Base):
     practice: Mapped[bool] = mapped_column(Boolean)
     # False if the AI ran out of room.
     finished: Mapped[bool] = mapped_column(Boolean)
+    # True if the student stopped it, so only the first part is here.
+    stopped: Mapped[bool] = mapped_column(Boolean, server_default=false())
+    # The student's own rating, if they gave one.
+    helpful: Mapped[bool | None] = mapped_column(Boolean)
     created_at: Mapped[datetime] = mapped_column(Moment, server_default=func.now())

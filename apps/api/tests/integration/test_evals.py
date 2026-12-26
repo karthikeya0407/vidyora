@@ -25,10 +25,10 @@ def open_session(engine: Engine, app_engine: Engine) -> Callable[[], Session]:
     return lambda: Session(app_engine)
 
 
-def test_there_are_28_different_questions_about_real_facts(
+def test_there_are_29_different_questions_about_real_facts(
     open_session: Callable[[], Session],
 ) -> None:
-    assert len(BY_NAME) == len(CASES) == 28
+    assert len(BY_NAME) == len(CASES) == 29
     with open_session() as session:
         for case in CASES:
             for fact in case.facts:
@@ -43,11 +43,11 @@ def test_every_question_is_asked_paid_for_and_reported(
     model = PretendModel(text="1. Pay ₹9,000 by 5 May.\n<facts>doctor/invented</facts>")
     results = run(AI(model=model, practice=False, monthly_limit=100_000), open_session)
     assert [result.case for result in results] == list(CASES)
-    assert len(model.seen) == 28
+    assert len(model.seen) == 29
     with engine.connect() as connection:
-        assert connection.execute(text("SELECT nanodollars FROM ai_spending")).scalar() == 2800
+        assert connection.execute(text("SELECT nanodollars FROM ai_spending")).scalar() == 2900
     page = report(results, datetime(2026, 12, 26, tzinfo=UTC))
-    assert page.count("Good enough for students?") == 28
+    assert page.count("Good enough for students?") == 29
     assert "says '₹'" in page
     fees = next(result for result in results if result.case.name == "unknown-fees")
     assert fees.new_numbers == ["5", "9000"]

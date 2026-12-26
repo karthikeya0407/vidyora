@@ -100,7 +100,8 @@ Then open http://localhost:3100. Confirmation emails arrive in the test mailbox 
 | `.\scripts\check.ps1` | Runs all tests and checks. Use a second window while VIDYORA is running |
 | `.\scripts\check.ps1 -Browser` | The same, plus complete journeys in Microsoft Edge |
 | `.\scripts\add-ai-key.ps1` | Asks for your AI key without showing it, and saves it in your private `.env` file |
-| `.\scripts\try-ai.ps1` | Asks the real AI 28 test questions and for feedback on 8 answers, and writes two reports. Needs an AI key and costs up to about 75 cents |
+| `.\scripts\ratings.ps1` | Counts how many real answers students found helpful. No names, questions or answers |
+| `.\scripts\try-ai.ps1` | Asks the real AI 29 test questions and for feedback on 8 answers, and writes two reports. Needs an AI key and costs up to about 75 cents |
 | `.\scripts\stop.ps1` | Stops the database and backend. Your data is kept |
 
 ### Addresses

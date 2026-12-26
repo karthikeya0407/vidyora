@@ -53,7 +53,7 @@ def ask(client: TestClient, writing: str) -> tuple[str, str]:
     if response.status_code != 200:
         return "", response.json()["code"]
     events = [json.loads(line) for line in response.text.splitlines() if line]
-    shown = "".join(event["text"] for event in events[:-1])
+    shown = "".join(event["text"] for event in events[1:-1])
     return shown, events[-1].get("code", events[-1]["type"])
 
 

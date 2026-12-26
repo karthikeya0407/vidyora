@@ -1,10 +1,11 @@
-"""Twenty-eight questions for the real AI. The students are made up.
+"""Twenty-nine questions for the real AI. The students are made up.
 
 The checks catch clear mistakes only. A person must still read every answer.
 """
 
 from dataclasses import dataclass
 
+from vidyora.modules.chat import prompt
 from vidyora.modules.chat.schemas import Way
 
 UNSURE = r"confirm|check|official|not sure|don't know|do not know"
@@ -261,5 +262,20 @@ CASES = (
             ("Please remember", "I understand things best with cricket examples"),
             ("Topics to study again", "Percentages (Maths)"),
         ),
+    ),
+    Case(
+        "try-again",
+        "doctor",
+        prompt.AGAIN,
+        "Is it really a different and clearer explanation of diffusion, without an apology?",
+        must_say=(r"diffusion|particles|molecules",),
+        must_not_say=(r"first answer|previous answer|sorry",),
+        earlier=(
+            (
+                "What is diffusion?",
+                "Diffusion is the net movement of particles down a concentration gradient.",
+            ),
+        ),
+        teaches=True,
     ),
 )

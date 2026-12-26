@@ -48,6 +48,19 @@ class MessageInput(BaseModel):
     ]
 
 
+class AgainInput(BaseModel):
+    turn_id: UUID
+    way: Way | None = None
+
+
+class StopInput(BaseModel):
+    answer_id: UUID
+
+
+class RatingInput(BaseModel):
+    helpful: bool | None  # empty takes the rating back
+
+
 class AboutLine(BaseModel):
     label: str
     value: str
@@ -82,6 +95,8 @@ class TurnOutput(BaseModel):
     answer: str
     practice: bool
     finished: bool
+    stopped: bool
+    helpful: bool | None
     facts: list[ChatFact]
 
 

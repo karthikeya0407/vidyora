@@ -70,6 +70,8 @@ class ChatTurnRecord(BaseModel):
     question: str
     answer: str
     practice_answer: bool
+    stopped: bool
+    found_helpful: bool | None
 
 
 class ChatRecord(BaseModel):

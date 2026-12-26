@@ -134,6 +134,8 @@ def export(session: Session, user: User) -> ExportOutput:
                         question=turn.question,
                         answer=turn.answer,
                         practice_answer=turn.practice,
+                        stopped=turn.stopped,
+                        found_helpful=turn.helpful,
                     )
                     for turn in chat.turns
                 ],

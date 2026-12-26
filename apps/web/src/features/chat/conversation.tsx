@@ -1,14 +1,25 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useDeferredValue, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
+import {
+  useDeferredValue,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent,
+  type ReactNode,
+} from "react";
 import { Notice } from "@/components/ui/notice";
+import { post } from "@/lib/api";
 import { SourceLink } from "@/features/careers/sources";
 import { useReady } from "@/lib/use-ready";
 import { AnswerText } from "./answer-text";
 import { WAYS, type ChatTurn, type Way } from "./chat";
 import { CopyButton } from "./copy-button";
 import { Icon } from "./icon";
+import { RateAnswer } from "./rate-answer";
 import { sendMessage } from "./send-message";
 
 const LONGEST = 4000;
@@ -24,7 +35,15 @@ type Props = {
 };
 
 /** A message on its way. It stays on the page until the saved copy has arrived. */
-type Pending = { question: string; answer: string; before: number; savedIn: string | null };
+type Pending = {
+  question: string;
+  answer: string;
+  /** The messages that were saved when this one was sent. */
+  before: ChatTurn[];
+  savedIn: string | null;
+  /** The answer that this one replaces. */
+  again?: string;
+};
 
 export function Conversation({ chatId, turns, start, ideas, practice, lastWay = null }: Props) {
   const id = useId();
@@ -35,6 +54,9 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
   const [pending, setPending] = useState<Pending | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [place, setPlace] = useState({ chatId, start });
+  const [stopping, setStopping] = useState(false);
+  const answerId = useRef<string | null>(null);
+  const wantsToStop = useRef(false);
   const reading = useRef<AbortController | null>(null);
   const readingIn = useRef(chatId);
   const leaving = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -69,7 +91,10 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
     };
   }, [chatId]);
 
-  const shown = pending && !(pending.savedIn && turns.length > pending.before) ? pending : null;
+  // A replaced answer does not make the list longer, but the saved copy is always a new list.
+  const arrived = pending?.savedIn && (pending.again ? turns !== pending.before : turns.length > pending.before.length);
+  const shown = pending && !arrived ? pending : null;
+  const saved = shown?.again ? turns.filter(({ id }) => id !== shown.again) : turns;
   const busy = shown !== null;
   const empty = turns.length === 0 && !busy;
   const writing = useDeferredValue(shown?.answer ?? "");
@@ -87,33 +112,53 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
     following.current = scrollHeight - scrollTop - clientHeight < 80;
   }
 
-  async function ask(message: string) {
+  function focusBox() {
+    // On a phone the keyboard would cover the answer.
+    if (window.matchMedia("(pointer: fine)").matches) box.current?.focus();
+  }
+
+  function stop() {
+    wantsToStop.current = true;
+    setStopping(true);
+    focusBox();
+    if (answerId.current) void post("/chats/stop", { answer_id: answerId.current });
+  }
+
+  async function ask(message: string, again?: string) {
     const question = message.trim();
     if (busy || question.length < 2) return;
     const controller = new AbortController();
     reading.current = controller;
     setProblem(null);
-    setText("");
-    setPending({ question, answer: "", before: turns.length, savedIn: null });
+    setStopping(false);
+    answerId.current = null;
+    wantsToStop.current = false;
+    if (!again) setText("");
+    setPending({ question, answer: "", before: turns, savedIn: null, again });
     following.current = true;
-    // The pressed button switches off, so the keyboard needs a new place. On a phone this would cover the answer.
-    if (window.matchMedia("(pointer: fine)").matches) box.current?.focus();
+    // The pressed button changes, so the keyboard needs a new place.
+    focusBox();
     const result = await sendMessage(
-      { chat_id: chatId, text: question, way },
+      { chat_id: chatId, text: question, way, again },
       (piece) => {
         if (controller.signal.aborted) return;
         setPending((now) => now && { ...now, answer: now.answer + piece });
       },
       controller.signal,
+      (id) => {
+        answerId.current = id;
+        if (wantsToStop.current) stop();
+      },
     );
     if (controller.signal.aborted) return;
-    if (result.ok) {
+    if (result.ok && result.chatId) {
       setPending((now) => now && { ...now, savedIn: result.chatId });
       if (!chatId) router.replace(`/chat?id=${result.chatId}`, { scroll: false });
     } else {
+      // Nothing was saved. Give the question back, unless the first answer is still there.
       setPending(null);
-      setText(question);
-      setProblem(result.message);
+      if (!again) setText(question);
+      setProblem(result.ok ? null : result.message);
     }
     router.refresh();
   }
@@ -159,10 +204,29 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
             !chatId && <h1 className="sr-only">New chat</h1>
           )}
           <ol aria-label="Messages" className="space-y-10 empty:hidden">
-            {turns.map((turn) => (
+            {saved.map((turn) => (
               <li key={turn.id}>
                 <Question>{turn.question}</Question>
-                <Answer practice={turn.practice} facts={turn.facts} finished={turn.finished}>
+                <Answer
+                  practice={turn.practice}
+                  facts={turn.facts}
+                  finished={turn.finished}
+                  stopped={turn.stopped}
+                  buttons={
+                    <>
+                      {turn === turns.at(-1) && !busy && (
+                        <button
+                          type="button"
+                          onClick={() => void ask(turn.question, turn.id)}
+                          className="min-h-11 rounded-lg px-3 font-semibold text-ocean hover:bg-mist"
+                        >
+                          Try again
+                        </button>
+                      )}
+                      <RateAnswer key={turn.answer} id={turn.id} saved={turn.helpful} />
+                    </>
+                  }
+                >
                   {turn.answer}
                 </Answer>
               </li>
@@ -208,13 +272,17 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
             className="field-sizing-content max-h-52 min-h-12 min-w-0 flex-1 resize-none rounded-2xl px-3 py-2.5 text-lg outline-none! placeholder:text-evergreen/70"
           />
           <button
-            type="submit"
-            disabled={busy || text.trim().length < 2}
-            aria-label={busy ? "Writing" : "Send"}
-            title={busy ? "Writing" : "Send"}
+            type={busy ? "button" : "submit"}
+            disabled={busy ? stopping : text.trim().length < 2}
+            // The second click of a double click on Send must not stop the answer.
+            onClick={(event) => busy && event.detail < 2 && stop()}
+            // Nor may it mark the text on the page.
+            onMouseDown={(event) => event.detail > 1 && event.preventDefault()}
+            aria-label={busy ? "Stop" : "Send"}
+            title={busy ? "Stop" : "Send"}
             className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ocean text-white hover:bg-slate disabled:bg-slate/60"
           >
-            <Icon name="send" />
+            <Icon name={busy ? "stop" : "send"} />
           </button>
         </form>
         <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 text-lg">
@@ -295,16 +363,19 @@ type AnswerProps = {
   practice: boolean;
   writing?: boolean;
   finished?: boolean;
+  stopped?: boolean;
+  buttons?: ReactNode;
   facts?: ChatTurn["facts"];
 };
 
-function Answer({ children, practice, writing = false, finished = true, facts = [] }: AnswerProps) {
+function Answer({ children, practice, writing = false, finished = true, stopped, buttons, facts = [] }: AnswerProps) {
   return (
     <div className="mt-6">
       <AnswerText>{children}</AnswerText>
       {!finished && (
         <p className="mt-4 text-lg font-semibold">This answer was too long to finish. Ask for the next part.</p>
       )}
+      {stopped && <p className="mt-4 text-lg font-semibold">You stopped this answer.</p>}
       {facts.length > 0 && (
         <div className="mt-5 border-l-2 border-ocean pl-5">
           <h3 className="text-lg font-semibold">Checked facts</h3>
@@ -320,6 +391,7 @@ function Answer({ children, practice, writing = false, finished = true, facts = 
       )}
       <div className="mt-3 flex flex-wrap items-center gap-x-3">
         {!writing && <CopyButton text={children} />}
+        {buttons}
         <p className="text-evergreen/75">
           {practice ? "Practice answer, not from an AI" : "Written by AI, not checked"}
         </p>

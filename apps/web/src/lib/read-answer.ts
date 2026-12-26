@@ -10,6 +10,8 @@ export async function readAnswer<Done = unknown>(
   onText: (text: string) => void,
   signal: AbortSignal,
   whenCutOff: string,
+  /** Hears the id that can be used to stop the answer. */
+  onStart?: (answerId: string) => void,
 ): Promise<{ ok: true; done: Done } | ApiFailure> {
   const cutOff = failure("cut_off", whenCutOff);
   let started = false;
@@ -36,6 +38,7 @@ export async function readAnswer<Done = unknown>(
         if (!line) continue; // an empty line only keeps the connection open
         const event = JSON.parse(line);
         if (event.type === "text") onText(event.text);
+        else if (event.type === "started") onStart?.(event.answer_id);
         else if (event.type === "done") return { ok: true, done: event };
         else return failure(event.code, event.message);
       }

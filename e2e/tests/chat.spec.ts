@@ -32,9 +32,9 @@ test("a student turns on the AI, chats, returns to a chat and turns it off", asy
   await expectGoodPage(page);
   await page.getByRole("button", { name: "Teach me quadratic equations" }).click();
   // The answer appears while it is being written.
-  await expect(page.getByRole("button", { name: "Writing" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Stop", exact: true })).toBeVisible();
   await expect(messages(page).getByText("This is a practice answer.")).toBeVisible();
-  await expect(page.getByRole("button", { name: "Writing" })).toBeVisible();
+  await expect(page.getByRole("button", { name: "Stop", exact: true })).toBeVisible();
   await expect(messages(page).locator("pre")).toContainText("Hello, VIDYORA");
   await expect(messages(page).locator(".katex").first()).toBeVisible();
   // The second copy of a formula is only for screen readers.
@@ -206,4 +206,46 @@ test("a tap before the page is ready never shows a choice that was not saved", a
   await expect
     .poll(async () => (await (await page.request.get("/api/chats")).json()).settings.share_results)
     .toBe(true);
+});
+
+test("a student stops an answer, tries again and rates it", async ({ page }) => {
+  await page.request.post("/api/chats/turn-on", { headers });
+  await page.goto("/chat");
+  const stop = page.getByRole("button", { name: "Stop", exact: true });
+  await field(page, "Your message").fill("What is a cell?");
+  // Clicking twice sends once, and does not stop the answer.
+  await send(page).dblclick();
+  expect(await page.evaluate(() => getSelection()?.toString())).toBe("");
+  await expect(messages(page).getByText("This is a practice answer.")).toBeVisible();
+  await expect(stop).toBeEnabled();
+  await stop.click();
+  await expect(messages(page).getByText("You stopped this answer.")).toBeVisible();
+  await expect(messages(page).locator("pre")).toHaveCount(0);
+  await expect(copies(page)).toHaveCount(1);
+  await expectGoodPage(page);
+
+  await page.getByRole("button", { name: "Try again", exact: true }).click();
+  await expect(messages(page).locator("pre")).toContainText("Hello, VIDYORA");
+  await expect(copies(page)).toHaveCount(1);
+  await expect(messages(page).getByText("You stopped this answer.")).toHaveCount(0);
+  await expect(messages(page).getByRole("heading", { level: 2 })).toHaveCount(1);
+
+  // Stopping the second try keeps the answer that was there.
+  await page.getByRole("button", { name: "Try again", exact: true }).click();
+  await stop.click();
+  await expect(page.getByRole("button", { name: "Try again", exact: true })).toBeVisible();
+  await expect(messages(page).locator("pre")).toContainText("Hello, VIDYORA");
+
+  const good = messages(page).getByRole("button", { name: "Helpful", exact: true });
+  const bad = messages(page).getByRole("button", { name: "Not helpful", exact: true });
+  await good.click();
+  await expect(good).toHaveAttribute("aria-pressed", "true");
+  await bad.click();
+  await expect(bad).toHaveAttribute("aria-pressed", "true");
+  await expect(good).toHaveAttribute("aria-pressed", "false");
+  await expectGoodPage(page);
+  await page.reload();
+  await expect(bad).toHaveAttribute("aria-pressed", "true");
+  await bad.click();
+  await expect(bad).toHaveAttribute("aria-pressed", "false");
 });

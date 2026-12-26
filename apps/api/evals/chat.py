@@ -1,4 +1,4 @@
-"""Asks the real AI twenty-eight questions and writes a report for a person to read.
+"""Asks the real AI twenty-nine questions and writes a report for a person to read.
 
 Run it with scripts/try-ai.ps1. It uses the same rules, facts and monthly limit as the website.
 """

@@ -2,17 +2,30 @@ import type { ApiFailure } from "@/lib/api";
 import { readAnswer } from "@/lib/read-answer";
 import type { Way } from "./chat";
 
-export type Sent = { ok: true; chatId: string } | ApiFailure;
+/** The chat's id is empty if the student stopped the answer and nothing was saved. */
+export type Sent = { ok: true; chatId: string | null } | ApiFailure;
+
+export type Message = {
+  chat_id: string | null;
+  text: string;
+  way: Way | null;
+  /** The answer to replace. Without it, this is a new message. */
+  again?: string;
+};
 
 const CUT_OFF =
   "The connection stopped during the answer. VIDYORA may still finish it, so open this chat again in a minute before you resend.";
 
 /** Sends a message and passes on the answer piece by piece. Never throws. */
 export async function sendMessage(
-  message: { chat_id: string | null; text: string; way: Way | null },
+  { chat_id, text, way, again }: Message,
   onText: (text: string) => void,
   signal: AbortSignal,
+  onStart?: (answerId: string) => void,
 ): Promise<Sent> {
-  const result = await readAnswer<{ chat_id: string }>("/chats/messages", message, onText, signal, CUT_OFF);
+  const [path, body] = again
+    ? [`/chats/${chat_id}/again`, { turn_id: again, way }]
+    : ["/chats/messages", { chat_id, text, way }];
+  const result = await readAnswer<{ chat_id: string | null }>(path, body, onText, signal, CUT_OFF, onStart);
   return result.ok ? { ok: true, chatId: result.done.chat_id } : result;
 }

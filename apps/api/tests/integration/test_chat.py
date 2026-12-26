@@ -4,6 +4,7 @@ import json
 import re
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
+from time import monotonic, sleep
 from typing import Any, Literal
 
 import pytest
@@ -12,7 +13,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 from sqlalchemy.orm import Session
 
-from vidyora.modules.ai import gateway
+from vidyora.modules.ai import gateway, stream
 from vidyora.modules.ai.gateway import AI, get_ai
 from vidyora.modules.ai.shapes import ModelFailed, Reply, Turn
 from vidyora.modules.careers.load import load_careers
@@ -86,7 +87,7 @@ def ask(
         return "", response.json()["code"]
     events = [json.loads(line) for line in response.text.splitlines() if line]
     last = events[-1]
-    shown = "".join(event["text"] for event in events[:-1])
+    shown = "".join(event["text"] for event in events[1:-1])
     return shown, last["chat_id"] if last["type"] == "done" else last["code"]
 
 
@@ -466,3 +467,122 @@ def test_results_are_sent_only_if_the_student_allows_it(
     assert "My secret essay" not in sent
     settings(asha, share=False)
     assert "Latest practice tests" not in told(asha)
+
+
+def wait_for(happened: Callable[[], bool]) -> bool:
+    """The real cost arrives a moment after the student sees that the answer has stopped."""
+    end = monotonic() + 5
+    while not happened() and monotonic() < end:
+        sleep(0.02)
+    return happened()
+
+
+def stop_all(client: TestClient) -> None:
+    """Presses Stop for every answer that is being written."""
+    for answer_id in list(stream._listeners):
+        assert client.post("/chats/stop", json={"answer_id": str(answer_id)}).status_code == 204
+
+
+@dataclass
+class StoppedModel(PretendModel):
+    """The student presses Stop after some pieces have arrived."""
+
+    stop: Callable[[], object] = lambda: None
+    after: int = 1
+
+    def write(self, instructions: str, turns: list[Turn]) -> Iterator[str | Reply]:
+        for number, piece in enumerate(super().write(instructions, turns)):
+            if number == self.after:
+                self.stop()
+            yield piece
+
+
+def test_a_stopped_answer_keeps_its_first_part_and_its_real_cost(
+    asha: TestClient, engine: Engine
+) -> None:
+    model = StoppedModel(text="One two three four five", stop=lambda: stop_all(asha), after=2)
+    use(asha, AI(model=model, practice=False, monthly_limit=100_000))
+    shown, chat_id = ask(asha)
+    assert shown == "One two "
+    turn = read(asha, chat_id)["turns"][0]
+    assert (turn["answer"], turn["stopped"], turn["finished"]) == ("One two", True, True)
+    assert wait_for(lambda: spent(engine) == (100, 1))
+    assert wait_for(lambda: not stream._listeners)
+
+
+def test_stopping_before_the_first_word_saves_nothing(asha: TestClient, engine: Engine) -> None:
+    model = StoppedModel(stop=lambda: stop_all(asha), after=0)
+    use(asha, AI(model=model, practice=False, monthly_limit=100_000))
+    assert ask(asha) == ("", None)
+    assert wait_for(lambda: spent(engine) == (100, 1))
+    assert home(asha)["chats"] == []
+
+
+def test_nobody_can_stop_another_students_answer(asha: TestClient, make_member: MakeMember) -> None:
+    ravi = make_member("ravi@example.com")
+    model = StoppedModel(text="One two three", stop=lambda: stop_all(ravi))
+    use(asha, AI(model=model, practice=False, monthly_limit=100_000))
+    assert ask(asha)[0] == "One two three"
+
+
+def again(client: TestClient, chat_id: str, turn_id: str) -> int:
+    return client.post(f"/chats/{chat_id}/again", json={"turn_id": turn_id}).status_code
+
+
+def test_trying_again_replaces_only_the_last_answer(
+    asha: TestClient, model: PretendModel, make_member: MakeMember
+) -> None:
+    _, chat_id = ask(asha, "What is NEET?")
+    ask(asha, "And JEE?", chat_id)
+    first, last = read(asha, chat_id)["turns"]
+    asha.put(f"/chats/turns/{last['id']}/rating", json={"helpful": False})
+    model.text = "A clearer answer."
+    assert again(asha, chat_id, first["id"]) == 409
+    assert again(asha, chat_id, last["id"]) == 200
+    # The AI sees its first answer, so that the new one can be different.
+    sent = model.seen[-1][1]
+    assert [turn.role for turn in sent] == ["user", "assistant", "user", "assistant", "user"]
+    assert "And JEE?" in sent[2].text and "different" in sent[4].text
+    turns = read(asha, chat_id)["turns"]
+    assert [turn["id"] for turn in turns] == [first["id"], last["id"]]
+    assert (turns[1]["question"], turns[1]["answer"]) == ("And JEE?", "A clearer answer.")
+    assert turns[1]["helpful"] is None and turns[0]["answer"] == first["answer"]
+
+    ravi = make_member("ravi@example.com")
+    ravi.post("/chats/turn-on")
+    assert again(ravi, chat_id, last["id"]) == 404
+
+    # Stopping or failing keeps the answer that was there.
+    use(
+        asha,
+        AI(model=StoppedModel(stop=lambda: stop_all(asha)), practice=False, monthly_limit=100_000),
+    )
+    assert again(asha, chat_id, last["id"]) == 200
+    model.failure = ModelFailed("test", may_have_cost=False)
+    use(asha, AI(model=model, practice=False, monthly_limit=100_000))
+    assert again(asha, chat_id, last["id"]) == 200
+    assert read(asha, chat_id)["turns"][1]["answer"] == "A clearer answer."
+
+
+def test_trying_a_sample_again_asks_the_real_ai_the_question(asha: TestClient) -> None:
+    _, chat_id = ask(asha, "What is NEET?")
+    turn = read(asha, chat_id)["turns"][0]
+    model = PretendModel(text="Real.")
+    use(asha, AI(model=model, practice=False, monthly_limit=100_000))
+    assert again(asha, chat_id, turn["id"]) == 200
+    (sent,) = model.seen[0][1]
+    assert sent.text.endswith("What is NEET?")
+    turn = read(asha, chat_id)["turns"][0]
+    assert (turn["answer"], turn["practice"]) == ("Real.", False)
+
+
+def test_an_answer_can_be_rated_only_by_its_student(
+    asha: TestClient, model: PretendModel, make_member: MakeMember
+) -> None:
+    _, chat_id = ask(asha)
+    path = f"/chats/turns/{read(asha, chat_id)['turns'][0]['id']}/rating"
+    ravi = make_member("ravi@example.com")
+    assert ravi.put(path, json={"helpful": False}).status_code == 404
+    for helpful in (True, False, None):
+        assert asha.put(path, json={"helpful": helpful}).status_code == 204
+        assert read(asha, chat_id)["turns"][0]["helpful"] is helpful

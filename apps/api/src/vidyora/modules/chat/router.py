@@ -6,9 +6,17 @@ from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 
 from vidyora.modules.ai.gateway import ActiveAI
-from vidyora.modules.ai.stream import answer_in_pieces
+from vidyora.modules.ai.stream import answer_in_pieces, stop
 from vidyora.modules.chat import service
-from vidyora.modules.chat.schemas import ChatHome, ChatOutput, MessageInput, SettingsInput
+from vidyora.modules.chat.schemas import (
+    AgainInput,
+    ChatHome,
+    ChatOutput,
+    MessageInput,
+    RatingInput,
+    SettingsInput,
+    StopInput,
+)
 from vidyora.modules.identity.dependencies import CurrentUser, DatabaseSession
 
 router = APIRouter(prefix="/chats", tags=["chat"])
@@ -42,7 +50,29 @@ def send_message(
     return answer_in_pieces(
         session.get_bind(),
         job.user_id,
-        lambda own, send: service.write_answer(own, ai, job, send),
+        lambda own, listener: service.write_answer(own, ai, job, listener),
+    )
+
+
+@router.post("/stop", status_code=204)
+def stop_answer(data: StopInput, user: CurrentUser) -> None:
+    stop(user.id, data.answer_id)
+
+
+@router.put("/turns/{turn_id}/rating", status_code=204)
+def rate(turn_id: UUID, data: RatingInput, user: CurrentUser, session: DatabaseSession) -> None:
+    service.rate(session, user.id, turn_id, data.helpful)
+
+
+@router.post("/{chat_id}/again")
+def answer_again(
+    chat_id: UUID, data: AgainInput, user: CurrentUser, session: DatabaseSession, ai: ActiveAI
+) -> StreamingResponse:
+    job = service.prepare_again(session, user.id, ai, chat_id, data)
+    return answer_in_pieces(
+        session.get_bind(),
+        job.user_id,
+        lambda own, listener: service.write_answer(own, ai, job, listener),
     )
 
 

@@ -27,7 +27,7 @@ from vidyora.modules.ai.shapes import Model, ModelFailed, Reply, Turn
 # The company that receives what students ask. Changing it means asking students again.
 COMPANY = "Anthropic"
 
-PRACTICE_PAUSE = 0.02  # seconds between words, so practice looks like the real thing
+PRACTICE_PAUSE = 0.05  # seconds between words, so practice looks like the real thing
 
 log = logging.getLogger("vidyora.ai")
 

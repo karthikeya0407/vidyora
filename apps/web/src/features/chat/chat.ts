@@ -6,6 +6,8 @@ export type ChatTurn = {
   answer: string;
   practice: boolean;
   finished: boolean;
+  stopped: boolean;
+  helpful: boolean | null;
   facts: (Fact & { career: string })[];
 };
 

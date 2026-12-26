@@ -14,7 +14,7 @@ from vidyora.core.errors import AppError
 from vidyora.modules.ai import gateway
 from vidyora.modules.ai.gateway import AI, COMPANY, SetAside
 from vidyora.modules.ai.shapes import Reply, Turn
-from vidyora.modules.ai.stream import Send
+from vidyora.modules.ai.stream import Listener
 from vidyora.modules.assignments import prompt
 from vidyora.modules.assignments.models import Writing
 from vidyora.modules.assignments.schemas import (
@@ -164,7 +164,7 @@ def prepare_feedback(session: Session, user_id: UUID, writing_id: UUID, ai: AI) 
 
 
 def write_feedback(
-    session: Session, user_id: UUID, ai: AI, job: Prepared, send: Send
+    session: Session, user_id: UUID, ai: AI, job: Prepared, listener: Listener
 ) -> dict[str, Any]:
     feedback, finished = "", True
     for part in gateway.write(
@@ -174,7 +174,7 @@ def write_feedback(
             finished = part.ending == "finished"
         elif shown := part.replace("\x00", ""):
             feedback += shown
-            send({"type": "text", "text": shown})
+            listener.say(shown)
     if not feedback.strip():
         raise gateway.NO_ANSWER
 

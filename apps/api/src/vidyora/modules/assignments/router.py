@@ -58,7 +58,7 @@ def give_feedback(
     return answer_in_pieces(
         session.get_bind(),
         user_id,
-        lambda own, send: service.write_feedback(own, user_id, ai, job, send),
+        lambda own, listener: service.write_feedback(own, user_id, ai, job, listener),
     )
 
 

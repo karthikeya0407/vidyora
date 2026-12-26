@@ -53,3 +53,33 @@ test("leaving the page or opening another chat stops the reading", async () => {
   expect(moved.signal.aborted).toBe(true);
   expect(screen.queryByRole("heading", { level: 2 })).toBeNull();
 });
+
+test("stopping before the answer has an id still stops it, and gives the question back", async () => {
+  window.matchMedia = vi.fn(() => ({ matches: false })) as never;
+  const fetched = vi.fn<typeof fetch>(async () => new Response(null, { status: 204 }));
+  vi.stubGlobal("fetch", fetched);
+  let start!: (id: string) => void;
+  let end!: (sent: Sent) => void;
+  vi.mocked(sendMessage).mockImplementation((_message, _onText, _signal, onStart) => {
+    start = onStart!;
+    return new Promise((done) => (end = done));
+  });
+  render(page("visible"));
+  fireEvent.click(screen.getByRole("button", { name: "Teach me" }));
+  // The second click of a double click does not count.
+  fireEvent.click(screen.getByRole("button", { name: "Stop" }), { detail: 2 });
+  act(() => start("too-early"));
+  expect(fetched).not.toHaveBeenCalled();
+  fireEvent.click(screen.getByRole("button", { name: "Stop" }), { detail: 1 });
+  expect(fetched.mock.calls[0][0]).toBe("/api/chats/stop");
+  await act(async () => end({ ok: true, chatId: null }));
+  expect(screen.getByRole<HTMLTextAreaElement>("textbox").value).toBe("Teach me");
+
+  fetched.mockClear();
+  fireEvent.click(screen.getByRole("button", { name: "Send" }));
+  fireEvent.click(screen.getByRole("button", { name: "Stop" }));
+  expect(fetched).not.toHaveBeenCalled();
+  act(() => start("a1"));
+  expect(JSON.parse(fetched.mock.calls[0][1]!.body as string)).toEqual({ answer_id: "a1" });
+  vi.unstubAllGlobals();
+});
