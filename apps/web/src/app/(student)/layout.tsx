@@ -8,9 +8,12 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
         <Link href="/dashboard" aria-label="VIDYORA dashboard">
           <BrandLogo />
         </Link>
-        <nav aria-label="Main" className="flex gap-6 text-lg font-semibold">
+        <nav aria-label="Main" className="flex gap-4 font-semibold sm:gap-6 sm:text-lg">
           <Link href="/dashboard" className="py-2 underline-offset-4 hover:underline">
             Dashboard
+          </Link>
+          <Link href="/careers" className="py-2 underline-offset-4 hover:underline">
+            Careers
           </Link>
           <Link href="/profile" className="py-2 underline-offset-4 hover:underline">
             Profile

@@ -1,0 +1,446 @@
+{
+  "sources": [
+    {
+      "id": "nmc-mbbs",
+      "publisher": "National Medical Commission",
+      "title": "Notice on MBBS admissions for 2025-26",
+      "url": "https://nmc.org.in/whats-new/download/165",
+      "dated": "31 December 2025",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "inc-eligibility",
+      "publisher": "Indian Nursing Council",
+      "title": "Eligibility criteria",
+      "url": "https://indiannursingcouncil.org/eligibility-criteria",
+      "dated": null,
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "aibe-about",
+      "publisher": "All India Bar Examination, Bar Council of India",
+      "title": "About the examination",
+      "url": "https://www.allindiabarexamination.com/about.html",
+      "dated": null,
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "clat-2027",
+      "publisher": "Consortium of National Law Universities",
+      "title": "CLAT 2027 press release",
+      "url": "https://consortiumofnlus.ac.in/clat-2027/notifications/Press_Release_CLAT_2027.pdf",
+      "dated": "22 July 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "icai-faq",
+      "publisher": "Institute of Chartered Accountants of India",
+      "title": "Questions about the New Scheme of Education and Training",
+      "url": "https://icai-call-sahayata.icai.org/wp-content/uploads/2025/03/About-CA-Course-Oro-FAQ.pdf",
+      "dated": "27 September 2024",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ctet-2026",
+      "publisher": "Central Board of Secondary Education",
+      "title": "CTET September 2026 information bulletin",
+      "url": "https://cdnbbsr.s3waas.gov.in/s3443dec3062d0286986e21dc0631734c9/uploads/2026/05/202605111250310617.pdf",
+      "dated": "May 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "dgt-electrician",
+      "publisher": "Directorate General of Training",
+      "title": "Electrician course, version 3.0",
+      "url": "https://bharatskills.gov.in/pdf/Curriculum/CTS/English/Electrician_CTS3.0_NSQF-4%20(2).pdf",
+      "dated": "August 2025",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "iitm-ds",
+      "publisher": "Indian Institute of Technology Madras",
+      "title": "Admissions to the BS in Data Science",
+      "url": "https://study.iitm.ac.in/ds/admissions.html",
+      "dated": null,
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "nid-bdes",
+      "publisher": "National Institute of Design",
+      "title": "Bachelor of Design",
+      "url": "https://www.nid.edu/academics/programmes/bachelor-of-design-bdes.html",
+      "dated": "5 October 2026",
+      "checked_on": "2026-12-26"
+    }
+  ],
+  "careers": [
+    {
+      "slug": "doctor",
+      "title": "Doctor",
+      "other_names": [
+        "Physician",
+        "Medical doctor",
+        "MBBS",
+        "Surgeon"
+      ],
+      "field": "Health",
+      "summary": "Doctors find out why people are ill, treat them and help them stay well.",
+      "tasks": [
+        "Listen to patients and examine them",
+        "Decide which tests are needed and what the results mean",
+        "Choose treatments and explain them",
+        "Work with nurses and other specialists"
+      ],
+      "not_confirmed": [
+        "How long the MBBS and the internship take",
+        "How to register as a doctor after the degree",
+        "The rules for joining in 2027. The notice we read covers 2025-26"
+      ],
+      "facts": [
+        {
+          "country_code": "IN",
+          "heading": "Study the right subjects",
+          "detail": "Pass Class 12 or an equal exam with Physics, Chemistry, Biology or Biotechnology, and English.",
+          "status": "official",
+          "source_id": "nmc-mbbs"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Be old enough",
+          "detail": "You must be 17 by 31 January of the year you join the MBBS course.",
+          "status": "official",
+          "source_id": "nmc-mbbs"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Qualify in NEET-UG",
+          "detail": "The general category needs the 50th percentile or above. OBC, SC and ST need the 40th. General category students with a disability need the 45th.",
+          "status": "official",
+          "source_id": "nmc-mbbs"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Get a seat through common counselling",
+          "detail": "All MBBS admissions are made through common counselling, using the NEET merit list.",
+          "status": "official",
+          "source_id": "nmc-mbbs"
+        }
+      ]
+    },
+    {
+      "slug": "nurse",
+      "title": "Nurse",
+      "other_names": [
+        "Nursing officer",
+        "Staff nurse",
+        "BSc Nursing",
+        "GNM"
+      ],
+      "field": "Health",
+      "summary": "Nurses look after patients day and night, give treatment and notice early when something is wrong.",
+      "tasks": [
+        "Give medicines and care for wounds",
+        "Check on patients and record changes",
+        "Explain care to patients and families",
+        "Work closely with doctors"
+      ],
+      "not_confirmed": [
+        "How long each course takes",
+        "Which entrance exam your state uses",
+        "How to register as a nurse after the course"
+      ],
+      "facts": [
+        {
+          "country_code": "IN",
+          "heading": "To join BSc Nursing",
+          "detail": "Pass Class 12 with Physics, Chemistry, Biology and English, with at least 45% overall. You must be 17 by 31 December of that year.",
+          "status": "official",
+          "source_id": "inc-eligibility"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Or to join GNM",
+          "detail": "Pass Class 12 with English, with at least 40% overall and in English. Science is preferred but not required. You must be between 17 and 35.",
+          "status": "official",
+          "source_id": "inc-eligibility"
+        }
+      ]
+    },
+    {
+      "slug": "advocate",
+      "title": "Lawyer",
+      "other_names": [
+        "Advocate",
+        "Legal",
+        "LLB",
+        "Attorney"
+      ],
+      "field": "Law",
+      "summary": "Lawyers advise people about the law and speak for them in court.",
+      "tasks": [
+        "Listen to a client and find the legal problem",
+        "Read laws and earlier judgments",
+        "Write agreements, notices and court papers",
+        "Argue cases in court"
+      ],
+      "not_confirmed": [
+        "The marks needed to join a law degree, and how long it takes",
+        "Whether final-year students can take the Bar Examination. Newer notices may allow it"
+      ],
+      "facts": [
+        {
+          "country_code": "IN",
+          "heading": "For a National Law University, take CLAT",
+          "detail": "These universities choose students through the Common Law Admission Test. CLAT 2027 was set for 6 December 2026, so look for the next one.",
+          "status": "official",
+          "source_id": "clat-2027"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Enrol with a State Bar Council",
+          "detail": "After your law degree, you enrol as an advocate. The Bar Examination does not replace this.",
+          "status": "official",
+          "source_id": "aibe-about"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Pass the All India Bar Examination",
+          "detail": "Passing gives you a certificate of practice from the Bar Council of India, so you can practise in any court in India.",
+          "status": "official",
+          "source_id": "aibe-about"
+        }
+      ]
+    },
+    {
+      "slug": "chartered-accountant",
+      "title": "Chartered accountant",
+      "other_names": [
+        "CA",
+        "Accountant",
+        "Auditor"
+      ],
+      "field": "Business and finance",
+      "summary": "Chartered accountants check that accounts are true, and advise people and companies on money and tax.",
+      "tasks": [
+        "Check a company’s accounts",
+        "Prepare tax returns",
+        "Advise on costs and investments",
+        "Explain numbers to people who run a business"
+      ],
+      "not_confirmed": [
+        "Today’s fees. Check them with ICAI before you register",
+        "How to become a member of ICAI after the Final level"
+      ],
+      "facts": [
+        {
+          "country_code": "IN",
+          "heading": "Register for the Foundation level",
+          "detail": "You can register after passing Class 10, at least four months before the exam. You can take the exam after sitting your Class 12 exams.",
+          "status": "official",
+          "source_id": "icai-faq"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Or start later with a degree",
+          "detail": "Commerce graduates with 55%, or other graduates with 60%, can go straight to the Intermediate level.",
+          "status": "official",
+          "source_id": "icai-faq"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Pass the Intermediate level",
+          "detail": "Pass both groups and a four-week course in computers and soft skills. Then practical training can begin.",
+          "status": "official",
+          "source_id": "icai-faq"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Complete two years of practical training",
+          "detail": "You learn by working. Part of the last year can be spent in industry.",
+          "status": "official",
+          "source_id": "icai-faq"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Pass the Final level",
+          "detail": "Final is the last of the three levels, after Foundation and Intermediate.",
+          "status": "official",
+          "source_id": "icai-faq"
+        }
+      ]
+    },
+    {
+      "slug": "school-teacher",
+      "title": "School teacher",
+      "other_names": [
+        "Teacher",
+        "Primary teacher",
+        "Educator",
+        "BEd"
+      ],
+      "field": "Education",
+      "summary": "Teachers help children understand new things, and notice who needs more help.",
+      "tasks": [
+        "Plan lessons and explain ideas in different ways",
+        "Check work and give useful feedback",
+        "Help children who find a subject hard",
+        "Talk with parents"
+      ],
+      "not_confirmed": [
+        "Which diploma or degree, and what marks, you need. Check with the National Council for Teacher Education",
+        "The rules for teaching Classes 9 to 12"
+      ],
+      "facts": [
+        {
+          "country_code": "IN",
+          "heading": "Pass a Teacher Eligibility Test",
+          "detail": "For Classes 1 to 8, passing this test is one of the essential requirements.",
+          "status": "official",
+          "source_id": "ctet-2026"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Choose the right paper",
+          "detail": "In the central test, CTET, Paper I is for teaching Classes 1 to 5 and Paper II is for Classes 6 to 8. Take both to teach at both levels.",
+          "status": "official",
+          "source_id": "ctet-2026"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Apply for teaching posts",
+          "detail": "A CTET certificate is valid for life. It does not promise a job, because it is only one of the requirements.",
+          "status": "official",
+          "source_id": "ctet-2026"
+        }
+      ]
+    },
+    {
+      "slug": "electrician",
+      "title": "Electrician",
+      "other_names": [
+        "Wireman",
+        "ITI Electrician",
+        "Electrical technician"
+      ],
+      "field": "Skilled trades",
+      "summary": "Electricians put in wiring and machines, find faults and keep power safe.",
+      "tasks": [
+        "Wire homes, offices and workshops",
+        "Test circuits and find faults",
+        "Repair motors and control panels",
+        "Follow safety rules on every job"
+      ],
+      "not_confirmed": [
+        "Fees and how to apply, which can differ by state",
+        "The licence some electrical work may need"
+      ],
+      "facts": [
+        {
+          "country_code": "IN",
+          "heading": "Be ready to join",
+          "detail": "Pass Class 10 with Science and Mathematics, or with a vocational subject in the same area. You must be at least 14.",
+          "status": "official",
+          "source_id": "dgt-electrician"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Take the two-year Electrician course",
+          "detail": "It is taught at Industrial Training Institutes (ITIs) across India.",
+          "status": "official",
+          "source_id": "dgt-electrician"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Earn the National Trade Certificate",
+          "detail": "The Directorate General of Training gives it to those who pass the course.",
+          "status": "official",
+          "source_id": "dgt-electrician"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Choose what comes next",
+          "detail": "You can start work, join an apprenticeship, enter an engineering diploma or train to teach at an ITI.",
+          "status": "official",
+          "source_id": "dgt-electrician"
+        }
+      ]
+    },
+    {
+      "slug": "data-scientist",
+      "title": "Data scientist",
+      "other_names": [
+        "Data analyst",
+        "Data science",
+        "Machine learning",
+        "Analyst"
+      ],
+      "field": "Technology",
+      "summary": "Data scientists find patterns in information and use them to answer real questions.",
+      "tasks": [
+        "Collect information and correct mistakes in it",
+        "Write programs that study it",
+        "Make charts that others can understand",
+        "Explain what the results mean, and what they don’t"
+      ],
+      "not_confirmed": [
+        "Which other degrees employers accept. We have not found one official rule for this career",
+        "The fees for the IIT Madras degree"
+      ],
+      "facts": [
+        {
+          "country_code": "IN",
+          "heading": "One way in: the IIT Madras online BS",
+          "detail": "Anyone who has passed Class 12 can apply, at any age and from any stream. You should have studied Mathematics and English in Class 10.",
+          "status": "official",
+          "source_id": "iitm-ds"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Pass its qualifier",
+          "detail": "Complete four weeks of lessons in English, mathematics, statistics and computational thinking, then pass an exam in person. You don’t need a JEE score for this route.",
+          "status": "official",
+          "source_id": "iitm-ds"
+        }
+      ]
+    },
+    {
+      "slug": "designer",
+      "title": "Designer",
+      "other_names": [
+        "Graphic designer",
+        "Product designer",
+        "Animator",
+        "Textile designer"
+      ],
+      "field": "Design",
+      "summary": "Designers shape how things look and work, from books and films to furniture and clothes.",
+      "tasks": [
+        "Learn what people need",
+        "Draw many ideas quickly",
+        "Make models and test them",
+        "Improve a design after hearing from others"
+      ],
+      "not_confirmed": [
+        "The age and Class 12 rules for NID",
+        "Whether NID’s courses change for 2027-28. Its new handbook would not open for us",
+        "Entry to other design colleges"
+      ],
+      "facts": [
+        {
+          "country_code": "IN",
+          "heading": "One way in: the National Institute of Design",
+          "detail": "Its four-year Bachelor of Design is taught at NID Ahmedabad. Choices include graphic design, animation, furniture, product and textile design.",
+          "status": "official",
+          "source_id": "nid-bdes"
+        },
+        {
+          "country_code": "IN",
+          "heading": "Pass the Design Aptitude Test",
+          "detail": "Students are chosen through two stages of this test.",
+          "status": "official",
+          "source_id": "nid-bdes"
+        }
+      ]
+    }
+  ]
+}

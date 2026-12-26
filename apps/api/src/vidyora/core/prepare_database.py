@@ -4,8 +4,10 @@ from alembic import command
 from alembic.config import Config
 from psycopg import sql
 from sqlalchemy import Engine, create_engine
+from sqlalchemy.orm import Session
 
 from vidyora.core.settings import get_settings
+from vidyora.modules.careers.load import load_careers
 
 APP_ROLE = "vidyora_app"
 
@@ -34,8 +36,10 @@ def main() -> None:
     settings = get_settings()
     engine = create_engine(settings.database_url)
     ensure_app_role(engine, settings.app_db_password.get_secret_value())
-    engine.dispose()
     command.upgrade(Config("alembic.ini"), "head")
+    with Session(engine) as session:
+        load_careers(session)
+    engine.dispose()
 
 
 if __name__ == "__main__":

@@ -7,8 +7,10 @@ from sqlalchemy import delete, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
+from vidyora.core.errors import AppError
 from vidyora.modules.profiles.models import CareerGoal, ProfileItem, StudentProfile
 from vidyora.modules.profiles.schemas import (
+    LIST_LIMIT,
     STEPS,
     GoalAnswers,
     LearningAnswers,
@@ -102,6 +104,25 @@ def save_goal(session: Session, user_id: UUID, answers: GoalAnswers) -> ProfileO
     _replace_goals(session, user_id, answers.goal, answers.other_goals)
     _replace_labels(session, user_id, "interest", answers.interests)
     return _finish(session, profile, "goal")
+
+
+def choose_goal(session: Session, user_id: UUID, title: str) -> ProfileOutput:
+    """Makes a career the main goal. The old main goal stays, as one being considered."""
+    profile = _open_profile(session, user_id)
+    goals = session.scalars(
+        select(CareerGoal).where(CareerGoal.user_id == user_id).order_by(CareerGoal.id)
+    ).all()
+    if not any(goal.is_primary and goal.title.lower() == title.lower() for goal in goals):
+        others = [goal.title for goal in goals if goal.title.lower() != title.lower()]
+        if len(others) > LIST_LIMIT:
+            raise AppError(
+                409, "too_many_goals", "Remove a career you're considering from your profile first."
+            )
+        profile.goal_undecided = False
+        profile.goal_reason = profile.goal_knowledge = None  # these were about the old goal
+        _replace_goals(session, user_id, title, others)
+    session.commit()
+    return get_profile(session, user_id)
 
 
 def save_skills(session: Session, user_id: UUID, answers: SkillsAnswers) -> ProfileOutput:

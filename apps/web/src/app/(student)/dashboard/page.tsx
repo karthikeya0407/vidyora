@@ -66,11 +66,11 @@ function Journey({ profile }: { profile: Profile }) {
         </p>
       </div>
       <p className="mt-10 max-w-prose text-lg text-white/85">
-        The steps between these two points are the next part of VIDYORA to be built. Until then, you can{" "}
-        <Link href="/profile" className="font-semibold underline underline-offset-4">
-          check your profile
-        </Link>
-        .
+        Your own step-by-step roadmap is still being built. Until then, you can{" "}
+        <Link href="/careers" className="font-semibold underline underline-offset-4">
+          see what careers need
+        </Link>{" "}
+        and change your goal at any time.
       </p>
     </>
   );

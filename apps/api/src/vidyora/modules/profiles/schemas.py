@@ -4,6 +4,7 @@ from typing import Annotated, Literal, Self
 
 from pydantic import AfterValidator, BaseModel, Field, StringConstraints, model_validator
 
+LIST_LIMIT = 15
 NO_CONTROL_CHARACTERS = r"^[^\x00-\x1f\x7f<>]*$"
 
 
@@ -27,7 +28,7 @@ def _unique(labels: list[str]) -> list[str]:
     return list({label.lower(): label for label in reversed(labels)}.values())[::-1]
 
 
-Labels = Annotated[list[Label], Field(max_length=15), AfterValidator(_unique)]
+Labels = Annotated[list[Label], Field(max_length=LIST_LIMIT), AfterValidator(_unique)]
 
 EducationLevel = Literal[
     "secondary",
@@ -95,7 +96,9 @@ def _unique_skills(skills: list[Skill]) -> list[Skill]:
 
 
 class SkillsAnswers(BaseModel):
-    skills: Annotated[list[Skill], Field(max_length=15), AfterValidator(_unique_skills)] = []
+    skills: Annotated[
+        list[Skill], Field(max_length=LIST_LIMIT), AfterValidator(_unique_skills)
+    ] = []
     strengths: Labels = []
     difficulties: Labels = []
 

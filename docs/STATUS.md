@@ -22,6 +22,19 @@ Last updated: 26 December 2026
 | 1.3 Download, correct and delete your own data | Completed, tested | 9 new backend tests; browser journey on desktop and phone sizes |
 | 1.4 Guardian consent | **Blocked** | How a parent must be verified is a legal question. VIDYORA stays adults-only until it is answered |
 
+## Phase 2: Career intelligence
+
+| Step | Status | Evidence |
+|---|---|---|
+| 2.1 Career explorer: search, career pages with official sources, choosing a goal | Completed, tested | New backend tests in `test_careers.py`; 3 browser journeys on desktop and phone sizes |
+| 2.2 Personal roadmap | Pending | Needs an AI provider key |
+
+- Eight careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
+- Each requirement was read in an official document on 26 December 2026. What we could not confirm is listed on the career's own page. **Facts must be read again at least once a year**; nothing reminds us to do this yet.
+- Descriptions of daily work are written by us and labelled that way.
+- Not included yet: software developer and civil servant, because their official pages could not be read.
+- The database refuses a verified fact that has no source, and the backend cannot change facts.
+
 ## Must be done before real users
 
 - **Limit by network address.** Password tries are limited per email. Limiting by network address needs the hosting setup, because locally everyone appears to be one visitor.
@@ -61,7 +74,7 @@ Last updated: 26 December 2026
 
 ## Pending
 
-Guardian consent, then Phases 2 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
+Guardian consent, the rest of Phase 2, then Phases 3 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
 
 ## Needed from the owner
 
