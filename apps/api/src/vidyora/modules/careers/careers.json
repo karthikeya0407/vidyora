@@ -183,6 +183,54 @@
       "url": "https://ips.gov.in/ips_svpnp_pt.aspx",
       "dated": null,
       "checked_on": "2026-12-26"
+    },
+    {
+      "id": "lbsnaa-training",
+      "publisher": "Lal Bahadur Shastri National Academy of Administration",
+      "title": "Training for new IAS officers",
+      "url": "https://www.lbsnaa.gov.in/menu/function-and-duties-of-organisation",
+      "dated": null,
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "lbsnaa-district",
+      "publisher": "Lal Bahadur Shastri National Academy of Administration",
+      "title": "District training",
+      "url": "https://www.lbsnaa.gov.in/menu/district-training",
+      "dated": null,
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ibps-po-2026",
+      "publisher": "Institute of Banking Personnel Selection",
+      "title": "Probationary officer notice, CRP PO/MT XVI",
+      "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+      "dated": "30 June 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ncahp-physio-2026",
+      "publisher": "National Commission for Allied and Healthcare Professions",
+      "title": "Physiotherapy course rules, first correction",
+      "url": "https://ncahp.abdm.gov.in/Curriculum/CurriculumCorrigendum/Physiotherapy%20Corrigendum-1.pdf",
+      "dated": "27 January 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ncahp-physio",
+      "publisher": "National Commission for Allied and Healthcare Professions",
+      "title": "Physiotherapy course rules",
+      "url": "https://ncahp.abdm.gov.in/Curriculum/Physiotherapy.pdf",
+      "dated": "April 2025",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ncahp-act",
+      "publisher": "Government of India",
+      "title": "National Commission for Allied and Healthcare Professions Act, 2021",
+      "url": "https://ncahp.abdm.gov.in/documents/Rules_Gazette.pdf",
+      "dated": "28 March 2021",
+      "checked_on": "2026-12-26"
     }
   ],
   "careers": [
@@ -1193,8 +1241,7 @@
         "Indian Police Service",
         "IPS",
         "Police officer",
-        "Civil services",
-        "UPSC"
+        "IPS through UPSC civil services"
       ],
       "field": "Public service",
       "summary": "IPS officers lead police teams that prevent crime, investigate it and keep people safe.",
@@ -1258,6 +1305,215 @@
           "detail": "IPS officers train at the academy in Hyderabad. They are then posted to their state as an Assistant Superintendent of Police.",
           "status": "official",
           "source_id": "ips-academy"
+        }
+      ]
+    },
+    {
+      "slug": "ias-officer",
+      "title": "IAS officer",
+      "other_names": [
+        "Indian Administrative Service",
+        "IAS",
+        "Collector",
+        "District Magistrate",
+        "IAS through UPSC civil services"
+      ],
+      "field": "Public service",
+      "summary": "IAS officers run government work in districts and departments, and put public programmes into action.",
+      "tasks": [
+        "Lead government offices and teams",
+        "Put public programmes and laws into action",
+        "Manage public money and records",
+        "Work with police, health and other departments"
+      ],
+      "not_confirmed": [
+        "The rules for the 2027 exam. Its notice is due on 13 January 2027",
+        "The higher age limits for each group. The notice lists them",
+        "The exact medical standards. They are in a separate rules document that we have not read",
+        "Other ways into the IAS, such as promotion from a state service"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Get a degree and check the rules",
+          "detail": "You need a degree in any subject, and final-year students can apply. You must be an Indian citizen. For the 2026 exam you had to be at least 21 and under 32 on 1 August, with higher limits for some groups.",
+          "status": "official",
+          "source_id": "upsc-cse-2026"
+        },
+        {
+          "key": "prelims",
+          "country_code": "IN",
+          "heading": "Pass the preliminary exam",
+          "detail": "It has two multiple-choice papers, and wrong answers lose marks. Most people get six attempts at the whole exam, and some groups get more.",
+          "status": "official",
+          "source_id": "upsc-cse-2026"
+        },
+        {
+          "key": "mains",
+          "country_code": "IN",
+          "heading": "Pass the main written exam",
+          "detail": "It has nine written papers. Two are language papers that you only need to pass. The other seven count towards your rank.",
+          "status": "official",
+          "source_id": "upsc-cse-2026"
+        },
+        {
+          "key": "interview",
+          "country_code": "IN",
+          "heading": "Do well in the interview",
+          "detail": "It carries 275 marks. Your rank and the services you prefer decide which service you get, so include the IAS in your preferences.",
+          "status": "official",
+          "source_id": "upsc-cse-2026"
+        },
+        {
+          "key": "training",
+          "country_code": "IN",
+          "heading": "Train at the national academy",
+          "detail": "New IAS officers train in Mussoorie. A 14-week foundation course comes first, then a 20-week professional course.",
+          "status": "official",
+          "source_id": "lbsnaa-training"
+        },
+        {
+          "key": "district",
+          "country_code": "IN",
+          "heading": "Spend a year training in a district",
+          "detail": "You train for 52 weeks in the state you are given. You learn in different offices, and then run some of them yourself for a few weeks.",
+          "status": "official",
+          "source_id": "lbsnaa-district"
+        }
+      ]
+    },
+    {
+      "slug": "bank-officer",
+      "title": "Bank officer",
+      "other_names": [
+        "Bank PO",
+        "Probationary officer",
+        "IBPS PO",
+        "Management trainee",
+        "Bank manager",
+        "Banking"
+      ],
+      "field": "Business and finance",
+      "summary": "Bank officers serve customers, handle loans and accounts, and help to run a bank branch.",
+      "tasks": [
+        "Help customers with accounts and services",
+        "Check loan requests",
+        "Make sure that money and records are correct",
+        "Guide the staff in a branch"
+      ],
+      "not_confirmed": [
+        "The rules for the 2027 exam. Its notice is not out yet",
+        "The higher age limits for each group. The notice lists them",
+        "Joining SBI or a private bank. They choose their officers in other ways",
+        "How long the training period is. Each bank decides"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Get a degree and check the rules",
+          "detail": "You need a degree in any subject, with your final result already declared when you apply. For the 2026 exam you had to be 20 to 30 years old on 1 July, with higher limits for some groups.",
+          "status": "official",
+          "source_id": "ibps-po-2026"
+        },
+        {
+          "key": "prelims",
+          "country_code": "IN",
+          "heading": "Pass the preliminary exam",
+          "detail": "It is a one-hour online test of English, number skills and reasoning. You must pass each part, and wrong answers lose a quarter of the marks.",
+          "status": "official",
+          "source_id": "ibps-po-2026"
+        },
+        {
+          "key": "mains",
+          "country_code": "IN",
+          "heading": "Pass the main exam",
+          "detail": "It tests reasoning, banking and general awareness, English and data analysis. You also write an essay and answer a comprehension question.",
+          "status": "official",
+          "source_id": "ibps-po-2026"
+        },
+        {
+          "key": "interview",
+          "country_code": "IN",
+          "heading": "Do well in the interview",
+          "detail": "You take a personality test first, which has no pass mark. The main exam counts for 80% of your final score and the interview for 20%.",
+          "status": "official",
+          "source_id": "ibps-po-2026"
+        },
+        {
+          "key": "join",
+          "country_code": "IN",
+          "heading": "Join the bank you are given",
+          "detail": "You are matched to one of the public banks that take part. The bank checks your documents and health before you join.",
+          "status": "official",
+          "source_id": "ibps-po-2026"
+        }
+      ]
+    },
+    {
+      "slug": "physiotherapist",
+      "title": "Physiotherapist",
+      "other_names": [
+        "Physical therapist",
+        "Physio",
+        "BPT",
+        "Bachelor of Physiotherapy",
+        "Sports physiotherapist"
+      ],
+      "field": "Health",
+      "summary": "Physiotherapists help people to move better and feel less pain after an injury, an illness or surgery.",
+      "tasks": [
+        "Examine how a person moves",
+        "Plan exercises and other treatment",
+        "Treat pain and weakness without medicines",
+        "Teach people how to stay fit and avoid injury"
+      ],
+      "not_confirmed": [
+        "Whether your state will use NEET for 2027 admissions. News reports say the rule was delayed for 2026-27, but we did not find that order on the commission’s website",
+        "How your state fills its seats. States and universities run the admissions",
+        "The fee and the steps for registering in your state"
+      ],
+      "facts": [
+        {
+          "key": "subjects",
+          "country_code": "IN",
+          "heading": "Study the right subjects",
+          "detail": "Pass Class 12 with Physics, Chemistry and Biology, and pass English. You need 50% in the three sciences together. SC, ST, OBC and students with a disability need 40%.",
+          "status": "official",
+          "source_id": "ncahp-physio-2026"
+        },
+        {
+          "key": "age",
+          "country_code": "IN",
+          "heading": "Be old enough",
+          "detail": "You must be 17 by 31 December of the year you join.",
+          "status": "official",
+          "source_id": "ncahp-physio-2026"
+        },
+        {
+          "key": "neet",
+          "country_code": "IN",
+          "heading": "Take NEET-UG",
+          "detail": "The rules give seats by NEET marks, and you can apply with any score. Ask your state or college whether it uses NEET for the year you want to join.",
+          "status": "official",
+          "source_id": "ncahp-physio-2026"
+        },
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Take the physiotherapy degree",
+          "detail": "The Bachelor of Physiotherapy takes five years, including a one-year internship.",
+          "status": "official",
+          "source_id": "ncahp-physio"
+        },
+        {
+          "key": "register",
+          "country_code": "IN",
+          "heading": "Register before you work",
+          "detail": "Only registered professionals may work as physiotherapists. After your degree, apply to the council in the state where you live.",
+          "status": "official",
+          "source_id": "ncahp-act"
         }
       ]
     }

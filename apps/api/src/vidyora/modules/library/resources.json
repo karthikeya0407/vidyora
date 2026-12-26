@@ -36,7 +36,9 @@
       "motor-mechanic/ready",
       "cook/ready",
       "soldier/ready",
-      "ips-officer/prelims"
+      "ips-officer/prelims",
+      "ias-officer/prelims",
+      "physiotherapist/subjects"
     ]
   },
   {
@@ -67,7 +69,9 @@
       "pharmacist/bpharm",
       "pilot/subjects",
       "electrician/ready",
-      "motor-mechanic/ready"
+      "motor-mechanic/ready",
+      "physiotherapist/subjects",
+      "physiotherapist/neet"
     ]
   },
   {
@@ -87,7 +91,8 @@
     "checked_on": "2026-12-26",
     "steps": [
       "doctor/neet",
-      "veterinarian/neet"
+      "veterinarian/neet",
+      "physiotherapist/neet"
     ]
   },
   {
@@ -107,7 +112,8 @@
     "checked_on": "2026-12-26",
     "steps": [
       "doctor/neet",
-      "veterinarian/neet"
+      "veterinarian/neet",
+      "physiotherapist/neet"
     ]
   },
   {
@@ -125,7 +131,8 @@
     "steps": [
       "doctor/subjects",
       "nurse/join-bsc",
-      "veterinarian/subjects"
+      "veterinarian/subjects",
+      "physiotherapist/subjects"
     ]
   },
   {
@@ -179,7 +186,8 @@
     "steps": [
       "nurse/join-bsc",
       "nurse/join-gnm",
-      "pharmacist/bpharm"
+      "pharmacist/bpharm",
+      "physiotherapist/degree"
     ]
   },
   {
@@ -804,7 +812,9 @@
     "checked_on": "2026-12-26",
     "steps": [
       "ips-officer/prelims",
-      "ips-officer/mains"
+      "ips-officer/mains",
+      "ias-officer/prelims",
+      "ias-officer/mains"
     ]
   },
   {
@@ -822,7 +832,48 @@
     "checked_on": "2026-12-26",
     "steps": [
       "ips-officer/prelims",
-      "ips-officer/mains"
+      "ips-officer/mains",
+      "ias-officer/prelims",
+      "ias-officer/mains"
+    ]
+  },
+  {
+    "id": "ibps-po-notice",
+    "title": "Bank officer exam pattern",
+    "publisher": "Institute of Banking Personnel Selection",
+    "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf",
+    "kind": "syllabus",
+    "about": "The official notice. Its section on the exams shows every test, its marks and its time.",
+    "subjects": [
+      "Banking",
+      "Reasoning",
+      "Mathematics",
+      "English"
+    ],
+    "note": "This is for the 2026 exam. Check for the 2027 notice before you prepare.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "bank-officer/degree",
+      "bank-officer/prelims",
+      "bank-officer/mains"
+    ]
+  },
+  {
+    "id": "openstax-economics",
+    "title": "Principles of Economics 3e",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/principles-economics-3e/pages/1-introduction",
+    "kind": "textbook",
+    "about": "A full college textbook. The chapters on money and banking help with the main exam.",
+    "subjects": [
+      "Economics",
+      "Banking",
+      "Commerce"
+    ],
+    "note": "Examples are from the United States.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "bank-officer/mains"
     ]
   }
 ]
