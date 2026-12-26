@@ -40,11 +40,27 @@ Last updated: 26 December 2026
 - Some careers show one official way in, not every way. Their pages say so.
 - The database refuses a verified fact that has no source, and the backend cannot change facts.
 
+## Phase 3: Learning
+
+| Step | Status | Evidence |
+|---|---|---|
+| 3.1 Resource library matched to roadmap steps: search, filters, saving | Completed, tested | `test_library.py`, `resource.test.ts` and 2 browser journeys on desktop and phone sizes |
+| 3.2 Videos | Not started | Needs a free YouTube key from Google |
+| 3.3 PDF reading, notes, progress and uploads | Not started | |
+
+- 42 free resources, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
+- Every link was opened on 26 December 2026. We checked what each page offers, **not every lesson or book inside it**. Nothing reminds us to check the links again yet.
+- We only link to resources. Nothing is copied, so each publisher's own licence applies on its own site. We do not show licence names yet.
+- Every career has at least one resource. Steps such as registering or a medical test have none, because there is nothing to study.
+- Syllabuses and brochures for one year say so in a note, and must be replaced when the next one comes out.
+- Some resources are American. Their notes say that rules and examples can differ from India.
+- Not included: Khan Academy and the National Testing Agency's practice site, because we could not open them to check.
+
 ## AI chat
 
 - **Company and model:** Claude Sonnet 5.6 from Anthropic, chosen for clear teaching. If a safety check wrongly declines a question, Anthropic's own backup model tries once. Only `modules/ai/claude.py` knows about Claude. The company's name is in `modules/ai/gateway.py`; changing it makes VIDYORA ask every student for permission again.
 - **Practice mode:** without `AI_API_KEY` in `.env`, answers are samples and nothing is sent anywhere. In production, a missing key switches the AI off instead.
-- **Connecting the real AI:** the owner puts the key in `.env` as `AI_API_KEY`, then runs `scripts/start.ps1`. Never put a key in a chat, in code or in `.env.example`.
+- **Connecting the real AI:** the owner runs `scripts/add-ai-key.ps1`, which asks for the key without showing it and saves it in `.env`. Never put a key in a chat, in code or in `.env.example`.
 - **Costs:** 20 messages per student in 24 hours, and `AI_MONTHLY_LIMIT_USD` (5 dollars) for everyone together. The highest possible cost is taken off the budget before each message, which can be up to about 40 cents, so the AI stops a little before the limit. Real costs are in the `ai_spending` table, without names. An answer is estimated to cost about 2 cents, so 5 dollars is about 250 answers. Set a limit at the company too, as a second safety net.
 - **Prices are written in `claude.py`.** Update them if Anthropic changes its prices.
 - **Privacy:** a student must agree first. The page shows everything the AI is told about them. Name, email, age, city, school and other careers are never added. Each message sends the latest part of the chat again. Students can delete one chat, and turning the AI off deletes all of them.
@@ -101,7 +117,7 @@ Before students use the real AI:
 
 ## Pending
 
-Guardian consent, the rest of Phase 2, then Phases 3 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
+Guardian consent, testing the real AI, the rest of Phase 3, then Phases 4 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
 
 ## Needed from the owner
 

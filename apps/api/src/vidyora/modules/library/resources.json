@@ -1,0 +1,791 @@
+[
+  {
+    "id": "ncert-textbooks",
+    "title": "NCERT textbooks for Classes 1 to 12",
+    "publisher": "National Council of Educational Research and Training (NCERT)",
+    "url": "https://ncert.nic.in/textbook.php?ln=en",
+    "kind": "textbook",
+    "about": "School textbooks to read or download by class and subject.",
+    "subjects": [
+      "School subjects",
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Mathematics",
+      "English",
+      "Accountancy"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "doctor/subjects",
+      "nurse/join-bsc",
+      "nurse/join-gnm",
+      "software-developer/btech",
+      "software-developer/bca",
+      "civil-engineer/degree",
+      "civil-engineer/diploma",
+      "mechanical-engineer/degree",
+      "mechanical-engineer/diploma",
+      "architect/subjects",
+      "pharmacist/bpharm",
+      "veterinarian/subjects",
+      "pilot/subjects",
+      "hotel-manager/subjects",
+      "electrician/ready",
+      "motor-mechanic/ready",
+      "cook/ready",
+      "soldier/ready"
+    ]
+  },
+  {
+    "id": "ncert-exemplar",
+    "title": "NCERT Exemplar problems",
+    "publisher": "National Council of Educational Research and Training (NCERT)",
+    "url": "https://ncert.nic.in/exemplar-problems.php?ln=en",
+    "kind": "practice",
+    "about": "Extra problems in science and mathematics for Classes 6 to 12, with answers.",
+    "subjects": [
+      "Physics",
+      "Chemistry",
+      "Biology",
+      "Mathematics",
+      "Science"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "doctor/subjects",
+      "doctor/neet",
+      "veterinarian/subjects",
+      "veterinarian/neet",
+      "software-developer/btech",
+      "civil-engineer/degree",
+      "mechanical-engineer/degree",
+      "architect/subjects",
+      "pharmacist/bpharm",
+      "pilot/subjects",
+      "electrician/ready",
+      "motor-mechanic/ready"
+    ]
+  },
+  {
+    "id": "sathee-neet",
+    "title": "SATHEE preparation for NEET",
+    "publisher": "IIT Kanpur and the Ministry of Education",
+    "url": "https://sathee.iitk.ac.in/exams/neet",
+    "kind": "course",
+    "about": "Free courses, mock tests, earlier questions and daily practice for NEET.",
+    "subjects": [
+      "NEET",
+      "Physics",
+      "Chemistry",
+      "Biology"
+    ],
+    "note": "The site may ask you to create a free account.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "doctor/neet",
+      "veterinarian/neet"
+    ]
+  },
+  {
+    "id": "neet-syllabus-2026",
+    "title": "Syllabus for NEET-UG 2026",
+    "publisher": "National Medical Commission",
+    "url": "https://cdnbbsr.s3waas.gov.in/s37bc1ec1d9c3426357e69acd5bf320061/uploads/2026/01/202601081066816297.pdf",
+    "kind": "syllabus",
+    "about": "The official list of topics for the 2026 exam.",
+    "subjects": [
+      "NEET",
+      "Physics",
+      "Chemistry",
+      "Biology"
+    ],
+    "note": "This is for 2026. Look for a newer one before you rely on it.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "doctor/neet",
+      "veterinarian/neet"
+    ]
+  },
+  {
+    "id": "openstax-biology",
+    "title": "Concepts of Biology",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/concepts-biology/pages/1-introduction",
+    "kind": "textbook",
+    "about": "A free online textbook that starts from the basics.",
+    "subjects": [
+      "Biology"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "doctor/subjects",
+      "nurse/join-bsc",
+      "veterinarian/subjects"
+    ]
+  },
+  {
+    "id": "openstax-physics",
+    "title": "Physics",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/physics/pages/1-introduction",
+    "kind": "textbook",
+    "about": "A free online physics textbook for school students.",
+    "subjects": [
+      "Physics"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "doctor/subjects",
+      "pilot/subjects"
+    ]
+  },
+  {
+    "id": "openstax-chemistry",
+    "title": "Chemistry 2e",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/chemistry-2e/pages/1-introduction",
+    "kind": "textbook",
+    "about": "A free online textbook for a first college course in chemistry.",
+    "subjects": [
+      "Chemistry"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "pharmacist/bpharm",
+      "pharmacist/dpharm"
+    ]
+  },
+  {
+    "id": "openstax-anatomy",
+    "title": "Anatomy and Physiology 2e",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/anatomy-and-physiology-2e/pages/1-introduction",
+    "kind": "textbook",
+    "about": "How the human body is built and how it works, for health students.",
+    "subjects": [
+      "Biology",
+      "Nursing",
+      "Medicine"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "nurse/join-bsc",
+      "nurse/join-gnm",
+      "pharmacist/bpharm"
+    ]
+  },
+  {
+    "id": "openstax-nursing",
+    "title": "Clinical Nursing Skills",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/clinical-nursing-skills/pages/1-introduction",
+    "kind": "textbook",
+    "about": "The practical skills nurses use, explained step by step.",
+    "subjects": [
+      "Nursing"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "nurse/join-bsc",
+      "nurse/join-gnm"
+    ]
+  },
+  {
+    "id": "openstax-pharmacology",
+    "title": "Pharmacology for Nurses",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/pharmacology/pages/1-introduction",
+    "kind": "textbook",
+    "about": "How medicines work and how to give them safely.",
+    "subjects": [
+      "Nursing",
+      "Pharmacy"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "nurse/join-bsc",
+      "nurse/join-gnm",
+      "pharmacist/bpharm",
+      "pharmacist/dpharm"
+    ]
+  },
+  {
+    "id": "openstax-microbiology",
+    "title": "Microbiology",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/microbiology/pages/1-introduction",
+    "kind": "textbook",
+    "about": "Bacteria, viruses and other tiny living things, and the diseases they cause.",
+    "subjects": [
+      "Biology",
+      "Medicine",
+      "Veterinary science"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "pharmacist/bpharm",
+      "veterinarian/degree"
+    ]
+  },
+  {
+    "id": "merck-vet",
+    "title": "Merck Veterinary Manual",
+    "publisher": "Merck",
+    "url": "https://www.merckvetmanual.com/",
+    "kind": "guide",
+    "about": "Articles on animal diseases, written by vets.",
+    "subjects": [
+      "Veterinary science"
+    ],
+    "note": "For learning, not for treating an animal yourself.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "veterinarian/degree"
+    ]
+  },
+  {
+    "id": "sathee-clat",
+    "title": "SATHEE preparation for CLAT",
+    "publisher": "IIT Kanpur and the Ministry of Education",
+    "url": "https://sathee.iitk.ac.in/exams/clat",
+    "kind": "course",
+    "about": "Free courses, mock tests, earlier questions and daily practice for CLAT.",
+    "subjects": [
+      "CLAT",
+      "Law",
+      "English"
+    ],
+    "note": "The site may ask you to create a free account.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "advocate/clat"
+    ]
+  },
+  {
+    "id": "aibe-syllabus",
+    "title": "Syllabus for the All India Bar Examination (AIBE XXII)",
+    "publisher": "Bar Council of India Trust",
+    "url": "https://www.allindiabarexamination.com/img/SyllabusAIBE-XXIIExam.pdf",
+    "kind": "syllabus",
+    "about": "The official list of topics for the 22nd exam, with the number of questions on each.",
+    "subjects": [
+      "Law"
+    ],
+    "note": "Check for a newer one if you take a later exam.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "advocate/bar-exam"
+    ]
+  },
+  {
+    "id": "icai-study",
+    "title": "Study material for the CA course",
+    "publisher": "Institute of Chartered Accountants of India (ICAI)",
+    "url": "https://boslive.icai.org/education_content_study_material_new_scheme.php",
+    "kind": "textbook",
+    "about": "ICAI’s own study material for Foundation, Intermediate and Final.",
+    "subjects": [
+      "Accountancy",
+      "Commerce"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "chartered-accountant/foundation",
+      "chartered-accountant/intermediate",
+      "chartered-accountant/final"
+    ]
+  },
+  {
+    "id": "icai-mock",
+    "title": "Mock test papers for the CA course",
+    "publisher": "Institute of Chartered Accountants of India (ICAI)",
+    "url": "https://boslive.icai.org/education_content.php?p=Mock%20Test%20Papers",
+    "kind": "practice",
+    "about": "Practice papers from the institute that sets the exams.",
+    "subjects": [
+      "Accountancy",
+      "Commerce"
+    ],
+    "note": "Older answers may not match today’s law or syllabus.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "chartered-accountant/foundation",
+      "chartered-accountant/intermediate",
+      "chartered-accountant/final"
+    ]
+  },
+  {
+    "id": "openstax-accounting",
+    "title": "Principles of Accounting, Volume 1",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/principles-financial-accounting/pages/1-why-it-matters",
+    "kind": "textbook",
+    "about": "A free online textbook on financial accounting, from the beginning.",
+    "subjects": [
+      "Accountancy",
+      "Commerce"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "chartered-accountant/foundation"
+    ]
+  },
+  {
+    "id": "ctet-papers",
+    "title": "Earlier CTET question papers",
+    "publisher": "Central Teacher Eligibility Test",
+    "url": "https://ctet.nic.in/archive/",
+    "kind": "practice",
+    "about": "Real papers from December 2018 to February 2026.",
+    "subjects": [
+      "CTET",
+      "Teaching"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "school-teacher/choose-paper",
+      "school-teacher/pass-tet"
+    ]
+  },
+  {
+    "id": "bharat-electrician",
+    "title": "Books and practice for the Electrician course",
+    "publisher": "Bharat Skills, Directorate General of Training",
+    "url": "https://bharatskills.gov.in/Home/StudyMaterial?var=WSdYV6aWadK8jUuNKxoBWg==&Default=YES",
+    "kind": "course",
+    "about": "E-books, a question bank, mock tests and lessons for this ITI course.",
+    "subjects": [
+      "Electrician",
+      "ITI"
+    ],
+    "note": "The e-books come in English, Hindi and several other languages.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "electrician/course",
+      "electrician/certificate"
+    ]
+  },
+  {
+    "id": "bharat-motor",
+    "title": "Books and practice for the Mechanic Motor Vehicle course",
+    "publisher": "Bharat Skills, Directorate General of Training",
+    "url": "https://bharatskills.gov.in/Home/StudyMaterial?var=qNkbcd6n8E6/s6GCpWHq2A==&Default=YES",
+    "kind": "course",
+    "about": "E-books, a question bank, mock tests and lessons for this ITI course.",
+    "subjects": [
+      "Motor mechanic",
+      "ITI"
+    ],
+    "note": "The e-books come in English, Hindi and several other languages.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "motor-mechanic/course",
+      "motor-mechanic/certificate"
+    ]
+  },
+  {
+    "id": "bharat-food",
+    "title": "Books and practice for the Food Production course",
+    "publisher": "Bharat Skills, Directorate General of Training",
+    "url": "https://bharatskills.gov.in/Home/StudyMaterial?var=C6qtnwk2PvD8nHaDV9XhYg==&Default=YES",
+    "kind": "course",
+    "about": "E-books, a question bank, mock tests and videos for this ITI course.",
+    "subjects": [
+      "Cooking",
+      "ITI",
+      "Hospitality"
+    ],
+    "note": "The e-books come in English and several other languages.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "cook/course",
+      "cook/certificate",
+      "hotel-manager/degree"
+    ]
+  },
+  {
+    "id": "openstax-management",
+    "title": "Principles of Management",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/principles-management/pages/1-introduction",
+    "kind": "textbook",
+    "about": "How managers plan, lead and organise people.",
+    "subjects": [
+      "Management",
+      "Hospitality"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "hotel-manager/degree"
+    ]
+  },
+  {
+    "id": "iitm-maths",
+    "title": "Mathematics for Data Science I",
+    "publisher": "Indian Institute of Technology Madras",
+    "url": "https://study.iitm.ac.in/ds/course_pages/BSMA1001.html",
+    "kind": "course",
+    "about": "A first-term course in the IIT Madras degree. The page links to its lesson videos.",
+    "subjects": [
+      "Mathematics",
+      "Data science"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "data-scientist/qualifier"
+    ]
+  },
+  {
+    "id": "iitm-statistics",
+    "title": "Statistics for Data Science I",
+    "publisher": "Indian Institute of Technology Madras",
+    "url": "https://study.iitm.ac.in/ds/course_pages/BSMA1002.html",
+    "kind": "course",
+    "about": "A first-term course in the IIT Madras degree. The page links to its lesson videos.",
+    "subjects": [
+      "Statistics",
+      "Data science"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "data-scientist/qualifier"
+    ]
+  },
+  {
+    "id": "iitm-computing",
+    "title": "Computational Thinking",
+    "publisher": "Indian Institute of Technology Madras",
+    "url": "https://study.iitm.ac.in/ds/course_pages/BSCS1001.html",
+    "kind": "course",
+    "about": "Learn to think like a programmer. The page links to its lesson videos.",
+    "subjects": [
+      "Computer science",
+      "Data science"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "data-scientist/qualifier"
+    ]
+  },
+  {
+    "id": "openstax-statistics",
+    "title": "Introductory Statistics 2e",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/introductory-statistics-2e/pages/1-introduction",
+    "kind": "textbook",
+    "about": "A free online textbook on data and probability, with many examples.",
+    "subjects": [
+      "Statistics",
+      "Mathematics",
+      "Data science"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "data-scientist/qualifier"
+    ]
+  },
+  {
+    "id": "sathee-jee",
+    "title": "SATHEE preparation for JEE",
+    "publisher": "IIT Kanpur and the Ministry of Education",
+    "url": "https://sathee.iitk.ac.in/exams/jee",
+    "kind": "course",
+    "about": "Free courses, mock tests, earlier questions and daily practice for JEE.",
+    "subjects": [
+      "JEE",
+      "Physics",
+      "Chemistry",
+      "Mathematics"
+    ],
+    "note": "Useful if the college you want uses JEE. The site may ask you to create a free account.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "software-developer/btech",
+      "civil-engineer/degree",
+      "mechanical-engineer/degree"
+    ]
+  },
+  {
+    "id": "cs50",
+    "title": "CS50: Introduction to Computer Science",
+    "publisher": "Harvard University",
+    "url": "https://cs50.harvard.edu/x/",
+    "kind": "course",
+    "about": "Eleven weeks of free lectures and programming exercises for beginners.",
+    "subjects": [
+      "Computer science",
+      "Programming"
+    ],
+    "note": "You need a free edX account to get your exercises marked. The certificate from edX is optional.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "software-developer/btech",
+      "software-developer/bca"
+    ]
+  },
+  {
+    "id": "openstax-python",
+    "title": "Introduction to Python Programming",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/books/introduction-python-programming/pages/1-introduction",
+    "kind": "textbook",
+    "about": "A free online textbook that teaches programming from the first line.",
+    "subjects": [
+      "Programming",
+      "Computer science"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "software-developer/btech",
+      "software-developer/bca",
+      "data-scientist/qualifier"
+    ]
+  },
+  {
+    "id": "mdn-web",
+    "title": "Learn web development",
+    "publisher": "MDN Web Docs, Mozilla",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development",
+    "kind": "course",
+    "about": "Lessons on building websites, starting from the basics.",
+    "subjects": [
+      "Programming",
+      "Websites"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "software-developer/btech",
+      "software-developer/bca"
+    ]
+  },
+  {
+    "id": "vlab-computing",
+    "title": "Virtual labs for computer science",
+    "publisher": "Virtual Labs, Ministry of Education",
+    "url": "https://www.vlab.co.in/broad-area-computer-science-and-engineering",
+    "kind": "lab",
+    "about": "Do experiments on screen, with instructions for each one.",
+    "subjects": [
+      "Computer science"
+    ],
+    "note": "Some labs ask you to log in.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "software-developer/btech"
+    ]
+  },
+  {
+    "id": "vlab-civil",
+    "title": "Virtual labs for civil engineering",
+    "publisher": "Virtual Labs, Ministry of Education",
+    "url": "https://www.vlab.co.in/broad-area-civil-engineering",
+    "kind": "lab",
+    "about": "Do experiments on screen, with instructions for each one.",
+    "subjects": [
+      "Civil engineering"
+    ],
+    "note": "Some labs ask you to log in.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "civil-engineer/degree",
+      "civil-engineer/diploma"
+    ]
+  },
+  {
+    "id": "vlab-mechanical",
+    "title": "Virtual labs for mechanical engineering",
+    "publisher": "Virtual Labs, Ministry of Education",
+    "url": "https://www.vlab.co.in/broad-area-mechanical-engineering",
+    "kind": "lab",
+    "about": "Do experiments on screen, with instructions for each one.",
+    "subjects": [
+      "Mechanical engineering"
+    ],
+    "note": "Some labs ask you to log in.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "mechanical-engineer/degree",
+      "mechanical-engineer/diploma"
+    ]
+  },
+  {
+    "id": "nptel",
+    "title": "NPTEL college courses",
+    "publisher": "IITs and IISc",
+    "url": "https://nptel.ac.in/courses",
+    "kind": "course",
+    "about": "Video courses by IIT and IISc teachers. Choose your subject from the list.",
+    "subjects": [
+      "Civil engineering",
+      "Mechanical engineering",
+      "Computer science",
+      "Architecture",
+      "Law",
+      "Management"
+    ],
+    "note": "Watching is free. The certificate is separate.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "civil-engineer/degree",
+      "mechanical-engineer/degree",
+      "software-developer/btech",
+      "architect/degree",
+      "college-lecturer/masters"
+    ]
+  },
+  {
+    "id": "nid-sample",
+    "title": "Sample paper for the NID Design Aptitude Test",
+    "publisher": "National Institute of Design (NID)",
+    "url": "https://admissions.nid.edu/NIDA2027/download/SamplePaper_DATPrelims_BDes.pdf",
+    "kind": "practice",
+    "about": "The institute’s own sample of the first test for the Bachelor of Design.",
+    "subjects": [
+      "Design",
+      "Drawing"
+    ],
+    "note": "This is the 2025 sample. Check the admissions site for a newer one.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "designer/dat"
+    ]
+  },
+  {
+    "id": "nata-brochure",
+    "title": "NATA 2026 brochure, with the syllabus",
+    "publisher": "Council of Architecture",
+    "url": "https://www.nata.in/assets/pdf/Final-NATA-BROCHURE-2026.pdf",
+    "kind": "syllabus",
+    "about": "What the drawing and reasoning parts of the test ask for, and their marks.",
+    "subjects": [
+      "Architecture",
+      "Drawing"
+    ],
+    "note": "This is for 2026. Look for the 2027 brochure when it comes out.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "architect/aptitude"
+    ]
+  },
+  {
+    "id": "faa-knowledge",
+    "title": "Pilot’s Handbook of Aeronautical Knowledge",
+    "publisher": "Federal Aviation Administration, United States",
+    "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/phak",
+    "kind": "textbook",
+    "about": "How aircraft fly, read instruments and deal with weather.",
+    "subjects": [
+      "Aviation",
+      "Physics"
+    ],
+    "note": "The flying ideas are the same everywhere. The rules are American, not Indian.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "pilot/selection",
+      "pilot/training"
+    ]
+  },
+  {
+    "id": "faa-flying",
+    "title": "Airplane Flying Handbook",
+    "publisher": "Federal Aviation Administration, United States",
+    "url": "https://www.faa.gov/regulations_policies/handbooks_manuals/aviation/airplane_handbook",
+    "kind": "textbook",
+    "about": "Take-offs, landings and other basic flying skills.",
+    "subjects": [
+      "Aviation"
+    ],
+    "note": "The flying ideas are the same everywhere. The rules are American, not Indian.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "pilot/training"
+    ]
+  },
+  {
+    "id": "army-practice",
+    "title": "Practice test and sample paper for the army exam",
+    "publisher": "Join Indian Army",
+    "url": "https://joinindianarmy.nic.in/",
+    "kind": "practice",
+    "about": "On this page, choose “Online CEE Practice Test” or “Sample Question Paper”.",
+    "subjects": [
+      "Army",
+      "Common Entrance Exam"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "soldier/exam"
+    ]
+  },
+  {
+    "id": "net-syllabus",
+    "title": "UGC-NET syllabus for every subject",
+    "publisher": "University Grants Commission",
+    "url": "https://ugcnetonline.in/syllabus-new.php",
+    "kind": "syllabus",
+    "about": "Download the topics for Paper I and for your own subject.",
+    "subjects": [
+      "UGC-NET",
+      "Teaching"
+    ],
+    "note": "In use since June 2019. Check that your subject has not changed.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "college-lecturer/net"
+    ]
+  },
+  {
+    "id": "net-papers",
+    "title": "Earlier UGC-NET question papers",
+    "publisher": "University Grants Commission",
+    "url": "https://ugcnetonline.in/previous_question_papers.php",
+    "kind": "practice",
+    "about": "Real papers up to July 2018.",
+    "subjects": [
+      "UGC-NET"
+    ],
+    "note": "These come before the 2019 syllabus, so some topics are different.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "college-lecturer/net"
+    ]
+  },
+  {
+    "id": "epg-pathshala",
+    "title": "e-PG Pathshala",
+    "publisher": "University Grants Commission",
+    "url": "https://epgp.inflibnet.ac.in/",
+    "kind": "course",
+    "about": "Lessons for master’s degree subjects.",
+    "subjects": [
+      "Postgraduate subjects"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "college-lecturer/masters",
+      "college-lecturer/net"
+    ]
+  }
+]

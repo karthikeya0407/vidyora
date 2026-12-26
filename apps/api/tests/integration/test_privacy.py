@@ -77,6 +77,7 @@ def test_no_table_about_people_is_forgotten() -> None:
         "ai_permissions",
         "chats",
         "chat_turns",
+        "saved_resources",
     }
     only_temporary_secrets = {"email_tokens"}
     assert about_people == in_the_download | only_temporary_secrets

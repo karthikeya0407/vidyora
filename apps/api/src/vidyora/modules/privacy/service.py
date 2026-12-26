@@ -14,6 +14,7 @@ from vidyora.modules.identity.models import AuditEvent, LoginSession, User
 from vidyora.modules.identity.passwords import verify_password
 from vidyora.modules.identity.rate_limits import PASSWORD_TRIES, allow, clear
 from vidyora.modules.identity.service import TOO_MANY_TRIES
+from vidyora.modules.library.service import all_saved
 from vidyora.modules.privacy.schemas import (
     AccountRecord,
     ActivityRecord,
@@ -22,6 +23,7 @@ from vidyora.modules.privacy.schemas import (
     ChatTurnRecord,
     ExportOutput,
     LoginRecord,
+    SavedResourceRecord,
     StepRecord,
 )
 from vidyora.modules.profiles.service import get_profile
@@ -64,6 +66,10 @@ def export(session: Session, user: User) -> ExportOutput:
                 }
             )
             for row in all_progress(session, user.id)
+        ],
+        saved_resources=[
+            SavedResourceRecord(resource=row.resource_id, saved_at=row.saved_at)
+            for row in all_saved(session, user.id)
         ],
         ai_permission=AIPermissionRecord(company=permission.company, agreed_at=permission.agreed_at)
         if permission

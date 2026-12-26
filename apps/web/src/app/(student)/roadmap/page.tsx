@@ -3,6 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { buttonStyle } from "@/components/ui/button";
 import { SourceLink } from "@/features/careers/sources";
+import { type Resource } from "@/features/library/resource";
+import { ResourceLink } from "@/features/library/resource-link";
 import { countryName } from "@/features/onboarding/countries";
 import type { Profile } from "@/features/onboarding/profile";
 import { count, type Roadmap, type RoadmapStep } from "@/features/roadmap/roadmap";
@@ -28,6 +30,7 @@ async function YourRoadmap() {
   ]);
   const { goal, career, steps, next_key, not_confirmed } = roadmap;
   if (!career) return <NoSteps goal={goal} />;
+  const resources = await readPrivate<Resource[]>(`/library?${new URLSearchParams({ career: career.slug })}`);
 
   const country = steps[0]?.country_code;
   const home = profile.place.country_code;
@@ -55,7 +58,13 @@ async function YourRoadmap() {
 
       <ol className="mt-10">
         {steps.map((step) => (
-          <Step key={step.key} slug={career.slug} step={step} isNext={step.key === next_key} />
+          <Step
+            key={step.key}
+            slug={career.slug}
+            step={step}
+            isNext={step.key === next_key}
+            resources={resources.filter(({ steps }) => steps.includes(`${career.slug}/${step.key}`))}
+          />
         ))}
       </ol>
       {!next_key && (
@@ -87,7 +96,9 @@ async function YourRoadmap() {
   );
 }
 
-function Step({ slug, step, isNext }: { slug: string; step: RoadmapStep; isNext: boolean }) {
+type StepProps = { slug: string; step: RoadmapStep; isNext: boolean; resources: Resource[] };
+
+function Step({ slug, step, isNext, resources }: StepProps) {
   const { key, heading, detail, progress } = step;
   const aside = progress === "not_for_me";
   return (
@@ -104,6 +115,22 @@ function Step({ slug, step, isNext }: { slug: string; step: RoadmapStep; isNext:
         <>
           <p className="mt-1 text-lg text-evergreen/85">{detail}</p>
           <SourceLink fact={step} />
+          {resources.length > 0 && (
+            <details open={isNext} className="mt-4 rounded-lg bg-mist px-5 py-3">
+              <summary className="min-h-8 cursor-pointer text-lg font-semibold">
+                Free study resources ({resources.length})<span className="sr-only">: {heading}</span>
+              </summary>
+              <ul className="space-y-4 pt-3 pb-2">
+                {resources.map((resource) => (
+                  <li key={resource.id} className="text-lg">
+                    <ResourceLink resource={resource} />
+                    <p className="text-evergreen/85">{resource.about}</p>
+                    {resource.note && <p className="text-evergreen/75">{resource.note}</p>}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
         </>
       )}
       <StepChoice slug={slug} step={key} heading={heading} saved={progress} />

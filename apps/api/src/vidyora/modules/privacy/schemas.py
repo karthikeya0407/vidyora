@@ -33,6 +33,11 @@ class StepRecord(BaseModel):
     changed_at: datetime
 
 
+class SavedResourceRecord(BaseModel):
+    resource: str
+    saved_at: datetime
+
+
 class AIPermissionRecord(BaseModel):
     company: str
     agreed_at: datetime
@@ -70,6 +75,7 @@ class ExportOutput(BaseModel):
     account: AccountRecord
     profile: ProfileOutput
     roadmap_progress: list[StepRecord]
+    saved_resources: list[SavedResourceRecord]
     ai_permission: AIPermissionRecord | None
     ai_chats: list[ChatRecord]
     current_logins: list[LoginRecord]

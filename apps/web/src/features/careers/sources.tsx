@@ -34,5 +34,5 @@ export function Sources({ facts }: { facts: Fact[] }) {
   );
 }
 
-const day = (date: string) =>
+export const day = (date: string) =>
   new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

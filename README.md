@@ -12,6 +12,7 @@ VIDYORA helps students turn "I want to become a doctor" into clear steps they ca
 
 - **Explore careers:** 20 careers in India, with what people do each day and what it takes to get there.
 - **Follow a roadmap:** mark steps as done or "Not for me", and always see what comes next.
+- **Study for free:** 42 textbooks, courses, past papers and virtual labs, matched to roadmap steps. Search, filter and save them.
 - **Chat with an AI mentor:** ask about any school or college subject, your study plan or your roadmap. It remembers the chat and shows maths, tables and code. *Sample answers for now.*
 - **Tell it about you:** six short questions, and every one can be skipped.
 - **Stay in control:** download everything VIDYORA stores about you, correct it, or delete your account.
@@ -49,7 +50,7 @@ The student in these pictures is made up.
 
 ## How it protects students
 
-- **Private by design:** PostgreSQL itself shows students only their own profile, progress and chats, even if the code forgets to check.
+- **Private by design:** PostgreSQL itself shows students only their own profile, progress, saved resources and chats, even if the code forgets to check.
 - **Permission before AI:** nothing goes to an AI company until the student agrees. The page shows what the AI is told about them, and their name and email are never added.
 - **Limited spending:** each student has a daily message limit, and there is a monthly limit for everyone together.
 - **Adults only for now:** students under 18 cannot join until parental consent has had legal review.
@@ -62,13 +63,13 @@ The student in these pictures is made up.
 | Website | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
 | Backend | Python 3.14, FastAPI, SQLAlchemy, Alembic |
 | Database | PostgreSQL 18 |
-| AI | Claude Haiku 5.5, through one replaceable module |
+| AI | Claude Sonnet 5.6, through one replaceable module |
 | Tests | pytest, Vitest, Playwright, axe |
 | Running it | Docker Compose |
 
 ## What comes next
 
-Testing the AI adviser with real answers, then learning materials, practice tests and a study planner. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md).
+Testing the AI adviser with real answers, then videos, notes, practice tests and a study planner. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md).
 
 ## Run it yourself
 
@@ -93,6 +94,7 @@ Then open http://localhost:3100. Confirmation emails arrive in the test mailbox 
 | `.\scripts\start.ps1` | Starts everything. Keep the window open; press Ctrl+C to stop the website |
 | `.\scripts\check.ps1` | Runs all tests and checks. Use a second window while VIDYORA is running |
 | `.\scripts\check.ps1 -Browser` | The same, plus complete journeys in Microsoft Edge |
+| `.\scripts\add-ai-key.ps1` | Asks for your AI key without showing it, and saves it in your private `.env` file |
 | `.\scripts\try-ai.ps1` | Asks the real AI 25 test questions and writes a report. Needs an AI key and costs up to about 50 cents |
 | `.\scripts\stop.ps1` | Stops the database and backend. Your data is kept |
 

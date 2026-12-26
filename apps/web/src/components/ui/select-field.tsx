@@ -4,12 +4,16 @@ export function SelectField({
   label,
   value,
   onChange,
+  name,
+  defaultValue,
   options,
   emptyLabel,
 }: {
   label: string;
-  value: string;
-  onChange: (value: string) => void;
+  value?: string;
+  onChange?: (value: string) => void;
+  name?: string;
+  defaultValue?: string;
   options: { value: string; label: string }[];
   emptyLabel: string;
 }) {
@@ -21,8 +25,10 @@ export function SelectField({
       </label>
       <select
         id={id}
+        name={name}
+        defaultValue={defaultValue}
         value={value}
-        onChange={(event) => onChange(event.target.value)}
+        onChange={onChange && ((event) => onChange(event.target.value))}
         className="mt-2 h-13 w-full rounded-lg border-2 border-slate bg-white px-4 text-lg"
       >
         <option value="">{emptyLabel}</option>

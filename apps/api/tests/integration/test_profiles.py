@@ -12,7 +12,14 @@ pytestmark = pytest.mark.integration
 
 MakeMember = Callable[[str], TestClient]
 PROFILE_TABLES = ["student_profiles", "career_goals", "profile_items"]
-PROTECTED_TABLES = [*PROFILE_TABLES, "step_progress", "ai_permissions", "chats", "chat_turns"]
+PROTECTED_TABLES = [
+    *PROFILE_TABLES,
+    "step_progress",
+    "ai_permissions",
+    "chats",
+    "chat_turns",
+    "saved_resources",
+]
 
 
 @pytest.fixture
