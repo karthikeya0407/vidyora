@@ -19,6 +19,9 @@ PROTECTED_TABLES = [
     "chats",
     "chat_turns",
     "saved_resources",
+    "pdfs",
+    "pdf_files",
+    "pdf_notes",
 ]
 
 

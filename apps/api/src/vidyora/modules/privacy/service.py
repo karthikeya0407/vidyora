@@ -15,6 +15,7 @@ from vidyora.modules.identity.passwords import verify_password
 from vidyora.modules.identity.rate_limits import PASSWORD_TRIES, allow, clear
 from vidyora.modules.identity.service import TOO_MANY_TRIES
 from vidyora.modules.library.service import all_saved
+from vidyora.modules.pdfs.service import all_pdfs
 from vidyora.modules.privacy.schemas import (
     AccountRecord,
     ActivityRecord,
@@ -23,6 +24,8 @@ from vidyora.modules.privacy.schemas import (
     ChatTurnRecord,
     ExportOutput,
     LoginRecord,
+    PdfNoteRecord,
+    PdfRecord,
     SavedResourceRecord,
     StepRecord,
 )
@@ -70,6 +73,26 @@ def export(session: Session, user: User) -> ExportOutput:
         saved_resources=[
             SavedResourceRecord(resource=row.resource_id, saved_at=row.saved_at)
             for row in all_saved(session, user.id)
+        ],
+        pdfs=[
+            PdfRecord(
+                title=pdf.title,
+                size_in_bytes=pdf.size,
+                added_at=pdf.added_at,
+                last_opened_at=pdf.opened_at,
+                page=pdf.page,
+                pages=pdf.pages,
+                notes=[
+                    PdfNoteRecord(
+                        page=note.page,
+                        text=note.text,
+                        written_at=note.created_at,
+                        changed_at=note.updated_at,
+                    )
+                    for note in pdf.notes
+                ],
+            )
+            for pdf in all_pdfs(session, user.id)
         ],
         ai_permission=AIPermissionRecord(company=permission.company, agreed_at=permission.agreed_at)
         if permission

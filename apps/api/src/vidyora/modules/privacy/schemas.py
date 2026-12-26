@@ -1,7 +1,6 @@
 """Shapes of the privacy requests, and of the file people download."""
 
 from datetime import datetime
-from typing import Literal
 
 from pydantic import BaseModel
 
@@ -38,6 +37,23 @@ class SavedResourceRecord(BaseModel):
     saved_at: datetime
 
 
+class PdfNoteRecord(BaseModel):
+    page: int
+    text: str
+    written_at: datetime
+    changed_at: datetime
+
+
+class PdfRecord(BaseModel):
+    title: str
+    size_in_bytes: int
+    added_at: datetime
+    last_opened_at: datetime
+    page: int
+    pages: int | None
+    notes: list[PdfNoteRecord]
+
+
 class AIPermissionRecord(BaseModel):
     company: str
     agreed_at: datetime
@@ -68,14 +84,16 @@ class ActivityRecord(BaseModel):
 
 
 class ExportOutput(BaseModel):
-    about: Literal["Everything VIDYORA stores about you, except your scrambled password."] = (
-        "Everything VIDYORA stores about you, except your scrambled password."
+    about: str = (
+        "Everything VIDYORA stores about you, except your scrambled password and your PDF files. "
+        "You can download those from Your PDFs, on the Learn page."
     )
     downloaded_at: datetime
     account: AccountRecord
     profile: ProfileOutput
     roadmap_progress: list[StepRecord]
     saved_resources: list[SavedResourceRecord]
+    pdfs: list[PdfRecord]
     ai_permission: AIPermissionRecord | None
     ai_chats: list[ChatRecord]
     current_logins: list[LoginRecord]

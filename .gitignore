@@ -25,6 +25,9 @@ next-env.d.ts
 playwright-report/
 test-results/
 
+# Copied from the PDF library when the website starts
+/apps/web/public/pdfjs/
+
 # Local files and logs
 /apps/api/evals/reports/
 *.log

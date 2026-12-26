@@ -19,7 +19,7 @@ x-api: &api
     - ./apps/api:/app
   # Without this, noticing a stopped database takes 8 seconds instead of about 2.
   dns_opt: ["timeout:1", "attempts:1"]
-  mem_limit: 512m
+  mem_limit: 1g # large PDFs are held in memory while they are saved
   restart: "no"
 
 services:

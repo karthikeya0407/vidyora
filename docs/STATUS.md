@@ -26,17 +26,20 @@ Last updated: 26 December 2026
 
 | Step | Status | Evidence |
 |---|---|---|
-| 2.1 Career explorer: search, career pages with official sources, choosing a goal | Completed, tested | New backend tests in `test_careers.py`; 3 browser journeys on desktop and phone sizes |
+| 2.1 Career explorer: search, career pages with official sources, choosing a goal | Completed, tested | New backend tests in `test_careers.py` and `test_jobs.py`; 4 browser journeys on desktop and phone sizes |
 | 2.2 Roadmap from official steps: marking steps, next step on the dashboard | Completed, tested | New backend tests in `test_roadmaps.py`; 3 browser journeys on desktop and phone sizes |
-| 2.3 AI chat for studies and roadmaps | **Built, real AI not connected yet** | Works with practice answers. `test_chat.py`, `test_claude.py`, `chat.test.tsx` and 3 browser journeys on desktop and phone sizes. The quality of real answers has not been tested |
+| 2.3 AI chat for studies and roadmaps | **Built, real AI not connected yet** | Works with practice answers. `test_chat.py`, `test_claude.py`, `chat.test.tsx` and 4 browser journeys on desktop and phone sizes. The quality of real answers has not been tested |
 
-- Twenty careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
+- Twenty-one careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
 - Each requirement was read in an official document on 26 December 2026. What we could not confirm is listed on the career's own page. **Facts must be read again at least once a year**; nothing reminds us to do this yet.
 - Descriptions of daily work are written by us and labelled that way.
 - Each step has a lasting `key` in `careers.json`. **Never change a key once it is published**, because students' progress refers to it.
 - Progress is kept for each career, so it is still there if a student changes goal and comes back.
 - The roadmap's steps are the same for everyone. Only the AI chat uses a student's subjects, study time and difficulties.
-- Not included yet: civil servant and physiotherapist, because their official documents could not be opened. Unofficial coaching sites were not used.
+- **Every other job:** 929 jobs from the O*NET 31.1 Database, in `modules/jobs/jobs.json`, with their own table and pages (`/jobs/...`). They are American information, are labelled "Not checked for India yet" and have no roadmap. `scripts/build-jobs.py` makes the file again when a new version comes out.
+- The O*NET licence (CC BY 4.0) requires the credit at the bottom of those pages. **Never remove it.** We left out 10 jobs that already have a checked career, and the "All Other" groups, which are not jobs. We show at most 8 tasks for each job and shortened one title.
+- India's own list, the National Classification of Occupations 2015, has about 3,600 jobs, but its website does not allow copying without permission from the Directorate General of Employment. Some Indian jobs are therefore missing.
+- Not included yet: other civil services such as the IAS, and physiotherapist, whose official documents could not be opened. The IPS page does not give the exact physical limits, because we have not read the exam rules that contain them. **Check the IPS page again when the 2027 notice comes out on 13 January 2027.** Unofficial coaching sites were not used.
 - Some careers show one official way in, not every way. Their pages say so.
 - The database refuses a verified fact that has no source, and the backend cannot change facts.
 
@@ -46,9 +49,9 @@ Last updated: 26 December 2026
 |---|---|---|
 | 3.1 Resource library matched to roadmap steps: search, filters, saving | Completed, tested | `test_library.py`, `resource.test.ts` and 2 browser journeys on desktop and phone sizes |
 | 3.2 Videos | Not started | Needs a free YouTube key from Google |
-| 3.3 PDF reading, notes, progress and uploads | Not started | |
+| 3.3 PDF reading, notes, progress and uploads | Completed, tested | `test_pdfs.py`, `pdf.test.ts` and 2 browser journeys on desktop and phone sizes |
 
-- 42 free resources, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
+- 44 free resources, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
 - Every link was opened on 26 December 2026. We checked what each page offers, **not every lesson or book inside it**. Nothing reminds us to check the links again yet.
 - We only link to resources. Nothing is copied, so each publisher's own licence applies on its own site. We do not show licence names yet.
 - Every career has at least one resource. Steps such as registering or a medical test have none, because there is nothing to study.
@@ -56,8 +59,20 @@ Last updated: 26 December 2026
 - Some resources are American. Their notes say that rules and examples can differ from India.
 - Not included: Khan Academy and the National Testing Agency's practice site, because we could not open them to check.
 
+## PDF reader
+
+- Students read PDFs they upload themselves. Library PDFs still open on the publisher's site, because we may not copy them.
+- **Limits:** 20 MB for one PDF, 100 MB for each student, 50 uploads a day. They are in `modules/pdfs/service.py` and `rate_limits.py`. If the 20 MB changes, also change `proxyClientMaxBodySize` in `apps/web/next.config.ts`, or larger uploads never finish.
+- **Files are kept in PostgreSQL** for now, so the same protection, deletion and backups cover them. With many students this gets large: move the `pdf_files` table to file storage when hosting is chosen in Phase 9.
+- Large files use a lot of the backend's memory for a moment, so it handles two at a time (`few_at_once`) and may use up to 1 GB.
+- **Safety:** files are opened only in the student's own browser, and scripts inside a PDF cannot run. They are never sent to the AI. **There is no virus scan yet.** Today only the person who added a file can open it.
+- The data download lists PDFs and all notes. The files themselves are downloaded from the reader.
+- Not included yet: PDFs with a password, links inside a PDF, search inside a PDF, highlighting and renaming.
+- `apps/web/public/pdfjs` is copied from the library each time the website starts or is built. Do not edit it.
+
 ## AI chat
 
+- **Two ways in:** the Ask AI page fills the screen. A round icon at the bottom right of every student page opens the same chat in a small window (`chat-icon.tsx`), which stays open from page to page.
 - **Company and model:** Claude Sonnet 5.6 from Anthropic, chosen for clear teaching. If a safety check wrongly declines a question, Anthropic's own backup model tries once. Only `modules/ai/claude.py` knows about Claude. The company's name is in `modules/ai/gateway.py`; changing it makes VIDYORA ask every student for permission again.
 - **Practice mode:** without `AI_API_KEY` in `.env`, answers are samples and nothing is sent anywhere. In production, a missing key switches the AI off instead.
 - **Connecting the real AI:** the owner runs `scripts/add-ai-key.ps1`, which asks for the key without showing it and saves it in `.env`. Never put a key in a chat, in code or in `.env.example`.
@@ -82,6 +97,9 @@ Before students use the real AI:
 - Terms of use and a privacy notice, written with legal advice, and agreement to them at registration.
 - Changing the email address of an account. Today a person must create a new account.
 - Backups must also forget deleted people within a stated time. There are no backups yet.
+- A virus scan for uploaded PDFs.
+- File storage that receives PDFs piece by piece. Four uploads of 19 MB at once used about 720 MB of the backend's 1 GB on 26 December 2026, so many at once could still stop it.
+- A way to report and remove PDFs that break copyright.
 - A real email service. Emails go only to the local test mailbox today.
 - Someone could lock a known email out of login for 15 minutes by guessing wrongly on purpose. Resetting the password lifts it.
 

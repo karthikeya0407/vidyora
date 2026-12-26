@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 
 from vidyora.core.settings import get_settings
 from vidyora.modules.careers.load import load_careers
+from vidyora.modules.jobs.load import load_jobs
 from vidyora.modules.library.load import load_resources
 
 APP_ROLE = "vidyora_app"
@@ -40,6 +41,7 @@ def main() -> None:
     command.upgrade(Config("alembic.ini"), "head")
     with Session(engine) as session:
         load_careers(session)
+        load_jobs(session)
         load_resources(session)
     engine.dispose()
 

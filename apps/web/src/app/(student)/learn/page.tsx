@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonStyle } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/select-field";
 import { TextField } from "@/components/ui/text-field";
 import type { CareerSummary } from "@/features/careers/career";
@@ -21,6 +21,11 @@ export default function LearnPage({ searchParams }: { searchParams: Promise<Lear
       <h1 className="type-display text-4xl sm:text-5xl">Learn</h1>
       <p className="mt-4 max-w-prose text-lg text-evergreen/85">
         Free books, courses and practice papers for each career. The links open on the publishers’ own websites.
+      </p>
+      <p className="mt-6">
+        <Link href="/learn/pdfs" className={buttonStyle("quiet")}>
+          Your PDFs
+        </Link>
       </p>
       <Suspense fallback={<p className="mt-10 text-lg text-evergreen/75">Opening the library</p>}>
         <Library searchParams={searchParams} />

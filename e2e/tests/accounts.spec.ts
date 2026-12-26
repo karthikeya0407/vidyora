@@ -14,6 +14,7 @@ test("a student registers, confirms, logs out, resets the password and logs in",
   const email = newEmail();
   await fillRegistration(page, email);
   await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /test mailbox/ })).toHaveAttribute("href", "http://localhost:8025");
 
   await openEmailedLink(page, request, email, "Confirm your email");
   await field(page, "Password").fill("not my password");

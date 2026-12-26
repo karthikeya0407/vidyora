@@ -6,6 +6,7 @@ import { Notice } from "@/components/ui/notice";
 import { PrivateForm } from "@/components/ui/private-form";
 import { TextField } from "@/components/ui/text-field";
 import { AccountPage } from "./account-page";
+import { TestMailbox } from "./test-mailbox";
 import { useForm } from "./use-form";
 
 const FIELD_HELP: Record<string, string> = {
@@ -31,8 +32,11 @@ export function RegisterForm() {
           </>
         }
       >
+        <TestMailbox />
         <p className="text-evergreen/75">
-          Nothing after a few minutes? Look in your spam folder, or reload this page and check the address you typed.
+          {process.env.NODE_ENV === "production"
+            ? "Nothing after a few minutes? Look in your spam folder, or reload this page and check the address you typed."
+            : "Not there? Reload this page and check the address you typed."}
         </p>
       </AccountPage>
     );

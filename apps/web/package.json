@@ -3,7 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/copy-pdf-reader.mjs",
     "dev": "next dev -H localhost -p 3100",
+    "prebuild": "node scripts/copy-pdf-reader.mjs",
     "build": "next build",
     "start": "next start -H localhost -p 3100",
     "lint": "eslint",
@@ -13,6 +15,7 @@
   "dependencies": {
     "katex": "0.19.2",
     "next": "16.5.3",
+    "pdfjs-dist": "6.5.438",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "react-markdown": "10.1.0",

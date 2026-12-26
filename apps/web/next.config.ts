@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   poweredByHeader: false,
+  // Uploads pass through the website. It must allow a little more than the backend's 20 MB for a PDF.
+  experimental: { proxyClientMaxBodySize: "21mb" },
   turbopack: {
     rules: {
       "*.css": { loaders: ["@tailwindcss/turbopack"], as: "*.css" },

@@ -23,3 +23,9 @@ export type ChatHome = {
   about_you: { label: string; value: string }[];
   chats: { id: string; title: string; updated_at: string }[];
 };
+
+export const IDEAS = [
+  "Teach me quadratic equations step by step",
+  "Make a weekly plan that fits my study time",
+  "How can I get better at what I find difficult?",
+];

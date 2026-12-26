@@ -39,7 +39,7 @@ async function Details({ params }: { params: Params }) {
     <>
       <h1 className="type-display mt-6 text-4xl sm:text-5xl">{career.title}</h1>
       <p className="mt-4 text-xl text-evergreen/85">{career.summary}</p>
-      <GoalButton slug={slug} title={career.title} currentGoal={profile.goal.goal} />
+      <GoalButton address={`/careers/${slug}/goal`} title={career.title} currentGoal={profile.goal.goal} />
 
       <section aria-labelledby="tasks" className="mt-14">
         <h2 id="tasks" className="text-2xl font-semibold">

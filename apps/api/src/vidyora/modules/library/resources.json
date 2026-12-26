@@ -35,7 +35,8 @@
       "electrician/ready",
       "motor-mechanic/ready",
       "cook/ready",
-      "soldier/ready"
+      "soldier/ready",
+      "ips-officer/prelims"
     ]
   },
   {
@@ -786,6 +787,42 @@
     "steps": [
       "college-lecturer/masters",
       "college-lecturer/net"
+    ]
+  },
+  {
+    "id": "upsc-papers",
+    "title": "Past question papers for UPSC exams",
+    "publisher": "Union Public Service Commission",
+    "url": "https://www.upsc.gov.in/exam-documents/question-papers/",
+    "kind": "practice",
+    "about": "Real papers from past years. Open “Civil Services” in the list.",
+    "subjects": [
+      "Civil services",
+      "General studies"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "ips-officer/prelims",
+      "ips-officer/mains"
+    ]
+  },
+  {
+    "id": "upsc-cse-syllabus",
+    "title": "Civil Services Examination syllabus",
+    "publisher": "Union Public Service Commission",
+    "url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+    "kind": "syllabus",
+    "about": "The syllabus for every paper is in Appendix I of the exam notice, Section III.",
+    "subjects": [
+      "Civil services",
+      "General studies"
+    ],
+    "note": "This is for the 2026 exam. Check for the 2027 notice, due on 13 January 2027.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "ips-officer/prelims",
+      "ips-officer/mains"
     ]
   }
 ]

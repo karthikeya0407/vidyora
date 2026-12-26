@@ -7,7 +7,7 @@ import { Button, buttonStyle } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { post } from "@/lib/api";
 
-export function GoalButton({ slug, title, currentGoal }: { slug: string; title: string; currentGoal: string | null }) {
+export function GoalButton({ address, title, currentGoal }: { address: string; title: string; currentGoal: string | null }) {
   const router = useRouter();
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -16,7 +16,7 @@ export function GoalButton({ slug, title, currentGoal }: { slug: string; title: 
   async function choose() {
     setBusy(true);
     setProblem(null);
-    const result = await post(`/careers/${slug}/goal`);
+    const result = await post(address);
     if (result.ok) router.refresh();
     else setProblem(result.message);
     setBusy(false);

@@ -167,6 +167,22 @@
       "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/10/202610081852912625.pdf",
       "dated": "October 2026",
       "checked_on": "2026-12-26"
+    },
+    {
+      "id": "upsc-cse-2026",
+      "publisher": "Union Public Service Commission",
+      "title": "Civil Services Examination 2026 notice",
+      "url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf",
+      "dated": "February 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ips-academy",
+      "publisher": "Ministry of Home Affairs",
+      "title": "Sardar Vallabhbhai Patel National Police Academy",
+      "url": "https://ips.gov.in/ips_svpnp_pt.aspx",
+      "dated": null,
+      "checked_on": "2026-12-26"
     }
   ],
   "careers": [
@@ -1167,6 +1183,81 @@
           "detail": "You can take it in the final year of your master’s, but you must finish the degree within two years of the result. There is no upper age limit.",
           "status": "official",
           "source_id": "ugc-net-2026"
+        }
+      ]
+    },
+    {
+      "slug": "ips-officer",
+      "title": "IPS officer",
+      "other_names": [
+        "Indian Police Service",
+        "IPS",
+        "Police officer",
+        "Civil services",
+        "UPSC"
+      ],
+      "field": "Public service",
+      "summary": "IPS officers lead police teams that prevent crime, investigate it and keep people safe.",
+      "tasks": [
+        "Lead and guide police teams",
+        "Plan how to prevent crime and keep public order",
+        "Oversee investigations",
+        "Work with other departments during emergencies"
+      ],
+      "not_confirmed": [
+        "The exact height, chest and eyesight limits. They are in a separate rules document that we have not read",
+        "The rules for the 2027 exam. Its notice is due on 13 January 2027",
+        "The higher age limits for each group. The notice lists them",
+        "Other ways into the police, such as promotion or state police jobs"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Get a degree and check the rules",
+          "detail": "You need a degree in any subject, and final-year students can apply. You must be an Indian citizen. For the 2026 exam you had to be at least 21 and under 32 on 1 August, with higher limits for some groups.",
+          "status": "official",
+          "source_id": "upsc-cse-2026"
+        },
+        {
+          "key": "prelims",
+          "country_code": "IN",
+          "heading": "Pass the preliminary exam",
+          "detail": "It has two multiple-choice papers, and wrong answers lose marks. Most people get six attempts at the whole exam, and some groups get more.",
+          "status": "official",
+          "source_id": "upsc-cse-2026"
+        },
+        {
+          "key": "mains",
+          "country_code": "IN",
+          "heading": "Pass the main written exam",
+          "detail": "It has nine written papers. Two are language papers that you only need to pass. The other seven count towards your rank.",
+          "status": "official",
+          "source_id": "upsc-cse-2026"
+        },
+        {
+          "key": "interview",
+          "country_code": "IN",
+          "heading": "Do well in the interview",
+          "detail": "It carries 275 marks. Your rank and the services you prefer decide which service you get, so include the IPS in your preferences.",
+          "status": "official",
+          "source_id": "upsc-cse-2026"
+        },
+        {
+          "key": "fitness",
+          "country_code": "IN",
+          "heading": "Meet the medical and physical standards",
+          "detail": "You must be physically fit by the standards in the official exam rules. Read them before you start preparing.",
+          "status": "official",
+          "source_id": "upsc-cse-2026"
+        },
+        {
+          "key": "training",
+          "country_code": "IN",
+          "heading": "Train at the national police academy",
+          "detail": "IPS officers train at the academy in Hyderabad. They are then posted to their state as an Assistant Superintendent of Police.",
+          "status": "official",
+          "source_id": "ips-academy"
         }
       ]
     }

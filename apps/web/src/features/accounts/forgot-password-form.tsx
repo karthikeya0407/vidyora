@@ -5,6 +5,7 @@ import { Notice } from "@/components/ui/notice";
 import { PrivateForm } from "@/components/ui/private-form";
 import { TextField } from "@/components/ui/text-field";
 import { AccountPage } from "./account-page";
+import { TestMailbox } from "./test-mailbox";
 import { useForm } from "./use-form";
 
 export function ForgotPasswordForm() {
@@ -16,7 +17,9 @@ export function ForgotPasswordForm() {
       <AccountPage
         title="Check your email"
         intro="If that address has an account, we sent it a link for choosing a new password. The link works for 1 hour."
-      />
+      >
+        <TestMailbox />
+      </AccountPage>
     );
   }
   return (

@@ -10,9 +10,10 @@ VIDYORA helps students turn "I want to become a doctor" into clear steps they ca
 
 ## What it does today
 
-- **Explore careers:** 20 careers in India, with what people do each day and what it takes to get there.
+- **Explore careers:** 21 careers checked against official sources in India, with a roadmap for each, and 929 more jobs in every field from the free O*NET® list of the U.S. Department of Labor ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Search by name, field or education.
 - **Follow a roadmap:** mark steps as done or "Not for me", and always see what comes next.
-- **Study for free:** 42 textbooks, courses, past papers and virtual labs, matched to roadmap steps. Search, filter and save them.
+- **Study for free:** 44 textbooks, courses, past papers and virtual labs, matched to roadmap steps. Search, filter and save them.
+- **Read your own PDFs:** add books and class notes, write notes on any page, and carry on where you stopped.
 - **Chat with an AI mentor:** ask about any school or college subject, your study plan or your roadmap. It remembers the chat and shows maths, tables and code. *Sample answers for now.*
 - **Tell it about you:** six short questions, and every one can be skipped.
 - **Stay in control:** download everything VIDYORA stores about you, correct it, or delete your account.
@@ -50,7 +51,7 @@ The student in these pictures is made up.
 
 ## How it protects students
 
-- **Private by design:** PostgreSQL itself shows students only their own profile, progress, saved resources and chats, even if the code forgets to check.
+- **Private by design:** PostgreSQL itself shows students only their own profile, progress, saved resources, PDFs, notes and chats, even if the code forgets to check.
 - **Permission before AI:** nothing goes to an AI company until the student agrees. The page shows what the AI is told about them, and their name and email are never added.
 - **Limited spending:** each student has a daily message limit, and there is a monthly limit for everyone together.
 - **Adults only for now:** students under 18 cannot join until parental consent has had legal review.
@@ -61,6 +62,7 @@ The student in these pictures is made up.
 | Part | Technology |
 |---|---|
 | Website | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| PDF reader | Mozilla PDF.js |
 | Backend | Python 3.14, FastAPI, SQLAlchemy, Alembic |
 | Database | PostgreSQL 18 |
 | AI | Claude Sonnet 5.6, through one replaceable module |
@@ -69,7 +71,7 @@ The student in these pictures is made up.
 
 ## What comes next
 
-Testing the AI adviser with real answers, then videos, notes, practice tests and a study planner. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md).
+Testing the AI adviser with real answers, then videos, practice tests and a study planner. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md).
 
 ## Run it yourself
 
