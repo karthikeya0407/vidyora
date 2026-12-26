@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+/* The six official brand colours. Contrast rules are in docs/BLUEPRINT.md, section 3. */
+@theme {
+  --color-evergreen: #031716;
+  --color-teal-dark: #032f30;
+  --color-ocean: #0a7075;
+  --color-bright: #0c969c;
+  --color-olive: #6e8a3e;
+  --color-slate: #274d60;
+}
+
+@theme inline {
+  --font-sans: var(--font-anek-latin), var(--font-anek-telugu), var(--font-anek-devanagari), sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-evergreen);
+  color: #fff;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-bright);
+  outline-offset: 4px;
+}
+
+.type-display {
+  font-stretch: 118%;
+  font-weight: 700;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+/* A route between two stops, drawn once when the page opens. */
+.route-line {
+  background: linear-gradient(90deg, var(--color-ocean), var(--color-bright));
+  transform-origin: left;
+  animation: draw-route 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes draw-route {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-line {
+    animation: none;
+  }
+}

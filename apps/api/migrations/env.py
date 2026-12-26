@@ -1,0 +1,22 @@
+"""Connects the migration tool to VIDYORA's database settings."""
+
+from alembic import context
+from sqlalchemy import create_engine, pool
+
+from vidyora.core.database import Base
+from vidyora.core.settings import get_settings
+
+
+def run_migrations() -> None:
+    # Tests pass their own database address; otherwise use the one from .env.
+    url = context.config.attributes.get("database_url") or get_settings().database_url
+    engine = create_engine(url, poolclass=pool.NullPool)
+    with engine.connect() as connection:
+        context.configure(connection=connection, target_metadata=Base.metadata)
+        with context.begin_transaction():
+            context.run_migrations()
+
+
+if context.is_offline_mode():
+    raise SystemExit("Offline migrations are not supported.")
+run_migrations()
