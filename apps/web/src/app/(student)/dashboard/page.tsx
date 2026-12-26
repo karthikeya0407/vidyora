@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { buttonStyle } from "@/components/ui/button";
 import { educationLevels, labelOf } from "@/features/onboarding/choices";
 import { STEPS, type Profile } from "@/features/onboarding/profile";
+import { count, type Roadmap } from "@/features/roadmap/roadmap";
 import { readPrivate } from "@/lib/backend";
 import { getCurrentUser } from "@/lib/current-user";
 
@@ -18,11 +19,15 @@ export default function DashboardPage() {
 }
 
 async function Dashboard() {
-  const [user, profile] = await Promise.all([getCurrentUser(), readPrivate<Profile>("/profile")]);
+  const [user, profile, roadmap] = await Promise.all([
+    getCurrentUser(),
+    readPrivate<Profile>("/profile"),
+    readPrivate<Roadmap>("/roadmap"),
+  ]);
   return (
     <>
       <h1 className="type-display text-4xl break-words sm:text-5xl">Welcome, {user.display_name}</h1>
-      {profile.next_step ? <Continue step={profile.next_step} /> : <Journey profile={profile} />}
+      {profile.next_step ? <Continue step={profile.next_step} /> : <Journey profile={profile} roadmap={roadmap} />}
     </>
   );
 }
@@ -43,7 +48,7 @@ function Continue({ step }: { step: NonNullable<Profile["next_step"]> }) {
   );
 }
 
-function Journey({ profile }: { profile: Profile }) {
+function Journey({ profile, roadmap }: { profile: Profile; roadmap: Roadmap }) {
   const { studies, goal, place } = profile;
   const now = studies.education_detail ?? labelOf(educationLevels(place.country_code), studies.education_level);
   return (
@@ -65,13 +70,40 @@ function Journey({ profile }: { profile: Profile }) {
           </span>
         </p>
       </div>
-      <p className="mt-10 max-w-prose text-lg text-white/85">
-        Your own step-by-step roadmap is still being built. Until then, you can{" "}
-        <Link href="/careers" className="font-semibold underline underline-offset-4">
-          see what careers need
-        </Link>{" "}
-        and change your goal at any time.
-      </p>
+      <NextStep roadmap={roadmap} />
     </>
+  );
+}
+
+function NextStep({ roadmap: { career, steps, next_key } }: { roadmap: Roadmap }) {
+  if (!career) {
+    return (
+      <div className="mt-12">
+        <p className="mb-6 max-w-prose text-lg text-white/85">
+          Choose one of the careers we have checked steps for, and your roadmap will appear here.
+        </p>
+        <Link href="/careers" className={buttonStyle()}>
+          Explore careers
+        </Link>
+      </div>
+    );
+  }
+  const next = steps.find(({ key }) => key === next_key);
+  return (
+    <section aria-labelledby="next-step" className="mt-12 max-w-2xl rounded-lg bg-teal-dark p-6 sm:p-8">
+      <h2 id="next-step" className="text-lg text-white/85">
+        {next ? "Your next step" : "Every confirmed step is behind you"}
+      </h2>
+      {next && (
+        <>
+          <p className="mt-1 text-3xl font-semibold">{next.heading}</p>
+          <p className="mt-2 text-lg text-white/85">{next.detail}</p>
+        </>
+      )}
+      <p className="mt-4 mb-6 text-lg">{count(steps).text}</p>
+      <Link href="/roadmap" className={buttonStyle()}>
+        Open your roadmap
+      </Link>
+    </section>
   );
 }

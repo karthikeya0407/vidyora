@@ -8,6 +8,7 @@ export type Career = CareerSummary & {
 };
 
 export type Fact = {
+  key: string;
   country_code: string;
   heading: string;
   detail: string;

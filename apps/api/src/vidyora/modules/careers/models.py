@@ -49,12 +49,15 @@ class CareerFact(Base):
             name="verified_needs_source",
         ),
         UniqueConstraint("career_slug", "country_code", "position"),
+        UniqueConstraint("career_slug", "key", name="uq_career_facts_key"),
     )
 
     id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
     career_slug: Mapped[str] = mapped_column(ForeignKey("careers.slug", ondelete="CASCADE"))
     country_code: Mapped[str] = mapped_column(String(2))
     position: Mapped[int] = mapped_column(SmallInteger)
+    # Students' progress refers to this name, so never change it once a step is published.
+    key: Mapped[str] = mapped_column(String(60))
     heading: Mapped[str] = mapped_column(String(100))
     detail: Mapped[str] = mapped_column(String(500))
     status: Mapped[str] = mapped_column(String(20))

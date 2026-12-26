@@ -26,6 +26,7 @@ class SourceOutput(_FromDatabase):
 
 
 class FactOutput(_FromDatabase):
+    key: str
     country_code: str
     heading: str
     detail: str

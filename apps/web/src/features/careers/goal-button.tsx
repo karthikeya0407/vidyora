@@ -1,8 +1,9 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonStyle } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { post } from "@/lib/api";
 
@@ -38,6 +39,11 @@ export function GoalButton({ slug, title, currentGoal }: { slug: string; title: 
       <p role="status" className="text-lg font-semibold">
         {isGoal && "✓ This is your goal"}
       </p>
+      {isGoal && (
+        <Link href="/roadmap" className={buttonStyle()}>
+          Open your roadmap
+        </Link>
+      )}
       <Notice>{problem}</Notice>
     </div>
   );

@@ -18,6 +18,15 @@ def search(session: Session, query: str) -> Sequence[Career]:
     return session.scalars(select(Career).where(*words).order_by(Career.field, Career.title)).all()
 
 
+def find_by_name(session: Session, name: str) -> Career | None:
+    """The career a student means, if they typed its name or one of its other names."""
+    wanted = " ".join(name.lower().split())
+    for career in search(session, name):
+        if wanted in [known.lower() for known in [career.title, *career.other_names]]:
+            return career
+    return None
+
+
 def get(session: Session, slug: str) -> Career:
     career = session.get(
         Career, slug, options=[selectinload(Career.facts).joinedload(CareerFact.source)]

@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
-import { STATUS_NAMES, type Career, type Fact } from "@/features/careers/career";
+import type { Career, Fact } from "@/features/careers/career";
 import { GoalButton } from "@/features/careers/goal-button";
+import { SourceLink, Sources } from "@/features/careers/sources";
 import { countryName } from "@/features/onboarding/countries";
 import type { Profile } from "@/features/onboarding/profile";
 import { readPrivate } from "@/lib/backend";
@@ -64,7 +65,7 @@ async function Details({ params }: { params: Params }) {
           )}
           <ol className="mt-6">
             {facts.map((fact) => (
-              <Step key={fact.heading} fact={fact} />
+              <Step key={fact.key} fact={fact} />
             ))}
           </ol>
           <Sources facts={facts} />
@@ -86,44 +87,13 @@ async function Details({ params }: { params: Params }) {
   );
 }
 
-function Step({ fact: { heading, detail, status, source } }: { fact: Fact }) {
+function Step({ fact }: { fact: Fact }) {
   return (
     <li className="relative border-l-2 border-ocean pb-9 pl-7 last:border-transparent">
       <span aria-hidden="true" className="absolute top-2 -left-[7px] size-3 rounded-full bg-bright" />
-      <h3 className="text-xl font-semibold">{heading}</h3>
-      <p className="mt-1 text-lg text-white/85">{detail}</p>
-      <p className="mt-2 text-white/75">
-        {STATUS_NAMES[status]}
-        {source && (
-          <>
-            :{" "}
-            <a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4 hover:text-white">
-              {source.publisher}
-              <span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </>
-        )}
-      </p>
+      <h3 className="text-xl font-semibold">{fact.heading}</h3>
+      <p className="mt-1 text-lg text-white/85">{fact.detail}</p>
+      <SourceLink fact={fact} />
     </li>
   );
 }
-
-/** Each source once, with how old it is and when we last read it. */
-function Sources({ facts }: { facts: Fact[] }) {
-  const sources = new Map(facts.flatMap(({ source }) => (source ? [[source.url, source]] : [])));
-  return (
-    <>
-      <h3 className="text-xl font-semibold">Where these facts come from</h3>
-      <ul className="mt-2 space-y-2 text-white/85">
-        {[...sources.values()].map(({ url, publisher, title, dated, checked_on }) => (
-          <li key={url}>
-            {publisher}: {title}. {dated ? `Dated ${dated}` : "The page has no date"}. We read it on {day(checked_on)}.
-          </li>
-        ))}
-      </ul>
-    </>
-  );
-}
-
-const day = (date: string) =>
-  new Date(date).toLocaleDateString("en-IN", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });

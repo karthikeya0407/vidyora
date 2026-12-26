@@ -17,8 +17,10 @@ from vidyora.modules.privacy.schemas import (
     ActivityRecord,
     ExportOutput,
     LoginRecord,
+    StepRecord,
 )
 from vidyora.modules.profiles.service import get_profile
+from vidyora.modules.roadmaps.service import all_progress
 
 
 def rename(session: Session, user: User, display_name: str) -> None:
@@ -46,6 +48,17 @@ def export(session: Session, user: User) -> ExportOutput:
             confirmed_18_or_over_at=user.adult_confirmed_at,
         ),
         profile=get_profile(session, user.id),
+        roadmap_progress=[
+            StepRecord.model_validate(
+                {
+                    "career": row.career_slug,
+                    "step": row.step_key,
+                    "status": row.status,
+                    "changed_at": row.changed_at,
+                }
+            )
+            for row in all_progress(session, user.id)
+        ],
         current_logins=[
             LoginRecord(
                 logged_in_at=login.created_at,

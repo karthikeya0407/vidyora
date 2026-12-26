@@ -98,6 +98,7 @@
       ],
       "facts": [
         {
+          "key": "subjects",
           "country_code": "IN",
           "heading": "Study the right subjects",
           "detail": "Pass Class 12 or an equal exam with Physics, Chemistry, Biology or Biotechnology, and English.",
@@ -105,6 +106,7 @@
           "source_id": "nmc-mbbs"
         },
         {
+          "key": "age",
           "country_code": "IN",
           "heading": "Be old enough",
           "detail": "You must be 17 by 31 January of the year you join the MBBS course.",
@@ -112,6 +114,7 @@
           "source_id": "nmc-mbbs"
         },
         {
+          "key": "neet",
           "country_code": "IN",
           "heading": "Qualify in NEET-UG",
           "detail": "The general category needs the 50th percentile or above. OBC, SC and ST need the 40th. General category students with a disability need the 45th.",
@@ -119,6 +122,7 @@
           "source_id": "nmc-mbbs"
         },
         {
+          "key": "counselling",
           "country_code": "IN",
           "heading": "Get a seat through common counselling",
           "detail": "All MBBS admissions are made through common counselling, using the NEET merit list.",
@@ -151,6 +155,7 @@
       ],
       "facts": [
         {
+          "key": "join-bsc",
           "country_code": "IN",
           "heading": "To join BSc Nursing",
           "detail": "Pass Class 12 with Physics, Chemistry, Biology and English, with at least 45% overall. You must be 17 by 31 December of that year.",
@@ -158,6 +163,7 @@
           "source_id": "inc-eligibility"
         },
         {
+          "key": "join-gnm",
           "country_code": "IN",
           "heading": "Or to join GNM",
           "detail": "Pass Class 12 with English, with at least 40% overall and in English. Science is preferred but not required. You must be between 17 and 35.",
@@ -189,6 +195,7 @@
       ],
       "facts": [
         {
+          "key": "clat",
           "country_code": "IN",
           "heading": "For a National Law University, take CLAT",
           "detail": "These universities choose students through the Common Law Admission Test. CLAT 2027 was set for 6 December 2026, so look for the next one.",
@@ -196,6 +203,7 @@
           "source_id": "clat-2027"
         },
         {
+          "key": "enrol",
           "country_code": "IN",
           "heading": "Enrol with a State Bar Council",
           "detail": "After your law degree, you enrol as an advocate. The Bar Examination does not replace this.",
@@ -203,6 +211,7 @@
           "source_id": "aibe-about"
         },
         {
+          "key": "bar-exam",
           "country_code": "IN",
           "heading": "Pass the All India Bar Examination",
           "detail": "Passing gives you a certificate of practice from the Bar Council of India, so you can practise in any court in India.",
@@ -233,13 +242,15 @@
       ],
       "facts": [
         {
+          "key": "foundation",
           "country_code": "IN",
-          "heading": "Register for the Foundation level",
+          "heading": "Register for the Foundation level and pass it",
           "detail": "You can register after passing Class 10, at least four months before the exam. You can take the exam after sitting your Class 12 exams.",
           "status": "official",
           "source_id": "icai-faq"
         },
         {
+          "key": "degree-entry",
           "country_code": "IN",
           "heading": "Or start later with a degree",
           "detail": "Commerce graduates with 55%, or other graduates with 60%, can go straight to the Intermediate level.",
@@ -247,6 +258,7 @@
           "source_id": "icai-faq"
         },
         {
+          "key": "intermediate",
           "country_code": "IN",
           "heading": "Pass the Intermediate level",
           "detail": "Pass both groups and a four-week course in computers and soft skills. Then practical training can begin.",
@@ -254,6 +266,7 @@
           "source_id": "icai-faq"
         },
         {
+          "key": "training",
           "country_code": "IN",
           "heading": "Complete two years of practical training",
           "detail": "You learn by working. Part of the last year can be spent in industry.",
@@ -261,6 +274,7 @@
           "source_id": "icai-faq"
         },
         {
+          "key": "final",
           "country_code": "IN",
           "heading": "Pass the Final level",
           "detail": "Final is the last of the three levels, after Foundation and Intermediate.",
@@ -292,13 +306,7 @@
       ],
       "facts": [
         {
-          "country_code": "IN",
-          "heading": "Pass a Teacher Eligibility Test",
-          "detail": "For Classes 1 to 8, passing this test is one of the essential requirements.",
-          "status": "official",
-          "source_id": "ctet-2026"
-        },
-        {
+          "key": "choose-paper",
           "country_code": "IN",
           "heading": "Choose the right paper",
           "detail": "In the central test, CTET, Paper I is for teaching Classes 1 to 5 and Paper II is for Classes 6 to 8. Take both to teach at both levels.",
@@ -306,6 +314,15 @@
           "source_id": "ctet-2026"
         },
         {
+          "key": "pass-tet",
+          "country_code": "IN",
+          "heading": "Pass a Teacher Eligibility Test",
+          "detail": "For Classes 1 to 8, passing this test is one of the essential requirements.",
+          "status": "official",
+          "source_id": "ctet-2026"
+        },
+        {
+          "key": "apply",
           "country_code": "IN",
           "heading": "Apply for teaching posts",
           "detail": "A CTET certificate is valid for life. It does not promise a job, because it is only one of the requirements.",
@@ -336,6 +353,7 @@
       ],
       "facts": [
         {
+          "key": "ready",
           "country_code": "IN",
           "heading": "Be ready to join",
           "detail": "Pass Class 10 with Science and Mathematics, or with a vocational subject in the same area. You must be at least 14.",
@@ -343,6 +361,7 @@
           "source_id": "dgt-electrician"
         },
         {
+          "key": "course",
           "country_code": "IN",
           "heading": "Take the two-year Electrician course",
           "detail": "It is taught at Industrial Training Institutes (ITIs) across India.",
@@ -350,6 +369,7 @@
           "source_id": "dgt-electrician"
         },
         {
+          "key": "certificate",
           "country_code": "IN",
           "heading": "Earn the National Trade Certificate",
           "detail": "The Directorate General of Training gives it to those who pass the course.",
@@ -357,6 +377,7 @@
           "source_id": "dgt-electrician"
         },
         {
+          "key": "next-choice",
           "country_code": "IN",
           "heading": "Choose what comes next",
           "detail": "You can start work, join an apprenticeship, enter an engineering diploma or train to teach at an ITI.",
@@ -388,6 +409,7 @@
       ],
       "facts": [
         {
+          "key": "apply-iitm",
           "country_code": "IN",
           "heading": "One way in: the IIT Madras online BS",
           "detail": "Anyone who has passed Class 12 can apply, at any age and from any stream. You should have studied Mathematics and English in Class 10.",
@@ -395,6 +417,7 @@
           "source_id": "iitm-ds"
         },
         {
+          "key": "qualifier",
           "country_code": "IN",
           "heading": "Pass its qualifier",
           "detail": "Complete four weeks of lessons in English, mathematics, statistics and computational thinking, then pass an exam in person. You don’t need a JEE score for this route.",
@@ -427,16 +450,18 @@
       ],
       "facts": [
         {
+          "key": "dat",
           "country_code": "IN",
-          "heading": "One way in: the National Institute of Design",
-          "detail": "Its four-year Bachelor of Design is taught at NID Ahmedabad. Choices include graphic design, animation, furniture, product and textile design.",
+          "heading": "One way in: pass the Design Aptitude Test",
+          "detail": "The National Institute of Design (NID) chooses students through two stages of this test.",
           "status": "official",
           "source_id": "nid-bdes"
         },
         {
+          "key": "join-nid",
           "country_code": "IN",
-          "heading": "Pass the Design Aptitude Test",
-          "detail": "Students are chosen through two stages of this test.",
+          "heading": "Join the Bachelor of Design at NID",
+          "detail": "The four-year course is taught at NID Ahmedabad. Choices include graphic design, animation, furniture, product and textile design.",
           "status": "official",
           "source_id": "nid-bdes"
         }

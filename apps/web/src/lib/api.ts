@@ -16,7 +16,12 @@ export async function send(method: "POST" | "PUT", path: string, body: object = 
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(body),
     });
-    if (response.ok) return { ok: true };
+    if (response.ok) {
+      // Read to the end even though nobody needs it: an unread answer keeps its connection busy,
+      // and browsers only allow about six at a time.
+      await response.arrayBuffer();
+      return { ok: true };
+    }
     const error = await response.json();
     if (typeof error?.code !== "string" || typeof error?.message !== "string") return NO_CONNECTION;
     return { ok: false, code: error.code, message: error.message, fields: Object.keys(error.fields ?? {}) };

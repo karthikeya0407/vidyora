@@ -9,6 +9,7 @@ from vidyora.modules.careers.router import router as careers_router
 from vidyora.modules.identity.router import router as identity_router
 from vidyora.modules.privacy.router import router as privacy_router
 from vidyora.modules.profiles.router import router as profiles_router
+from vidyora.modules.roadmaps.router import router as roadmaps_router
 from vidyora.modules.system.router import router as system_router
 
 
@@ -29,6 +30,7 @@ def create_app() -> FastAPI:
     app.include_router(identity_router)
     app.include_router(profiles_router)
     app.include_router(careers_router)
+    app.include_router(roadmaps_router)
     app.include_router(privacy_router)
     return app
 

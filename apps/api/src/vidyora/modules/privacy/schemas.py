@@ -7,6 +7,7 @@ from pydantic import BaseModel
 
 from vidyora.modules.identity.schemas import Name, TypedPassword
 from vidyora.modules.profiles.schemas import ProfileOutput
+from vidyora.modules.roadmaps.schemas import StepStatus
 
 
 class NameInput(BaseModel):
@@ -23,6 +24,13 @@ class AccountRecord(BaseModel):
     created_at: datetime
     email_confirmed_at: datetime | None
     confirmed_18_or_over_at: datetime
+
+
+class StepRecord(BaseModel):
+    career: str
+    step: str
+    status: StepStatus
+    changed_at: datetime
 
 
 class LoginRecord(BaseModel):
@@ -43,5 +51,6 @@ class ExportOutput(BaseModel):
     downloaded_at: datetime
     account: AccountRecord
     profile: ProfileOutput
+    roadmap_progress: list[StepRecord]
     current_logins: list[LoginRecord]
     account_activity: list[ActivityRecord]

@@ -8,6 +8,7 @@ from vidyora.core.settings import get_settings
 from vidyora.modules.careers import models as career_models  # noqa: F401
 from vidyora.modules.identity import models as identity_models  # noqa: F401  (registers tables)
 from vidyora.modules.profiles import models as profile_models  # noqa: F401
+from vidyora.modules.roadmaps import models as roadmap_models  # noqa: F401
 
 
 def run_migrations() -> None:
