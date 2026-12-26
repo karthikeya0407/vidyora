@@ -1,21 +1,20 @@
 """Chats with the AI, inside the limits and only with the student's permission."""
 
-import logging
 import re
-from collections.abc import Callable, Sequence
+from collections.abc import Sequence
 from dataclasses import dataclass
 from typing import Any
 from uuid import UUID
 
-from sqlalchemy import Connection, Engine, delete, func, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session, selectinload
 
-from vidyora.core.database import act_as
 from vidyora.core.errors import AppError
 from vidyora.modules.ai import gateway
 from vidyora.modules.ai.gateway import AI, COMPANY, SetAside
 from vidyora.modules.ai.shapes import Reply, Turn
+from vidyora.modules.ai.stream import Send
 from vidyora.modules.careers import service as careers
 from vidyora.modules.careers.models import Career, CareerFact
 from vidyora.modules.careers.schemas import FactOutput
@@ -55,9 +54,6 @@ print("Hello, VIDYORA")
 ```
 """
 
-log = logging.getLogger("vidyora.chat")
-Send = Callable[[dict[str, Any]], None]
-
 
 @dataclass(frozen=True)
 class Prepared:
@@ -72,7 +68,7 @@ class Prepared:
     budget: SetAside | None
 
 
-def _permission(session: Session, user_id: UUID, lock: bool = False) -> AIPermission | None:
+def find_permission(session: Session, user_id: UUID, lock: bool = False) -> AIPermission | None:
     query = select(AIPermission).where(
         AIPermission.user_id == user_id, AIPermission.company == COMPANY
     )
@@ -98,7 +94,7 @@ def get_home(session: Session, user_id: UUID, ai: AI) -> ChatHome:
         available=ai.available,
         practice=ai.practice,
         company=COMPANY,
-        agreed=_permission(session, user_id) is not None,
+        agreed=find_permission(session, user_id) is not None,
         about_you=prompt.about(get_profile(session, user_id), get_roadmap(session, user_id)),
         chats=[ChatSummary.model_validate(chat) for chat in chats],
     )
@@ -150,7 +146,7 @@ def turn_on(session: Session, user_id: UUID) -> None:
 
 
 def turn_off(session: Session, user_id: UUID) -> None:
-    """Withdraws permission and deletes every chat."""
+    """Withdraws permission and deletes every chat. Writing and its feedback stay."""
     session.execute(delete(AIPermission).where(AIPermission.user_id == user_id))
     session.execute(delete(Chat).where(Chat.user_id == user_id))
     session.commit()
@@ -205,7 +201,7 @@ def prepare(
     """Checks everything that could stop an answer, so problems appear before the first word."""
     if not ai.available:
         raise gateway.UNAVAILABLE
-    if _permission(session, user_id) is None:
+    if find_permission(session, user_id) is None:
         raise NOT_AGREED
     earlier = _remembered(_find(session, user_id, chat_id), ai.practice) if chat_id else []
     profile, roadmap = get_profile(session, user_id), get_roadmap(session, user_id)
@@ -224,22 +220,7 @@ def prepare(
     return Prepared(user_id, chat_id, question, instructions, turns, fact_ids, budget)
 
 
-def write_answer(bind: Engine | Connection, ai: AI, job: Prepared, send: Send) -> None:
-    """Runs apart from the web request, so an answer is saved even if the student leaves."""
-    try:
-        with Session(bind) as session:
-            act_as(session, job.user_id)
-            session.commit()
-            send({"type": "done", "chat_id": str(_write(session, ai, job, send))})
-    except AppError as error:
-        send({"type": "error", "code": error.code, "message": error.message})
-    except Exception as error:
-        # Only the kind of error, because the details could contain what the student wrote.
-        log.error("An answer failed: %s", type(error).__name__)
-        send({"type": "error", "code": "ai_no_answer", "message": gateway.NO_ANSWER.message})
-
-
-def _write(session: Session, ai: AI, job: Prepared, send: Send) -> UUID:
+def write_answer(session: Session, ai: AI, job: Prepared, send: Send) -> dict[str, Any]:
     facts = FactsFilter()
     answer, finished = "", True
     for part in gateway.write(
@@ -258,7 +239,7 @@ def _write(session: Session, ai: AI, job: Prepared, send: Send) -> UUID:
         raise gateway.NO_ANSWER
 
     # The student may have turned the AI off, deleted the chat or left VIDYORA meanwhile.
-    if _permission(session, job.user_id, lock=True) is None:
+    if find_permission(session, job.user_id, lock=True) is None:
         raise NOT_AGREED
     if job.chat_id:
         chat = _find(session, job.user_id, job.chat_id, lock=True)
@@ -282,7 +263,7 @@ def _write(session: Session, ai: AI, job: Prepared, send: Send) -> UUID:
         )
     )
     session.commit()
-    return chat_id
+    return {"chat_id": str(chat_id)}
 
 
 def all_chats(session: Session, user_id: UUID) -> Sequence[Chat]:

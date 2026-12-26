@@ -23,6 +23,7 @@ PROTECTED_TABLES = [
     "pdf_files",
     "pdf_notes",
     "practice_tests",
+    "writings",
 ]
 
 

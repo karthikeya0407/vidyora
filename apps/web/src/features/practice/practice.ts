@@ -28,6 +28,7 @@ export type PracticeHome = {
   exams: Exam[];
 };
 
+export type Source = { name: string; url: string };
 export type Question = {
   id: string;
   part: number;
@@ -38,7 +39,7 @@ export type Question = {
   chosen: number | null;
   answer: number | null;
   why: string | null;
-  source: { name: string; url: string } | null;
+  source: Source | null;
 };
 export type Part = {
   name: string;

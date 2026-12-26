@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from vidyora.core.errors import AppError
 from vidyora.core.mail import Mail
+from vidyora.modules.assignments.service import all_writings, title_of
 from vidyora.modules.chat.models import AIPermission
 from vidyora.modules.chat.service import all_chats
 from vidyora.modules.identity import emails
@@ -30,6 +31,7 @@ from vidyora.modules.privacy.schemas import (
     PracticeTestRecord,
     SavedResourceRecord,
     StepRecord,
+    WritingRecord,
 )
 from vidyora.modules.profiles.service import get_profile
 from vidyora.modules.roadmaps.service import all_progress
@@ -98,6 +100,18 @@ def export(session: Session, user: User) -> ExportOutput:
         ],
         practice_tests=[
             PracticeTestRecord.model_validate(record) for record in records(session, user.id)
+        ],
+        assignments=[
+            WritingRecord(
+                task=title_of(one),
+                text=one.text,
+                ticked=one.checks,
+                started_at=one.started_at,
+                handed_in_at=one.handed_in_at,
+                feedback=one.feedback,
+                sample_feedback=one.feedback_practice,
+            )
+            for one in all_writings(session, user.id)
         ],
         ai_permission=AIPermissionRecord(company=permission.company, agreed_at=permission.agreed_at)
         if permission

@@ -40,6 +40,18 @@ async function Practice() {
         </section>
       )}
       <Exams exams={exams} />
+      <section aria-labelledby="assignments" className="panel mt-4 p-5 text-lg sm:p-6">
+        <h2 id="assignments" className="text-xl font-semibold">
+          Assignments
+        </h2>
+        <p className="mt-1 mb-5 max-w-prose text-evergreen/85">
+          Write essays, emails, reports and more, as in the written papers of bank and civil services exams. Check your
+          own work, then get feedback.
+        </p>
+        <Link href="/practice/assignments" className={buttonStyle()}>
+          See the assignments
+        </Link>
+      </section>
       <h2 className="mt-10 text-2xl font-semibold">Short tests</h2>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         {subjects.map((subject) => (

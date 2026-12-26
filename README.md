@@ -14,6 +14,7 @@ VIDYORA helps students turn "I want to become a doctor" into clear steps they ca
 - **Follow a roadmap:** mark steps as done or "Not for me", and always see what comes next.
 - **Study for free:** 65 textbooks, courses, past papers and virtual labs, matched to roadmap steps. Search, filter and save them.
 - **Practise for exams:** short tests in maths, reasoning, English and general awareness, and four full-length bank and SSC exams with separately timed parts and marks taken off for wrong answers. Every answer is explained, and weak topics are marked.
+- **Practise writing:** 12 tasks such as essays, emails and reports, as bank and civil services exams ask for. Drafts save as you type, and a checklist helps students check their own work. Feedback shows a marked sample until the real AI is connected.
 - **Read your own PDFs:** add books and class notes, write notes on any page, and carry on where you stopped.
 - **Chat with an AI mentor:** ask about any school or college subject, your study plan or your roadmap. It remembers the chat and shows maths, tables and code. *Sample answers for now.*
 - **Tell it about you:** six short questions, and every one can be skipped.
@@ -98,7 +99,7 @@ Then open http://localhost:3100. Confirmation emails arrive in the test mailbox 
 | `.\scripts\check.ps1` | Runs all tests and checks. Use a second window while VIDYORA is running |
 | `.\scripts\check.ps1 -Browser` | The same, plus complete journeys in Microsoft Edge |
 | `.\scripts\add-ai-key.ps1` | Asks for your AI key without showing it, and saves it in your private `.env` file |
-| `.\scripts\try-ai.ps1` | Asks the real AI 25 test questions and writes a report. Needs an AI key and costs up to about 50 cents |
+| `.\scripts\try-ai.ps1` | Asks the real AI 25 test questions and for feedback on 8 answers, and writes two reports. Needs an AI key and costs up to about 70 cents |
 | `.\scripts\stop.ps1` | Stops the database and backend. Your data is kept |
 
 ### Addresses

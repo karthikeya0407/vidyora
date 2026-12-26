@@ -8,9 +8,15 @@ const NO_CONNECTION: ApiFailure = {
   fields: [],
 };
 
-async function call(method: "GET" | "POST" | "PUT", path: string, body?: BodyInit, headers?: Record<string, string>): Promise<{ ok: true; text: string } | ApiFailure> {
+async function call(
+  method: "GET" | "POST" | "PUT",
+  path: string,
+  body?: BodyInit,
+  headers?: Record<string, string>,
+  keepalive = false,
+): Promise<{ ok: true; text: string } | ApiFailure> {
   try {
-    const response = await fetch(`/api${path}`, { method, headers, body });
+    const response = await fetch(`/api${path}`, { method, headers, body, keepalive });
     // Read to the end even when nobody needs it: an unread answer keeps its connection busy,
     // and browsers only allow about six at a time.
     if (response.ok) return { ok: true, text: await response.text() };
@@ -23,8 +29,13 @@ async function call(method: "GET" | "POST" | "PUT", path: string, body?: BodyIni
 }
 
 /** Sends a form to the backend. Never throws, so every form can show what went wrong. */
-export async function send(method: "POST" | "PUT", path: string, body: object = {}): Promise<ApiResult> {
-  const result = await call(method, path, JSON.stringify(body), { "Content-Type": "application/json" });
+export async function send(
+  method: "POST" | "PUT",
+  path: string,
+  body: object = {},
+  keepalive = false,
+): Promise<ApiResult> {
+  const result = await call(method, path, JSON.stringify(body), { "Content-Type": "application/json" }, keepalive);
   return result.ok ? { ok: true } : result;
 }
 
@@ -39,4 +50,5 @@ export async function create<T>(path: string, body: object | File): Promise<{ ok
 }
 
 export const post = (path: string, body?: object) => send("POST", path, body);
-export const put = (path: string, body: object) => send("PUT", path, body);
+/** With "evenIfClosed" the browser finishes sending after the page is closed. Only for small bodies. */
+export const put = (path: string, body: object, { evenIfClosed = false } = {}) => send("PUT", path, body, evenIfClosed);

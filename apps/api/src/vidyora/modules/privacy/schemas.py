@@ -99,6 +99,16 @@ class PracticeTestRecord(BaseModel):
     answers: list[PracticeAnswerRecord]
 
 
+class WritingRecord(BaseModel):
+    task: str
+    text: str
+    ticked: list[str]
+    started_at: datetime
+    handed_in_at: datetime | None
+    feedback: str | None
+    sample_feedback: bool | None
+
+
 class ExportOutput(BaseModel):
     about: str = (
         "Everything VIDYORA stores about you, except your scrambled password and your PDF files. "
@@ -111,6 +121,7 @@ class ExportOutput(BaseModel):
     saved_resources: list[SavedResourceRecord]
     pdfs: list[PdfRecord]
     practice_tests: list[PracticeTestRecord]
+    assignments: list[WritingRecord]
     ai_permission: AIPermissionRecord | None
     ai_chats: list[ChatRecord]
     current_logins: list[LoginRecord]

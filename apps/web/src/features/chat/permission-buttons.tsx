@@ -47,7 +47,8 @@ export function TurnOff() {
   return (
     <div className="space-y-5 rounded-2xl border-2 border-dashed border-evergreen/75 p-6">
       <p className="text-lg">
-        <strong>This cannot be undone.</strong> All your chats will be deleted from VIDYORA.
+        <strong>This cannot be undone.</strong> All your chats will be deleted from VIDYORA. Your assignments and their
+        feedback stay.
       </p>
       <div className="flex flex-wrap gap-4">
         <Button onClick={press} disabled={busy} autoFocus>

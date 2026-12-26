@@ -80,7 +80,7 @@ Last updated: 26 December 2026
 |---|---|---|
 | 4.1 Short practice tests: four subjects, clock, explained results, weak topics | Completed, tested | `test_practice.py`, `practice.test.tsx` and browser journeys on desktop and phone sizes |
 | 4.2 Full-length exams: IBPS officer and clerk, SSC graduate and clerk | Completed, tested | The same files. Rules in `exams.py` |
-| 4.3 Assignments and feedback | Not started | Feedback on written work needs the real AI |
+| 4.3 Assignments and feedback | **Built, real feedback not tested yet** | Works with a sample. `test_assignments.py`, `test_feedback_eval.py`, `assignment.test.ts` and a browser journey on desktop and phone sizes |
 
 - 254 questions (maths 72, reasoning 72, English 60, general awareness 50) in `apps/api/src/vidyora/modules/practice/questions.json`. We wrote them ourselves; none comes from a past paper. A script also worked out the number answers and solved most seating puzzles. **No teacher has checked them yet**, but on 26 December 2026 each of the 50 general awareness answers was checked against a trusted source (government, NCERT, NIOS, NASA and others). No answer was wrong; two explanations were reworded. The source is saved with each question and shown in the results.
 - The number of questions, marks, minutes and the quarter mark lost for a wrong answer were read in the official 2026 notices on 26 December 2026. **Check them again when the 2027 notices come.** A finished test keeps the rules it was taken with.
@@ -91,6 +91,15 @@ Last updated: 26 December 2026
 - The correct answers never reach the browser before the test is finished. The time is kept by the backend, so changing the clock on a computer does not help.
 - Every test can also be taken without a clock, for students who need more time.
 - A topic is marked "study this again" when fewer than 60% of at least 3 answers in the last 5 tests of that subject are right. This is our own rule, not an official one.
+
+### Assignments
+
+- 12 tasks in six kinds (essay, email, situation analysis, report, precis, reading) in `modules/assignments/tasks.json`. We wrote them ourselves. **No teacher has checked them yet.** Never change the id of a task, because students' writing refers to it.
+- Which exam asks for which kind of writing was read in the official 2026 notices of IBPS, the State Bank of India and UPSC. The numbers of words and minutes are our own advice. **Check the notices again in 2027.**
+- A draft saves one second after the student stops typing, and when they leave. If the same task is open in two windows, the last one to save wins. A version that was handed in never changes.
+- **Feedback uses the same permission, company and monthly limit as the chat.** Only the task and the answer are sent. Turning the AI off keeps the writing and its feedback; students can delete each version.
+- Without a key, feedback is a sample that says no AI has read the writing. When the real AI is connected, students can replace the sample.
+- Before students use real feedback, run `scripts/try-ai.ps1` and **read the feedback report**. It has good, average, weak, copied, wrong, off-topic, rule-breaking and unsafe answers. **Not run yet: it needs the key.**
 
 ## PDF reader
 
@@ -121,7 +130,7 @@ Last updated: 26 December 2026
 
 Before students use the real AI:
 
-- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 25 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. The automatic checks only catch clear mistakes. **Not run yet: it needs the key.**
+- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 25 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. It then asks for feedback on 8 assignment answers (`evals/feedback.py`). The automatic checks only catch clear mistakes. **Not run yet: it needs the key.**
 - Run it again after changing the AI, its rules or the career facts.
 - Have the permission text and privacy notice checked with the other legal documents.
 

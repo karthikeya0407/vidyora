@@ -1,0 +1,358 @@
+[
+  {
+    "id": "essay",
+    "name": "Essay",
+    "about": "Explain your view on a topic in clear order.",
+    "used_in": "The bank officer exam (IBPS) and the civil services exam (UPSC) both ask for an essay.",
+    "sources": [
+      {
+        "name": "IBPS officer notice, 2026",
+        "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"
+      },
+      {
+        "name": "Civil services notice, 2026",
+        "url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+      }
+    ],
+    "checks": [
+      "The first paragraph says what the essay is about and what I think.",
+      "Each paragraph has one main idea, with a reason or an example.",
+      "I looked at more than one side of the topic.",
+      "The last paragraph gives a clear conclusion and no new idea."
+    ],
+    "tasks": [
+      {
+        "id": "essay-digital-payments",
+        "title": "Digital payments in small towns",
+        "task": "Write an essay on this topic: “Digital payments have made life easier in small towns, but not for everyone.”",
+        "words": [
+          200,
+          250
+        ],
+        "minutes": 20,
+        "hints": [
+          "Before you write, list two people who gain and two who find it hard.",
+          "Think of a shopkeeper, an older person, and someone with a weak phone signal.",
+          "End with one step that would help the people who are left out."
+        ],
+        "checks": [
+          "I wrote about both parts of the topic: easier, and not for everyone."
+        ]
+      },
+      {
+        "id": "essay-ai-and-work",
+        "title": "Artificial intelligence and jobs",
+        "task": "Write an essay on this topic: “Will artificial intelligence take away jobs, or change them?”",
+        "words": [
+          200,
+          250
+        ],
+        "minutes": 20,
+        "hints": [
+          "Choose your answer first: take away, change, or a mix of both.",
+          "Use one real kind of work as an example, such as typing, teaching or farming.",
+          "If you are not sure of a number, leave it out. A clear reason is better than a doubtful figure."
+        ],
+        "checks": [
+          "I answered the question clearly and did not only describe the technology."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "email",
+    "name": "Email",
+    "about": "Write a polite message that gets something done.",
+    "used_in": "The State Bank of India officer exam asks for an email.",
+    "sources": [
+      {
+        "name": "State Bank of India officer notice, 2026",
+        "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf"
+      }
+    ],
+    "checks": [
+      "The subject line tells the reader what the email is about.",
+      "The first two lines say why I am writing.",
+      "The tone is polite from the greeting to the closing.",
+      "The reader knows exactly what I want them to do, and by when."
+    ],
+    "tasks": [
+      {
+        "id": "email-wrong-charge",
+        "title": "A charge you don’t understand",
+        "task": "You see a charge of ₹590 on your bank statement, and you don’t know what it is for. Write an email to the branch manager. Ask what the charge is, and ask for the money back if it is a mistake.",
+        "words": [
+          100,
+          150
+        ],
+        "minutes": 10,
+        "hints": [
+          "Give the facts the manager needs: the date, the amount and what you already checked.",
+          "Never write a full account number, a PIN or a password in an email, even in practice. Use made-up details here.",
+          "Be firm and polite. The manager may not know about the problem yet."
+        ],
+        "checks": [
+          "I gave the date and the amount, and no secret bank details."
+        ]
+      },
+      {
+        "id": "email-extra-day",
+        "title": "Asking for one more day",
+        "task": "You work in an office. Your report is due tomorrow, but a colleague sent you the figures you need two days late. Write an email to your manager. Ask for one more day.",
+        "words": [
+          100,
+          150
+        ],
+        "minutes": 10,
+        "hints": [
+          "Say what is already finished, so your manager sees that you are in control.",
+          "Explain the delay without blaming your colleague.",
+          "Give the exact day and time when the report will be ready."
+        ],
+        "checks": [
+          "I explained the delay without blaming anyone."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "situation",
+    "name": "Situation analysis",
+    "about": "Decide what to do in a difficult moment at work, and say why.",
+    "used_in": "The State Bank of India officer exam asks for a situation analysis.",
+    "sources": [
+      {
+        "name": "State Bank of India officer notice, 2026",
+        "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf"
+      }
+    ],
+    "checks": [
+      "I named the real problem in one or two sentences.",
+      "I thought about everyone the decision affects.",
+      "I said what I would do first, next and last.",
+      "I gave a reason for my choice."
+    ],
+    "tasks": [
+      {
+        "id": "situation-long-queue",
+        "title": "A crowded branch",
+        "task": "You are the officer in charge of a bank branch. Read the situation. What would you do, and why?",
+        "passage": "It is the first Monday of the month. Two of your four counter staff are absent. The queue reaches the door, and people are getting angry. An older customer who came for his pension has been standing for an hour and feels weak. One customer is filming the queue on a phone and says the video will go online.",
+        "words": [
+          120,
+          180
+        ],
+        "minutes": 10,
+        "hints": [
+          "Separate what must happen in the next ten minutes from what can wait.",
+          "Think about the older customer, the other customers and your two colleagues.",
+          "A good answer also says how to stop this from happening again."
+        ],
+        "checks": [
+          "I dealt with the older customer’s need and with the queue."
+        ]
+      },
+      {
+        "id": "situation-friend-mistake",
+        "title": "A friend’s mistake",
+        "task": "You work in the accounts team of a company. Read the situation. What would you do, and why?",
+        "passage": "While checking last month’s payments, you notice that a supplier was paid ₹40,000 twice. The payment was entered by your close friend, who joined the team three months ago. Your friend asks you to say nothing. “They will send it back one day,” your friend says. “If the manager finds out, I could lose my job.”",
+        "words": [
+          120,
+          180
+        ],
+        "minutes": 10,
+        "hints": [
+          "Ask yourself who could be harmed if nobody says anything.",
+          "You can be kind to a friend and honest with the company.",
+          "Say how you would talk to your friend, and what you would do if your friend says no."
+        ],
+        "checks": [
+          "I said what I would do if my friend does not agree."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "report",
+    "name": "Report",
+    "about": "Give facts in order, so that someone else can decide.",
+    "used_in": "The State Bank of India officer exam lets you choose between a report and a precis.",
+    "sources": [
+      {
+        "name": "State Bank of India officer notice, 2026",
+        "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf"
+      }
+    ],
+    "checks": [
+      "It has a title, a date, and the names of who it is for and from.",
+      "The facts come before my opinion.",
+      "Short headings or numbered points make it easy to scan.",
+      "It ends with clear suggestions."
+    ],
+    "tasks": [
+      {
+        "id": "report-library",
+        "title": "The college library",
+        "task": "Your principal asks you to report on how students use the college library. Use the facts below. End with two or three suggestions.",
+        "passage": "What you found in one week: About 60 students come each day, and most of them come between 1 pm and 3 pm. There are 40 seats. The library closes at 5 pm, but many classes end at 4.30 pm. Of 50 students you asked, 32 want longer opening hours and 21 say the computers are too slow. Only 9 knew that books can be reserved in advance.",
+        "words": [
+          150,
+          200
+        ],
+        "minutes": 15,
+        "hints": [
+          "Group the facts: when students come, what they need, and what goes wrong.",
+          "Use only the facts you are given. Do not invent more figures.",
+          "Each suggestion should solve a problem that you described."
+        ],
+        "checks": [
+          "Every suggestion is linked to one of the facts."
+        ]
+      },
+      {
+        "id": "report-tree-planting",
+        "title": "A tree planting day",
+        "task": "Your student group planted trees in a village. Write a report for the group’s leader. Use the facts below, and suggest how to do better next year.",
+        "passage": "The facts: The day was 12 July. The plan was to plant 200 trees, and 150 were planted. 35 students and 20 people from the village came. Tools arrived two hours late. The village school offered water every day. When the group returned on 12 October, 105 of the trees were alive. Most of the dead ones were far from the school.",
+        "words": [
+          150,
+          200
+        ],
+        "minutes": 15,
+        "hints": [
+          "Start with what was planned and what happened.",
+          "Report the problems honestly. A report that hides them does not help anyone.",
+          "Write “the group planted”, not “we had a lot of fun”."
+        ],
+        "checks": [
+          "I reported what went wrong as well as what went well."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "precis",
+    "name": "Precis",
+    "about": "Say the same thing in about a third of the words.",
+    "used_in": "The civil services English paper (UPSC) and the State Bank of India officer exam both ask for a precis.",
+    "sources": [
+      {
+        "name": "State Bank of India officer notice, 2026",
+        "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf"
+      },
+      {
+        "name": "Civil services notice, 2026",
+        "url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+      }
+    ],
+    "checks": [
+      "I kept the main idea and left out examples and repeated points.",
+      "I used my own words and did not copy whole sentences.",
+      "I did not add my opinion or any new facts.",
+      "It has a short title and reads as one smooth paragraph."
+    ],
+    "tasks": [
+      {
+        "id": "precis-sleep",
+        "title": "Sleep and study",
+        "task": "Write a precis of this text in about a third of its length. Give it a title.",
+        "passage": "Many students believe that the best way to prepare for an examination is to stay awake for as long as possible. They drink cup after cup of tea, switch on a bright lamp and read until the letters begin to dance. In the morning they feel proud of the hours they have given up, but they are often surprised by how little they remember. The reason is simple. The brain does not stop working when we sleep. It goes over what we learned during the day and stores it more firmly. A tired brain also reads slowly, makes careless mistakes and gives up sooner on hard problems. An hour taken from sleep is therefore not an hour gained for study. A student who studies for a shorter time, sleeps well and returns to the same pages the next day will usually remember more, and will certainly feel better in the examination hall.",
+        "words": [
+          45,
+          60
+        ],
+        "minutes": 15,
+        "hints": [
+          "Read the text twice before you write. Then put it out of sight and say the main idea aloud.",
+          "Look for the sentence that all the others support.",
+          "Count your words at the end, and cut the weakest ones."
+        ],
+        "checks": [
+          "I kept the reason why sleep helps, and not only the advice."
+        ]
+      },
+      {
+        "id": "precis-weekly-market",
+        "title": "The weekly market",
+        "task": "Write a precis of this text in about a third of its length. Give it a title.",
+        "passage": "Once a week, the empty ground beside the bus stand turns into a town of its own. Before sunrise, carts arrive with onions, bangles, buckets and spices, and by eight o’clock it is hard to walk without touching someone’s shoulder. For the families who sell here, the weekly market is not a pretty scene but a living. They need no shop, no rent and very little money to begin. Buyers gain as well, because prices are low and most things come from nearby farms and homes. Today, however, many of these markets are in danger. New roads and buildings take the open ground, and some customers prefer to order on a phone. If a town wants to keep its market, it does not need to do anything costly. It needs to set aside a piece of land, give it clean water, toilets and light, and protect it when the next building plan arrives.",
+        "words": [
+          45,
+          60
+        ],
+        "minutes": 15,
+        "hints": [
+          "Cross out the details that only paint a picture, such as colours and sounds.",
+          "The word “but” often shows where the main point begins.",
+          "Write in your own words, in one paragraph."
+        ],
+        "checks": [
+          "I kept both sides: what the market gives, and what threatens it."
+        ]
+      }
+    ]
+  },
+  {
+    "id": "reading",
+    "name": "Reading and answering",
+    "about": "Read a text and answer questions in your own words.",
+    "used_in": "The bank officer exam (IBPS) and the civil services English paper (UPSC) both have written comprehension.",
+    "sources": [
+      {
+        "name": "IBPS officer notice, 2026",
+        "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification_CRP-PO-XVI_Final_V1_30.06.2026.pdf"
+      },
+      {
+        "name": "Civil services notice, 2026",
+        "url": "https://www.upsc.gov.in/uploads/2026/05/Civil-Services-Preliminary-Examination-2026-Notice-E.pdf"
+      }
+    ],
+    "checks": [
+      "I answered every question and numbered my answers.",
+      "I used my own words and did not copy whole sentences.",
+      "Each answer comes from the text, and not only from what I already know.",
+      "Each answer is a full sentence that makes sense alone."
+    ],
+    "tasks": [
+      {
+        "id": "reading-repair-shop",
+        "title": "The repair shop",
+        "task": "Read the text. Then answer these questions in your own words.\n1. Why did people begin to throw things away instead of repairing them?\n2. How does the repair shop help more than its customers?\n3. What does the writer mean by “a small lesson in patience”?\n4. Do you agree that every town needs a repair shop? Give one reason.",
+        "passage": "When a fan stopped turning, people used to carry it to a man like Salim. His shop is two metres wide, and every wall is covered with screws, wires and the insides of old radios. For some years fewer people came. New fans had become cheap, and many could no longer be opened without breaking them. It was easier to buy than to mend. Now some customers are returning. They have seen the rubbish heap at the edge of the town grow, and they have learned that a cheap fan may last only two summers. Salim has also begun to teach three young people from his street. Two of them hope to open shops of their own. “Anyone can pull a machine apart,” he tells them. “Wait, look, and it will show you what is wrong.” Each repair, he likes to say, is a small lesson in patience.",
+        "words": [
+          100,
+          150
+        ],
+        "minutes": 15,
+        "hints": [
+          "Read the questions first, so you know what to look for.",
+          "Questions 1 and 2 are answered in the text. Question 3 asks what is behind the words.",
+          "Question 4 asks for your own view, so there is no single right answer."
+        ],
+        "checks": [
+          "My answer to question 4 gives a reason."
+        ]
+      },
+      {
+        "id": "reading-first-salary",
+        "title": "The first salary",
+        "task": "Read the text. Then answer these questions in your own words.\n1. What did Meera first plan to do with her salary?\n2. What changed her mind?\n3. Why does the writer say that the notebook was “worth more than the phone”?\n4. What would you do with your first salary? Give one reason.",
+        "passage": "On the last day of her first month at work, Meera had already chosen a phone. It cost almost everything she had earned. That evening her neighbour, a retired teacher, gave her a plain notebook. “Write down what you spend for one week,” he said, “and then buy anything you like.” Meera thought it was an old man’s idea, but she did it to be polite. By Sunday the notebook had surprised her. Small things, a snack here and a ride there, had taken more than her bus fare for the month. She also saw that one emergency would leave her with nothing. She did not buy the phone. She put a part of her salary aside, and bought a cheaper phone four months later with money she had saved. By then she was filling a second notebook. The first one, she says, was worth more than the phone.",
+        "words": [
+          100,
+          150
+        ],
+        "minutes": 15,
+        "hints": [
+          "Look for the moment when the story turns.",
+          "For question 3, think about what the notebook helped Meera to do.",
+          "Use “because” to join each answer to its reason."
+        ],
+        "checks": [
+          "I explained the meaning of the words in question 3 and did not only repeat them."
+        ]
+      }
+    ]
+  }
+]

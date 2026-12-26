@@ -6,6 +6,7 @@ import { IDEAS, type Chat, type ChatHome } from "@/features/chat/chat";
 import { ChatList, ChatSide } from "@/features/chat/chat-list";
 import { Conversation } from "@/features/chat/conversation";
 import { DeleteChat } from "@/features/chat/delete-chat";
+import { Help } from "@/features/chat/help";
 import { Panel } from "@/features/chat/panel";
 import { TurnOff, TurnOn } from "@/features/chat/permission-buttons";
 import { countryName } from "@/features/onboarding/countries";
@@ -93,9 +94,16 @@ function BeforeYouStart({ home }: { home: ChatHome }) {
                   With the real AI, each message goes to {home.company}, the company that runs it, together with the
                   chat so far and the details below.
                 </li>
+                <li>
+                  If you ask for feedback on an assignment, your answer and the task go to {home.company} too, without
+                  the details below.
+                </li>
                 <li>We never add your name, email, age, city or school from your account.</li>
                 <li>{home.company} does not normally train its AI on this, and normally deletes it within 30 days.</li>
-                <li>VIDYORA keeps your chats until you delete them, turn this off or delete your account.</li>
+                <li>
+                  VIDYORA keeps your chats until you delete them, turn this off or delete your account. Assignments and
+                  their feedback stay until you delete them or your account.
+                </li>
               </ul>
               <TurnOn />
             </section>
@@ -144,26 +152,5 @@ function Details({ home }: { home: ChatHome }) {
         , where you can change or remove it.
       </p>
     </details>
-  );
-}
-
-function Help() {
-  return (
-    <aside aria-labelledby="help" className="mt-10 text-lg">
-      <h2 id="help" className="text-xl font-semibold">
-        Feeling very low or unsafe?
-      </h2>
-      <p className="mt-1">
-        Please talk to someone you trust now. In India, call{" "}
-        <a href="tel:14416" className="font-semibold underline underline-offset-4">
-          Tele MANAS on 14416
-        </a>
-        , the government’s free helpline, at any hour. In danger, call{" "}
-        <a href="tel:112" className="font-semibold underline underline-offset-4">
-          112
-        </a>
-        . In another country, call your local emergency number.
-      </p>
-    </aside>
   );
 }
