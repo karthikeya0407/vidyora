@@ -6,7 +6,16 @@ Row-level security (see the migrations) means PostgreSQL only shows a student th
 from datetime import date, datetime
 from uuid import UUID, uuid7
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, SmallInteger, String, UniqueConstraint, false
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    DateTime,
+    ForeignKey,
+    SmallInteger,
+    String,
+    UniqueConstraint,
+    false,
+)
 from sqlalchemy.orm import Mapped, mapped_column
 
 from vidyora.core.database import Base
@@ -46,6 +55,26 @@ class PlanTask(Base):
     done_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # Deleting a PDF also removes the tasks that name it.
     pdf_id: Mapped[UUID | None] = mapped_column(ForeignKey("pdfs.id", ondelete="CASCADE"))
+
+    @property
+    def own(self) -> bool:
+        """True if the student wrote it. We never drop these."""
+        return self.ref.startswith("own:")
+
+
+class PlanSettings(Base):
+    __tablename__ = "plan_settings"
+    __table_args__ = (
+        CheckConstraint("(exam_name IS NULL) = (exam_day IS NULL)", name="exam_whole"),
+    )
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    # One of "goal", "weak" or "reading". Empty means a bit of everything.
+    first: Mapped[str | None] = mapped_column(String(20))
+    exam_name: Mapped[str | None] = mapped_column(String(100))
+    exam_day: Mapped[date | None]
 
 
 class PlanBreak(Base):

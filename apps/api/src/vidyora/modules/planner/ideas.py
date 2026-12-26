@@ -46,6 +46,8 @@ WHAT_TO_DO = {
     "guide": "Read",
 }
 
+READING = (WHAT_TO_DO["textbook"], "Read on")
+
 
 @dataclass
 class Ideas:
@@ -61,6 +63,8 @@ def find_ideas(
     roadmap: RoadmapOutput,
     styles: Sequence[str],
     past: Sequence[PlanTask],
+    first: str | None = None,
+    exam_is_near: bool = False,
 ) -> Ideas:
     """ "past" holds the tasks of earlier days. The most important ideas come first."""
     slug = roadmap.career.slug if roadmap.career else None
@@ -83,6 +87,10 @@ def find_ideas(
         _add_study(ideas, session, user_id, roadmap, slug, styles, done)
     _add_pdf(ideas, session, user_id)
     ideas.study.sort(key=lambda idea: done[idea.ref].day if idea.ref in done else date.min)
+    if first == "reading":
+        ideas.study.sort(key=lambda idea: not idea.title.startswith(READING))
+    elif exam_is_near and first is None:
+        ideas.study.sort(key=lambda idea: not idea.title.startswith(WHAT_TO_DO["practice"]))
     return ideas
 
 

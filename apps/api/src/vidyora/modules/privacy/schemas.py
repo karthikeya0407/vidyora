@@ -136,6 +136,9 @@ class PlanRecord(BaseModel):
     days: list[PlanDayRecord]
     tasks: list[PlanTaskRecord]
     last_break_ends_on: date | None
+    comes_first: str | None
+    exam_name: str | None
+    exam_day: date | None
 
 
 class ExportOutput(BaseModel):

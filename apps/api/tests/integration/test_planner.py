@@ -230,3 +230,137 @@ def test_the_download_has_the_plan(asha: TestClient) -> None:
     saved = asha.get("/privacy/export").json()["study_plan"]
     assert saved["tasks"][0]["task"] == task["title"]
     assert saved["tasks"][0]["finished_at"] and saved["days"][0]["study_minutes"] == 60
+
+
+def add_own(client: TestClient, title: str, minutes: int, day: date) -> int:
+    data = {"title": title, "minutes": minutes, "day": day.isoformat()}
+    return client.post("/plan/tasks", json=data).status_code
+
+
+def test_the_plan_makes_room_for_a_students_own_task(asha: TestClient) -> None:
+    before = titles(plan(asha))
+    assert add_own(asha, " Chemistry homework ", 30, MONDAY) == 204
+    after = plan(asha)
+    own = next(task for task in after["tasks"] if task["own"])
+    assert (own["title"], own["minutes"], own["link"]) == ("Chemistry homework", 30, "")
+    assert total(after) <= 60
+    # A task that fits stays where it was.
+    assert before[0] in titles(after)
+    assert asha.post(f"/plan/tasks/{own['id']}/remove").status_code == 204
+    again = plan(asha)
+    assert "Chemistry homework" not in titles(again) and total(again) > 30
+    # Only a student's own tasks can be removed.
+    assert asha.post(f"/plan/tasks/{again['tasks'][0]['id']}/remove").status_code == 404
+
+
+def test_a_long_own_task_leaves_no_room_for_ours(asha: TestClient) -> None:
+    plan(asha)
+    add_own(asha, "Project", 120, MONDAY)
+    assert titles(plan(asha)) == ["Project"]
+
+
+def test_own_tasks_wait_until_they_are_finished(asha: TestClient) -> None:
+    friday = MONDAY + timedelta(days=4)
+    add_own(asha, "Homework", 20, friday)
+    assert [task["title"] for task in plan(asha)["coming"]] == ["Homework"]
+    assert "Homework" in titles(plan(asha, friday))
+    saturday = plan(asha, friday + timedelta(days=1))
+    assert saturday["state"] == "rest" and saturday["tasks"] == []
+    assert [task["day"] for task in saturday["coming"]] == ["2027-01-04"]
+    monday = plan(asha, friday + timedelta(days=3))
+    assert "Homework" in titles(monday) and total(monday) <= 60
+    # A break moves it to the first study day afterwards.
+    asha.put("/plan/break", json={"days": 3})
+    away = plan(asha)
+    assert away["tasks"] == [] and away["coming"][0]["day"] == "2027-01-07"
+    assert add_own(asha, "Too early", 20, friday + timedelta(days=4)) == 409
+    assert "Homework" in titles(plan(asha, date(2027, 1, 7)))
+
+
+def test_an_own_task_shows_on_a_rest_day(asha: TestClient) -> None:
+    saturday = MONDAY + timedelta(days=5)
+    plan(asha, saturday)
+    assert add_own(asha, "Revise", 20, saturday) == 204
+    result = plan(asha)
+    assert result["state"] == "rest" and titles(result) == ["Revise"]
+
+
+@pytest.mark.parametrize(
+    ("title", "minutes", "days", "status"),
+    [("", 20, 0, 422), ("<b>", 20, 0, 422), ("A", 4, 0, 422), ("A", 241, 0, 422)]
+    + [("A", 20, -1, 422), ("A", 20, 400, 422), ("A", 20, 366, 204)],
+)
+def test_own_tasks_are_checked(
+    asha: TestClient, title: str, minutes: int, days: int, status: int
+) -> None:
+    assert add_own(asha, title, minutes, MONDAY + timedelta(days=days)) == status
+
+
+def test_own_tasks_have_a_limit_and_an_owner(asha: TestClient, make_member: MakeMember) -> None:
+    for number in range(30):
+        assert add_own(asha, f"Task {number}", 5, MONDAY + timedelta(days=9)) == 204
+    assert add_own(asha, "One more", 5, MONDAY) == 409
+    own = add_own_id(asha)
+    ravi = make_member("ravi@example.com")
+    assert ravi.post(f"/plan/tasks/{own}/remove").status_code == 404
+    assert plan(ravi)["coming"] == []
+
+
+def add_own_id(client: TestClient) -> str:
+    return str(plan(client)["coming"][0]["id"])
+
+
+def set_exam(client: TestClient, day: date) -> int:
+    data = {"name": "Bank exam", "day": day.isoformat()}
+    return client.put("/plan/exam", json=data).status_code
+
+
+def test_an_exam_date_changes_the_plan_until_it_is_over(asha: TestClient) -> None:
+    exam = MONDAY + timedelta(days=2)
+    assert set_exam(asha, MONDAY) == 422
+    assert set_exam(asha, exam) == 204
+    assert plan(asha)["exam"] == {"name": "Bank exam", "day": exam.isoformat(), "days_left": 2}
+    # The day before is lighter, and a moved task skips the exam day.
+    tuesday = plan(asha, MONDAY + timedelta(days=1))
+    assert tuesday["lighter"] and total(tuesday) <= 40
+    assert tuesday["next_day"] == "2026-12-31"
+    task = tuesday["tasks"][0]
+    asha.post(f"/plan/tasks/{task['id']}/move")
+    today = plan(asha, exam)
+    assert today["state"] == "exam" and today["tasks"] == []
+    after = plan(asha, exam + timedelta(days=1))
+    assert after["exam"] is None and after["state"] == "study"
+    assert task["title"] in titles(after)
+
+    assert set_exam(asha, exam + timedelta(days=100)) == 204
+    assert asha.post("/plan/exam/remove").status_code == 204
+    assert plan(asha)["exam"] is None
+
+
+def test_a_near_exam_brings_practice_to_every_goal(asha: TestClient) -> None:
+    asha.post("/careers/doctor/goal")
+    assert not titles(plan(asha))[0].startswith("Practise")
+    set_exam(asha, MONDAY + timedelta(days=20))
+    assert any(title.startswith("Practise") for title in titles(plan(asha)))
+
+
+def test_what_comes_first_is_the_students_choice(asha: TestClient) -> None:
+    study_time(asha, [1, 2, 3, 4, 5], 120)
+    done = plan(asha)["tasks"][0]
+    asha.put(f"/plan/tasks/{done['id']}", json={"done": True})
+    assert asha.put("/plan/first", json={"first": "reading"}).status_code == 204
+    result = plan(asha)
+    assert result["first"] == "reading" and total(result) <= 120
+    assert result["tasks"][0]["id"] == done["id"]
+    assert any(title.startswith("Read") for title in titles(result)[1:])
+    assert asha.put("/plan/first", json={"first": "luck"}).status_code == 422
+    asha.put("/plan/first", json={"first": None})
+    assert plan(asha)["first"] is None
+
+
+def test_the_download_has_the_exam_and_own_tasks(asha: TestClient) -> None:
+    add_own(asha, "Homework", 20, MONDAY)
+    set_exam(asha, MONDAY + timedelta(days=20))
+    saved = asha.get("/privacy/export").json()["study_plan"]
+    assert (saved["exam_name"], saved["exam_day"]) == ("Bank exam", "2027-01-17")
+    assert "Homework" in [task["task"] for task in saved["tasks"]]

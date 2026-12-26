@@ -3,11 +3,15 @@
 from collections.abc import Collection, Sequence
 from dataclasses import dataclass, replace
 from datetime import date, timedelta
+from fractions import Fraction
 from math import ceil
 from uuid import UUID
 
 SHORTEST, LONGEST = 15, 45  # minutes for one study task
 MOST_STUDY_TASKS = 4
+
+HALF, LESS, MORE = Fraction(1, 2), Fraction(1, 3), Fraction(2, 3)
+EXAM_IS_NEAR = 30  # days
 
 
 @dataclass(frozen=True)
@@ -28,14 +32,16 @@ def choose(
     study: Sequence[Idea],
     exam: Idea | None = None,
     practised_last_time: bool = False,
+    for_practice: Fraction = HALF,
 ) -> list[Idea]:
-    """Never more than the time there is. At most half goes to practice if there is study to do."""
+    """Never more than the time there is. If there is study to do, practice gets only its share."""
     chosen = [exam] if exam and exam.minutes <= minutes else []
     left = minutes - sum(idea.minutes for idea in chosen)
     share = left
     if study:
-        # A very short day has room for one task only, so practice and study take turns.
-        share = left // 2 if left >= 2 * SHORTEST else 0 if practised_last_time else left
+        share = int(left * for_practice)
+        if share < SHORTEST:  # too short for both, so practice and study take turns
+            share = 0 if practised_last_time else min(left, SHORTEST)
     for idea in practice:
         if idea.minutes <= share:
             chosen.append(idea)
@@ -51,6 +57,13 @@ def choose(
         chosen.append(replace(idea, minutes=length))
         left -= length
     return chosen
+
+
+def practice_share(first: str | None, days_to_exam: int | None) -> Fraction:
+    """The student's own choice counts more than the exam."""
+    if first:
+        return MORE if first == "weak" else LESS
+    return MORE if days_to_exam is not None and days_to_exam <= EXAM_IS_NEAR else HALF
 
 
 def is_too_much(planned: Sequence[int], done: Sequence[int]) -> bool:

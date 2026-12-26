@@ -1,10 +1,18 @@
 """What fits into one day."""
 
 from datetime import date
+from fractions import Fraction
 
 import pytest
 
-from vidyora.modules.planner.rules import Idea, choose, is_too_much, lighten, next_study_day
+from vidyora.modules.planner.rules import (
+    Idea,
+    choose,
+    is_too_much,
+    lighten,
+    next_study_day,
+    practice_share,
+)
 
 
 def ideas(name: str, count: int, minutes: int) -> list[Idea]:
@@ -54,3 +62,19 @@ def test_the_next_study_day_skips_rest_days() -> None:
     saturday = date(2026, 12, 26)
     assert next_study_day(saturday, [1, 3]) == date(2026, 12, 28)
     assert next_study_day(saturday, [6]) == date(2027, 1, 2)
+
+
+def test_what_comes_first_changes_the_shares_but_not_the_total() -> None:
+    practice, study = ideas("p", 9, 15), ideas("s", 9, 45)
+    shares = {}
+    for first in ("goal", "weak", "reading", None):
+        chosen = choose(180, practice, study, for_practice=practice_share(first, None))
+        assert sum(idea.minutes for idea in chosen) <= 180
+        shares[first] = sum(idea.minutes for idea in chosen if idea.ref.startswith("p"))
+    assert shares == {"goal": 60, "reading": 60, None: 90, "weak": 120}
+
+
+def test_practice_gets_more_room_in_the_last_month_before_an_exam() -> None:
+    assert practice_share(None, 31) == practice_share(None, None) == Fraction(1, 2)
+    assert practice_share(None, 30) == Fraction(2, 3)
+    assert practice_share("goal", 5) == Fraction(1, 3)

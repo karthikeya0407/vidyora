@@ -5,7 +5,7 @@ import { Portrait } from "@/components/student/portrait";
 import { buttonStyle } from "@/components/ui/button";
 import { educationLevels, labelOf } from "@/features/onboarding/choices";
 import { STEPS, type Profile } from "@/features/onboarding/profile";
-import { duration, minutesOf, tasksText, weekday, type Plan } from "@/features/plan/plan";
+import { daysLeft, duration, minutesOf, tasksText, weekday, type Plan } from "@/features/plan/plan";
 import { count, type Roadmap } from "@/features/roadmap/roadmap";
 import { readPrivate } from "@/lib/backend";
 import { getCurrentUser } from "@/lib/current-user";
@@ -86,7 +86,7 @@ function Journey({ profile, roadmap, plan }: { profile: Profile; roadmap: Roadma
   );
 }
 
-function Today({ plan: { state, tasks, next_day } }: { plan: Plan }) {
+function Today({ plan: { state, tasks, next_day, exam } }: { plan: Plan }) {
   const left = tasks.filter(({ done }) => !done);
   return (
     <section
@@ -97,6 +97,11 @@ function Today({ plan: { state, tasks, next_day } }: { plan: Plan }) {
         <h2 id="today" className="text-evergreen/85">
           Today
         </h2>
+        {exam && exam.days_left > 0 && (
+          <p className="font-semibold">
+            {exam.name} is {daysLeft(exam.days_left)}
+          </p>
+        )}
         {left.length > 0 ? (
           <>
             <p className="mt-1 text-2xl font-semibold break-words">{left[0].title}</p>
@@ -107,7 +112,13 @@ function Today({ plan: { state, tasks, next_day } }: { plan: Plan }) {
         ) : (
           <>
             <p className="mt-1 text-2xl font-semibold">
-              {state === "break" ? "You are on a break" : state === "rest" ? "Rest day" : "Nothing left to do"}
+              {state === "exam"
+                ? `Good luck in ${exam?.name}`
+                : state === "break"
+                  ? "You are on a break"
+                  : state === "rest"
+                    ? "Rest day"
+                    : "Nothing left to do"}
             </p>
             <p className="mt-1 text-evergreen/85">Your next plan is ready on {weekday(next_day)}.</p>
           </>

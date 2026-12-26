@@ -19,7 +19,7 @@ from vidyora.modules.identity.service import TOO_MANY_TRIES
 from vidyora.modules.library.service import all_saved
 from vidyora.modules.pdfs.service import all_pdfs
 from vidyora.modules.planner.models import PlanBreak
-from vidyora.modules.planner.service import all_days, all_tasks
+from vidyora.modules.planner.service import all_days, all_settings, all_tasks
 from vidyora.modules.practice.service import records
 from vidyora.modules.privacy.schemas import (
     AccountRecord,
@@ -60,6 +60,7 @@ def export(session: Session, user: User) -> ExportOutput:
         select(AuditEvent).where(AuditEvent.user_id == user.id).order_by(AuditEvent.id)
     )
     permission = session.get(AIPermission, user.id)
+    study = all_settings(session, user.id)
     rest = session.get(PlanBreak, user.id)
     chosen = settings.read(session, user.id)
     return ExportOutput(
@@ -143,6 +144,9 @@ def export(session: Session, user: User) -> ExportOutput:
                 for task in all_tasks(session, user.id)
             ],
             last_break_ends_on=rest.back_on if rest else None,
+            comes_first=study.first if study else None,
+            exam_name=study.exam_name if study else None,
+            exam_day=study.exam_day if study else None,
         ),
         ai_permission=AIPermissionRecord(company=permission.company, agreed_at=permission.agreed_at)
         if permission

@@ -14,7 +14,7 @@ VIDYORA helps students turn "I want to become a doctor" into clear steps they ca
 - **Follow a roadmap:** mark steps as done or "Not for me", and always see what comes next.
 - **Study for free:** 65 textbooks, courses, past papers and virtual labs, matched to roadmap steps. Search, filter and save them.
 - **Practise for exams:** short tests in maths, reasoning, English and general awareness, and four full-length bank and SSC exams with separately timed parts and marks taken off for wrong answers. Every answer is explained, and weak topics are marked.
-- **What to do today:** a daily plan that fits the student’s own study time, from their roadmap, weak topics and unfinished work. They can tick tasks, move one to the next study day or take a break.
+- **What to do today:** a daily plan that fits the student’s own study time, from their roadmap, weak topics and unfinished work. They can tick tasks, add their own, move one to the next study day, take a break and count down to an exam.
 - **Learn your way in the chat:** students choose how it explains, tell it what to remember, and decide whether it may use their practice results. Answers are samples until the real AI is connected.
 - **Practise writing:** 12 tasks such as essays, emails and reports, as bank and civil services exams ask for. Drafts save as you type, and a checklist helps students check their own work. Feedback shows a marked sample until the real AI is connected.
 - **Read your own PDFs:** add books and class notes, write notes on any page, and carry on where you stopped.

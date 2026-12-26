@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { buttonStyle } from "@/components/ui/button";
-import { duration, fullDay, minutesOf, weekday, type Plan } from "@/features/plan/plan";
+import { AddTask, Coming } from "@/features/plan/own-tasks";
+import { daysLeft, duration, fullDay, minutesOf, weekday, type Plan } from "@/features/plan/plan";
 import { PlanButtons } from "@/features/plan/plan-button";
+import { ExamDate, WhatComesFirst } from "@/features/plan/plan-settings";
 import { TaskRow } from "@/features/plan/task-row";
 import { readPrivate } from "@/lib/backend";
 
@@ -26,8 +28,22 @@ async function YourPlan() {
       <h1 id="plan-title" tabIndex={-1} className="type-display text-3xl outline-none sm:text-4xl">
         What to do today
       </h1>
-      <p className="mt-2 text-lg text-evergreen/85">{fullDay(plan.today)}</p>
-      {plan.state === "study" ? <Tasks plan={plan} /> : <Resting plan={plan} />}
+      <p className="mt-2 text-lg text-evergreen/85">
+        {fullDay(plan.today)}
+        {plan.exam && (
+          <strong className="block font-semibold text-evergreen">
+            {plan.exam.name} is {daysLeft(plan.exam.days_left)}
+          </strong>
+        )}
+      </p>
+      {plan.state !== "study" && <Resting plan={plan} />}
+      {(plan.state === "study" || plan.tasks.length > 0) && <Tasks plan={plan} />}
+      {plan.state !== "break" && (
+        <div className="panel mt-4 p-5 sm:p-6">
+          <AddTask today={plan.today} />
+        </div>
+      )}
+      {plan.coming.length > 0 && <Coming tasks={plan.coming} />}
       <Week plan={plan} />
       <section aria-labelledby="change" className="panel mt-4 p-5 text-lg sm:p-6">
         <h2 id="change" className="text-xl font-semibold">
@@ -41,11 +57,13 @@ async function YourPlan() {
             {plan.time_guessed ? "Choose your study time" : "Change your study time"}
           </Link>
         </p>
+        <WhatComesFirst saved={plan.first} />
+        <ExamDate exam={plan.exam} today={plan.today} />
         {plan.state !== "break" && (
           <>
             <h3 className="mt-6 font-semibold">Take a break</h3>
             <p className="mt-1 max-w-prose text-evergreen/85">
-              Your progress is kept. Unfinished tasks are cleared, and a new plan is ready when you return.
+              Your progress is kept. Your own tasks wait until you return, and the rest is planned again.
             </p>
             <PlanButtons
               choices={[
@@ -61,7 +79,7 @@ async function YourPlan() {
   );
 }
 
-function Tasks({ plan: { tasks, lighter, next_day, has_roadmap } }: { plan: Plan }) {
+function Tasks({ plan: { tasks, lighter, next_day, has_roadmap, exam } }: { plan: Plan }) {
   const left = tasks.filter(({ done }) => !done);
   const nextDay = weekday(next_day);
   return (
@@ -76,7 +94,9 @@ function Tasks({ plan: { tasks, lighter, next_day, has_roadmap } }: { plan: Plan
         </h2>
         {lighter && left.length > 0 && (
           <p className="px-5 pb-4 text-lg text-evergreen/85 sm:px-6">
-            Your last days were too full, so today is shorter.
+            {exam?.days_left === 1
+              ? "Your exam is tomorrow, so today is shorter. Rest well tonight."
+              : "Your last days were too full, so today is shorter."}
           </p>
         )}
         {tasks.length > 0 && (
@@ -109,18 +129,22 @@ function Tasks({ plan: { tasks, lighter, next_day, has_roadmap } }: { plan: Plan
   );
 }
 
-function Resting({ plan: { back_on, next_day } }: { plan: Plan }) {
+function Resting({ plan: { back_on, next_day, state, exam } }: { plan: Plan }) {
   return (
     <section aria-labelledby="rest" className="panel mt-6 p-5 text-lg sm:p-6">
       <h2 id="rest" className="text-xl font-semibold">
-        {back_on ? "You are on a break" : "Today is a rest day"}
+        {state === "exam" ? `Good luck in ${exam?.name}` : back_on ? "You are on a break" : "Today is a rest day"}
       </h2>
-      <p className="mt-1 text-evergreen/85">Your next plan is ready on {fullDay(next_day)}.</p>
-      <PlanButtons
-        choices={[
-          back_on ? { label: "End the break now", days: null } : { label: "Study today anyway", look: "quiet" },
-        ]}
-      />
+      <p className="mt-1 text-evergreen/85">
+        {state === "exam" && "We planned nothing new for today. "}Your next plan is ready on {fullDay(next_day)}.
+      </p>
+      {state !== "exam" && (
+        <PlanButtons
+          choices={[
+            back_on ? { label: "End the break now", days: null } : { label: "Study today anyway", look: "quiet" },
+          ]}
+        />
+      )}
     </section>
   );
 }

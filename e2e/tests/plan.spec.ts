@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectGoodPage, logInAsNewStudent } from "./helpers";
+import { expectGoodPage, field, logInAsNewStudent } from "./helpers";
 
 const headers = { origin: "http://localhost:3100" };
 const EVERY_DAY = [1, 2, 3, 4, 5, 6, 7];
@@ -33,7 +33,10 @@ test("a student follows today's plan, moves a task and takes a break", async ({ 
   await page.reload();
   await expect(first).toBeChecked();
 
-  await page.getByRole("button", { name: /^Move to/ }).first().click();
+  await page
+    .getByRole("button", { name: /^Move to/ })
+    .first()
+    .click();
   await expect(tasks(page)).toHaveCount(count - 1);
   await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
   await expectGoodPage(page);
@@ -67,6 +70,52 @@ test("a tick goes back if saving fails, and a rest day stays free", async ({ pag
   await expectGoodPage(page);
   await page.getByRole("button", { name: "Study today anyway" }).click();
   await expect(tasks(page).first()).toBeVisible();
+});
+
+test("a student adds homework and an exam date, and chooses what comes first", async ({ page, request }) => {
+  await logInAsNewStudent(page, request);
+  await answer(page, EVERY_DAY, 60);
+  await page.request.post("/api/careers/bank-officer/goal", { headers });
+  await page.goto("/plan");
+  const { today } = await (await page.request.get("/api/plan")).json();
+  const later = (days: number) => new Date(Date.parse(today) + days * 86_400_000).toISOString().slice(0, 10);
+
+  async function add(title: string, day: string) {
+    await page.getByRole("button", { name: "Add your own task" }).click();
+    await field(page, "What do you need to do?").fill(title);
+    await field(page, "Which day?").fill(day);
+    await page.getByRole("button", { name: "Add the task" }).click();
+  }
+  await page.getByRole("button", { name: "Add your own task" }).click();
+  await expectGoodPage(page);
+  await page.getByRole("button", { name: "Cancel" }).click();
+  await add("Chemistry homework", today);
+  await expect(tasks(page).filter({ hasText: "Chemistry homework" })).toBeVisible();
+  const plan = await (await page.request.get("/api/plan")).json();
+  expect(plan.tasks.reduce((sum: number, task: { minutes: number }) => sum + task.minutes, 0)).toBeLessThanOrEqual(60);
+  await add("History project", later(5));
+  const coming = page.getByRole("region", { name: "Coming up" });
+  await expect(coming).toContainText("History project");
+
+  await page.getByRole("button", { name: "Add your exam date" }).click();
+  await field(page, "Which exam?").fill("Bank exam");
+  await field(page, "Exam day").fill(later(20));
+  await page.getByRole("button", { name: "Save the date" }).click();
+  await expect(page.getByText("Bank exam is in 20 days")).toBeVisible();
+  await field(page, "What should come first?").selectOption("weak");
+  await expect(field(page, "What should come first?")).toBeEnabled();
+  await expectGoodPage(page);
+  await page.reload();
+  await expect(field(page, "What should come first?")).toHaveValue("weak");
+  await page.goto("/dashboard");
+  await expect(page.getByText("Bank exam is in 20 days").filter({ visible: true })).toBeVisible();
+  await expectGoodPage(page);
+
+  await page.goto("/plan");
+  await coming.getByRole("button", { name: /^Remove/ }).click();
+  await expect(coming).toHaveCount(0);
+  await page.getByRole("button", { name: "Remove the exam" }).click();
+  await expect(page.getByText("Bank exam is in 20 days").filter({ visible: true })).toHaveCount(0);
 });
 
 test.describe("outside India", () => {

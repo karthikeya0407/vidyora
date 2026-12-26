@@ -116,6 +116,7 @@ Last updated: 26 December 2026
 | Step | Status | Evidence |
 |---|---|---|
 | 6.1 Daily plan: today's tasks, moving a task, breaks and the week | Completed, tested | `test_plan_rules.py`, `test_planner.py`, `plan.test.ts` and 3 browser journeys on desktop and phone sizes |
+| 6.2 Own tasks, exam date and what comes first | Completed, tested | More tests in the same files and 1 more browser journey on desktop and phone sizes |
 
 - **No AI is used.** The rules are in `modules/planner/rules.py` (what fits into a day) and `ideas.py` (what to suggest).
 - A plan never takes longer than the student's own study time. Until they choose one, it is 30 minutes from Monday to Saturday.
@@ -124,7 +125,10 @@ Last updated: 26 December 2026
 - Unfinished tasks do not pile up. If less than half of the last three plans was finished, the next one is about a third shorter.
 - Students tick tasks themselves. Taking a test does not tick its task. "Minutes finished" means the planned minutes of ticked tasks, not measured time.
 - The date follows the student's time zone. Outside India the browser keeps the zone's name in a cookie called `zone`; in India nothing is stored. **Mention this cookie in the privacy page before launch.**
-- **Not included yet:** reminders, choosing which subject comes first, adding your own tasks, exam dates and videos.
+- **Own tasks:** today's plan makes room for them. If they are longer than the study time, the day is longer too. Unfinished ones move to the next study day until they are finished or removed. At most 30 can wait at once.
+- **Exam date:** the student types it, and VIDYORA does not check it. In the last 30 days practice gets two thirds of the time instead of half. The day before is a third shorter, and nothing new is planned on the exam day. Only one exam can be saved.
+- **What comes first** changes how the time is shared, never the total. It counts more than the exam date.
+- **Not included yet:** reminders (they need a real email service), several exams and videos.
 - **Nobody has used these plans for real study yet**, so the lengths and the order are our own judgement. Ask a teacher and a few students.
 
 ## PDF reader

@@ -28,6 +28,7 @@ PROTECTED_TABLES = [
     "plan_days",
     "plan_tasks",
     "plan_breaks",
+    "plan_settings",
 ]
 
 
