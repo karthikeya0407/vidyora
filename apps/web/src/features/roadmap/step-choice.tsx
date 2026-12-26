@@ -40,7 +40,7 @@ export function StepChoice({ slug, step, heading, saved }: { slug: string; step:
             aria-pressed={status === value}
             onClick={() => choose(value)}
             className={`min-h-11 rounded-full border-2 px-5 text-lg ${
-              status === value ? "border-bright bg-bright font-semibold text-evergreen" : "border-white/40 hover:border-white"
+              status === value ? "border-bright bg-bright font-semibold text-evergreen" : "border-evergreen/50 hover:border-evergreen"
             }`}
           >
             {status === value && <span aria-hidden="true">✓ </span>}

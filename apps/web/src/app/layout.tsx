@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   description: "Every student has a dream. Every dream deserves a roadmap.",
 };
 
-export const viewport: Viewport = { themeColor: "#031716" };
+export const viewport: Viewport = { themeColor: "#ffffff" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

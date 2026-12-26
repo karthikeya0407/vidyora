@@ -134,19 +134,19 @@ export function ParticleScene() {
             type="button"
             aria-pressed={shape === idea.shape}
             onClick={() => setChosen(chosen === idea.shape ? null : idea.shape)}
-            className={`block min-h-8 text-right underline-offset-4 hover:underline ${shape === idea.shape ? "text-white" : "text-bright"}`}
+            className={`block min-h-8 text-right underline-offset-4 hover:underline ${shape === idea.shape ? "font-semibold text-evergreen" : "text-ocean"}`}
           >
             {idea.word}
           </button>
         ))}
       </div>
       {canMove && (
-        <div className="home-pause font-mono text-sm text-white/75">
+        <div className="home-pause font-mono text-sm text-evergreen/75">
           <p>Drag to turn, swipe to change</p>
           <button
             type="button"
             onClick={() => setPaused(!paused)}
-            className="min-h-8 underline underline-offset-4 hover:text-white"
+            className="min-h-8 underline underline-offset-4 hover:text-evergreen"
           >
             {paused ? "Play motion" : "Pause motion"}
           </button>

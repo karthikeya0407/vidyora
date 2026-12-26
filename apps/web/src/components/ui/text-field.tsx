@@ -16,7 +16,7 @@ export function TextField({ label, hint, error, suggestions, type = "text", ...p
         {label}
       </label>
       {hint && (
-        <p id={`${id}-hint`} className="text-white/75">
+        <p id={`${id}-hint`} className="text-evergreen/75">
           {hint}
         </p>
       )}
@@ -28,8 +28,8 @@ export function TextField({ label, hint, error, suggestions, type = "text", ...p
           list={suggestions && `${id}-suggestions`}
           aria-invalid={error ? true : undefined}
           aria-describedby={described || undefined}
-          className={`h-13 w-full rounded-lg border-2 bg-teal-dark px-4 text-lg ${isPassword ? "pr-20" : ""} ${
-            error ? "border-dashed border-white" : "border-slate"
+          className={`h-13 w-full rounded-lg border-2 bg-white px-4 text-lg ${isPassword ? "pr-20" : ""} ${
+            error ? "border-dashed border-evergreen" : "border-slate"
           }`}
         />
         {suggestions && (

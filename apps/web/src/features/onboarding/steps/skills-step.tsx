@@ -31,7 +31,7 @@ export function SkillsStep({ saved, editing }: { saved: Profile["skills"]; editi
             aria-label={`How good are you at ${skill}?`}
             value={levels[skill] ?? "beginner"}
             onChange={(event) => setLevels({ ...levels, [skill]: event.target.value as SkillLevel })}
-            className="h-9 rounded-md bg-evergreen px-2 text-base"
+            className="h-9 rounded-md bg-white px-2 text-base"
           >
             {SKILL_LEVELS.map(({ value, label }) => (
               <option key={value} value={value}>

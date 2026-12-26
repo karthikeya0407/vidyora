@@ -147,17 +147,16 @@ Every AI call goes through one **AI gateway**. It chooses the model, limits spen
 
 ### Design system
 
-Six brand colours, plus white text (as in your logo) and transparent whites for borders. Measured contrast, where normal text needs at least 4.5:
+**Light theme**, chosen by the owner: white pages, dark text (#031716) and the six brand colours for buttons, links and drawings. Panels use a pale tint of #0A7075 (`--color-mist`). Measured contrast, where normal text needs at least 4.5:
 
 | Combination | Ratio | Rule |
 |---|---|---|
-| White on #031716 / #032F30 / #274D60 | 18.5 / 14.5 / 9.1 | Good for all text |
-| White on #0A7075 | 5.9 | Good for primary buttons |
-| White on #0C969C | 3.6 | **Large text and icons only** |
-| #031716 on #0C969C | 5.2 | Use dark text on bright teal |
-| #0C969C on #031716 | 5.2 | Good for links and highlights |
-| #0C969C on #032F30 | 4.0 | Large text and progress bars only |
-| White on #6E8A3E | 3.9 | Large text only; prefer dark text (4.7) |
+| #031716 on white | 18.5 | Main text |
+| #0A7075 on white | 5.9 | Links and small coloured text |
+| White on #0A7075 / #274D60 | 5.9 / 9.1 | Buttons and messages |
+| #031716 on #0C969C | 5.2 | Chosen answers: dark text on bright teal |
+| #0C969C on white | 3.6 | **Lines, icons and large text only** |
+| #6E8A3E on white | 3.9 | Drawings and large text only |
 
 Errors will be shown with an icon and clear words, because your palette has no red.
 

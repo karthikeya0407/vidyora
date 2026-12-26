@@ -31,7 +31,7 @@ export default function HomePage() {
       <p className="home-name">VIDYORA</p>
 
       <h1 className="home-title">
-        <span className="mb-3 block font-mono text-base tracking-normal text-bright sm:text-lg">
+        <span className="mb-3 block font-mono text-base tracking-normal text-ocean sm:text-lg">
           Every student has a dream.
         </span>{" "}
         {["Every dream", "deserves", "a roadmap."].map((line) => (
@@ -42,7 +42,7 @@ export default function HomePage() {
       </h1>
 
       <div className="home-start">
-        <p className="font-mono text-sm leading-relaxed text-balance text-white/80">
+        <p className="font-mono text-sm leading-relaxed text-balance text-evergreen/80">
           Tell VIDYORA where you are now and what you want to become. It starts with six short questions.
         </p>
         <Link href="/register" className="home-join">

@@ -20,7 +20,7 @@ export function DeleteAccount() {
     );
   }
   return (
-    <div className="rounded-2xl border-2 border-dashed border-white/75 p-6">
+    <div className="rounded-2xl border-2 border-dashed border-evergreen/75 p-6">
       <p className="mb-6 text-lg">
         <strong>This cannot be undone.</strong> Your account, goals and every answer in your profile will be deleted
         straight away. If you want a copy, download your data first.

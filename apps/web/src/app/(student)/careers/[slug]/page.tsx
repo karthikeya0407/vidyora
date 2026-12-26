@@ -19,7 +19,7 @@ export default function CareerPage({ params }: { params: Params }) {
       <Link href="/careers" className="text-lg font-semibold underline underline-offset-4">
         All careers
       </Link>
-      <Suspense fallback={<p className="mt-8 text-lg text-white/75">Opening this career</p>}>
+      <Suspense fallback={<p className="mt-8 text-lg text-evergreen/75">Opening this career</p>}>
         <Details params={params} />
       </Suspense>
     </div>
@@ -38,7 +38,7 @@ async function Details({ params }: { params: Params }) {
   return (
     <>
       <h1 className="type-display mt-6 text-4xl sm:text-5xl">{career.title}</h1>
-      <p className="mt-4 text-xl text-white/85">{career.summary}</p>
+      <p className="mt-4 text-xl text-evergreen/85">{career.summary}</p>
       <GoalButton slug={slug} title={career.title} currentGoal={profile.goal.goal} />
 
       <section aria-labelledby="tasks" className="mt-14">
@@ -50,7 +50,7 @@ async function Details({ params }: { params: Params }) {
             <li key={task}>{task}</li>
           ))}
         </ul>
-        <p className="mt-4 text-white/75">A general description by VIDYORA. Each workplace is different.</p>
+        <p className="mt-4 text-evergreen/75">A general description by VIDYORA. Each workplace is different.</p>
       </section>
 
       {[...countries].map(([code, facts]) => (
@@ -72,7 +72,7 @@ async function Details({ params }: { params: Params }) {
         </section>
       ))}
 
-      <section aria-labelledby="unknown" className="mt-10 rounded-lg bg-teal-dark p-6">
+      <section aria-labelledby="unknown" className="mt-10 rounded-lg bg-mist p-6">
         <h2 id="unknown" className="text-2xl font-semibold">
           What we haven’t confirmed yet
         </h2>
@@ -81,7 +81,7 @@ async function Details({ params }: { params: Params }) {
             <li key={gap}>{gap}</li>
           ))}
         </ul>
-        <p className="mt-4 text-white/85">Rules change each year. Check the official source before you apply or pay.</p>
+        <p className="mt-4 text-evergreen/85">Rules change each year. Check the official source before you apply or pay.</p>
       </section>
     </>
   );
@@ -92,7 +92,7 @@ function Step({ fact }: { fact: Fact }) {
     <li className="relative border-l-2 border-ocean pb-9 pl-7 last:border-transparent">
       <span aria-hidden="true" className="absolute top-2 -left-[7px] size-3 rounded-full bg-bright" />
       <h3 className="text-xl font-semibold">{fact.heading}</h3>
-      <p className="mt-1 text-lg text-white/85">{fact.detail}</p>
+      <p className="mt-1 text-lg text-evergreen/85">{fact.detail}</p>
       <SourceLink fact={fact} />
     </li>
   );

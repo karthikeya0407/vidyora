@@ -30,17 +30,17 @@ export function AccountPage({
                 />
                 {index < STEPS.length - 1 && (
                   <span
-                    className={`flex-1 border-t-2 ${index < step ? "border-bright" : "border-dashed border-white/50"}`}
+                    className={`flex-1 border-t-2 ${index < step ? "border-bright" : "border-dashed border-evergreen/50"}`}
                   />
                 )}
               </span>
-              <span className={`mt-2 block pr-3 ${index === step ? "font-semibold" : "text-white/75"}`}>{name}</span>
+              <span className={`mt-2 block pr-3 ${index === step ? "font-semibold" : "text-evergreen/75"}`}>{name}</span>
             </li>
           ))}
         </ol>
       )}
       <h1 className="type-display text-4xl sm:text-5xl">{title}</h1>
-      {intro && <p className="mt-4 text-lg text-white/85">{intro}</p>}
+      {intro && <p className="mt-4 text-lg text-evergreen/85">{intro}</p>}
       <div className="mt-8 space-y-6">{children}</div>
     </>
   );

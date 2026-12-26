@@ -14,7 +14,7 @@ export const metadata: Metadata = { title: "Your roadmap | VIDYORA" };
 export default function RoadmapPage() {
   return (
     <div className="max-w-3xl">
-      <Suspense fallback={<p className="text-lg text-white/75">Opening your roadmap</p>}>
+      <Suspense fallback={<p className="text-lg text-evergreen/75">Opening your roadmap</p>}>
         <YourRoadmap />
       </Suspense>
     </div>
@@ -38,7 +38,7 @@ async function YourRoadmap() {
       <p role="status" className="mt-1 text-xl">
         {count(steps).text}
       </p>
-      <p className="mt-2 text-lg text-white/85">
+      <p className="mt-2 text-lg text-evergreen/85">
         Mark what you’ve done, in any order. If a step isn’t part of your way there, choose “Not for me”.
       </p>
       {country && home !== country && (
@@ -59,11 +59,11 @@ async function YourRoadmap() {
         </p>
       )}
 
-      <section aria-labelledby="unknown" className="rounded-lg bg-teal-dark p-6">
+      <section aria-labelledby="unknown" className="rounded-lg bg-mist p-6">
         <h2 id="unknown" className="text-2xl font-semibold">
           Not on your roadmap yet
         </h2>
-        <p className="mt-2 text-lg text-white/85">We haven’t confirmed these from an official source, so check them yourself.</p>
+        <p className="mt-2 text-lg text-evergreen/85">We haven’t confirmed these from an official source, so check them yourself.</p>
         <ul className="mt-4 list-disc space-y-2 pl-6 text-lg">
           {not_confirmed.map((gap) => (
             <li key={gap}>{gap}</li>
@@ -90,14 +90,14 @@ function Step({ slug, step, isNext }: { slug: string; step: RoadmapStep; isNext:
       <span
         aria-hidden="true"
         className={`absolute top-1.5 -left-[9px] size-4 rounded-full border-2 ${
-          progress === "done" ? "border-bright bg-bright" : aside ? "border-slate bg-evergreen" : "border-bright bg-evergreen"
+          progress === "done" ? "border-bright bg-bright" : aside ? "border-slate bg-white" : "border-bright bg-white"
         }`}
       />
       {isNext && <p className="font-semibold">Your next step</p>}
-      <h2 className={`font-semibold ${isNext ? "text-3xl" : "text-xl"} ${aside ? "text-white/75" : ""}`}>{heading}</h2>
+      <h2 className={`font-semibold ${isNext ? "text-3xl" : "text-xl"} ${aside ? "text-evergreen/75" : ""}`}>{heading}</h2>
       {!aside && (
         <>
-          <p className="mt-1 text-lg text-white/85">{detail}</p>
+          <p className="mt-1 text-lg text-evergreen/85">{detail}</p>
           <SourceLink fact={step} />
         </>
       )}
@@ -112,7 +112,7 @@ function NoSteps({ goal }: { goal: string | null }) {
       <h1 className="type-display text-4xl break-words sm:text-5xl">
         {goal ? `No roadmap for ${goal} yet` : "Your roadmap starts with a goal"}
       </h1>
-      <p className="mt-4 mb-8 text-lg text-white/85">
+      <p className="mt-4 mb-8 text-lg text-evergreen/85">
         {goal
           ? "We don’t have checked steps for this career yet, and we won’t guess them. Your goal stays saved."
           : "Choose a career and we’ll show the steps that lead to it. You can change your mind at any time."}

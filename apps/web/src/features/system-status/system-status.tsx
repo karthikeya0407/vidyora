@@ -20,7 +20,7 @@ function Marker({ state }: { state: StopState }) {
     <span
       aria-hidden="true"
       className={`grid size-9 shrink-0 place-items-center rounded-full border-2 text-lg font-bold ${
-        working ? "border-bright bg-bright text-evergreen" : "border-dashed border-white/75"
+        working ? "border-bright bg-bright text-evergreen" : "border-dashed border-evergreen/75"
       }`}
     >
       {working ? "✓" : state === "down" ? "!" : ""}
@@ -56,7 +56,7 @@ export function SystemStatus() {
   ];
 
   return (
-    <section aria-labelledby="status-heading" className="mt-20 rounded-2xl bg-teal-dark p-6 sm:mt-28 sm:p-10">
+    <section aria-labelledby="status-heading" className="mt-20 rounded-2xl bg-mist p-6 sm:mt-28 sm:p-10">
       <h2 id="status-heading" className="text-2xl font-semibold">
         Is everything connected?
       </h2>
@@ -68,7 +68,7 @@ export function SystemStatus() {
                 <span
                   aria-hidden="true"
                   className={`ml-4 h-6 border-l-2 sm:mx-5 sm:h-0 sm:flex-1 sm:border-t-2 sm:border-l-0 ${
-                    state === "working" ? "border-bright" : "border-dashed border-white/50"
+                    state === "working" ? "border-bright" : "border-dashed border-evergreen/50"
                   }`}
                 />
               )}
@@ -76,7 +76,7 @@ export function SystemStatus() {
                 <Marker state={state} />
                 <span className="leading-tight">
                   <span className="block text-lg font-semibold">{name}</span>
-                  <span className="text-white/75">{LABELS[state]}</span>
+                  <span className="text-evergreen/75">{LABELS[state]}</span>
                 </span>
               </span>
             </li>

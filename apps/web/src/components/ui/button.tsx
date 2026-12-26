@@ -2,7 +2,7 @@ import type { ComponentProps } from "react";
 
 const LOOKS = {
   primary: "bg-ocean text-white hover:bg-slate",
-  quiet: "border-2 border-white/40 text-white hover:border-white",
+  quiet: "border-2 border-evergreen/50 text-evergreen hover:border-evergreen",
 };
 
 type Look = keyof typeof LOOKS;

@@ -70,19 +70,19 @@ export function StepFrame({
                 {position < STEPS.length - 1 && (
                   <span
                     aria-hidden="true"
-                    className={`flex-1 border-t-2 ${position < index ? "border-bright" : "border-dashed border-white/50"}`}
+                    className={`flex-1 border-t-2 ${position < index ? "border-bright" : "border-dashed border-evergreen/50"}`}
                   />
                 )}
               </li>
             ))}
           </ol>
-          <p className="mt-3 text-white/75">
+          <p className="mt-3 text-evergreen/75">
             {name}, question {index + 1} of {STEPS.length}
           </p>
         </div>
       )}
       <h1 className="type-display text-4xl sm:text-5xl">{title}</h1>
-      <p className="mt-4 mb-9 text-lg text-white/85">{why}</p>
+      <p className="mt-4 mb-9 text-lg text-evergreen/85">{why}</p>
       <PrivateForm
         onSubmit={save}
         busy={busy}

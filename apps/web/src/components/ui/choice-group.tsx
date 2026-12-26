@@ -23,7 +23,7 @@ export function ChoiceGroup<T extends string | number>(props: One<T> | Many<T>) 
     <fieldset aria-describedby={props.hint ? `${id}-hint` : undefined}>
       <legend className="text-lg font-semibold">{props.legend}</legend>
       {props.hint && (
-        <p id={`${id}-hint`} className="text-white/75">
+        <p id={`${id}-hint`} className="text-evergreen/75">
           {props.hint}
         </p>
       )}
@@ -35,7 +35,7 @@ export function ChoiceGroup<T extends string | number>(props: One<T> | Many<T>) 
             aria-pressed={isChosen(value)}
             onClick={() => toggle(value)}
             className={`min-h-11 rounded-full border-2 px-5 text-lg ${
-              isChosen(value) ? "border-bright bg-bright font-semibold text-evergreen" : "border-white/40 hover:border-white"
+              isChosen(value) ? "border-bright bg-bright font-semibold text-evergreen" : "border-evergreen/50 hover:border-evergreen"
             }`}
           >
             {isChosen(value) && <span aria-hidden="true">✓ </span>}

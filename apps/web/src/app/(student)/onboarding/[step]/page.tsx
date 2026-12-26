@@ -17,7 +17,7 @@ type Props = { params: Promise<{ step: string }> };
 
 export default function OnboardingPage({ params }: Props) {
   return (
-    <Suspense fallback={<p className="text-lg text-white/75">Opening your answers</p>}>
+    <Suspense fallback={<p className="text-lg text-evergreen/75">Opening your answers</p>}>
       <Question params={params} />
     </Suspense>
   );

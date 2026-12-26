@@ -46,9 +46,9 @@ const VERTEX = `
     float push = finger.z * exp(-dot(away, away) * 20.0) * (0.12 + trait.y * 0.24);
     point.xy += normalize(away + 0.0001) * push;
     gl_Position = vec4(point.xy * depth * scale, 0.0, 1.0);
-    gl_PointSize = (1.1 + trait.w * trait.w * 2.3) * depth * pixels;
+    gl_PointSize = (1.6 + trait.w * trait.w * 2.6) * depth * pixels;
 
-    vec3 tint = vec3(1.0);
+    vec3 tint = vec3(0.012, 0.09, 0.086);                      // evergreen #031716
     if (trait.z > 0.93) tint = vec3(0.431, 0.541, 0.243);       // olive   #6E8A3E
     else if (trait.z > 0.52) tint = vec3(0.047, 0.588, 0.612);  // bright  #0C969C
     else if (trait.z > 0.4) tint = vec3(0.039, 0.439, 0.459);   // ocean   #0A7075

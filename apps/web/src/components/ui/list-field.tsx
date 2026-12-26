@@ -85,14 +85,14 @@ export function ListField({
       {list.items.length > 0 && (
         <ul className="mt-3 flex flex-wrap gap-3" aria-label={`Added to ${label.toLowerCase()}`}>
           {list.items.map((item) => (
-            <li key={item} className="flex max-w-full items-center gap-2 rounded-lg bg-slate py-1 pr-1 pl-4 text-lg">
+            <li key={item} className="flex max-w-full items-center gap-2 rounded-lg bg-mist py-1 pr-1 pl-4 text-lg">
               <span className="min-w-0 break-words">{item}</span>
               {renderExtra?.(item)}
               <button
                 type="button"
                 aria-label={`Remove ${item}`}
                 onClick={() => list.remove(item)}
-                className="size-9 shrink-0 rounded-md text-xl hover:bg-evergreen"
+                className="size-9 shrink-0 rounded-md text-xl hover:bg-slate hover:text-white"
               >
                 <span aria-hidden="true">×</span>
               </button>

@@ -12,7 +12,7 @@ export default function AccountPage() {
   return (
     <div className="max-w-xl">
       <h1 className="type-display text-4xl sm:text-5xl">Your account</h1>
-      <Suspense fallback={<p className="mt-10 text-lg text-white/75">Opening your account</p>}>
+      <Suspense fallback={<p className="mt-10 text-lg text-evergreen/75">Opening your account</p>}>
         <Account />
       </Suspense>
     </div>
@@ -42,7 +42,7 @@ async function Account() {
         <h2 id="download-heading" className="text-2xl font-semibold">
           Download your data
         </h2>
-        <p className="mt-2 mb-5 text-lg text-white/85">
+        <p className="mt-2 mb-5 text-lg text-evergreen/85">
           One file with everything we store about you. Keep it somewhere private.
         </p>
         <a href="/api/privacy/export" className={buttonStyle("quiet")}>
@@ -54,7 +54,7 @@ async function Account() {
         <h2 id="delete-heading" className="text-2xl font-semibold">
           Delete your account
         </h2>
-        <p className="mt-2 mb-5 text-lg text-white/85">You can leave at any time, and we delete what we know about you.</p>
+        <p className="mt-2 mb-5 text-lg text-evergreen/85">You can leave at any time, and we delete what we know about you.</p>
         <DeleteAccount />
       </section>
     </div>

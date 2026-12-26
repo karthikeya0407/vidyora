@@ -31,7 +31,7 @@ export function RegisterForm() {
           </>
         }
       >
-        <p className="text-white/75">
+        <p className="text-evergreen/75">
           Nothing after a few minutes? Look in your spam folder, or reload this page and check the address you typed.
         </p>
       </AccountPage>

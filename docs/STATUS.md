@@ -53,6 +53,8 @@ Last updated: 26 December 2026
 - Follows the layout of the design chosen by the owner: "Edtech Website Design" by Fulcrum Rocks on Dribbble. The words, colours, shapes and code are our own.
 - The particles are in `apps/web/src/features/home/`. They stop when off screen, paused, or when a person has asked their device for less motion.
 - Gestures: particles part around the mouse or finger, a drag turns the shape, and a quick sideways swipe changes it. The Learn, Build and Evolve buttons do the same for keyboard users.
+- The whole website uses a light theme, at the owner's request. Colours and contrast rules: [BLUEPRINT.md](BLUEPRINT.md), design system.
+- The account pages have a still drawing beside the form (`features/accounts/road-backdrop.tsx`). The owner asked for no moving particles there.
 - The connection check moved from the home page to `/status`.
 
 ## How profiles are protected
@@ -82,5 +84,5 @@ Guardian consent, the rest of Phase 2, then Phases 3 to 9: see [BLUEPRINT.md](BL
 
 ## Needed from the owner
 
-- Original logo file (SVG or large PNG), saved in `apps/web/public/brand`.
+- Original logo file (SVG or large PNG), saved in `apps/web/public/brand`. If its text is white, also a version made for light backgrounds, or it must sit on a dark panel.
 - Legal advice on children's data before anyone under 18 uses VIDYORA.

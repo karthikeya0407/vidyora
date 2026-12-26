@@ -22,10 +22,10 @@ export default function ProfilePage() {
   return (
     <>
       <h1 className="type-display text-4xl sm:text-5xl">Your profile</h1>
-      <p className="mt-4 max-w-prose text-lg text-white/85">
+      <p className="mt-4 max-w-prose text-lg text-evergreen/85">
         Other students can’t see this. Change anything, whenever your situation changes.
       </p>
-      <Suspense fallback={<p className="mt-10 text-lg text-white/75">Opening your profile</p>}>
+      <Suspense fallback={<p className="mt-10 text-lg text-evergreen/75">Opening your profile</p>}>
         <Answers />
       </Suspense>
     </>
@@ -77,7 +77,7 @@ async function Answers() {
   const profile = await readPrivate<Profile>("/profile");
   const answers = rows(profile);
   return (
-    <div className="mt-10 max-w-3xl divide-y-2 divide-teal-dark">
+    <div className="mt-10 max-w-3xl divide-y-2 divide-evergreen/15">
       {STEPS.map(({ id, name }) => {
         const given = answers[id].filter(([, answer]) => answer);
         return (
@@ -98,13 +98,13 @@ async function Answers() {
               <dl className="mt-3 grid gap-x-8 gap-y-2 text-lg sm:grid-cols-[14rem_1fr]">
                 {given.map(([question, answer]) => (
                   <div key={question} className="contents">
-                    <dt className="text-white/75">{question}</dt>
+                    <dt className="text-evergreen/75">{question}</dt>
                     <dd className="mb-2 min-w-0 break-words sm:mb-0">{answer}</dd>
                   </div>
                 ))}
               </dl>
             ) : (
-              <p className="mt-2 text-lg text-white/75">Not answered yet</p>
+              <p className="mt-2 text-lg text-evergreen/75">Not answered yet</p>
             )}
           </section>
         );

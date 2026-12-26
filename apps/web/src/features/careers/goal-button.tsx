@@ -30,7 +30,7 @@ export function GoalButton({ slug, title, currentGoal }: { slug: string; title: 
             {busy ? "Saving" : "Make this my goal"}
           </Button>
           {currentGoal && (
-            <p className="text-lg text-white/75">
+            <p className="text-lg text-evergreen/75">
               Your goal now is {currentGoal}. It will stay in your profile as a career you’re considering.
             </p>
           )}

@@ -23,7 +23,7 @@ export function SelectField({
         id={id}
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-2 h-13 w-full rounded-lg border-2 border-slate bg-teal-dark px-4 text-lg"
+        className="mt-2 h-13 w-full rounded-lg border-2 border-slate bg-white px-4 text-lg"
       >
         <option value="">{emptyLabel}</option>
         {options.map((option) => (
