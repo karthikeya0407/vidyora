@@ -50,7 +50,7 @@ test("a step goes back if saving fails, and an unknown goal gets no invented ste
   await expect(page.getByText("VIDYORA could not be reached.")).toBeVisible();
   await expect(done).toHaveAttribute("aria-pressed", "false");
 
-  await page.request.put("/api/profile/goal", { headers, data: { goal: "Chef" } });
+  await page.request.put("/api/profile/goal", { headers, data: { goal: "Astronaut" } });
   await page.goto("/roadmap");
   await expect(page.getByText("we won’t guess them")).toBeVisible();
   await expectGoodPage(page);

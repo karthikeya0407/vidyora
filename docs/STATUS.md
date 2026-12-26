@@ -30,13 +30,14 @@ Last updated: 26 December 2026
 | 2.2 Roadmap from official steps: marking steps, next step on the dashboard | Completed, tested | New backend tests in `test_roadmaps.py`; 3 browser journeys on desktop and phone sizes |
 | 2.3 Personal advice with AI | Pending | Needs an AI provider key |
 
-- Eight careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
+- Twenty careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
 - Each requirement was read in an official document on 26 December 2026. What we could not confirm is listed on the career's own page. **Facts must be read again at least once a year**; nothing reminds us to do this yet.
 - Descriptions of daily work are written by us and labelled that way.
 - Each step has a lasting `key` in `careers.json`. **Never change a key once it is published**, because students' progress refers to it.
 - Progress is kept for each career, so it is still there if a student changes goal and comes back.
 - The roadmap does not use a student's subjects, study time or difficulties yet. That needs the next step, 2.3.
-- Not included yet: software developer and civil servant, because their official pages could not be read.
+- Not included yet: civil servant and physiotherapist, because their official documents could not be opened. Unofficial coaching sites were not used.
+- Some careers show one official way in, not every way. Their pages say so.
 - The database refuses a verified fact that has no source, and the backend cannot change facts.
 
 ## Must be done before real users

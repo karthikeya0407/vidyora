@@ -71,6 +71,102 @@
       "url": "https://www.nid.edu/academics/programmes/bachelor-of-design-bdes.html",
       "dated": "5 October 2026",
       "checked_on": "2026-12-26"
+    },
+    {
+      "id": "aicte-entry",
+      "publisher": "All India Council for Technical Education",
+      "title": "Course lengths and entry rules, Approval Process Handbook",
+      "url": "https://www.aicte.gov.in/sites/default/files/ANNEXURE-8%20norms%20for%20duration%20entery%20level%20qualifications%20and%20statutory%20reservations%20for%20the%20technical.pdf",
+      "dated": "2024-2027",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "nata-2026",
+      "publisher": "Council of Architecture",
+      "title": "NATA 2026 brochure",
+      "url": "https://www.nata.in/assets/pdf/nata-brochure-final.pdf",
+      "dated": "2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "pci-faq",
+      "publisher": "Pharmacy Council of India",
+      "title": "Frequently asked questions",
+      "url": "https://pci.gov.in/en/faqs/",
+      "dated": null,
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "pci-bpharm",
+      "publisher": "Pharmacy Council of India",
+      "title": "Bachelor of Pharmacy rules and syllabus",
+      "url": "https://pci.gov.in/documents/1454/B_Pharm_Syllabus_Under5MB_Final_1_nBDO9vs.pdf",
+      "dated": "2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "vci-2026",
+      "publisher": "Veterinary Council of India",
+      "title": "Online counselling bulletin for 2026-27",
+      "url": "https://www.vci.dahd.gov.in/sites/default/files/News%20update/CompositIBAY2026-27.pdf",
+      "dated": "2026-27",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "igrua-2026",
+      "publisher": "Indira Gandhi Rashtriya Uran Akademi",
+      "title": "Entrance notice for 2026",
+      "url": "https://igrua.gov.in/sites/default/files/2026-02/Advertisement%20CPL.pdf",
+      "dated": "2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "nchm-2026",
+      "publisher": "National Council for Hotel Management and Catering Technology",
+      "title": "NCHM JEE 2026 brochure",
+      "url": "https://nchm.gov.in/sites/default/files/2026-01/NCHM-JEE%202026%20Brochure.pdf",
+      "dated": "2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "dgt-cook",
+      "publisher": "Directorate General of Training",
+      "title": "Food Production (General) course, version 2.0",
+      "url": "https://bharatskills.gov.in/pdf/Curriculum/CTS/English/Food%20Production%20(General).pdf",
+      "dated": "March 2023",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "dgt-mechanic",
+      "publisher": "Directorate General of Training",
+      "title": "Mechanic Motor Vehicle course, version 3.0",
+      "url": "https://bharatskills.gov.in/pdf/Curriculum/CTS/English/Mechanic%20Motor%20Vehicle_CTS3.0_NSQF-4.pdf",
+      "dated": "August 2025",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "army-eligibility",
+      "publisher": "Indian Army",
+      "title": "Agniveer eligibility",
+      "url": "https://joinindianarmy.nic.in/eligibility-criteria-for-agniveer-recruitment-process.htm",
+      "dated": "22 October 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "army-2027",
+      "publisher": "Indian Army",
+      "title": "Agniveer notice for 2027, Delhi recruiting office",
+      "url": "https://joinindianarmy.nic.in/writereaddata/Portal/BRAVO_NotificationPDF/Rally_Ntfn__Men__2027_12_FEB_2026.pdf",
+      "dated": "February 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ugc-net-2026",
+      "publisher": "National Testing Agency",
+      "title": "UGC-NET December 2026 information bulletin",
+      "url": "https://cdnbbsr.s3waas.gov.in/s301eee509ee2f68dc6014898c309e86bf/uploads/2026/10/202610081852912625.pdf",
+      "dated": "October 2026",
+      "checked_on": "2026-12-26"
     }
   ],
   "careers": [
@@ -446,7 +542,7 @@
       "not_confirmed": [
         "The age and Class 12 rules for NID",
         "Whether NID’s courses change for 2027-28. Its new handbook would not open for us",
-        "Entry to other design colleges"
+        "Entrance exams for other design colleges"
       ],
       "facts": [
         {
@@ -464,6 +560,613 @@
           "detail": "The four-year course is taught at NID Ahmedabad. Choices include graphic design, animation, furniture, product and textile design.",
           "status": "official",
           "source_id": "nid-bdes"
+        },
+        {
+          "key": "other-colleges",
+          "country_code": "IN",
+          "heading": "Or a design degree at another college",
+          "detail": "In colleges approved by the technical education council, pass Class 12 with at least 45%, or 40% if you belong to a reserved category. The degree takes four years.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        }
+      ]
+    },
+    {
+      "slug": "software-developer",
+      "title": "Software developer",
+      "other_names": [
+        "Software engineer",
+        "Programmer",
+        "Web developer",
+        "App developer",
+        "Coder"
+      ],
+      "field": "Technology",
+      "summary": "Software developers plan, write and fix the programs behind apps, websites and machines.",
+      "tasks": [
+        "Find out what people need a program to do",
+        "Write code and test it",
+        "Find mistakes and fix them",
+        "Improve programs with a team"
+      ],
+      "not_confirmed": [
+        "What employers ask for. We have not found one official rule for this career",
+        "Which entrance exam each college or state uses",
+        "The rules for each university’s BCA"
+      ],
+      "facts": [
+        {
+          "key": "btech",
+          "country_code": "IN",
+          "heading": "One way in: a computer science engineering degree",
+          "detail": "Pass Class 12 with Physics, Mathematics and one more subject from the technical education council’s list, such as Chemistry or Computer Science. You need at least 45% in these subjects together, or 40% if you belong to a reserved category. The degree takes four years.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        },
+        {
+          "key": "bca",
+          "country_code": "IN",
+          "heading": "Or a Bachelor of Computer Applications (BCA)",
+          "detail": "Pass Class 12 and meet the rules of the university you choose. The degree takes three or four years.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        }
+      ]
+    },
+    {
+      "slug": "civil-engineer",
+      "title": "Civil engineer",
+      "other_names": [
+        "Construction engineer",
+        "Structural engineer",
+        "Site engineer"
+      ],
+      "field": "Engineering",
+      "summary": "Civil engineers plan and build roads, bridges, buildings and water systems.",
+      "tasks": [
+        "Study the land and what people need",
+        "Draw plans and work out loads",
+        "Check that work on site is safe and correct",
+        "Keep track of time, materials and cost"
+      ],
+      "not_confirmed": [
+        "Which entrance exam each college or state uses",
+        "What government engineering jobs ask for"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Take a civil engineering degree",
+          "detail": "Pass Class 12 with Physics, Chemistry and Mathematics. You need at least 45% in these subjects together, or 40% if you belong to a reserved category. The degree takes four years.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        },
+        {
+          "key": "diploma",
+          "country_code": "IN",
+          "heading": "Or start after Class 10",
+          "detail": "Pass Class 10 and take a three-year engineering diploma.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        }
+      ]
+    },
+    {
+      "slug": "mechanical-engineer",
+      "title": "Mechanical engineer",
+      "other_names": [
+        "Machine design engineer",
+        "Production engineer"
+      ],
+      "field": "Engineering",
+      "summary": "Mechanical engineers design, build and improve machines, from engines to factory robots.",
+      "tasks": [
+        "Design parts and machines",
+        "Build and test early versions",
+        "Find out why a machine fails",
+        "Plan how things are made"
+      ],
+      "not_confirmed": [
+        "Which entrance exam each college or state uses",
+        "What government engineering jobs ask for"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Take a mechanical engineering degree",
+          "detail": "Pass Class 12 with Physics, Chemistry and Mathematics. You need at least 45% in these subjects together, or 40% if you belong to a reserved category. The degree takes four years.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        },
+        {
+          "key": "diploma",
+          "country_code": "IN",
+          "heading": "Or start after Class 10",
+          "detail": "Pass Class 10 and take a three-year engineering diploma.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        }
+      ]
+    },
+    {
+      "slug": "architect",
+      "title": "Architect",
+      "other_names": [
+        "Building designer",
+        "BArch"
+      ],
+      "field": "Design",
+      "summary": "Architects design buildings that are safe, useful and good to be in.",
+      "tasks": [
+        "Listen to what people need from a building",
+        "Draw plans and make models",
+        "Work with engineers and builders",
+        "Visit the site to check the work"
+      ],
+      "not_confirmed": [
+        "The dates and rules for NATA 2027. The brochure we read is for 2026",
+        "Each state’s own admission rules"
+      ],
+      "facts": [
+        {
+          "key": "subjects",
+          "country_code": "IN",
+          "heading": "Study the right subjects",
+          "detail": "Pass Class 12 with Physics, Mathematics and one more subject from the council’s list, such as Chemistry, Biology or Computer Science, with at least 45% overall. A three-year diploma after Class 10 with Mathematics and 45% also counts.",
+          "status": "official",
+          "source_id": "nata-2026"
+        },
+        {
+          "key": "aptitude",
+          "country_code": "IN",
+          "heading": "Qualify in an aptitude test",
+          "detail": "Take NATA, the Council of Architecture’s test, or the architecture test in JEE.",
+          "status": "official",
+          "source_id": "nata-2026"
+        },
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Take the Bachelor of Architecture",
+          "detail": "The degree takes five years. States and colleges give out the seats.",
+          "status": "official",
+          "source_id": "nata-2026"
+        },
+        {
+          "key": "register",
+          "country_code": "IN",
+          "heading": "Register with the Council of Architecture",
+          "detail": "You must be registered before you can work as an architect or call yourself one.",
+          "status": "official",
+          "source_id": "nata-2026"
+        }
+      ]
+    },
+    {
+      "slug": "pharmacist",
+      "title": "Pharmacist",
+      "other_names": [
+        "Chemist",
+        "BPharm",
+        "DPharm",
+        "Medical store pharmacist"
+      ],
+      "field": "Health",
+      "summary": "Pharmacists prepare and give out medicines, and explain how to use them safely.",
+      "tasks": [
+        "Check prescriptions",
+        "Give out the right medicine and dose",
+        "Explain how to take medicines safely",
+        "Store medicines and keep records"
+      ],
+      "not_confirmed": [
+        "The subjects you need for the diploma",
+        "Whether you must pass an exit exam before you register",
+        "Whether the 2026 BPharm rules have started. They begin once they are officially announced"
+      ],
+      "facts": [
+        {
+          "key": "bpharm",
+          "country_code": "IN",
+          "heading": "One way in: a Bachelor of Pharmacy",
+          "detail": "Pass Class 12 with English, Physics, Chemistry, and either Mathematics or Biology. The degree takes four years.",
+          "status": "official",
+          "source_id": "pci-bpharm"
+        },
+        {
+          "key": "dpharm",
+          "country_code": "IN",
+          "heading": "Or a Diploma in Pharmacy",
+          "detail": "The diploma takes two years after Class 12, plus 500 hours of practical training.",
+          "status": "official",
+          "source_id": "pci-faq"
+        },
+        {
+          "key": "register",
+          "country_code": "IN",
+          "heading": "Register as a pharmacist",
+          "detail": "Your State Pharmacy Council registers you. You must be at least 18 and hold an approved qualification.",
+          "status": "official",
+          "source_id": "pci-faq"
+        }
+      ]
+    },
+    {
+      "slug": "veterinarian",
+      "title": "Veterinarian",
+      "other_names": [
+        "Vet",
+        "Animal doctor",
+        "Veterinary doctor",
+        "BVSc"
+      ],
+      "field": "Health",
+      "summary": "Veterinarians treat sick animals and help farms and families keep animals healthy.",
+      "tasks": [
+        "Examine animals and find out what is wrong",
+        "Give medicines and vaccines",
+        "Carry out operations",
+        "Teach owners how to care for their animals"
+      ],
+      "not_confirmed": [
+        "How each state fills its own seats. The bulletin we read covers the 15% of seats shared across India",
+        "How to register as a veterinarian after the degree",
+        "The rules for joining in 2027"
+      ],
+      "facts": [
+        {
+          "key": "subjects",
+          "country_code": "IN",
+          "heading": "Study the right subjects",
+          "detail": "Pass Class 12 with Physics, Chemistry, Biology or Biotechnology, and English. The general category needs at least 50% in these together. SC, ST and other special categories need 47.5%.",
+          "status": "official",
+          "source_id": "vci-2026"
+        },
+        {
+          "key": "age",
+          "country_code": "IN",
+          "heading": "Be old enough",
+          "detail": "You must be 17 by 31 December of the year you join. The bulletin we read is for 2026.",
+          "status": "official",
+          "source_id": "vci-2026"
+        },
+        {
+          "key": "neet",
+          "country_code": "IN",
+          "heading": "Qualify in NEET-UG",
+          "detail": "Seats are given by NEET rank. No other marks add to it.",
+          "status": "official",
+          "source_id": "vci-2026"
+        },
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Take the veterinary degree",
+          "detail": "The BVSc and AH takes five and a half years, including a one-year internship.",
+          "status": "official",
+          "source_id": "vci-2026"
+        }
+      ]
+    },
+    {
+      "slug": "pilot",
+      "title": "Pilot",
+      "other_names": [
+        "Commercial pilot",
+        "Airline pilot",
+        "Aeroplane pilot"
+      ],
+      "field": "Aviation",
+      "summary": "Pilots fly people and goods safely from one place to another.",
+      "tasks": [
+        "Study the weather and plan the route",
+        "Check the aircraft before each flight",
+        "Fly and talk to air traffic control",
+        "Stay calm and follow the steps when something goes wrong"
+      ],
+      "not_confirmed": [
+        "The licence rules of the aviation regulator, DGCA. We have only read one academy’s notice",
+        "The dates and rules for joining after 2026",
+        "Entry to private flying schools and the air force"
+      ],
+      "facts": [
+        {
+          "key": "subjects",
+          "country_code": "IN",
+          "heading": "One way in: the government flying academy, IGRUA",
+          "detail": "Pass Class 12 with English, Mathematics and Physics, with at least 50% in each. SC, ST, OBC (non-creamy layer) and EWS students need 45% in each.",
+          "status": "official",
+          "source_id": "igrua-2026"
+        },
+        {
+          "key": "age",
+          "country_code": "IN",
+          "heading": "Be the right age, and unmarried",
+          "detail": "You must be at least 17 when you join. The upper limit is 28 for the general category, 31 for OBC and 33 for SC and ST.",
+          "status": "official",
+          "source_id": "igrua-2026"
+        },
+        {
+          "key": "selection",
+          "country_code": "IN",
+          "heading": "Pass the selection stages",
+          "detail": "There is an online entrance test, then an interview and a pilot aptitude test.",
+          "status": "official",
+          "source_id": "igrua-2026"
+        },
+        {
+          "key": "medical",
+          "country_code": "IN",
+          "heading": "Pass the Class 1 medical",
+          "detail": "Selected students must hand in a Class 1 medical fitness certificate.",
+          "status": "official",
+          "source_id": "igrua-2026"
+        },
+        {
+          "key": "training",
+          "country_code": "IN",
+          "heading": "Train for the Commercial Pilot Licence",
+          "detail": "The course takes about 36 months, depending on your progress and flying.",
+          "status": "official",
+          "source_id": "igrua-2026"
+        }
+      ]
+    },
+    {
+      "slug": "hotel-manager",
+      "title": "Hotel manager",
+      "other_names": [
+        "Hospitality manager",
+        "Hotel management",
+        "Hotelier"
+      ],
+      "field": "Hospitality",
+      "summary": "Hotel managers make sure guests are safe, comfortable and well looked after.",
+      "tasks": [
+        "Lead the front desk, kitchen and cleaning teams",
+        "Solve problems for guests",
+        "Plan staff, rooms and supplies",
+        "Watch costs and quality"
+      ],
+      "not_confirmed": [
+        "The dates and rules for NCHM JEE 2027",
+        "Entry to hotel courses outside this council"
+      ],
+      "facts": [
+        {
+          "key": "subjects",
+          "country_code": "IN",
+          "heading": "Finish Class 12 with English",
+          "detail": "You can come from any stream, at any age. English must be one of your subjects.",
+          "status": "official",
+          "source_id": "nchm-2026"
+        },
+        {
+          "key": "exam",
+          "country_code": "IN",
+          "heading": "Take NCHM JEE",
+          "detail": "It tests numbers, reasoning, general knowledge, English and how well you suit service work. Seats are given by rank, through online counselling.",
+          "status": "official",
+          "source_id": "nchm-2026"
+        },
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Take the degree in hospitality and hotel administration",
+          "detail": "The BSc has six semesters. It covers food production, food service, front office and housekeeping.",
+          "status": "official",
+          "source_id": "nchm-2026"
+        }
+      ]
+    },
+    {
+      "slug": "cook",
+      "title": "Cook",
+      "other_names": [
+        "Chef",
+        "Kitchen chef",
+        "Food production"
+      ],
+      "field": "Hospitality",
+      "summary": "Cooks prepare food that is safe, tasty and ready on time.",
+      "tasks": [
+        "Clean, cut and prepare ingredients",
+        "Cook dishes the same way each time",
+        "Keep the kitchen clean and safe",
+        "Plan menus and supplies"
+      ],
+      "not_confirmed": [
+        "Whether a newer version of this course has replaced the one from 2023",
+        "Fees and how to apply, which can differ by state",
+        "Entry to private cooking schools"
+      ],
+      "facts": [
+        {
+          "key": "ready",
+          "country_code": "IN",
+          "heading": "One way in: be ready to join an ITI",
+          "detail": "Pass Class 10. You must be at least 14 when the course starts.",
+          "status": "official",
+          "source_id": "dgt-cook"
+        },
+        {
+          "key": "course",
+          "country_code": "IN",
+          "heading": "Take the one-year Food Production course",
+          "detail": "It is taught at Industrial Training Institutes (ITIs) across India and includes 150 hours of work training or a group project.",
+          "status": "official",
+          "source_id": "dgt-cook"
+        },
+        {
+          "key": "certificate",
+          "country_code": "IN",
+          "heading": "Earn the National Trade Certificate",
+          "detail": "The Directorate General of Training gives it to those who pass the course.",
+          "status": "official",
+          "source_id": "dgt-cook"
+        },
+        {
+          "key": "next-choice",
+          "country_code": "IN",
+          "heading": "Choose what comes next",
+          "detail": "You can start work as a cook, open your own business, join an apprenticeship or train to teach at an ITI.",
+          "status": "official",
+          "source_id": "dgt-cook"
+        }
+      ]
+    },
+    {
+      "slug": "motor-mechanic",
+      "title": "Motor mechanic",
+      "other_names": [
+        "Car mechanic",
+        "Automobile mechanic",
+        "Automotive technician",
+        "Mechanic"
+      ],
+      "field": "Skilled trades",
+      "summary": "Motor mechanics keep cars and other vehicles safe and running well.",
+      "tasks": [
+        "Find out why a vehicle is not working",
+        "Repair or change parts",
+        "Service engines and brakes",
+        "Test vehicles before they go back"
+      ],
+      "not_confirmed": [
+        "Fees and how to apply, which can differ by state"
+      ],
+      "facts": [
+        {
+          "key": "ready",
+          "country_code": "IN",
+          "heading": "Be ready to join",
+          "detail": "Pass Class 10 with Science and Mathematics, or with a vocational subject in the same area. You must be at least 14.",
+          "status": "official",
+          "source_id": "dgt-mechanic"
+        },
+        {
+          "key": "course",
+          "country_code": "IN",
+          "heading": "Take the two-year Mechanic Motor Vehicle course",
+          "detail": "It is taught at Industrial Training Institutes (ITIs) across India.",
+          "status": "official",
+          "source_id": "dgt-mechanic"
+        },
+        {
+          "key": "certificate",
+          "country_code": "IN",
+          "heading": "Earn the National Trade Certificate",
+          "detail": "The Directorate General of Training gives it to those who pass the course.",
+          "status": "official",
+          "source_id": "dgt-mechanic"
+        },
+        {
+          "key": "next-choice",
+          "country_code": "IN",
+          "heading": "Choose what comes next",
+          "detail": "You can start work, open your own business, join an apprenticeship, enter an engineering diploma or train to teach at an ITI.",
+          "status": "official",
+          "source_id": "dgt-mechanic"
+        }
+      ]
+    },
+    {
+      "slug": "soldier",
+      "title": "Soldier",
+      "other_names": [
+        "Agniveer",
+        "Indian Army",
+        "Army soldier",
+        "Jawan"
+      ],
+      "field": "Defence",
+      "summary": "Soldiers protect the country and help people during floods, earthquakes and other emergencies.",
+      "tasks": [
+        "Train every day to stay fit and ready",
+        "Guard borders and important places",
+        "Look after equipment",
+        "Help in rescue work"
+      ],
+      "not_confirmed": [
+        "The rules for women. The notice we read is for unmarried men",
+        "How to become an officer",
+        "The navy and the air force",
+        "The dates for the next intake"
+      ],
+      "facts": [
+        {
+          "key": "ready",
+          "country_code": "IN",
+          "heading": "Meet the rules for Agniveer General Duty",
+          "detail": "Pass Class 10 with at least 45% overall and 33% in each of five basic subjects. You must be between 17½ and 22.",
+          "status": "official",
+          "source_id": "army-eligibility"
+        },
+        {
+          "key": "exam",
+          "country_code": "IN",
+          "heading": "Pass the online entrance exam",
+          "detail": "The Common Entrance Exam is the first of two phases. You take it on a computer at a test centre.",
+          "status": "official",
+          "source_id": "army-2027"
+        },
+        {
+          "key": "rally",
+          "country_code": "IN",
+          "heading": "Pass the fitness and medical tests",
+          "detail": "The second phase is a recruitment rally. It includes a 1.6 km run, pull-ups, body measurements and a medical examination.",
+          "status": "official",
+          "source_id": "army-2027"
+        },
+        {
+          "key": "serve",
+          "country_code": "IN",
+          "heading": "Serve for four years",
+          "detail": "You must stay unmarried during this time. Afterwards you can apply to stay on, but the army keeps no more than 25% of each group.",
+          "status": "official",
+          "source_id": "army-2027"
+        }
+      ]
+    },
+    {
+      "slug": "college-lecturer",
+      "title": "College lecturer",
+      "other_names": [
+        "Assistant professor",
+        "Professor",
+        "Lecturer"
+      ],
+      "field": "Education",
+      "summary": "College lecturers teach a subject they know deeply and help students think for themselves.",
+      "tasks": [
+        "Prepare and give lectures",
+        "Guide projects and practical work",
+        "Set and mark exams",
+        "Study new questions in their subject"
+      ],
+      "not_confirmed": [
+        "Each college’s own rules for choosing lecturers",
+        "Whether a PhD can take the place of this test",
+        "The rules for engineering and medical colleges"
+      ],
+      "facts": [
+        {
+          "key": "masters",
+          "country_code": "IN",
+          "heading": "Earn a master’s degree",
+          "detail": "You need at least 55%. OBC (non-creamy layer), SC, ST, disabled and third gender students need 50%. A four-year bachelor’s degree alone is not enough to become an assistant professor.",
+          "status": "official",
+          "source_id": "ugc-net-2026"
+        },
+        {
+          "key": "net",
+          "country_code": "IN",
+          "heading": "Qualify in UGC-NET for Assistant Professor",
+          "detail": "You can take it in the final year of your master’s, but you must finish the degree within two years of the result. There is no upper age limit.",
+          "status": "official",
+          "source_id": "ugc-net-2026"
         }
       ]
     }

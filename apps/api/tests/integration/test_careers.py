@@ -44,10 +44,10 @@ def test_every_career_opens_and_every_fact_has_a_source(asha: TestClient) -> Non
 @pytest.mark.parametrize(
     ("query", "expected"),
     [
-        ("doctor", ["Doctor"]),
+        ("doctor", ["Doctor", "Veterinarian"]),
         ("  MBBS ", ["Doctor"]),
         ("designer graphic", ["Designer"]),
-        ("health", ["Doctor", "Nurse"]),
+        ("health", ["Doctor", "Nurse", "Pharmacist", "Veterinarian"]),
         ("astronaut", []),
         ("%", []),
         ("_", []),
@@ -55,6 +55,12 @@ def test_every_career_opens_and_every_fact_has_a_source(asha: TestClient) -> Non
 )
 def test_search(asha: TestClient, query: str, expected: list[str]) -> None:
     assert found(asha, query) == expected
+
+
+def test_no_name_means_two_careers() -> None:
+    careers = json.loads(FILE.read_text(encoding="utf-8"))["careers"]
+    names = [name.lower() for c in careers for name in [c["title"], *c["other_names"]]]
+    assert len(names) == len(set(names))
 
 
 def test_strange_searches_and_unknown_careers(asha: TestClient) -> None:
@@ -116,7 +122,7 @@ def test_loading_again_removes_what_left_the_file(asha: TestClient, engine: Engi
         )
     with Session(engine) as session:
         load_careers(session)
-    assert found(asha, "old") == []
+    assert asha.get("/careers/old").status_code == 404
     assert len(asha.get("/careers/doctor").json()["facts"]) == 4
 
 

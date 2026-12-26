@@ -76,7 +76,13 @@ def test_progress_survives_updating_the_career_facts(asha: TestClient, engine: E
 
 @pytest.mark.parametrize(
     ("goal", "slug"),
-    [("doctor", "doctor"), ("Graphic Designer", "designer"), ("Chef", None), ("Graphic", None)],
+    [
+        ("doctor", "doctor"),
+        ("Graphic Designer", "designer"),
+        ("chef", "cook"),
+        ("Astronaut", None),
+        ("Graphic", None),
+    ],
 )
 def test_goals_in_the_students_own_words(asha: TestClient, goal: str, slug: str | None) -> None:
     asha.put("/profile/goal", json={"goal": goal})
