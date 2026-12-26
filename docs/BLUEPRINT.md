@@ -314,7 +314,7 @@ users 1─1 student_profiles 1─* career_goals *─1 careers 1─* pathways
 | 12 | News | All categories, source details, dates, deadlines, scheduled refresh, notifications | 7 |
 | 13 | Opportunity finder | All types and filters; transparent eligibility; no guarantees | 7 |
 | 14 | Where Can I Grow? | Institutions, communities and events; verified addresses, sites and programmes | 7 |
-| 15 A–D | Mentor teaching | All subjects, personal level, explanation modes, English/Telugu/Hindi, optional checking questions | 5 |
+| 15 A–D | Mentor teaching | All subjects, personal level, explanation modes, English/Hindi, optional checking questions | 5 |
 | 15 E | PDF and image doubts | Parsing, OCR, vision; honest failure messages | 5 |
 | 15 F | Maths | Structured steps, calculated by code, verified | 5 |
 | 15 G | Programming | Explain and correct errors; code runs only in isolation, if added | 5 |
@@ -355,7 +355,7 @@ users 1─1 student_profiles 1─* career_goals *─1 careers 1─* pathways
 | Scenario | First testable in |
 |---|---|
 | 1–5: doctor, analyst, creative, lawyer, Python developer | Phase 2 |
-| 6–8: Telugu, PDF, image question | Phase 5 |
+| 6–8: second language (not Telugu), PDF, image question | Phase 5 |
 | 9–10: assignment, poor mock test | Phase 4 (adaptation in 6) |
 | 11: changed goal | Phase 2 |
 | 12–13: scholarships, admissions | Phase 7 |
@@ -397,7 +397,7 @@ users 1─1 student_profiles 1─* career_goals *─1 careers 1─* pathways
 | **Knowledge coverage** | "Every career, every country" cannot be verified on day one | Structure supports all; verified content starts with India and about 10 varied careers; the rest is labelled unverified |
 | **YouTube limits** | Google's current documentation indicates about 100 searches a day by default | Save useful results within YouTube's terms, share between students, ask for more quota |
 | **AI cost** | Grows with every student | Limits per student, smaller models for simple work, caching |
-| **Telugu and Hindi quality** | May be weaker than English | Separate evaluation sets reviewed by fluent speakers |
+| **Hindi quality** | May be weaker than English | Separate evaluation sets reviewed by fluent speakers |
 | **Project size** | Very large for one beginner | Small verified milestones; every phase is useful alone |
 
 ### AI cost example

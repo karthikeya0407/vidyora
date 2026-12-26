@@ -70,7 +70,7 @@ export function ListField({
             autoComplete="off"
             onChange={(event) => list.setDraft(event.target.value)}
             onKeyDown={(event) => {
-              // Enter adds the entry. While choosing Telugu or Hindi letters, Enter belongs to the keyboard.
+              // Enter adds the entry. While choosing Hindi letters, Enter belongs to the keyboard.
               if (event.key === "Enter" && !event.nativeEvent.isComposing) {
                 event.preventDefault();
                 list.add();

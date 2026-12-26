@@ -29,7 +29,7 @@ test("a student answers every question, sees the profile and changes the goal", 
   await next(page);
 
   await title(page, "What do you want to become?");
-  await field(page, "I want to become").fill("ఆర్థిక విశ్లేషకుడు");
+  await field(page, "I want to become").fill("वित्तीय विश्लेषक");
   await button(page, "I’m new to it").click();
   await field(page, "Your interests").fill("cricket");
   await button(page, "Add to your interests").click();
@@ -44,7 +44,7 @@ test("a student answers every question, sees the profile and changes the goal", 
   await next(page);
 
   await title(page, "How do you like to learn?");
-  await field(page, "Language you learn best in").fill("Telugu");
+  await field(page, "Language you learn best in").fill("Hindi");
   await button(page, "Watching videos").click();
   await button(page, "Only free resources").click();
   await expectGoodPage(page);
@@ -58,13 +58,13 @@ test("a student answers every question, sees the profile and changes the goal", 
   await next(page);
 
   await title(page, "Welcome, Asha");
-  await expect(page.getByText("ఆర్థిక విశ్లేషకుడు").filter({ visible: true })).toBeVisible();
+  await expect(page.getByText("वित्तीय विश्लेषक").filter({ visible: true })).toBeVisible();
   await expectGoodPage(page);
 
   await page.getByRole("link", { name: "Profile", exact: true }).click();
   await title(page, "Your profile");
   for (const answer of [
-    "India", "Warangal", "Class 12", "Accounts, Economics, Maths", "cricket", "Excel (confident)", "Telugu",
+    "India", "Warangal", "Class 12", "Accounts, Economics, Maths", "cricket", "Excel (confident)", "Hindi",
     "Only free resources", "Monday, Saturday", "1 hour",
   ]) {
     await expect(page.getByRole("definition").filter({ hasText: answer }).first()).toBeVisible();

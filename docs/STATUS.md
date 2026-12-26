@@ -19,14 +19,24 @@ Last updated: 26 December 2026
 |---|---|---|
 | 1.1 Registration, email confirmation, login, logout, password reset (adults only) | Completed, tested | 41 new backend tests; browser journeys on desktop and phone sizes |
 | 1.2 Onboarding and student profile | Completed, tested | 20 new backend tests; 3 new browser journeys on desktop and phone sizes; accessibility checks on every question |
-| 1.3 Guardian consent, data export, correction and account deletion | Pending | Needs legal advice before minors can join |
+| 1.3 Download, correct and delete your own data | Completed, tested | 9 new backend tests; browser journey on desktop and phone sizes |
+| 1.4 Guardian consent | **Blocked** | How a parent must be verified is a legal question. VIDYORA stays adults-only until it is answered |
 
 ## Must be done before real users
 
 - **Limit by network address.** Password tries are limited per email. Limiting by network address needs the hosting setup, because locally everyone appears to be one visitor.
 - Terms of use and a privacy notice, written with legal advice, and agreement to them at registration.
+- Changing the email address of an account. Today a person must create a new account.
+- Backups must also forget deleted people within a stated time. There are no backups yet.
 - A real email service. Emails go only to the local test mailbox today.
 - Someone could lock a known email out of login for 15 minutes by guessing wrongly on purpose. Resetting the password lifts it.
+
+## Home page
+
+- Follows the layout of the design chosen by the owner: "Edtech Website Design" by Fulcrum Rocks on Dribbble. The words, colours, shapes and code are our own.
+- The particles are in `apps/web/src/features/home/`. They stop when off screen, paused, or when a person has asked their device for less motion.
+- Gestures: particles part around the mouse or finger, a drag turns the shape, and a quick sideways swipe changes it. The Learn, Build and Evolve buttons do the same for keyboard users.
+- The connection check moved from the home page to `/status`.
 
 ## How profiles are protected
 
@@ -34,6 +44,9 @@ Last updated: 26 December 2026
 - PostgreSQL shows a student only their own profile, goals and lists, even if our code forgets to filter.
 - **Every new table with student data must be added to this protection in its migration.** A test lists the protected tables.
 - Account tables (`users`, `sessions`, `email_tokens`) cannot use this protection, because they are read before anyone is logged in.
+
+- **Every new table about people must also be added to the data download** (`modules/privacy/service.py`). A test fails if one is forgotten.
+- Deleting an account removes the person and everything linked to them. Only nameless records remain, such as "an account was deleted".
 
 ## Known limits of the profile
 
@@ -45,11 +58,10 @@ Last updated: 26 December 2026
 
 - Only Microsoft Edge has been tested. Safari and Firefox have not.
 - Not yet tried with a screen reader. Automated accessibility checks pass on every page.
-- Telugu and Hindi sentences on the home page need a check by a fluent speaker.
 
 ## Pending
 
-The rest of Phase 1, then Phases 2 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
+Guardian consent, then Phases 2 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
 
 ## Needed from the owner
 

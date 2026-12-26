@@ -98,7 +98,7 @@ export const STUDY_TIMES: Choice<StudyTime>[] = [
 ];
 
 export const LANGUAGES = [
-  "English", "Telugu", "Hindi", "Assamese", "Bengali", "Gujarati", "Kannada", "Malayalam", "Marathi", "Odia",
+  "English", "Hindi", "Assamese", "Bengali", "Gujarati", "Kannada", "Malayalam", "Marathi", "Odia",
   "Punjabi", "Tamil", "Urdu", "Arabic", "Chinese", "French", "German", "Indonesian", "Japanese", "Korean",
   "Portuguese", "Russian", "Spanish", "Swahili", "Turkish", "Vietnamese",
 ];
