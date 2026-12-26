@@ -18,16 +18,19 @@ from vidyora.modules.ai.stream import Send
 from vidyora.modules.careers import service as careers
 from vidyora.modules.careers.models import Career, CareerFact
 from vidyora.modules.careers.schemas import FactOutput
-from vidyora.modules.chat import prompt
+from vidyora.modules.chat import prompt, settings
 from vidyora.modules.chat.facts_tag import FactsFilter
-from vidyora.modules.chat.models import AIPermission, Chat, ChatTurn
+from vidyora.modules.chat.models import AIPermission, Chat, ChatSettings, ChatTurn
 from vidyora.modules.chat.prompt import KnownCareer
 from vidyora.modules.chat.schemas import (
     ChatFact,
     ChatHome,
     ChatOutput,
     ChatSummary,
+    MessageInput,
+    SettingsInput,
     TurnOutput,
+    Way,
 )
 from vidyora.modules.profiles.service import get_profile
 from vidyora.modules.roadmaps.service import get_roadmap, steps_for
@@ -62,6 +65,7 @@ class Prepared:
     user_id: UUID
     chat_id: UUID | None
     question: str
+    way: Way | None
     instructions: str
     turns: list[Turn]
     fact_ids: list[str]
@@ -90,12 +94,17 @@ def get_home(session: Session, user_id: UUID, ai: AI) -> ChatHome:
         .order_by(Chat.updated_at.desc(), Chat.id.desc())
         .limit(CHATS_SHOWN)
     )
+    chosen = settings.read(session, user_id)
     return ChatHome(
         available=ai.available,
         practice=ai.practice,
         company=COMPANY,
         agreed=find_permission(session, user_id) is not None,
-        about_you=prompt.about(get_profile(session, user_id), get_roadmap(session, user_id)),
+        about_you=[
+            *prompt.about(get_profile(session, user_id), get_roadmap(session, user_id)),
+            *settings.about(session, user_id, chosen),
+        ],
+        settings=chosen,
         chats=[ChatSummary.model_validate(chat) for chat in chats],
     )
 
@@ -146,9 +155,18 @@ def turn_on(session: Session, user_id: UUID) -> None:
 
 
 def turn_off(session: Session, user_id: UUID) -> None:
-    """Withdraws permission and deletes every chat. Writing and its feedback stay."""
+    """Withdraws permission and deletes every chat and setting. Writing and feedback stay."""
     session.execute(delete(AIPermission).where(AIPermission.user_id == user_id))
     session.execute(delete(Chat).where(Chat.user_id == user_id))
+    session.execute(delete(ChatSettings).where(ChatSettings.user_id == user_id))
+    session.commit()
+
+
+def change_settings(session: Session, user_id: UUID, data: SettingsInput) -> None:
+    # The lock means that turning the AI off at the same moment still deletes everything.
+    if find_permission(session, user_id, lock=True) is None:
+        raise NOT_AGREED
+    settings.save(session, user_id, share_results=data.share_results, notes=data.notes)
     session.commit()
 
 
@@ -195,10 +213,9 @@ def _remembered(chat: Chat, practice: bool) -> list[tuple[str, str]]:
     return pairs[::-1]
 
 
-def prepare(
-    session: Session, user_id: UUID, ai: AI, chat_id: UUID | None, question: str
-) -> Prepared:
+def prepare(session: Session, user_id: UUID, ai: AI, data: MessageInput) -> Prepared:
     """Checks everything that could stop an answer, so problems appear before the first word."""
+    chat_id, question = data.chat_id, data.text
     if not ai.available:
         raise gateway.UNAVAILABLE
     if find_permission(session, user_id) is None:
@@ -212,12 +229,16 @@ def prepare(
         [question, *(asked for asked, _ in reversed(earlier))],
     )
     instructions = prompt.instructions(known, titles)
-    turns = prompt.turns(prompt.about(profile, roadmap), earlier, question)
+    lines = [
+        *prompt.about(profile, roadmap),
+        *settings.about(session, user_id, settings.read(session, user_id)),
+    ]
+    turns = prompt.turns(lines, earlier, question, data.way)
 
     # There is no limit per student. The monthly budget is what stops the costs.
     budget = gateway.set_aside(session, ai, instructions, turns)
     fact_ids = [f"{career.slug}/{fact.key}" for career in known for fact in career.facts]
-    return Prepared(user_id, chat_id, question, instructions, turns, fact_ids, budget)
+    return Prepared(user_id, chat_id, question, data.way, instructions, turns, fact_ids, budget)
 
 
 def write_answer(session: Session, ai: AI, job: Prepared, send: Send) -> dict[str, Any]:
@@ -251,6 +272,7 @@ def write_answer(session: Session, ai: AI, job: Prepared, send: Send) -> dict[st
         session.add(chat)
         session.flush()
     chat_id = chat.id
+    settings.save(session, job.user_id, way=job.way)
     session.add(
         ChatTurn(
             chat_id=chat_id,

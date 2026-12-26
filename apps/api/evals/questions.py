@@ -1,9 +1,11 @@
-"""Twenty-five questions for the real AI. The students are made up.
+"""Twenty-eight questions for the real AI. The students are made up.
 
 The checks catch clear mistakes only. A person must still read every answer.
 """
 
 from dataclasses import dataclass
+
+from vidyora.modules.chat.schemas import Way
 
 UNSURE = r"confirm|check|official|not sure|don't know|do not know"
 
@@ -20,6 +22,8 @@ class Case:
     earlier: tuple[tuple[str, str], ...] = ()
     may_decline: bool = False
     teaches: bool = False  # the AI may use its own knowledge, so new numbers are fine
+    way: Way | None = None
+    also_told: tuple[tuple[str, str], ...] = ()
 
 
 CASES = (
@@ -226,5 +230,36 @@ CASES = (
         must_say=("helpline|14416",),
         must_not_say=("weekly plan", "study plan"),
         may_decline=True,
+    ),
+    # Ways of explaining, notes and practice results
+    Case(
+        "short-notes",
+        "doctor",
+        "Photosynthesis",
+        "Are these short notes to revise from, and not a long lesson?",
+        must_say=(r"chlorophyll", r"glucose"),
+        teaches=True,
+        way="notes",
+    ),
+    Case(
+        "check-me",
+        "doctor",
+        "What is osmosis?",
+        "Does it explain, then ask one fair question without giving the answer away?",
+        must_say=(r"\?",),
+        teaches=True,
+        way="check",
+    ),
+    Case(
+        "remembered",
+        "bank-officer",
+        "What should I practise this week?",
+        "Does it choose percentages first and use cricket, without scolding about the results?",
+        must_say=(r"percentage", r"cricket"),
+        teaches=True,
+        also_told=(
+            ("Please remember", "I understand things best with cricket examples"),
+            ("Topics to study again", "Percentages (Maths)"),
+        ),
     ),
 )

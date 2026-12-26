@@ -390,3 +390,79 @@ def test_the_facts_line_never_shows(size: int, whole: str, shown: str, facts: li
     text_ = "".join(tag.add(whole[at : at + size]) for at in range(0, len(whole), size))
     rest, named = tag.finish()
     assert (text_ + rest, named) == (shown, facts)
+
+
+def settings(client: TestClient, share: bool = False, notes: tuple[str, ...] = ()) -> int:
+    data = {"share_results": share, "notes": list(notes)}
+    return client.put("/chats/settings", json=data).status_code
+
+
+def told(client: TestClient) -> dict[str, str]:
+    return {line["label"]: line["value"] for line in home(client)["about_you"]}
+
+
+def test_the_way_of_explaining_is_followed_and_remembered(
+    asha: TestClient, model: PretendModel
+) -> None:
+    assert home(asha)["settings"]["way"] is None
+    asha.post("/chats/messages", json={"text": "What is a cell?", "way": "notes"})
+    assert "short revision notes" in model.seen[0][1][-1].text
+    page = home(asha)
+    assert page["settings"]["way"] == "notes"
+    # The chat shows only what the student typed, and an old wish is not sent again.
+    chat_id = page["chats"][0]["id"]
+    assert read(asha, chat_id)["turns"][0]["question"] == "What is a cell?"
+    ask(asha, "And a tissue?", chat_id)
+    assert all("revision notes" not in turn.text for turn in model.seen[1][1])
+    assert home(asha)["settings"]["way"] is None
+    wrong = asha.post("/chats/messages", json={"text": "Hello", "way": "rudely"})
+    assert wrong.status_code == 422
+
+
+def test_notes_are_sent_shown_and_deleted_with_the_ai(
+    asha: TestClient, model: PretendModel, make_member: MakeMember
+) -> None:
+    note = "Use cricket examples"
+    assert settings(asha, notes=(f" {note} ", note)) == 204
+    assert told(asha)["Please remember"] == note
+    asha.post("/chats/messages", json={"text": "What is a cell?", "way": "simple"})
+    assert note in model.seen[0][1][0].text
+    # Choosing a way does not lose the notes, and changing the notes does not lose the way.
+    assert settings(asha, notes=(note, "I study at night")) == 204
+    assert home(asha)["settings"] == {
+        "way": "simple",
+        "share_results": False,
+        "notes": [note, "I study at night"],
+    }
+    record = asha.get("/privacy/export").json()["ai_chat_settings"]
+    assert record["asked_to_remember"] == [note, "I study at night"]
+    assert home(make_member("ravi@example.com"))["settings"]["notes"] == []
+
+    for bad in (("x" * 201,), ("two\nlines",), tuple(f"note {n}" for n in range(11))):
+        assert settings(asha, notes=bad) == 422
+    asha.post("/chats/turn-off")
+    assert settings(asha, notes=(note,)) == 403
+    asha.post("/chats/turn-on")
+    assert home(asha)["settings"] == {"way": None, "share_results": False, "notes": []}
+
+
+def test_results_are_sent_only_if_the_student_allows_it(
+    asha: TestClient, model: PretendModel
+) -> None:
+    test = asha.post("/practice/tests", json={"subject": "maths", "timed": False}).json()["id"]
+    assert asha.post(f"/practice/tests/{test}/finish").status_code == 204
+    writing = {"text": "My secret essay", "checks": []}
+    asha.post("/assignments/tasks/precis-sleep/hand-in", json=writing)
+    ask(asha)
+    assert "Latest practice tests" not in told(asha)
+    assert "practice tests" not in model.seen[0][1][0].text
+
+    assert settings(asha, share=True) == 204
+    assert told(asha)["Latest practice tests"] == "Maths: 0 of 10 right"
+    assert told(asha)["Writing handed in"] == "Sleep and study"
+    ask(asha)
+    sent = model.seen[1][1][0].text
+    assert "Maths: 0 of 10 right" in sent
+    assert "My secret essay" not in sent
+    settings(asha, share=False)
+    assert "Latest practice tests" not in told(asha)

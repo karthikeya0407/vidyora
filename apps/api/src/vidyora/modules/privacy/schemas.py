@@ -59,6 +59,12 @@ class AIPermissionRecord(BaseModel):
     agreed_at: datetime
 
 
+class ChatSettingsRecord(BaseModel):
+    way_of_explaining: str | None
+    uses_practice_results: bool
+    asked_to_remember: list[str]
+
+
 class ChatTurnRecord(BaseModel):
     asked_at: datetime
     question: str
@@ -123,6 +129,7 @@ class ExportOutput(BaseModel):
     practice_tests: list[PracticeTestRecord]
     assignments: list[WritingRecord]
     ai_permission: AIPermissionRecord | None
+    ai_chat_settings: ChatSettingsRecord
     ai_chats: list[ChatRecord]
     current_logins: list[LoginRecord]
     account_activity: list[ActivityRecord]

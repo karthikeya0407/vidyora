@@ -4,6 +4,7 @@ import { Suspense } from "react";
 import { StudentFrame } from "@/components/student/student-frame";
 import { IDEAS, type Chat, type ChatHome } from "@/features/chat/chat";
 import { ChatList, ChatSide } from "@/features/chat/chat-list";
+import { ChatSettings } from "@/features/chat/chat-settings";
 import { Conversation } from "@/features/chat/conversation";
 import { DeleteChat } from "@/features/chat/delete-chat";
 import { Help } from "@/features/chat/help";
@@ -50,6 +51,7 @@ async function YourChats({ searchParams }: { searchParams: Search }) {
           </div>
           <Panel key={chat?.id} id="chat-settings" name="Settings">
             {chat && <DeleteChat id={chat.id} />}
+            <ChatSettings settings={home.settings} company={home.company} />
             <Details home={home} />
             <Help />
             <div className="mt-8">
@@ -67,6 +69,7 @@ async function YourChats({ searchParams }: { searchParams: Search }) {
             ...IDEAS.slice(1),
           ]}
           practice={home.practice}
+          lastWay={home.settings.way}
         />
       </div>
     </div>
@@ -98,6 +101,7 @@ function BeforeYouStart({ home }: { home: ChatHome }) {
                   If you ask for feedback on an assignment, your answer and the task go to {home.company} too, without
                   the details below.
                 </li>
+                <li>Later, in Settings, you can let it use your practice results. That is off until you turn it on.</li>
                 <li>We never add your name, email, age, city or school from your account.</li>
                 <li>{home.company} does not normally train its AI on this, and normally deletes it within 30 days.</li>
                 <li>
@@ -145,7 +149,7 @@ function Details({ home }: { home: ChatHome }) {
         ))}
       </dl>
       <p className="mt-4">
-        This comes from your roadmap and{" "}
+        This comes from the chat’s settings, your roadmap and{" "}
         <Link href="/profile" className="underline underline-offset-4">
           your profile
         </Link>

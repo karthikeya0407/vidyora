@@ -8,7 +8,7 @@ from fastapi.responses import StreamingResponse
 from vidyora.modules.ai.gateway import ActiveAI
 from vidyora.modules.ai.stream import answer_in_pieces
 from vidyora.modules.chat import service
-from vidyora.modules.chat.schemas import ChatHome, ChatOutput, MessageInput
+from vidyora.modules.chat.schemas import ChatHome, ChatOutput, MessageInput, SettingsInput
 from vidyora.modules.identity.dependencies import CurrentUser, DatabaseSession
 
 router = APIRouter(prefix="/chats", tags=["chat"])
@@ -29,11 +29,16 @@ def turn_off(user: CurrentUser, session: DatabaseSession) -> None:
     service.turn_off(session, user.id)
 
 
+@router.put("/settings", status_code=204)
+def change_settings(data: SettingsInput, user: CurrentUser, session: DatabaseSession) -> None:
+    service.change_settings(session, user.id, data)
+
+
 @router.post("/messages")
 def send_message(
     data: MessageInput, user: CurrentUser, session: DatabaseSession, ai: ActiveAI
 ) -> StreamingResponse:
-    job = service.prepare(session, user.id, ai, data.chat_id, data.text)
+    job = service.prepare(session, user.id, ai, data)
     return answer_in_pieces(
         session.get_bind(),
         job.user_id,

@@ -1,9 +1,8 @@
 "use client";
 
-import { useSyncExternalStore, type FormEventHandler, type ReactNode } from "react";
+import type { FormEventHandler, ReactNode } from "react";
+import { useReady } from "@/lib/use-ready";
 import { Button } from "./button";
-
-const noChanges = () => () => {};
 
 /**
  * Every form that contains private details must use this.
@@ -30,7 +29,7 @@ export function PrivateForm({
   secondary?: ReactNode;
   children: ReactNode;
 }) {
-  const ready = useSyncExternalStore(noChanges, () => true, () => false);
+  const ready = useReady();
   return (
     <form method="post" onSubmit={onSubmit} className="space-y-6">
       {children}

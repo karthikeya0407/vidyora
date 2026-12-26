@@ -1,4 +1,4 @@
-"""Asks the real AI twenty-five questions and writes a report for a person to read.
+"""Asks the real AI twenty-eight questions and writes a report for a person to read.
 
 Run it with scripts/try-ai.ps1. It uses the same rules, facts and monthly limit as the website.
 """
@@ -23,6 +23,7 @@ from vidyora.modules.careers import service as careers
 from vidyora.modules.careers.schemas import CareerSummary, FactOutput
 from vidyora.modules.chat import prompt
 from vidyora.modules.chat.facts_tag import FactsFilter
+from vidyora.modules.chat.schemas import AboutLine
 from vidyora.modules.chat.service import known_careers
 from vidyora.modules.profiles.schemas import ProfileOutput
 from vidyora.modules.roadmaps.schemas import RoadmapOutput, StepOutput
@@ -101,7 +102,8 @@ def ask(session: Session, ai: AI, case: Case) -> Result:
     )
     instructions = prompt.instructions(known, titles)
     about = prompt.about(STUDENT, roadmap_for(session, case.career))
-    turns = prompt.turns(about, case.earlier, case.question)
+    about += [AboutLine(label=label, value=value) for label, value in case.also_told]
+    turns = prompt.turns(about, case.earlier, case.question, case.way)
     tag, answer, finished = FactsFilter(), "", True
     try:
         budget = gateway.set_aside(session, ai, instructions, turns)

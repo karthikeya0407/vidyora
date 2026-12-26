@@ -8,6 +8,7 @@ from sqlalchemy.orm import Session
 from vidyora.core.errors import AppError
 from vidyora.core.mail import Mail
 from vidyora.modules.assignments.service import all_writings, title_of
+from vidyora.modules.chat import settings
 from vidyora.modules.chat.models import AIPermission
 from vidyora.modules.chat.service import all_chats
 from vidyora.modules.identity import emails
@@ -23,6 +24,7 @@ from vidyora.modules.privacy.schemas import (
     ActivityRecord,
     AIPermissionRecord,
     ChatRecord,
+    ChatSettingsRecord,
     ChatTurnRecord,
     ExportOutput,
     LoginRecord,
@@ -53,6 +55,7 @@ def export(session: Session, user: User) -> ExportOutput:
         select(AuditEvent).where(AuditEvent.user_id == user.id).order_by(AuditEvent.id)
     )
     permission = session.get(AIPermission, user.id)
+    chosen = settings.read(session, user.id)
     return ExportOutput(
         downloaded_at=datetime.now(UTC),
         account=AccountRecord(
@@ -116,6 +119,11 @@ def export(session: Session, user: User) -> ExportOutput:
         ai_permission=AIPermissionRecord(company=permission.company, agreed_at=permission.agreed_at)
         if permission
         else None,
+        ai_chat_settings=ChatSettingsRecord(
+            way_of_explaining=chosen.way,
+            uses_practice_results=chosen.share_results,
+            asked_to_remember=chosen.notes,
+        ),
         ai_chats=[
             ChatRecord(
                 title=chat.title,

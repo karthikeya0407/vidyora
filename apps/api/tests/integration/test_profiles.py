@@ -18,6 +18,7 @@ PROTECTED_TABLES = [
     "ai_permissions",
     "chats",
     "chat_turns",
+    "chat_settings",
     "saved_resources",
     "pdfs",
     "pdf_files",

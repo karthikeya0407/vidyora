@@ -41,7 +41,11 @@ test("a student turns on the AI, chats, returns to a chat and turns it off", asy
   await expect(messages(page).locator(".katex-mathml").first()).toHaveCSS("position", "absolute");
   await expect(page).toHaveURL(/chat\?id=/);
   await expect(copies(page)).toHaveCount(1);
-  await expect(messages(page).getByRole("listitem").filter({ has: page.getByRole("heading", { level: 2 }) })).toHaveCount(1);
+  await expect(
+    messages(page)
+      .getByRole("listitem")
+      .filter({ has: page.getByRole("heading", { level: 2 }) }),
+  ).toHaveCount(1);
   await expectGoodPage(page);
 
   await field(page, "Your message").fill("And an example?");
@@ -56,7 +60,10 @@ test("a student turns on the AI, chats, returns to a chat and turns it off", asy
   await expect(page.getByRole("heading", { name: "What do you want to learn?" })).toBeVisible();
   await openList(page);
   await expectGoodPage(page);
-  await page.getByRole("link", { name: /^Teach me quadratic/ }).filter({ visible: true }).click();
+  await page
+    .getByRole("link", { name: /^Teach me quadratic/ })
+    .filter({ visible: true })
+    .click();
   await expect(messages(page).getByRole("heading", { level: 2 })).toHaveCount(2);
 
   // The message box stays on screen however long the chat is.
@@ -146,4 +153,57 @@ test("an answer can be copied", async ({ page, context }) => {
   await messages(page).getByRole("button", { name: "Copy", exact: true }).click();
   await expect(messages(page).getByRole("button", { name: "Copied" })).toBeVisible();
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("This is a practice answer.");
+});
+
+test("a student chooses how it explains, what it remembers and whether it sees results", async ({ page }) => {
+  await page.request.post("/api/chats/turn-on", { headers });
+  const { id } = await (
+    await page.request.post("/api/practice/tests", { headers, data: { subject: "maths", timed: false } })
+  ).json();
+  await page.request.post(`/api/practice/tests/${id}/finish`, { headers });
+  await page.goto("/chat");
+  const way = page.getByLabel("Explain it", { exact: true });
+  await way.selectOption("Step by step");
+  await field(page, "Your message").fill("What is a cell?");
+  const sent = page.waitForRequest("**/api/chats/messages");
+  await send(page).click();
+  expect((await sent).postDataJSON().way).toBe("steps");
+  await expect(copies(page)).toHaveCount(1);
+  await page.goto("/chat");
+  await expect(way).toHaveValue("steps");
+
+  await page.getByRole("button", { name: "Settings" }).click();
+  const share = page.getByRole("checkbox", { name: "Let the chat use my practice results" });
+  await expect(share).not.toBeChecked();
+  await page.getByText("What the AI is told about you").click();
+  await expect(page.getByRole("definition").filter({ hasText: "0 of 10 right" })).toHaveCount(0);
+  await share.click();
+  await expect(page.getByRole("definition").filter({ hasText: "Maths: 0 of 10 right" })).toBeVisible();
+  await expect(share).toBeChecked();
+
+  await page.getByLabel(/^For example/).fill("Explain maths with cricket");
+  await page.getByRole("button", { name: "Remember", exact: true }).click();
+  const note = page.getByRole("listitem").filter({ hasText: "Explain maths with cricket" });
+  await expect(note).toBeVisible();
+  await expect(page.getByRole("definition").filter({ hasText: "cricket" })).toBeVisible();
+  await expectGoodPage(page);
+  await page.getByRole("button", { name: /^Remove.*cricket/ }).click();
+  await expect(note).toHaveCount(0);
+});
+
+test("a tap before the page is ready never shows a choice that was not saved", async ({ page }) => {
+  await page.request.post("/api/chats/turn-on", { headers });
+  await page.route(/_next\/.*\.js/, async (route) => {
+    await new Promise((done) => setTimeout(done, 1000));
+    await route.continue();
+  });
+  await page.goto("/chat", { waitUntil: "commit" });
+  await page.getByRole("button", { name: "Settings" }).click();
+  const share = page.getByRole("checkbox", { name: "Let the chat use my practice results" });
+  await expect(share).toBeDisabled();
+  await share.click();
+  await expect(share).toBeChecked();
+  await expect
+    .poll(async () => (await (await page.request.get("/api/chats")).json()).settings.share_results)
+    .toBe(true);
 });

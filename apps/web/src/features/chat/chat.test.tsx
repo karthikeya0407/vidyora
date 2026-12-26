@@ -45,7 +45,7 @@ function backendSends(pieces: string[], breaks = false) {
 
 async function send() {
   const heard: string[] = [];
-  const result = await sendMessage({ chat_id: null, text: "Hi" }, (text) => heard.push(text), new AbortController().signal);
+  const result = await sendMessage({ chat_id: null, text: "Hi", way: null }, (text) => heard.push(text), new AbortController().signal);
   return { heard: heard.join(""), result };
 }
 

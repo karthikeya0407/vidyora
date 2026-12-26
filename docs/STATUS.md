@@ -101,6 +101,16 @@ Last updated: 26 December 2026
 - Without a key, feedback is a sample that says no AI has read the writing. When the real AI is connected, students can replace the sample.
 - Before students use real feedback, run `scripts/try-ai.ps1` and **read the feedback report**. It has good, average, weak, copied, wrong, off-topic, rule-breaking and unsafe answers. **Not run yet: it needs the key.**
 
+## Phase 5: VIDYORA AI
+
+| Step | Status | Evidence |
+|---|---|---|
+| 5.1 Ways of explaining, what the chat remembers, use of practice results | **Built, real answers not tested yet** | `test_chat.py` and a browser journey on desktop and phone sizes. `evals/questions.py` has 3 questions for the real AI |
+| 5.2 Stop, try again and rate an answer | Not started | |
+| 5.3 Questions about a PDF or a photo | Not started | Needs the real AI to judge it, and new permission text |
+| 5.4 Maths worked out by code | Not started | Needs the real AI |
+| 5.5 Finding and citing passages in long documents | Not started | Needs 5.3 |
+
 ## PDF reader
 
 - Students read PDFs they upload themselves. Library PDFs still open on the publisher's site, because we may not copy them.
@@ -125,12 +135,15 @@ Last updated: 26 December 2026
 - **Facts:** the AI may teach subjects from its own knowledge, but for entrance rules, dates, fees and marks it is told to use only our official facts. We show those facts ourselves below the answer. **It can still be wrong**, and nothing checks its sentences automatically.
 - **Helpline:** Tele MANAS 14416 was confirmed on Indian government pages on 26 December 2026. Check it at least once a year.
 - **Leaving during an answer** does not lose it: VIDYORA finishes and saves it. There is no Stop button yet.
-- **Not included yet:** web search, photos and PDFs.
+- **Not included yet:** web search, photos and PDFs, a Stop button, "try again" and rating an answer.
+- **Ways of explaining:** a menu under the message box offers seven, such as step by step, exam answer and revision notes. The last choice is kept. The exact words the AI gets are in `WAYS` in `modules/chat/prompt.py`.
+- **What it remembers:** only what the student writes in Settings, up to 10 short notes. The AI cannot add notes itself. They are sent with every message, are in the data download, and are deleted when the AI is turned off.
+- **Practice results** (latest scores, topics to study again, titles of writing handed in) are sent only if the student turns this on in Settings. It is off for everyone at first.
 - The automatic tests cannot spend money: backend tests never receive the key, and the browser tests skip themselves if a real AI is connected.
 
 Before students use the real AI:
 
-- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 25 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. It then asks for feedback on 8 assignment answers (`evals/feedback.py`). The automatic checks only catch clear mistakes. **Not run yet: it needs the key.**
+- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 28 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. It then asks for feedback on 8 assignment answers (`evals/feedback.py`). The automatic checks only catch clear mistakes. **Not run yet: it needs the key.**
 - Run it again after changing the AI, its rules or the career facts.
 - Have the permission text and privacy notice checked with the other legal documents.
 

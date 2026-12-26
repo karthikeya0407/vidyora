@@ -4,8 +4,9 @@ import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
 import { Notice } from "@/components/ui/notice";
 import { SourceLink } from "@/features/careers/sources";
+import { useReady } from "@/lib/use-ready";
 import { AnswerText } from "./answer-text";
-import type { ChatTurn } from "./chat";
+import { WAYS, type ChatTurn, type Way } from "./chat";
 import { CopyButton } from "./copy-button";
 import { Icon } from "./icon";
 import { sendMessage } from "./send-message";
@@ -18,15 +19,19 @@ type Props = {
   start: string;
   ideas: string[];
   practice: boolean;
+  /** The way of explaining chosen last. */
+  lastWay?: Way | null;
 };
 
 /** A message on its way. It stays on the page until the saved copy has arrived. */
 type Pending = { question: string; answer: string; before: number; savedIn: string | null };
 
-export function Conversation({ chatId, turns, start, ideas, practice }: Props) {
+export function Conversation({ chatId, turns, start, ideas, practice, lastWay = null }: Props) {
   const id = useId();
   const router = useRouter();
+  const ready = useReady();
   const [text, setText] = useState(start);
+  const [way, setWay] = useState(lastWay);
   const [pending, setPending] = useState<Pending | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [place, setPlace] = useState({ chatId, start });
@@ -94,7 +99,7 @@ export function Conversation({ chatId, turns, start, ideas, practice }: Props) {
     // The pressed button switches off, so the keyboard needs a new place. On a phone this would cover the answer.
     if (window.matchMedia("(pointer: fine)").matches) box.current?.focus();
     const result = await sendMessage(
-      { chat_id: chatId, text: question },
+      { chat_id: chatId, text: question, way },
       (piece) => {
         if (controller.signal.aborted) return;
         setPending((now) => now && { ...now, answer: now.answer + piece });
@@ -212,6 +217,22 @@ export function Conversation({ chatId, turns, start, ideas, practice }: Props) {
             <Icon name="send" />
           </button>
         </form>
+        <p className="mt-2 flex flex-wrap items-center justify-center gap-x-2 text-lg">
+          <label htmlFor={`${id}-way`}>Explain it</label>
+          <select
+            id={`${id}-way`}
+            value={way ?? ""}
+            disabled={!ready}
+            onChange={({ target }) => setWay((target.value || null) as Way | null)}
+            className="min-h-11 rounded-lg border-2 border-slate/60 bg-white px-2 font-semibold"
+          >
+            {WAYS.map(([value, name]) => (
+              <option key={value} value={value}>
+                {name}
+              </option>
+            ))}
+          </select>
+        </p>
         <p id={`${id}-hint`} className="mt-2 text-center text-evergreen/80">
           AI can be wrong. Don’t type private details. Feeling unsafe? Call{" "}
           <a href="tel:14416" className="font-semibold underline underline-offset-4">

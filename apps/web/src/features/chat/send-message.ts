@@ -1,5 +1,6 @@
 import type { ApiFailure } from "@/lib/api";
 import { readAnswer } from "@/lib/read-answer";
+import type { Way } from "./chat";
 
 export type Sent = { ok: true; chatId: string } | ApiFailure;
 
@@ -8,7 +9,7 @@ const CUT_OFF =
 
 /** Sends a message and passes on the answer piece by piece. Never throws. */
 export async function sendMessage(
-  message: { chat_id: string | null; text: string },
+  message: { chat_id: string | null; text: string; way: Way | null },
   onText: (text: string) => void,
   signal: AbortSignal,
 ): Promise<Sent> {

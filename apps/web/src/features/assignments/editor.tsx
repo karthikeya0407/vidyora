@@ -5,6 +5,7 @@ import { useEffect, useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { create, put } from "@/lib/api";
+import { useReady } from "@/lib/use-ready";
 import { countWords, lengthAdvice, type Draft, type Task, type Written } from "./assignment";
 
 const PAUSE = 1000; // milliseconds without typing before we save
@@ -16,6 +17,7 @@ export function Editor({ task, draft }: { task: Task; draft: Draft }) {
   const [text, setText] = useState(draft.text);
   const [checks, setChecks] = useState(draft.checks);
   const [state, setState] = useState<"" | "Saving" | "Saved" | "Not saved">("");
+  const ready = useReady();
   const [handingIn, setHandingIn] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const latest = useRef<Written>({ text: draft.text, checks: draft.checks });
@@ -88,7 +90,7 @@ export function Editor({ task, draft }: { task: Task; draft: Draft }) {
         rows={14}
         maxLength={8000}
         value={text}
-        disabled={handingIn}
+        disabled={handingIn || !ready}
         spellCheck={false}
         aria-describedby={`${id}-count`}
         onChange={(event) => change({ text: event.target.value })}
@@ -106,7 +108,7 @@ export function Editor({ task, draft }: { task: Task; draft: Draft }) {
         </p>
       </div>
 
-      <fieldset disabled={handingIn} className="mt-6">
+      <fieldset disabled={handingIn || !ready} className="mt-6">
         <legend className="text-xl font-semibold">Check it yourself first</legend>
         <p className="mt-1 text-evergreen/85">Read your answer again, and tick what is true.</p>
         <div className="mt-3 space-y-1">
@@ -135,7 +137,7 @@ export function Editor({ task, draft }: { task: Task; draft: Draft }) {
 
       <div className="mt-6 space-y-4">
         <Notice>{problem}</Notice>
-        <Button onClick={() => void handIn()} disabled={handingIn || count === 0}>
+        <Button onClick={() => void handIn()} disabled={handingIn || !ready || count === 0}>
           {handingIn ? "Handing in" : "Hand in"}
         </Button>
         <p className="text-evergreen/75">

@@ -1,16 +1,42 @@
 """Shapes of the chat page."""
 
 from datetime import datetime
-from typing import Annotated
+from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, StringConstraints
+from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
 
 from vidyora.modules.careers.schemas import FactOutput
+
+Way = Literal["simple", "detailed", "steps", "examples", "exam", "notes", "check"]
+Note = Annotated[
+    str,
+    StringConstraints(
+        strip_whitespace=True, min_length=2, max_length=200, pattern=r"^[^\x00-\x1f\x7f]*$"
+    ),
+]
+
+
+def _unique(notes: list[str]) -> list[str]:
+    return list(dict.fromkeys(notes))
+
+
+class SettingsInput(BaseModel):
+    share_results: bool
+    notes: Annotated[list[Note], Field(max_length=10), AfterValidator(_unique)]
+
+
+class SettingsOutput(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    way: Way | None
+    share_results: bool
+    notes: list[str]
 
 
 class MessageInput(BaseModel):
     chat_id: UUID | None = None  # empty for a new chat
+    way: Way | None = None  # empty if the AI chooses how to explain
     text: Annotated[
         str,
         StringConstraints(
@@ -42,6 +68,7 @@ class ChatHome(BaseModel):
     agreed: bool
     # Exactly what the AI is told about the student, so they can see it before asking.
     about_you: list[AboutLine]
+    settings: SettingsOutput
     chats: list[ChatSummary]
 
 

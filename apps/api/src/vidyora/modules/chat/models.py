@@ -6,7 +6,7 @@ Row-level security (see the migrations) means PostgreSQL only shows a student th
 from datetime import datetime
 from uuid import UUID, uuid7
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String, Text, func
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String, Text, false, func
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -24,6 +24,20 @@ class AIPermission(Base):
     # Permission is for one company. If VIDYORA changes company, we must ask again.
     company: Mapped[str] = mapped_column(String(60))
     agreed_at: Mapped[datetime] = mapped_column(Moment, server_default=func.now())
+
+
+class ChatSettings(Base):
+    __tablename__ = "chat_settings"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    # The way of explaining chosen last. Empty means that the AI chooses.
+    way: Mapped[str | None] = mapped_column(String(20))
+    # Off until the student turns it on, because the first permission did not mention it.
+    share_results: Mapped[bool] = mapped_column(Boolean, server_default=false())
+    # Written by the student. The AI cannot add to them.
+    notes: Mapped[list[str]] = mapped_column(ARRAY(String(200)), server_default="{}")
 
 
 class Chat(Base):
