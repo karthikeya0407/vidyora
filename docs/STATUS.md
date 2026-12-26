@@ -54,7 +54,8 @@ Last updated: 26 December 2026
 
 Before students use the real AI:
 
-- Try about 20 real questions and read every answer, including sad, unsafe and off-topic ones, and attempts to make it ignore its rules.
+- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 20 questions from `apps/api/evals/questions.py`, including sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. The automatic checks only catch clear mistakes. **Not run yet: it needs the key.**
+- Run it again after changing the AI, its rules or the career facts.
 - Have the permission text and privacy notice checked with the other legal documents.
 
 ## Must be done before real users

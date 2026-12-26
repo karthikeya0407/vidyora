@@ -91,6 +91,7 @@ Then open http://localhost:3100. Confirmation emails arrive in the test mailbox 
 | `.\scripts\start.ps1` | Starts everything. Keep the window open; press Ctrl+C to stop the website |
 | `.\scripts\check.ps1` | Runs all tests and checks. Use a second window while VIDYORA is running |
 | `.\scripts\check.ps1 -Browser` | The same, plus complete journeys in Microsoft Edge |
+| `.\scripts\try-ai.ps1` | Asks the real AI 20 test questions and writes a report. Needs an AI key and costs a few cents |
 | `.\scripts\stop.ps1` | Stops the database and backend. Your data is kept |
 
 ### Addresses

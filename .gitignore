@@ -26,6 +26,7 @@ playwright-report/
 test-results/
 
 # Local files and logs
+/apps/api/evals/reports/
 *.log
 /storage/
 .DS_Store
