@@ -23,6 +23,8 @@ test("a student registers, confirms, logs out, resets the password and logs in",
   await page.getByRole("button", { name: "Confirm email" }).click();
   await expect(page.getByRole("heading", { name: "Welcome, Asha" })).toBeVisible();
 
+  await page.getByRole("link", { name: "Account" }).click();
+  await expect(page.getByText(email)).toBeVisible();
   await page.getByRole("button", { name: "Log out", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();
   // The Back button must not bring the private page back.

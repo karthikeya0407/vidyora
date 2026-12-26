@@ -2,7 +2,7 @@
 
 from typing import Annotated
 
-from fastapi import Depends, Request
+from fastapi import Depends, Request, Response
 from sqlalchemy.orm import Session
 
 from vidyora.core.database import act_as, get_session
@@ -18,6 +18,16 @@ AppSettings = Annotated[Settings, Depends(get_settings)]
 def cookie_name(settings: Settings) -> str:
     # Browsers accept a "__Host-" cookie only over HTTPS and only from this exact site.
     return "__Host-session" if settings.environment == "production" else "vidyora_session"
+
+
+def clear_session_cookie(response: Response, settings: Settings) -> None:
+    response.delete_cookie(
+        cookie_name(settings),
+        httponly=True,
+        secure=settings.environment == "production",
+        samesite="lax",
+        path="/",
+    )
 
 
 def get_session_token(request: Request, settings: AppSettings) -> str | None:

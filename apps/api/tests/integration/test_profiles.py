@@ -8,25 +8,10 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 from sqlalchemy.exc import DBAPIError
 
-from tests.conftest import PASSWORD, Inbox
-
 pytestmark = pytest.mark.integration
 
 MakeMember = Callable[[str], TestClient]
 PROFILE_TABLES = ["student_profiles", "career_goals", "profile_items"]
-
-
-@pytest.fixture
-def make_member(new_client: Callable[[], TestClient], inbox: Inbox) -> MakeMember:
-    def make(email: str) -> TestClient:
-        client = new_client()
-        data = {"display_name": "A", "email": email, "password": PASSWORD}
-        client.post("/auth/register", json=data | {"birth_date": "2000-01-15"})
-        login = {"token": inbox.last_token(), "password": PASSWORD}
-        assert client.post("/auth/verify-email", json=login).status_code == 200
-        return client
-
-    return make
 
 
 @pytest.fixture
@@ -64,7 +49,7 @@ def test_a_whole_onboarding_is_saved(asha: TestClient) -> None:
             "difficulties": ["Chemistry"],
         },
         "learning": {
-            "language": "తెలుగు",
+            "language": "हिन्दी",
             "learning_styles": ["practice", "videos"],
             "budget": "free_only",
         },

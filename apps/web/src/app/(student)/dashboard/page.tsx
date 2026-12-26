@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { buttonStyle } from "@/components/ui/button";
-import { LogoutButtons } from "@/features/accounts/logout-buttons";
 import { educationLevels, labelOf } from "@/features/onboarding/choices";
 import { STEPS, type Profile } from "@/features/onboarding/profile";
 import { readPrivate } from "@/lib/backend";
@@ -24,13 +23,6 @@ async function Dashboard() {
     <>
       <h1 className="type-display text-4xl break-words sm:text-5xl">Welcome, {user.display_name}</h1>
       {profile.next_step ? <Continue step={profile.next_step} /> : <Journey profile={profile} />}
-      <section aria-labelledby="account-heading" className="mt-16 rounded-2xl bg-teal-dark p-6 sm:p-10">
-        <h2 id="account-heading" className="text-2xl font-semibold">
-          Your account
-        </h2>
-        <p className="mt-3 mb-7 text-lg break-all">{user.email}</p>
-        <LogoutButtons />
-      </section>
     </>
   );
 }

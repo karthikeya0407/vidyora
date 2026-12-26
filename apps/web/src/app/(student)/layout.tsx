@@ -15,6 +15,9 @@ export default function StudentLayout({ children }: { children: React.ReactNode 
           <Link href="/profile" className="py-2 underline-offset-4 hover:underline">
             Profile
           </Link>
+          <Link href="/account" className="py-2 underline-offset-4 hover:underline">
+            Account
+          </Link>
         </nav>
       </header>
       <main className="pt-6 sm:pt-10">{children}</main>

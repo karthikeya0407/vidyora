@@ -34,6 +34,7 @@ export async function logInAsNewStudent(page: Page, request: APIRequestContext) 
   const token = (await emailedLink(request, email, "Confirm your email")).split("#")[1];
   const response = await page.request.post("/api/auth/verify-email", { headers, data: { token, password: PASSWORD } });
   expect(response.ok()).toBe(true);
+  return email;
 }
 
 /** No detectable accessibility problems, and nothing wider than the screen. */

@@ -1,0 +1,75 @@
+"""Collects or removes everything we hold about one person."""
+
+from datetime import UTC, datetime
+
+from sqlalchemy import delete, select
+from sqlalchemy.orm import Session
+
+from vidyora.core.errors import AppError
+from vidyora.core.mail import Mail
+from vidyora.modules.identity import emails
+from vidyora.modules.identity.models import AuditEvent, LoginSession, User
+from vidyora.modules.identity.passwords import verify_password
+from vidyora.modules.identity.rate_limits import PASSWORD_TRIES, allow, clear
+from vidyora.modules.identity.service import TOO_MANY_TRIES
+from vidyora.modules.privacy.schemas import (
+    AccountRecord,
+    ActivityRecord,
+    ExportOutput,
+    LoginRecord,
+)
+from vidyora.modules.profiles.service import get_profile
+
+
+def rename(session: Session, user: User, display_name: str) -> None:
+    user.display_name = display_name
+    session.commit()
+
+
+def export(session: Session, user: User) -> ExportOutput:
+    """When a new table stores something about a person, add it here. A test checks this."""
+    logins = session.scalars(
+        select(LoginSession)
+        .where(LoginSession.user_id == user.id)
+        .order_by(LoginSession.created_at)
+    )
+    activity = session.scalars(
+        select(AuditEvent).where(AuditEvent.user_id == user.id).order_by(AuditEvent.id)
+    )
+    return ExportOutput(
+        downloaded_at=datetime.now(UTC),
+        account=AccountRecord(
+            name=user.display_name,
+            email=user.email,
+            created_at=user.created_at,
+            email_confirmed_at=user.email_verified_at,
+            confirmed_18_or_over_at=user.adult_confirmed_at,
+        ),
+        profile=get_profile(session, user.id),
+        current_logins=[
+            LoginRecord(
+                logged_in_at=login.created_at,
+                last_used_at=login.last_seen_at,
+                ends_at=login.expires_at,
+            )
+            for login in logins
+        ],
+        account_activity=[
+            ActivityRecord(action=event.action, at=event.created_at) for event in activity
+        ],
+    )
+
+
+def delete_account(session: Session, user: User, password: str) -> Mail:
+    """Deletes the person at once. The database then removes every row that belongs to them."""
+    if not allow(session, PASSWORD_TRIES, user.email):
+        raise TOO_MANY_TRIES
+    if not verify_password(password, user.password_hash):
+        raise AppError(401, "wrong_password", "That password is not correct.")
+    mail = emails.account_deleted(user.email, user.display_name)
+    clear(session, PASSWORD_TRIES, user.email)
+    session.execute(delete(User).where(User.id == user.id))
+    # Records that a deletion happened, but not whose.
+    session.add(AuditEvent(user_id=None, action="account_deleted"))
+    session.commit()
+    return mail

@@ -121,3 +121,18 @@ def new_client(app_engine: Engine, inbox: Inbox) -> Iterator[Callable[[], TestCl
 @pytest.fixture
 def client(new_client: Callable[[], TestClient]) -> TestClient:
     return new_client()
+
+
+@pytest.fixture
+def make_member(new_client: Callable[[], TestClient], inbox: Inbox) -> Callable[[str], TestClient]:
+    """Creates a confirmed account and returns a browser logged in to it."""
+
+    def make(email: str) -> TestClient:
+        client = new_client()
+        data = {"display_name": "A", "email": email, "password": PASSWORD}
+        client.post("/auth/register", json=data | {"birth_date": "2000-01-15"})
+        login = {"token": inbox.last_token(), "password": PASSWORD}
+        assert client.post("/auth/verify-email", json=login).status_code == 200
+        return client
+
+    return make

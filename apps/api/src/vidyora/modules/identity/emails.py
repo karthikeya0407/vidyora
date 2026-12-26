@@ -48,3 +48,14 @@ def password_changed(to: str, name: str, public_url: str) -> Mail:
         "Your password was changed and every device was logged out.\n\n"
         f"If this was not you, choose a new password now: {public_url}/forgot-password\n",
     )
+
+
+def account_deleted(to: str, name: str) -> Mail:
+    return Mail(
+        to,
+        "Your VIDYORA account was deleted",
+        f"Hello {name},\n\n"
+        "Your account and everything in your profile have been deleted. "
+        "This cannot be undone, and we will not email you again.\n\n"
+        "You are welcome to create a new account at any time.\n",
+    )

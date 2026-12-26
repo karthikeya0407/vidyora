@@ -6,6 +6,7 @@ const edge = { channel: "msedge" };
 export default defineConfig({
   testDir: "./tests",
   globalTeardown: "./remove-test-accounts.ts",
+  fullyParallel: true,
   workers: 2,
   reporter: "list",
   use: { baseURL: "http://localhost:3100", trace: "retain-on-failure" },

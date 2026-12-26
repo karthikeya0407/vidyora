@@ -15,6 +15,7 @@ from vidyora.modules.identity.dependencies import (
     CurrentUser,
     DatabaseSession,
     SessionToken,
+    clear_session_cookie,
     cookie_name,
 )
 from vidyora.modules.identity.models import User
@@ -38,16 +39,6 @@ def _set_cookie(response: Response, settings: Settings, token: str) -> None:
         token,
         max_age=int(service.SESSION_LIFETIME.total_seconds()),
         httponly=True,  # scripts on the page cannot read it
-        secure=settings.environment == "production",
-        samesite="lax",
-        path="/",
-    )
-
-
-def _clear_cookie(response: Response, settings: Settings) -> None:
-    response.delete_cookie(
-        cookie_name(settings),
-        httponly=True,
         secure=settings.environment == "production",
         samesite="lax",
         path="/",
@@ -118,7 +109,7 @@ def logout(
 ) -> None:
     if token:
         service.logout(session, token)
-    _clear_cookie(response, settings)
+    clear_session_cookie(response, settings)
 
 
 @router.post("/logout-everywhere", status_code=204)
@@ -126,7 +117,7 @@ def logout_everywhere(
     response: Response, session: DatabaseSession, settings: AppSettings, user: CurrentUser
 ) -> None:
     service.logout_everywhere(session, user)
-    _clear_cookie(response, settings)
+    clear_session_cookie(response, settings)
 
 
 @router.post("/forgot-password", status_code=202)
