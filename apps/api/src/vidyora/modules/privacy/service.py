@@ -18,6 +18,8 @@ from vidyora.modules.identity.rate_limits import PASSWORD_TRIES, allow, clear
 from vidyora.modules.identity.service import TOO_MANY_TRIES
 from vidyora.modules.library.service import all_saved
 from vidyora.modules.pdfs.service import all_pdfs
+from vidyora.modules.planner.models import PlanBreak
+from vidyora.modules.planner.service import all_days, all_tasks
 from vidyora.modules.practice.service import records
 from vidyora.modules.privacy.schemas import (
     AccountRecord,
@@ -30,6 +32,9 @@ from vidyora.modules.privacy.schemas import (
     LoginRecord,
     PdfNoteRecord,
     PdfRecord,
+    PlanDayRecord,
+    PlanRecord,
+    PlanTaskRecord,
     PracticeTestRecord,
     SavedResourceRecord,
     StepRecord,
@@ -55,6 +60,7 @@ def export(session: Session, user: User) -> ExportOutput:
         select(AuditEvent).where(AuditEvent.user_id == user.id).order_by(AuditEvent.id)
     )
     permission = session.get(AIPermission, user.id)
+    rest = session.get(PlanBreak, user.id)
     chosen = settings.read(session, user.id)
     return ExportOutput(
         downloaded_at=datetime.now(UTC),
@@ -116,6 +122,28 @@ def export(session: Session, user: User) -> ExportOutput:
             )
             for one in all_writings(session, user.id)
         ],
+        study_plan=PlanRecord(
+            days=[
+                PlanDayRecord(
+                    day=plan.day,
+                    study_minutes=plan.minutes,
+                    career=plan.career,
+                    made_lighter=plan.lighter,
+                )
+                for plan in all_days(session, user.id)
+            ],
+            tasks=[
+                PlanTaskRecord(
+                    day=task.day,
+                    task=task.title,
+                    about=task.detail,
+                    minutes=task.minutes,
+                    finished_at=task.done_at,
+                )
+                for task in all_tasks(session, user.id)
+            ],
+            last_break_ends_on=rest.back_on if rest else None,
+        ),
         ai_permission=AIPermissionRecord(company=permission.company, agreed_at=permission.agreed_at)
         if permission
         else None,

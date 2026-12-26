@@ -9,6 +9,7 @@ const GROUPS = [
     name: "Menu",
     pages: [
       ["/dashboard", "Dashboard", "M4 15 16 5l12 10v12H4zM13 27v-8h6v8"],
+      ["/plan", "Plan", "M5 7h22v20H5zM5 13h22M11 4v5M21 4v5M11 20l3 3 6-6"],
       ["/roadmap", "Roadmap", "M7 27h12a5 5 0 0 0 0-10h-6a5 5 0 0 1 0-10h12M25 4v6M7 24v6"],
       ["/careers", "Careers", "M4 10h24v16H4zM11 10V6h10v4M4 17h24"],
       ["/learn", "Learn", "M16 9C12 6 8 6 4 7v18c4-1 8-1 12 2 4-3 8-3 12-2V7c-4-1-8-1-12 2zM16 9v18"],
@@ -44,7 +45,7 @@ function LinksHere(props: Props) {
 function Links({ className = "", look = "plain", here }: Props & { here: string }) {
   const side = look === "side";
   return (
-    <nav aria-label="Main" className={side ? `grid grid-cols-4 gap-1 lg:block ${className}` : className}>
+    <nav aria-label="Main" className={side ? `grid grid-cols-3 gap-1 lg:block ${className}` : className}>
       {GROUPS.map(({ name, pages }) => (
         <div key={name} className={side ? "contents lg:mb-6 lg:block" : "contents"}>
           {side && <p className="mb-1 px-3 text-evergreen/75 max-lg:hidden">{name}</p>}

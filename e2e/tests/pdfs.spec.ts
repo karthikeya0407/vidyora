@@ -30,8 +30,11 @@ function makePdf(lines: string[], padding = 0) {
   return Buffer.from(text, "latin1");
 }
 
-const choose = (page: Page, name: string, buffer: Buffer) =>
-  page.locator("input[type=file]").setInputFiles({ name, mimeType: "application/pdf", buffer });
+async function choose(page: Page, name: string, buffer: Buffer) {
+  // A person can only choose a file once this button works.
+  await expect(page.getByRole("button", { name: "Add a PDF" })).toBeEnabled();
+  await page.locator("input[type=file]").setInputFiles({ name, mimeType: "application/pdf", buffer });
+}
 const sheet = (page: Page) => page.locator("[data-page]").filter({ visible: true });
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 

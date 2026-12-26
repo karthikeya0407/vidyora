@@ -111,6 +111,22 @@ Last updated: 26 December 2026
 | 5.4 Maths worked out by code | Not started | Needs the real AI |
 | 5.5 Finding and citing passages in long documents | Not started | Needs 5.3 |
 
+## Phase 6: Study planner
+
+| Step | Status | Evidence |
+|---|---|---|
+| 6.1 Daily plan: today's tasks, moving a task, breaks and the week | Completed, tested | `test_plan_rules.py`, `test_planner.py`, `plan.test.ts` and 3 browser journeys on desktop and phone sizes |
+
+- **No AI is used.** The rules are in `modules/planner/rules.py` (what fits into a day) and `ideas.py` (what to suggest).
+- A plan never takes longer than the student's own study time. Until they choose one, it is 30 minutes from Monday to Saturday.
+- It uses the roadmap's next steps, the free resources for them, weak topics from practice tests, unfinished tests and writing, and the PDF the student is reading. Practice for bank and SSC exams is suggested only for those goals, or for a weak topic in a test the student took.
+- Each plan is made on its own day, when the student opens VIDYORA. It is made again if the goal or the study time changes. Finished and moved tasks stay.
+- Unfinished tasks do not pile up. If less than half of the last three plans was finished, the next one is about a third shorter.
+- Students tick tasks themselves. Taking a test does not tick its task. "Minutes finished" means the planned minutes of ticked tasks, not measured time.
+- The date follows the student's time zone. Outside India the browser keeps the zone's name in a cookie called `zone`; in India nothing is stored. **Mention this cookie in the privacy page before launch.**
+- **Not included yet:** reminders, choosing which subject comes first, adding your own tasks, exam dates and videos.
+- **Nobody has used these plans for real study yet**, so the lengths and the order are our own judgement. Ask a teacher and a few students.
+
 ## PDF reader
 
 - Students read PDFs they upload themselves. Library PDFs still open on the publisher's site, because we may not copy them.

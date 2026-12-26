@@ -1,6 +1,6 @@
 """Shapes of the privacy requests, and of the file people download."""
 
-from datetime import datetime
+from datetime import date, datetime
 
 from pydantic import BaseModel
 
@@ -117,6 +117,27 @@ class WritingRecord(BaseModel):
     sample_feedback: bool | None
 
 
+class PlanTaskRecord(BaseModel):
+    day: date
+    task: str
+    about: str
+    minutes: int
+    finished_at: datetime | None
+
+
+class PlanDayRecord(BaseModel):
+    day: date
+    study_minutes: int
+    career: str | None
+    made_lighter: bool
+
+
+class PlanRecord(BaseModel):
+    days: list[PlanDayRecord]
+    tasks: list[PlanTaskRecord]
+    last_break_ends_on: date | None
+
+
 class ExportOutput(BaseModel):
     about: str = (
         "Everything VIDYORA stores about you, except your scrambled password and your PDF files. "
@@ -130,6 +151,7 @@ class ExportOutput(BaseModel):
     pdfs: list[PdfRecord]
     practice_tests: list[PracticeTestRecord]
     assignments: list[WritingRecord]
+    study_plan: PlanRecord
     ai_permission: AIPermissionRecord | None
     ai_chat_settings: ChatSettingsRecord
     ai_chats: list[ChatRecord]

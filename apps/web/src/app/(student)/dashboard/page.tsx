@@ -5,6 +5,7 @@ import { Portrait } from "@/components/student/portrait";
 import { buttonStyle } from "@/components/ui/button";
 import { educationLevels, labelOf } from "@/features/onboarding/choices";
 import { STEPS, type Profile } from "@/features/onboarding/profile";
+import { duration, minutesOf, tasksText, weekday, type Plan } from "@/features/plan/plan";
 import { count, type Roadmap } from "@/features/roadmap/roadmap";
 import { readPrivate } from "@/lib/backend";
 import { getCurrentUser } from "@/lib/current-user";
@@ -20,15 +21,20 @@ export default function DashboardPage() {
 }
 
 async function Dashboard() {
-  const [user, profile, roadmap] = await Promise.all([
+  const [user, profile, roadmap, plan] = await Promise.all([
     getCurrentUser(),
     readPrivate<Profile>("/profile"),
     readPrivate<Roadmap>("/roadmap"),
+    readPrivate<Plan>("/plan"),
   ]);
   return (
     <>
       <h1 className="type-display text-3xl break-words sm:text-4xl">Welcome, {user.display_name}</h1>
-      {profile.next_step ? <Continue step={profile.next_step} /> : <Journey profile={profile} roadmap={roadmap} />}
+      {profile.next_step ? (
+        <Continue step={profile.next_step} />
+      ) : (
+        <Journey profile={profile} roadmap={roadmap} plan={plan} />
+      )}
     </>
   );
 }
@@ -49,7 +55,7 @@ function Continue({ step }: { step: NonNullable<Profile["next_step"]> }) {
   );
 }
 
-function Journey({ profile, roadmap }: { profile: Profile; roadmap: Roadmap }) {
+function Journey({ profile, roadmap, plan }: { profile: Profile; roadmap: Roadmap; plan: Plan }) {
   const { studies, goal, place } = profile;
   const now = studies.education_detail ?? labelOf(educationLevels(place.country_code), studies.education_level);
   return (
@@ -74,8 +80,43 @@ function Journey({ profile, roadmap }: { profile: Profile; roadmap: Roadmap }) {
           </p>
         </div>
       </div>
+      <Today plan={plan} />
       <NextStep roadmap={roadmap} />
     </>
+  );
+}
+
+function Today({ plan: { state, tasks, next_day } }: { plan: Plan }) {
+  const left = tasks.filter(({ done }) => !done);
+  return (
+    <section
+      aria-labelledby="today"
+      className="panel mt-4 flex flex-wrap items-center gap-x-8 gap-y-5 p-5 text-lg sm:p-7"
+    >
+      <div className="min-w-0 flex-1 basis-72">
+        <h2 id="today" className="text-evergreen/85">
+          Today
+        </h2>
+        {left.length > 0 ? (
+          <>
+            <p className="mt-1 text-2xl font-semibold break-words">{left[0].title}</p>
+            <p className="mt-1 text-evergreen/85">
+              {tasksText(left.length)} left, {duration(minutesOf(left))}
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="mt-1 text-2xl font-semibold">
+              {state === "break" ? "You are on a break" : state === "rest" ? "Rest day" : "Nothing left to do"}
+            </p>
+            <p className="mt-1 text-evergreen/85">Your next plan is ready on {weekday(next_day)}.</p>
+          </>
+        )}
+      </div>
+      <Link href="/plan" className={buttonStyle()}>
+        Open your plan
+      </Link>
+    </section>
   );
 }
 

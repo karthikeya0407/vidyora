@@ -12,6 +12,7 @@ from vidyora.modules.identity import models as identity_models  # noqa: F401  (r
 from vidyora.modules.jobs import models as job_models  # noqa: F401
 from vidyora.modules.library import models as library_models  # noqa: F401
 from vidyora.modules.pdfs import models as pdfs_models  # noqa: F401
+from vidyora.modules.planner import models as planner_models  # noqa: F401
 from vidyora.modules.practice import models as practice_models  # noqa: F401
 from vidyora.modules.profiles import models as profile_models  # noqa: F401
 from vidyora.modules.roadmaps import models as roadmap_models  # noqa: F401

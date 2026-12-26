@@ -25,6 +25,9 @@ PROTECTED_TABLES = [
     "pdf_notes",
     "practice_tests",
     "writings",
+    "plan_days",
+    "plan_tasks",
+    "plan_breaks",
 ]
 
 

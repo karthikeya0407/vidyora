@@ -3,11 +3,13 @@ import { Suspense } from "react";
 import { BrandLogo } from "@/components/brand/brand-logo";
 import { MainMenu } from "@/components/student/main-menu";
 import { You } from "@/components/student/you";
+import { RememberZone } from "@/features/plan/remember-zone";
 
 /** The menu on the left, the student in the corner and one page beside them. */
 export function StudentFrame({ children }: { children: React.ReactNode }) {
   return (
     <div className="relative min-h-dvh bg-mist/60 p-3 lg:flex lg:gap-8 lg:p-4">
+      <RememberZone />
       <header className="panel p-3 lg:sticky lg:top-4 lg:h-[calc(100dvh-2rem)] lg:w-60 lg:shrink-0 lg:overflow-y-auto lg:p-4">
         <Link
           href="/dashboard"
