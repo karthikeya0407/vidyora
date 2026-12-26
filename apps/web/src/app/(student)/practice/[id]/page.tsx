@@ -116,7 +116,7 @@ function Answers({ questions }: { questions: Question[] }) {
 }
 
 function Answer({
-  question: { topic, passage, question, options, chosen, answer, why },
+  question: { topic, passage, question, options, chosen, answer, why, source },
   number,
 }: {
   question: Question;
@@ -146,7 +146,18 @@ function Answer({
         <dt className="text-evergreen/75">Correct answer</dt>
         <dd className="font-semibold">{answer !== null && options[answer]}</dd>
       </dl>
-      <p className="mt-3 rounded-lg bg-mist px-4 py-3">{why}</p>
+      <div className="mt-3 rounded-lg bg-mist px-4 py-3">
+        <p>{why}</p>
+        {source && (
+          <p className="mt-1">
+            Source:{" "}
+            <a href={source.url} target="_blank" rel="noreferrer" className="underline underline-offset-4">
+              {source.name}
+              <span className="sr-only"> (opens a new tab)</span>
+            </a>
+          </p>
+        )}
+      </div>
     </li>
   );
 }

@@ -11,6 +11,11 @@ from typing import Annotated, Self
 from pydantic import BaseModel, Field, TypeAdapter, model_validator
 
 
+class Source(BaseModel):
+    name: str
+    url: Annotated[str, Field(pattern=r"^https://")]
+
+
 class Question(BaseModel):
     id: str
     topic: str
@@ -19,6 +24,8 @@ class Question(BaseModel):
     answer: Annotated[int, Field(ge=0, le=3)]
     why: str
     passage: str | None = None
+    # Where a fact was checked. Every general awareness question has one.
+    source: Source | None = None
     retired: bool = False
 
     @model_validator(mode="after")

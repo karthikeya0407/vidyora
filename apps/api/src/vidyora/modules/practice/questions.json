@@ -2700,7 +2700,11 @@
           "26 January 1950"
         ],
         "answer": 3,
-        "why": "It was adopted on 26 November 1949 and came into force on 26 January 1950. We celebrate it as Republic Day."
+        "why": "It was adopted on 26 November 1949 and came into force on 26 January 1950. We celebrate it as Republic Day.",
+        "source": {
+          "name": "Constitution of India, Constitute Project",
+          "url": "https://www.constituteproject.org/constitution/India_2023.pdf"
+        }
       },
       {
         "id": "awareness-government-2",
@@ -2713,7 +2717,11 @@
           "Jawaharlal Nehru"
         ],
         "answer": 1,
-        "why": "Ambedkar was the chairman of the Drafting Committee. Rajendra Prasad was the president of the whole Constituent Assembly."
+        "why": "Ambedkar was the chairman of the Drafting Committee. Rajendra Prasad was the president of the whole Constituent Assembly.",
+        "source": {
+          "name": "Constitution Day note, Press Information Bureau",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2021/nov/doc2021112621.pdf"
+        }
       },
       {
         "id": "awareness-government-3",
@@ -2726,7 +2734,11 @@
           "16 years"
         ],
         "answer": 0,
-        "why": "The voting age was lowered from 21 to 18 by the 61st Amendment."
+        "why": "The voting age was lowered from 21 to 18 by the 61st Amendment.",
+        "source": {
+          "name": "61st Amendment Act, Government of India",
+          "url": "https://www.legislative.gov.in/static/uploads/2025/07/8446eabf82b28598535e8c5f1ef65508.pdf"
+        }
       },
       {
         "id": "awareness-government-4",
@@ -2739,7 +2751,11 @@
           "Gram Sabha and Lok Sabha"
         ],
         "answer": 1,
-        "why": "Vidhan Sabha and Vidhan Parishad are the houses of a state."
+        "why": "Vidhan Sabha and Vidhan Parishad are the houses of a state.",
+        "source": {
+          "name": "NCERT Class 11 politics, Legislature",
+          "url": "https://ncert.nic.in/textbook/pdf/keps205.pdf"
+        }
       },
       {
         "id": "awareness-government-5",
@@ -2752,7 +2768,11 @@
           "3 years"
         ],
         "answer": 1,
-        "why": "Its normal term is 5 years. A member of the Rajya Sabha serves for 6 years."
+        "why": "Its normal term is 5 years. A member of the Rajya Sabha serves for 6 years.",
+        "source": {
+          "name": "Constitution of India, Constitute Project",
+          "url": "https://www.constituteproject.org/constitution/India_2023.pdf"
+        }
       },
       {
         "id": "awareness-government-6",
@@ -2765,7 +2785,11 @@
           "The Speaker"
         ],
         "answer": 1,
-        "why": "The Vice-President of India is the chairperson of the Rajya Sabha. The Speaker leads the Lok Sabha."
+        "why": "The Vice-President of India is the chairperson of the Rajya Sabha. The Speaker leads the Lok Sabha.",
+        "source": {
+          "name": "Constitution of India, Constitute Project",
+          "url": "https://www.constituteproject.org/constitution/India_2023.pdf"
+        }
       },
       {
         "id": "awareness-government-7",
@@ -2778,7 +2802,11 @@
           "Part IV"
         ],
         "answer": 2,
-        "why": "Part III holds the Fundamental Rights. Part IV holds the Directive Principles."
+        "why": "Part III holds the Fundamental Rights. Part IV holds the Directive Principles.",
+        "source": {
+          "name": "Constitution of India, Constitute Project",
+          "url": "https://www.constituteproject.org/constitution/India_2023.pdf"
+        }
       },
       {
         "id": "awareness-government-8",
@@ -2791,7 +2819,11 @@
           "Article 32"
         ],
         "answer": 2,
-        "why": "Article 14 is about equality before the law. Article 21 protects life and personal liberty."
+        "why": "Article 14 is about equality before the law. Article 21 protects life and personal liberty.",
+        "source": {
+          "name": "Constitution of India, Constitute Project",
+          "url": "https://www.constituteproject.org/constitution/India_2023.pdf"
+        }
       },
       {
         "id": "awareness-government-9",
@@ -2804,7 +2836,11 @@
           "At least 40 years"
         ],
         "answer": 2,
-        "why": "Article 58 of the Constitution sets the age at 35."
+        "why": "Article 58 of the Constitution sets the age at 35.",
+        "source": {
+          "name": "Constitution of India, Constitute Project",
+          "url": "https://www.constituteproject.org/constitution/India_2023.pdf"
+        }
       },
       {
         "id": "awareness-government-10",
@@ -2817,7 +2853,11 @@
           "Right to Education Act, 2009"
         ],
         "answer": 0,
-        "why": "It is often called the RTI Act."
+        "why": "It is often called the RTI Act.",
+        "source": {
+          "name": "Right to Information Act, Central Information Commission",
+          "url": "https://cic.gov.in/sites/default/files/RTI-Act_English.pdf"
+        }
       },
       {
         "id": "awareness-history-1",
@@ -2830,7 +2870,11 @@
           "1757"
         ],
         "answer": 3,
-        "why": "The East India Company defeated the Nawab of Bengal at Plassey in 1757. The Battle of Buxar was in 1764."
+        "why": "The East India Company defeated the Nawab of Bengal at Plassey in 1757. The Battle of Buxar was in 1764.",
+        "source": {
+          "name": "NIOS history, British Rule in India",
+          "url": "https://digital.nios.ac.in/content/315en/315_History_Eng_Lesson16.pdf"
+        }
       },
       {
         "id": "awareness-history-2",
@@ -2843,7 +2887,11 @@
           "The march to Champaran"
         ],
         "answer": 2,
-        "why": "He walked to Dandi to break the British salt law."
+        "why": "He walked to Dandi to break the British salt law.",
+        "source": {
+          "name": "NCERT Class 12 history, Mahatma Gandhi",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs303.pdf"
+        }
       },
       {
         "id": "awareness-history-3",
@@ -2856,7 +2904,11 @@
           "1920"
         ],
         "answer": 0,
-        "why": "It began in August 1942, during the Second World War."
+        "why": "It began in August 1942, during the Second World War.",
+        "source": {
+          "name": "NCERT Class 10 history, Nationalism in India",
+          "url": "https://ncert.nic.in/textbook/pdf/jess302.pdf"
+        }
       },
       {
         "id": "awareness-history-4",
@@ -2869,7 +2921,11 @@
           "Delhi"
         ],
         "answer": 2,
-        "why": "Troops fired on a crowd in Jallianwala Bagh in Amritsar on 13 April 1919."
+        "why": "Troops fired on a crowd in Jallianwala Bagh in Amritsar on 13 April 1919.",
+        "source": {
+          "name": "NCERT Class 8 history, The National Movement",
+          "url": "https://ncert.nic.in/textbook/pdf/hess208.pdf"
+        }
       },
       {
         "id": "awareness-history-5",
@@ -2882,7 +2938,11 @@
           "Ashoka"
         ],
         "answer": 2,
-        "why": "Chandragupta founded it. Ashoka was his grandson."
+        "why": "Chandragupta founded it. Ashoka was his grandson.",
+        "source": {
+          "name": "NCERT Class 12 history, Kings, Farmers and Towns",
+          "url": "https://ncert.nic.in/textbook/pdf/lehs102.pdf"
+        }
       },
       {
         "id": "awareness-history-6",
@@ -2895,7 +2955,11 @@
           "The Kalinga War"
         ],
         "answer": 3,
-        "why": "The great loss of life in Kalinga changed him."
+        "why": "The great loss of life in Kalinga changed him.",
+        "source": {
+          "name": "NIOS social science, Ancient World",
+          "url": "https://digital.nios.ac.in/content/213en/Lesson-01.pdf"
+        }
       },
       {
         "id": "awareness-history-7",
@@ -2908,7 +2972,11 @@
           "Babur"
         ],
         "answer": 3,
-        "why": "Babur won the First Battle of Panipat in 1526."
+        "why": "Babur won the First Battle of Panipat in 1526.",
+        "source": {
+          "name": "NIOS military history, Battles of the Mughal Army",
+          "url": "https://digital.nios.ac.in/content/375en/7.pdf"
+        }
       },
       {
         "id": "awareness-history-8",
@@ -2921,7 +2989,11 @@
           "Akbar"
         ],
         "answer": 2,
-        "why": "Shah Jahan had it built in memory of Mumtaz Mahal."
+        "why": "Shah Jahan had it built in memory of Mumtaz Mahal.",
+        "source": {
+          "name": "Archaeological Survey of India",
+          "url": "https://asi.nic.in/pages/WorldHeritageAgra"
+        }
       },
       {
         "id": "awareness-history-9",
@@ -2934,7 +3006,11 @@
           "Jawaharlal Nehru"
         ],
         "answer": 3,
-        "why": "Nehru was Prime Minister from 1947 to 1964. Rajendra Prasad was the first President."
+        "why": "Nehru was Prime Minister from 1947 to 1964. Rajendra Prasad was the first President.",
+        "source": {
+          "name": "Prime Minister’s Office",
+          "url": "https://www.pmindia.gov.in/en/former_pm/shri-jawaharlal-nehru/"
+        }
       },
       {
         "id": "awareness-history-10",
@@ -2947,7 +3023,11 @@
           "1905"
         ],
         "answer": 2,
-        "why": "Its first session was held in Bombay in December 1885."
+        "why": "Its first session was held in Bombay in December 1885.",
+        "source": {
+          "name": "NCERT Class 8 history, The National Movement",
+          "url": "https://ncert.nic.in/textbook/pdf/hess208.pdf"
+        }
       },
       {
         "id": "awareness-geography-1",
@@ -2960,7 +3040,11 @@
           "The Arctic Circle"
         ],
         "answer": 0,
-        "why": "The Tropic of Cancer crosses eight Indian states."
+        "why": "The Tropic of Cancer runs from east to west across the middle of the country.",
+        "source": {
+          "name": "NCERT Class 11 geography, Climate",
+          "url": "https://ncert.nic.in/textbook/pdf/kegy104.pdf"
+        }
       },
       {
         "id": "awareness-geography-2",
@@ -2973,7 +3057,11 @@
           "Kaveri"
         ],
         "answer": 2,
-        "why": "The Godavari is about 1,465 km long, the longest of the peninsular rivers."
+        "why": "The Godavari is about 1,465 km long, the longest of the peninsular rivers.",
+        "source": {
+          "name": "Central Water Commission",
+          "url": "https://cwc.gov.in/sites/default/files/admin/About-Godavari-Basin-kgbo.pdf"
+        }
       },
       {
         "id": "awareness-geography-3",
@@ -2986,7 +3074,11 @@
           "Rajasthan"
         ],
         "answer": 3,
-        "why": "Rajasthan has the largest area. Uttar Pradesh has the most people."
+        "why": "Rajasthan has the largest area. Uttar Pradesh has the most people.",
+        "source": {
+          "name": "Government of Rajasthan",
+          "url": "https://rising.rajasthan.gov.in/rajasthan-factfile"
+        }
       },
       {
         "id": "awareness-geography-4",
@@ -2999,7 +3091,11 @@
           "Nagaland"
         ],
         "answer": 0,
-        "why": "Goa has an area of about 3,700 square kilometres."
+        "why": "Goa has an area of about 3,700 square kilometres.",
+        "source": {
+          "name": "Government of Goa",
+          "url": "https://msme.goa.gov.in/about-goa"
+        }
       },
       {
         "id": "awareness-geography-5",
@@ -3012,7 +3108,11 @@
           "The Atlantic Ocean"
         ],
         "answer": 1,
-        "why": "The Arabian Sea is to the west and the Bay of Bengal to the east."
+        "why": "The Arabian Sea is to the west and the Bay of Bengal to the east.",
+        "source": {
+          "name": "NIOS geography, India: Physical Features",
+          "url": "https://digital.nios.ac.in/content/316en/ch16.pdf"
+        }
       },
       {
         "id": "awareness-geography-6",
@@ -3025,7 +3125,11 @@
           "Earth"
         ],
         "answer": 0,
-        "why": "Jupiter is larger than all the other planets put together."
+        "why": "Jupiter is more than twice as heavy as all the other planets put together.",
+        "source": {
+          "name": "NASA, Jupiter",
+          "url": "https://science.nasa.gov/jupiter/"
+        }
       },
       {
         "id": "awareness-geography-7",
@@ -3038,7 +3142,11 @@
           "The loo"
         ],
         "answer": 0,
-        "why": "It blows from about June to September. The loo is a hot, dry summer wind."
+        "why": "It blows from about June to September. The loo is a hot, dry summer wind.",
+        "source": {
+          "name": "The Indian Monsoon, Press Information Bureau",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2025/jul/doc2025715586601.pdf"
+        }
       },
       {
         "id": "awareness-geography-8",
@@ -3051,7 +3159,11 @@
           "Sutlej"
         ],
         "answer": 3,
-        "why": "The Bhakra Dam stands on the Sutlej in Himachal Pradesh."
+        "why": "The Bhakra Dam stands on the Sutlej in Himachal Pradesh.",
+        "source": {
+          "name": "Bilaspur district, Himachal Pradesh",
+          "url": "https://hpbilaspur.nic.in/tourist-place/gobind-sagar-lake/"
+        }
       },
       {
         "id": "awareness-geography-9",
@@ -3064,7 +3176,11 @@
           "Red soil"
         ],
         "answer": 1,
-        "why": "Black soil holds water well. It is also called regur or black cotton soil."
+        "why": "Black soil holds water well. It is also called regur or black cotton soil.",
+        "source": {
+          "name": "NCERT Class 10 geography, Resources",
+          "url": "https://ncert.nic.in/textbook/pdf/jess101.pdf"
+        }
       },
       {
         "id": "awareness-geography-10",
@@ -3077,7 +3193,11 @@
           "About 24 hours"
         ],
         "answer": 3,
-        "why": "One turn makes a day and a night. Going once around the Sun takes about 365 days."
+        "why": "One turn makes a day and a night. Going once around the Sun takes about 365 days.",
+        "source": {
+          "name": "NASA, Facts About Earth",
+          "url": "https://science.nasa.gov/earth/facts/"
+        }
       },
       {
         "id": "awareness-science-1",
@@ -3090,7 +3210,11 @@
           "Hydrogen"
         ],
         "answer": 1,
-        "why": "In photosynthesis, plants use carbon dioxide, water and sunlight, and give out oxygen."
+        "why": "In photosynthesis, plants use carbon dioxide, water and sunlight, and give out oxygen.",
+        "source": {
+          "name": "National Geographic, Photosynthesis",
+          "url": "https://education.nationalgeographic.org/resource/photosynthesis/"
+        }
       },
       {
         "id": "awareness-science-2",
@@ -3103,7 +3227,11 @@
           "KCl"
         ],
         "answer": 0,
-        "why": "Common salt is sodium chloride."
+        "why": "Common salt is sodium chloride.",
+        "source": {
+          "name": "NIST Chemistry WebBook",
+          "url": "https://webbook.nist.gov/cgi/cbook.cgi?Formula=NaCl&Units=SI&cTC=on"
+        }
       },
       {
         "id": "awareness-science-3",
@@ -3116,7 +3244,11 @@
           "Vitamin B12"
         ],
         "answer": 2,
-        "why": "Vitamin D helps the body use calcium for the bones."
+        "why": "Vitamin D helps the body use calcium for the bones.",
+        "source": {
+          "name": "MedlinePlus, Vitamin D",
+          "url": "https://medlineplus.gov/ency/article/002405.htm"
+        }
       },
       {
         "id": "awareness-science-4",
@@ -3129,7 +3261,11 @@
           "Vitamin C"
         ],
         "answer": 3,
-        "why": "Oranges, lemons and amla are rich in vitamin C."
+        "why": "Oranges, lemons and amla are rich in vitamin C.",
+        "source": {
+          "name": "MedlinePlus, Scurvy",
+          "url": "https://medlineplus.gov/ency/article/000355.htm"
+        }
       },
       {
         "id": "awareness-science-5",
@@ -3142,7 +3278,11 @@
           "Newton"
         ],
         "answer": 3,
-        "why": "The joule is for energy, the watt for power and the pascal for pressure."
+        "why": "The joule is for energy, the watt for power and the pascal for pressure.",
+        "source": {
+          "name": "NIST, The International System of Units",
+          "url": "https://www.nist.gov/pml/special-publication-330/sp-330-section-2"
+        }
       },
       {
         "id": "awareness-science-6",
@@ -3155,7 +3295,11 @@
           "White blood cells"
         ],
         "answer": 1,
-        "why": "They hold haemoglobin, which carries oxygen. White blood cells fight disease."
+        "why": "They hold haemoglobin, which carries oxygen. White blood cells fight disease.",
+        "source": {
+          "name": "MedlinePlus, Blood",
+          "url": "https://medlineplus.gov/blood.html"
+        }
       },
       {
         "id": "awareness-science-7",
@@ -3168,7 +3312,11 @@
           "Carbon dioxide"
         ],
         "answer": 0,
-        "why": "About 78% of dry air is nitrogen and about 21% is oxygen."
+        "why": "About 78% of dry air is nitrogen and about 21% is oxygen.",
+        "source": {
+          "name": "NOAA, The Atmosphere",
+          "url": "https://www.noaa.gov/jetstream/atmosphere"
+        }
       },
       {
         "id": "awareness-science-8",
@@ -3181,7 +3329,11 @@
           "14"
         ],
         "answer": 2,
-        "why": "7 is neutral. Lower numbers are acids and higher numbers are bases."
+        "why": "7 is neutral. Lower numbers are acids and higher numbers are bases.",
+        "source": {
+          "name": "US Environmental Protection Agency, What is pH?",
+          "url": "https://www.epa.gov/goldkingmine/what-ph"
+        }
       },
       {
         "id": "awareness-science-9",
@@ -3194,7 +3346,11 @@
           "Light in glass"
         ],
         "answer": 1,
-        "why": "Light covers about 3 lakh kilometres a second in empty space. It is slower in glass."
+        "why": "Light covers about 3 lakh kilometres a second in empty space. It is slower in glass.",
+        "source": {
+          "name": "OpenStax College Physics, The Law of Refraction",
+          "url": "https://openstax.org/books/college-physics-2e/pages/25-3-the-law-of-refraction"
+        }
       },
       {
         "id": "awareness-science-10",
@@ -3207,7 +3363,11 @@
           "The heart"
         ],
         "answer": 2,
-        "why": "Insulin controls the sugar in the blood."
+        "why": "Insulin controls the sugar in the blood.",
+        "source": {
+          "name": "MedlinePlus, Blood Glucose",
+          "url": "https://medlineplus.gov/bloodglucose.html"
+        }
       },
       {
         "id": "awareness-economy-1",
@@ -3220,7 +3380,11 @@
           "Reserve Bank of India"
         ],
         "answer": 3,
-        "why": "The Reserve Bank of India controls money supply and watches over the banks."
+        "why": "The Reserve Bank of India controls money supply and watches over the banks.",
+        "source": {
+          "name": "History of the Reserve Bank of India",
+          "url": "https://rbi.org.in/history/Brief_History.html"
+        }
       },
       {
         "id": "awareness-economy-2",
@@ -3233,7 +3397,11 @@
           "1947"
         ],
         "answer": 1,
-        "why": "It began work on 1 April 1935 and was nationalised in 1949."
+        "why": "It began work on 1 April 1935 and was nationalised in 1949.",
+        "source": {
+          "name": "History of the Reserve Bank of India",
+          "url": "https://rbi.org.in/history/Brief_History.html"
+        }
       },
       {
         "id": "awareness-economy-3",
@@ -3246,7 +3414,11 @@
           "Deflation"
         ],
         "answer": 2,
-        "why": "When prices fall in general, it is called deflation."
+        "why": "When prices fall in general, it is called deflation.",
+        "source": {
+          "name": "European Central Bank, What is inflation?",
+          "url": "https://www.ecb.europa.eu/ecb-and-you/explainers/tell-me-more/html/what_is_inflation.en.html"
+        }
       },
       {
         "id": "awareness-economy-4",
@@ -3259,7 +3431,11 @@
           "The price of gold in rupees"
         ],
         "answer": 1,
-        "why": "RBI lends to banks for a short time against government bonds at the repo rate."
+        "why": "RBI lends to banks for a short time against government bonds at the repo rate.",
+        "source": {
+          "name": "Reserve Bank of India, Monetary Policy",
+          "url": "https://www.rbi.org.in/scripts/FS_Overview.aspx?fn=2752"
+        }
       },
       {
         "id": "awareness-economy-5",
@@ -3272,7 +3448,11 @@
           "1 April 2018"
         ],
         "answer": 1,
-        "why": "The Goods and Services Tax replaced many older taxes on goods and services."
+        "why": "The Goods and Services Tax replaced many older taxes on goods and services.",
+        "source": {
+          "name": "NCERT Class 12 economics, Government Budget",
+          "url": "https://ncert.nic.in/textbook/pdf/leec105.pdf"
+        }
       },
       {
         "id": "awareness-economy-6",
@@ -3285,7 +3465,11 @@
           "The money a country has borrowed"
         ],
         "answer": 1,
-        "why": "GDP stands for gross domestic product. It is counted for a year or a quarter."
+        "why": "GDP stands for gross domestic product. It is counted for a year or a quarter.",
+        "source": {
+          "name": "NCERT Class 12 economics, National Income",
+          "url": "https://ncert.nic.in/textbook/pdf/leec102.pdf"
+        }
       },
       {
         "id": "awareness-economy-7",
@@ -3298,7 +3482,11 @@
           "Get a passport"
         ],
         "answer": 1,
-        "why": "UPI stands for Unified Payments Interface. NPCI runs it."
+        "why": "UPI stands for Unified Payments Interface. NPCI runs it.",
+        "source": {
+          "name": "Reserve Bank of India, Payment System Report",
+          "url": "https://www.rbi.org.in/scripts/PublicationsView.aspx?Id=23813"
+        }
       },
       {
         "id": "awareness-economy-8",
@@ -3311,7 +3499,11 @@
           "Excise duty"
         ],
         "answer": 0,
-        "why": "The person who earns the income pays the tax directly to the government."
+        "why": "The person who earns the income pays the tax directly to the government.",
+        "source": {
+          "name": "NCERT Class 12 economics, Government Budget",
+          "url": "https://ncert.nic.in/textbook/pdf/leec105.pdf"
+        }
       },
       {
         "id": "awareness-economy-9",
@@ -3324,7 +3516,11 @@
           "National Housing Bank"
         ],
         "answer": 1,
-        "why": "NABARD stands for National Bank for Agriculture and Rural Development. SIDBI is for small industries."
+        "why": "NABARD stands for National Bank for Agriculture and Rural Development. SIDBI is for small industries.",
+        "source": {
+          "name": "Rural credit note, Press Information Bureau",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/jul/doc2026716922701.pdf"
+        }
       },
       {
         "id": "awareness-economy-10",
@@ -3337,7 +3533,11 @@
           "It confirms who a customer is"
         ],
         "answer": 3,
-        "why": "KYC stands for “know your customer”."
+        "why": "KYC stands for “know your customer”.",
+        "source": {
+          "name": "SEBI, KYC",
+          "url": "https://investor.sebi.gov.in/kyc.html"
+        }
       }
     ]
   }

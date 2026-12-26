@@ -7,6 +7,7 @@ from uuid import UUID
 from pydantic import BaseModel, Field
 
 from vidyora.modules.practice.exams import Exam
+from vidyora.modules.practice.questions import Source
 
 
 class StartInput(BaseModel):
@@ -77,9 +78,10 @@ class QuestionOutput(BaseModel):
     question: str
     options: list[str]
     chosen: int | None
-    # Both stay empty until the test is finished.
+    # These stay empty until the test is finished.
     answer: int | None
     why: str | None
+    source: Source | None
 
 
 class PartOutput(BaseModel):

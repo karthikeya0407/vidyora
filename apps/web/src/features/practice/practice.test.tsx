@@ -16,6 +16,7 @@ const question = (id: string, topic: string, chosen: number | null = null): Ques
   chosen,
   answer: null,
   why: null,
+  source: null,
 });
 const running: PracticeTest = {
   id: "t",

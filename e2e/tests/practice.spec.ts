@@ -60,6 +60,17 @@ test("a test can be taken without a clock, and other people's tests stay hidden"
   await other.close();
 });
 
+test("general awareness results show where each fact was checked", async ({ page, request }) => {
+  await logInAsNewStudent(page, request);
+  const made = await page.request.post("/api/practice/tests", { headers, data: { subject: "awareness" } });
+  const id = (await made.json()).id;
+  await page.request.post(`/api/practice/tests/${id}/finish`, { headers });
+  await page.goto(`/practice/${id}`);
+  await expect(page.getByRole("heading", { level: 1, name: "General awareness results" })).toBeVisible();
+  await expect(page.getByText(/^Source:/)).toHaveCount(10);
+  await expectGoodPage(page);
+});
+
 test("an answer is taken back if saving fails", async ({ page, request }) => {
   await logInAsNewStudent(page, request);
   const made = await page.request.post("/api/practice/tests", { headers, data: { subject: "reasoning" } });

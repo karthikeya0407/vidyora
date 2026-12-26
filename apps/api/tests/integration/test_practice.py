@@ -56,6 +56,7 @@ def test_every_subject_has_enough_questions() -> None:
         assert min(topics.values()) >= 5
         for one in subject.questions:
             assert one.why, one.id
+            assert one.source or subject.id != "awareness", one.id
             assert not {"<", ">"} & set(one.question + one.why + "".join(one.options))
 
 
@@ -67,7 +68,17 @@ def test_a_test_covers_every_topic_and_hides_the_answers(asha: TestClient) -> No
     assert sorted(counts.values()) == [1, 1, 2, 2, 2, 2]
     assert 590 <= data["seconds_left"] <= 600
     assert data["right"] is None
-    assert all(one["answer"] is None and one["why"] is None for one in data["questions"])
+    for one in data["questions"]:
+        assert one["answer"] is one["why"] is one["source"] is None
+
+
+def test_the_source_of_a_fact_shows_only_after_the_end(asha: TestClient) -> None:
+    test = started(asha, "awareness")
+    assert all(one["source"] is None for one in asha.get(test).json()["questions"])
+    asha.post(f"{test}/finish")
+    for one in asha.get(test).json()["questions"]:
+        assert one["source"]["name"]
+        assert one["source"]["url"].startswith("https://")
 
 
 def test_answers_can_change_until_the_end(asha: TestClient) -> None:

@@ -38,6 +38,7 @@ export type Question = {
   chosen: number | null;
   answer: number | null;
   why: string | null;
+  source: { name: string; url: string } | null;
 };
 export type Part = {
   name: string;

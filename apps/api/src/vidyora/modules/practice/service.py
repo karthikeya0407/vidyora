@@ -165,6 +165,7 @@ def read(session: Session, user_id: UUID, test_id: UUID) -> TestOutput:
                 chosen=test.answers.get(one.id),
                 answer=one.answer if finished else None,
                 why=one.why if finished else None,
+                source=one.source if finished else None,
             )
             for part, keys in enumerate(_split(test))
             if finished or part == test.part
