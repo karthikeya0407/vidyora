@@ -15,7 +15,7 @@ export function ChatSide({ chats, open }: Props) {
   return (
     <aside
       aria-label="Your chats"
-      className={`flex shrink-0 flex-col bg-mist max-lg:hidden ${folded ? "w-18 items-center py-4" : "w-76 p-4"}`}
+      className={`panel flex shrink-0 flex-col max-lg:hidden ${folded ? "w-18 items-center py-4" : "w-76 p-4"}`}
     >
       <div className="mb-5 flex items-center justify-between gap-3">
         {!folded && (
@@ -29,7 +29,7 @@ export function ChatSide({ chats, open }: Props) {
           aria-expanded={!folded}
           aria-label="Chat list"
           title={folded ? "Show the chat list" : "Hide the chat list"}
-          className="grid size-11 place-items-center rounded-lg hover:bg-ocean/15"
+          className="grid size-11 place-items-center rounded-lg hover:bg-mist"
         >
           <Icon name="side" />
         </button>
@@ -60,7 +60,7 @@ export function ChatList({ chats, open }: Props) {
     <div className="flex min-h-0 flex-1 flex-col">
       <Link
         href="/chat"
-        className="flex min-h-12 shrink-0 items-center gap-3 rounded-lg px-3 text-lg font-semibold text-ocean hover:bg-white"
+        className="flex min-h-12 shrink-0 items-center gap-3 rounded-lg px-3 text-lg font-semibold text-ocean hover:bg-mist"
       >
         <Icon name="add" />
         New chat
@@ -88,7 +88,7 @@ export function ChatList({ chats, open }: Props) {
                 <Link
                   href={`/chat?id=${chat}`}
                   aria-current={chat === open ? "page" : undefined}
-                  className="block truncate rounded-lg px-3 py-2 text-lg -outline-offset-3 hover:bg-ocean/15 aria-[current]:bg-white aria-[current]:font-semibold"
+                  className="block truncate rounded-lg px-3 py-2 text-lg -outline-offset-3 hover:bg-mist aria-[current]:bg-mist aria-[current]:font-semibold"
                 >
                   {title}
                 </Link>
@@ -97,7 +97,7 @@ export function ChatList({ chats, open }: Props) {
           </ul>
         </>
       )}
-      <MainMenu className="mt-auto grid shrink-0 grid-cols-2 gap-x-3 border-t-2 border-evergreen/10 px-3 pt-3 text-lg" />
+      <MainMenu className="mt-auto grid shrink-0 grid-cols-2 gap-x-1 border-t border-evergreen/10 pt-3 text-lg" />
     </div>
   );
 }

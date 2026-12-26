@@ -47,7 +47,7 @@ test("other countries are told the rules are for India, and unknown careers are 
 test("a student browses every job by field and education, and chooses one", async ({ page, request }) => {
   await logInAsNewStudent(page, request);
   await page.goto("/careers");
-  await expect(page.getByText(/^34 careers checked for India and 927 other jobs$/)).toBeVisible();
+  await expect(page.getByText(/^39 careers checked for India and 925 other jobs$/)).toBeVisible();
   await page.getByRole("link", { name: /^Health \d+ jobs$/ }).click();
   await expect(page.getByRole("heading", { level: 2, name: "Health" })).toBeVisible();
   await expect(page.getByText("Page 1 of 2")).toBeVisible();

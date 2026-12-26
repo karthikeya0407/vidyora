@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Portrait } from "@/components/student/portrait";
 import { Button, buttonStyle } from "@/components/ui/button";
 import { SelectField } from "@/components/ui/select-field";
 import { TextField } from "@/components/ui/text-field";
@@ -23,7 +24,7 @@ export const metadata: Metadata = { title: "Careers | VIDYORA" };
 export default function CareersPage({ searchParams }: { searchParams: Promise<CareerSearch> }) {
   return (
     <>
-      <h1 className="type-display text-4xl sm:text-5xl">Explore careers</h1>
+      <h1 className="type-display text-3xl sm:text-4xl">Explore careers</h1>
       <Suspense fallback={<p className="mt-10 text-lg text-evergreen/75">Opening careers</p>}>
         <Results searchParams={searchParams} />
       </Suspense>
@@ -52,7 +53,7 @@ async function Results({ searchParams }: { searchParams: Promise<CareerSearch> }
         key={query}
         action="/careers"
         role="search"
-        className="mt-8 grid max-w-4xl items-end gap-x-5 gap-y-4 sm:grid-cols-3"
+        className="panel mt-6 grid items-end gap-x-5 gap-y-4 p-5 sm:grid-cols-2 sm:p-6 xl:grid-cols-[1fr_1fr_1fr_auto]"
       >
         <TextField label="Search careers" type="search" name="q" defaultValue={q} maxLength={100} />
         <SelectField
@@ -92,28 +93,48 @@ async function Results({ searchParams }: { searchParams: Promise<CareerSearch> }
           .
         </p>
       )}
-      {!query && <Fields fields={jobs.fields} />}
+      {careers.length > 0 && (
+        <nav aria-label="On this page" className="mt-4 flex flex-wrap gap-2">
+          <Jump to="#checked" name="Checked for India" number={careers.length} />
+          {query ? (
+            jobs.total > 0 && <Jump to="#jobs" name="Other jobs" number={jobs.total} />
+          ) : (
+            <Jump to="#fields" name="Every field" number={jobs.fields.length} />
+          )}
+        </nav>
+      )}
       {careers.length > 0 && <Checked careers={careers} />}
+      {!query && <Fields fields={jobs.fields} />}
       {query && jobs.total > 0 && <Jobs results={jobs} choices={choices} page={page} />}
       <OnetCredit />
     </>
   );
 }
 
+function Jump({ to, name, number }: { to: string; name: string; number: number }) {
+  return (
+    <a href={to} className="pill text-lg font-semibold">
+      {name}
+      <span className="font-normal">{number}</span>
+    </a>
+  );
+}
+
 function Fields({ fields }: { fields: JobResults["fields"] }) {
   return (
-    <section aria-labelledby="fields" className="mt-10 max-w-5xl">
-      <h2 id="fields" className="text-2xl font-semibold">
+    <section aria-labelledby="fields" className="mt-10">
+      <h2 id="fields" className="scroll-mt-6 text-2xl font-semibold">
         Browse every job by field
       </h2>
-      <ul className="mt-4 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         {fields.map(({ name, jobs }) => (
           <li key={name}>
             <Link
               href={`/careers?${new URLSearchParams({ field: name })}`}
-              className="flex justify-between gap-4 border-b-2 border-evergreen/15 py-3 text-lg font-semibold hover:border-ocean hover:text-ocean"
+              className="panel flex h-full items-center gap-4 p-4 text-lg font-semibold hover:border-ocean hover:text-ocean"
             >
-              {name}
+              <Portrait field={name} />
+              <span className="min-w-0 flex-1">{name}</span>{" "}
               <span className="font-normal text-evergreen/75">
                 {jobs}
                 <span className="sr-only"> jobs</span>
@@ -129,25 +150,38 @@ function Fields({ fields }: { fields: JobResults["fields"] }) {
 function Checked({ careers }: { careers: CareerSummary[] }) {
   const fields = Map.groupBy(careers, ({ field }) => field);
   return (
-    <section aria-labelledby="checked" className="mt-12 max-w-4xl">
-      <h2 id="checked" className="text-2xl font-semibold">
+    <section aria-labelledby="checked" className="mt-8">
+      <h2 id="checked" className="scroll-mt-6 text-2xl font-semibold">
         Checked for India, with a roadmap
       </h2>
-      <div className="mt-2 divide-y-2 divide-evergreen/15">
+      <div className="mt-4 space-y-4">
         {[...fields].map(([field, items]) => (
-          <section key={field} aria-label={field} className="grid gap-x-8 gap-y-3 py-7 sm:grid-cols-[14rem_1fr]">
-            <h3 className="text-lg text-evergreen/75">{field}</h3>
-            <ul className="space-y-6">
+          <details key={field} open className="group panel overflow-clip">
+            <summary className="flex min-h-14 cursor-pointer list-none items-center gap-3 px-5 text-lg -outline-offset-3 sm:px-6 [&::-webkit-details-marker]:hidden">
+              <h3 className="font-semibold">{field}</h3>
+              <span className="text-evergreen/75">{items.length}</span>
+              <svg viewBox="0 0 32 32" aria-hidden="true" className="ml-auto size-5 rotate-180 group-open:rotate-0">
+                <path d="M6 21 16 11l10 10" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+              </svg>
+            </summary>
+            <ul className="divide-y divide-evergreen/10 border-t border-evergreen/10">
               {items.map(({ slug, title, summary }) => (
-                <li key={slug}>
-                  <Link href={`/careers/${slug}`} className="text-2xl font-semibold underline-offset-4 hover:underline">
+                <li
+                  key={slug}
+                  className="relative grid grid-cols-[auto_1fr] items-center gap-x-4 px-5 py-4 hover:bg-mist/60 sm:px-6 md:grid-cols-[auto_15rem_1fr]"
+                >
+                  <Portrait field={field} career={slug} />
+                  <Link
+                    href={`/careers/${slug}`}
+                    className="text-xl font-semibold after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-bright"
+                  >
                     {title}
                   </Link>
-                  <p className="mt-1 max-w-prose text-lg text-evergreen/85">{summary}</p>
+                  <p className="text-lg text-evergreen/85 max-md:col-start-2">{summary}</p>
                 </li>
               ))}
             </ul>
-          </section>
+          </details>
         ))}
       </div>
     </section>
@@ -157,21 +191,28 @@ function Checked({ careers }: { careers: CareerSummary[] }) {
 function Jobs({ results: { jobs, pages }, choices, page }: { results: JobResults; choices: Choices; page: number }) {
   const turn = (to: number) => `/careers?${toQuery({ ...choices, page: to })}`;
   return (
-    <section aria-labelledby="jobs" className="mt-12 max-w-4xl">
-      <h2 id="jobs" className="text-2xl font-semibold">
+    <section aria-labelledby="jobs" className="mt-8">
+      <h2 id="jobs" className="scroll-mt-6 text-2xl font-semibold">
         {choices.field || "Other jobs"}
       </h2>
-      <p className="mt-1 text-lg text-evergreen/85">
+      <p className="mt-1 max-w-prose text-lg text-evergreen/85">
         From a United States list and not checked for India yet. The education shown is what the job usually needs
         there.
       </p>
-      <ul className="mt-4 divide-y-2 divide-evergreen/10">
-        {jobs.map(({ slug, title, education }) => (
-          <li key={slug} className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 py-3">
-            <Link href={`/jobs/${slug}`} className="text-lg font-semibold underline-offset-4 hover:underline">
+      <ul className="panel mt-4 divide-y divide-evergreen/10 overflow-clip">
+        {jobs.map(({ slug, title, field, education }) => (
+          <li
+            key={slug}
+            className="relative grid grid-cols-[auto_1fr] items-center gap-x-4 px-5 py-3 hover:bg-mist/60 sm:px-6 md:grid-cols-[auto_1fr_auto]"
+          >
+            <Portrait field={field} />
+            <Link
+              href={`/jobs/${slug}`}
+              className="text-lg font-semibold after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-bright"
+            >
               {title}
             </Link>
-            {education && <span className="text-evergreen/75">{EDUCATION[education].short}</span>}
+            {education && <span className="text-evergreen/75 max-md:col-start-2">{EDUCATION[education].short}</span>}
           </li>
         ))}
       </ul>

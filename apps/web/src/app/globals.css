@@ -18,6 +18,30 @@
   --font-mono: var(--font-plex-mono), monospace;
 }
 
+/* A white box on the pale pages behind the login. */
+@utility panel {
+  border: 1px solid color-mix(in srgb, var(--color-slate) 18%, white);
+  border-radius: 1rem;
+  background: #fff;
+}
+
+/* A small rounded link with a number beside it. */
+@utility pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 2.75rem;
+  padding-inline: 1.1rem;
+  border: 1px solid color-mix(in srgb, var(--color-slate) 30%, white);
+  border-radius: 999px;
+  background: #fff;
+
+  &:hover {
+    border-color: var(--color-ocean);
+    color: var(--color-ocean);
+  }
+}
+
 :root {
   color-scheme: light;
 }

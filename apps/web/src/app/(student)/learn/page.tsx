@@ -18,7 +18,7 @@ export const metadata: Metadata = { title: "Learn | VIDYORA" };
 export default function LearnPage({ searchParams }: { searchParams: Promise<LearnSearch> }) {
   return (
     <>
-      <h1 className="type-display text-4xl sm:text-5xl">Learn</h1>
+      <h1 className="type-display text-3xl sm:text-4xl">Learn</h1>
       <p className="mt-4 max-w-prose text-lg text-evergreen/85">
         Free books, courses and practice papers for each career. The links open on the publishers’ own websites.
       </p>
@@ -48,7 +48,7 @@ async function Library({ searchParams }: { searchParams: Promise<LearnSearch> })
   const career = careers.find(({ slug }) => slug === choices.career);
   return (
     <>
-      <Form key={query} action="/learn" role="search" className="mt-8 grid max-w-4xl items-end gap-x-5 gap-y-4 sm:grid-cols-3">
+      <Form key={query} action="/learn" role="search" className="panel mt-6 grid items-end gap-x-5 gap-y-4 p-5 sm:grid-cols-3 sm:p-6">
         <TextField label="Search the library" type="search" name="q" defaultValue={choices.q} maxLength={100} />
         <SelectField
           label="Career"
@@ -85,22 +85,39 @@ async function Library({ searchParams }: { searchParams: Promise<LearnSearch> })
           </Link>
         </p>
       )}
-      <div className="mt-4 max-w-4xl divide-y-2 divide-evergreen/15">
+      {kinds.size > 1 && (
+        <nav aria-label="Types on this page" className="mt-4 flex flex-wrap gap-2">
+          {(Object.keys(KINDS) as Kind[]).map(
+            (kind) =>
+              kinds.has(kind) && (
+                <a key={kind} href={`#${kind}`} className="pill text-lg font-semibold">
+                  {KINDS[kind]}
+                  <span className="font-normal">{kinds.get(kind)?.length}</span>
+                </a>
+              ),
+          )}
+        </nav>
+      )}
+      <div className="mt-5 space-y-4">
         {(Object.keys(KINDS) as Kind[]).map((kind) => {
           const items = kinds.get(kind);
           return (
             items && (
-              <section key={kind} aria-labelledby={kind} className="grid gap-x-8 gap-y-4 py-8 sm:grid-cols-[14rem_1fr]">
-                <h2 id={kind} className="text-xl font-semibold">
+              <section key={kind} aria-labelledby={kind} className="panel overflow-clip">
+                <h2 id={kind} className="scroll-mt-6 px-5 py-4 text-xl font-semibold sm:px-6">
                   {KINDS[kind]}
                 </h2>
-                <ul className="space-y-9">
+                <ul className="divide-y divide-evergreen/10 border-t border-evergreen/10">
                   {items.map((resource) => (
-                    <li key={resource.id} className="max-w-prose text-lg">
-                      <ResourceLink resource={resource} />
-                      <p className="mt-2">{resource.about}</p>
-                      {resource.note && <p className="mt-1 text-evergreen/85">{resource.note}</p>}
-                      <p className="mt-1 text-base text-evergreen/75">Link checked on {day(resource.checked_on)}</p>
+                    <li key={resource.id} className="grid gap-x-8 gap-y-2 px-5 py-5 text-lg sm:px-6 lg:grid-cols-[18rem_1fr_auto]">
+                      <div>
+                        <ResourceLink resource={resource} />
+                      </div>
+                      <div>
+                        <p>{resource.about}</p>
+                        {resource.note && <p className="mt-1 text-evergreen/85">{resource.note}</p>}
+                        <p className="mt-1 text-base text-evergreen/75">Link checked on {day(resource.checked_on)}</p>
+                      </div>
                       <SaveButton id={resource.id} title={resource.title} saved={resource.saved} />
                     </li>
                   ))}

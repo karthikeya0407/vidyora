@@ -359,6 +359,46 @@
       "url": "https://www.tgprb.in/SI_PC_2026/Press%20Note%20Second%20Supplementary%20Notification%202026%20%20dated%2010%20Sep%202026.pdf",
       "dated": "10 September 2026",
       "checked_on": "2026-12-26"
+    },
+    {
+      "id": "nielit-data-analyst",
+      "publisher": "NIELIT Gorakhpur, Ministry of Electronics and Information Technology",
+      "title": "Data Analyst Trainee booklet and syllabus",
+      "url": "https://regn.nielitvte.edu.in/user/student_uploaded_docs/Brochure/C19_Data_Analyst_20260505.pdf",
+      "dated": "April 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "copa-2025",
+      "publisher": "Directorate General of Training",
+      "title": "Computer Operator and Programming Assistant course, version 3.0",
+      "url": "https://cstaricalcutta.gov.in/sites/default/files/2026-06/COPA_CTS3.0_NSQF-3.5.pdf",
+      "dated": "August 2025",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ibps-so-2026",
+      "publisher": "Institute of Banking Personnel Selection",
+      "title": "Specialist officer notice, CRP SPL XVI",
+      "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf",
+      "dated": "30 June 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "indian-bank-so-2026",
+      "publisher": "Indian Bank",
+      "title": "Recruitment of specialist officers 2026",
+      "url": "https://indianbank.bank.in/documents/20117/34414/Advertisment-for-Recruitment-of-Specialist-Officers2026_09_02_05_43_442026_10_13_13_55_21.pdf/b892663b-0b69-b237-c83a-a8a8999f5aae",
+      "dated": "April 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "nism-mutual-funds",
+      "publisher": "National Institute of Securities Markets",
+      "title": "Mutual Fund Distributors certification exam",
+      "url": "https://www.nism.ac.in/mutual-fund-distributors",
+      "dated": null,
+      "checked_on": "2026-12-26"
     }
   ],
   "careers": [
@@ -678,10 +718,8 @@
       "slug": "data-scientist",
       "title": "Data scientist",
       "other_names": [
-        "Data analyst",
         "Data science",
-        "Machine learning",
-        "Analyst"
+        "Machine learning"
       ],
       "field": "Technology",
       "summary": "Data scientists find patterns in information and use them to answer real questions.",
@@ -769,7 +807,6 @@
       "other_names": [
         "Software engineer",
         "Programmer",
-        "Web developer",
         "App developer",
         "Coder"
       ],
@@ -2320,6 +2357,372 @@
           "detail": "Your certificates are checked and a hospital tests your health. Most Civil posts, 95%, go to people from that police district, so keep your Class 1 to 7 school certificates.",
           "status": "official",
           "source_id": "telangana-pc-2026"
+        }
+      ]
+    },
+    {
+      "slug": "data-analyst",
+      "title": "Data analyst",
+      "other_names": [
+        "Analyst",
+        "Data analytics",
+        "Business intelligence analyst",
+        "Reporting analyst",
+        "Junior data analyst"
+      ],
+      "field": "Technology",
+      "summary": "Data analysts turn numbers and records into clear answers that help people decide what to do.",
+      "tasks": [
+        "Collect data and correct mistakes in it",
+        "Find patterns with spreadsheets and databases",
+        "Make charts and dashboards",
+        "Explain the results in simple words"
+      ],
+      "not_confirmed": [
+        "What employers ask for. We have not found one official rule for this career",
+        "The fee and the next starting date of the NIELIT course. Ask NIELIT Gorakhpur",
+        "The rules for each university’s BCA"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "One way in: a Bachelor of Computer Applications (BCA)",
+          "detail": "Pass Class 12 and meet the rules of the university you choose. The degree takes three or four years.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        },
+        {
+          "key": "course",
+          "country_code": "IN",
+          "heading": "Take a short data analyst course",
+          "detail": "NIELIT, a government institute, has a 90-hour course in Gorakhpur for people who are studying for a diploma or a degree. The next steps follow its syllabus.",
+          "status": "official",
+          "source_id": "nielit-data-analyst"
+        },
+        {
+          "key": "spreadsheets",
+          "country_code": "IN",
+          "heading": "Learn spreadsheets, statistics and SQL",
+          "detail": "Practise formulas and pivot tables, learn averages and how numbers spread, and use SQL to get data from a database.",
+          "status": "official",
+          "source_id": "nielit-data-analyst"
+        },
+        {
+          "key": "charts",
+          "country_code": "IN",
+          "heading": "Learn to make charts and dashboards",
+          "detail": "The course uses Power BI to join data together and build dashboards that people can filter.",
+          "status": "official",
+          "source_id": "nielit-data-analyst"
+        },
+        {
+          "key": "python",
+          "country_code": "IN",
+          "heading": "Learn Python for data",
+          "detail": "Use the Pandas and NumPy tools to clean data, and make charts with code.",
+          "status": "official",
+          "source_id": "nielit-data-analyst"
+        },
+        {
+          "key": "project",
+          "country_code": "IN",
+          "heading": "Finish one complete project",
+          "detail": "Take raw data, clean it, study it and present what you found. The course also teaches privacy and using data fairly.",
+          "status": "official",
+          "source_id": "nielit-data-analyst"
+        }
+      ]
+    },
+    {
+      "slug": "web-developer",
+      "title": "Web developer",
+      "other_names": [
+        "Website developer",
+        "Web designer",
+        "Front-end developer",
+        "COPA",
+        "Computer Operator and Programming Assistant"
+      ],
+      "field": "Technology",
+      "summary": "Web developers design, build and look after websites.",
+      "tasks": [
+        "Build pages that work on phones and computers",
+        "Write the code that makes pages respond",
+        "Find mistakes and fix them",
+        "Put websites online and keep them working"
+      ],
+      "not_confirmed": [
+        "What employers ask for. We have not found one official rule for this career",
+        "The fees and closing dates of each ITI. Each state has its own admission",
+        "The rules for each university’s BCA"
+      ],
+      "facts": [
+        {
+          "key": "course",
+          "country_code": "IN",
+          "heading": "One way in: the one-year ITI computer course",
+          "detail": "It is called Computer Operator and Programming Assistant (COPA). You need to have passed Class 10 and be at least 14 years old when the course starts.",
+          "status": "official",
+          "source_id": "copa-2025"
+        },
+        {
+          "key": "pages",
+          "country_code": "IN",
+          "heading": "Learn HTML and CSS",
+          "detail": "These build a web page and give it its look. The course teaches both, with text, tables, pictures and forms.",
+          "status": "official",
+          "source_id": "copa-2025"
+        },
+        {
+          "key": "javascript",
+          "country_code": "IN",
+          "heading": "Learn JavaScript",
+          "detail": "It makes pages respond to people. The course also covers putting a website online.",
+          "status": "official",
+          "source_id": "copa-2025"
+        },
+        {
+          "key": "work",
+          "country_code": "IN",
+          "heading": "Learn Python and get work practice",
+          "detail": "The course teaches Python programs. It also includes 150 hours of training in a workplace, or a group project where there is no workplace nearby.",
+          "status": "official",
+          "source_id": "copa-2025"
+        },
+        {
+          "key": "certificate",
+          "country_code": "IN",
+          "heading": "Pass and get your certificate",
+          "detail": "You need 60% in the practical exam and in the marks for your work during the year, and 33% in the other subjects. You then get the National Trade Certificate.",
+          "status": "official",
+          "source_id": "copa-2025"
+        },
+        {
+          "key": "bca",
+          "country_code": "IN",
+          "heading": "Or study for a Bachelor of Computer Applications (BCA)",
+          "detail": "Pass Class 12 and meet the rules of the university you choose. The degree takes three or four years.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        }
+      ]
+    },
+    {
+      "slug": "marketing-officer",
+      "title": "Marketing officer",
+      "other_names": [
+        "Marketing",
+        "Digital marketing",
+        "Digital marketer",
+        "Marketing manager",
+        "Marketing executive",
+        "Brand manager",
+        "Social media marketing"
+      ],
+      "field": "Business and finance",
+      "summary": "Marketing officers find out what people need and tell them about products and services, online and offline.",
+      "tasks": [
+        "Study what customers want",
+        "Plan advertisements and online campaigns",
+        "Work with designers and sales teams",
+        "Check which campaigns worked"
+      ],
+      "not_confirmed": [
+        "What private companies ask for. Each one decides",
+        "Which entrance exam each MBA college uses, and its fees",
+        "The rules for the 2027 bank exam. Its notice is not out yet",
+        "An official course only for digital marketing. We have not found one with clear entry rules"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Get a degree",
+          "detail": "A management degree such as the BBA is one choice. Pass Class 12 and meet the university’s rules. It takes three or four years.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        },
+        {
+          "key": "mba",
+          "country_code": "IN",
+          "heading": "Take a two-year MBA in marketing",
+          "detail": "You need a bachelor’s degree of at least three years with 50%, or 45% if you belong to a reserved category. Choose marketing as your main subject.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        },
+        {
+          "key": "bank-rules",
+          "country_code": "IN",
+          "heading": "For a public bank: check the rules",
+          "detail": "Public banks hire marketing officers. You need a degree and a full-time, two-year MBA or similar diploma in marketing. For the 2026 exam you had to be 20 to 30 years old on 1 July, with higher limits for some groups.",
+          "status": "official",
+          "source_id": "ibps-so-2026"
+        },
+        {
+          "key": "prelims",
+          "country_code": "IN",
+          "heading": "For a public bank: pass the preliminary exam",
+          "detail": "It has four tests of 20 minutes each: English, reasoning, number skills and marketing knowledge. You must pass each one, and wrong answers lose a quarter of the marks.",
+          "status": "official",
+          "source_id": "ibps-so-2026"
+        },
+        {
+          "key": "mains",
+          "country_code": "IN",
+          "heading": "Pass the main exam",
+          "detail": "It tests the same four areas and adds a written English paper. You must pass every test, but your rank comes from the marketing knowledge test.",
+          "status": "official",
+          "source_id": "ibps-so-2026"
+        },
+        {
+          "key": "interview",
+          "country_code": "IN",
+          "heading": "Do well in the interview",
+          "detail": "You need at least 40%, or 35% if you belong to a reserved category. The main exam counts for 80% of your final score and the interview for 20%.",
+          "status": "official",
+          "source_id": "ibps-so-2026"
+        }
+      ]
+    },
+    {
+      "slug": "hr-officer",
+      "title": "HR officer",
+      "other_names": [
+        "Human resources",
+        "HR",
+        "HR manager",
+        "HR executive",
+        "Human resource manager",
+        "Personnel officer",
+        "Recruiter"
+      ],
+      "field": "Business and finance",
+      "summary": "HR officers help an organisation find, train, pay and look after its staff.",
+      "tasks": [
+        "Find and choose new staff",
+        "Plan training",
+        "Help with pay, leave and complaints",
+        "Make sure that work rules and labour laws are followed"
+      ],
+      "not_confirmed": [
+        "What private companies ask for. Each one decides",
+        "Which entrance exam each MBA college uses, and its fees",
+        "The rules for the 2027 bank exam. Its notice is not out yet"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Get a degree",
+          "detail": "A management degree such as the BBA is one choice. Pass Class 12 and meet the university’s rules. It takes three or four years.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        },
+        {
+          "key": "postgraduate",
+          "country_code": "IN",
+          "heading": "Take a two-year MBA in human resources",
+          "detail": "You need a bachelor’s degree of at least three years with 50%, or 45% if you belong to a reserved category. The next step lists other subjects that public banks accept.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        },
+        {
+          "key": "bank-rules",
+          "country_code": "IN",
+          "heading": "For a public bank: check the rules",
+          "detail": "You need a degree and a full-time, two-year degree or diploma in human resources, personnel management, industrial relations, social work or labour law. For the 2026 exam you had to be 20 to 30 years old on 1 July, with higher limits for some groups.",
+          "status": "official",
+          "source_id": "ibps-so-2026"
+        },
+        {
+          "key": "prelims",
+          "country_code": "IN",
+          "heading": "For a public bank: pass the preliminary exam",
+          "detail": "It has four tests of 20 minutes each: English, reasoning, number skills and HR knowledge. You must pass each one, and wrong answers lose a quarter of the marks.",
+          "status": "official",
+          "source_id": "ibps-so-2026"
+        },
+        {
+          "key": "mains",
+          "country_code": "IN",
+          "heading": "Pass the main exam",
+          "detail": "It tests the same four areas and adds a written English paper. You must pass every test, but your rank comes from the HR knowledge test.",
+          "status": "official",
+          "source_id": "ibps-so-2026"
+        },
+        {
+          "key": "interview",
+          "country_code": "IN",
+          "heading": "Do well in the interview",
+          "detail": "You need at least 40%, or 35% if you belong to a reserved category. The main exam counts for 80% of your final score and the interview for 20%.",
+          "status": "official",
+          "source_id": "ibps-so-2026"
+        }
+      ]
+    },
+    {
+      "slug": "relationship-manager",
+      "title": "Bank relationship manager",
+      "other_names": [
+        "Relationship manager",
+        "Wealth manager",
+        "Wealth management",
+        "Wealth relationship manager"
+      ],
+      "field": "Business and finance",
+      "summary": "Relationship managers look after a bank’s customers and help them with savings, investments and insurance.",
+      "tasks": [
+        "Meet customers and understand what they need",
+        "Explain investments and their risks honestly",
+        "Check each customer’s plan regularly",
+        "Help branches with savings and insurance"
+      ],
+      "not_confirmed": [
+        "What other banks ask for. Each bank decides, and private banks may have different rules",
+        "How to pass the insurance certificate that Indian Bank asks for",
+        "Whether Indian Bank will hire again in 2027, and with the same rules"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Get a degree in any subject",
+          "detail": "For its 2026 wealth manager posts, Indian Bank accepted a degree in any subject. It also wanted a two-year management degree in marketing or wealth management.",
+          "status": "official",
+          "source_id": "indian-bank-so-2026"
+        },
+        {
+          "key": "mba",
+          "country_code": "IN",
+          "heading": "Take a two-year MBA in marketing or wealth management",
+          "detail": "You need a bachelor’s degree of at least three years with 50%, or 45% if you belong to a reserved category.",
+          "status": "official",
+          "source_id": "aicte-entry"
+        },
+        {
+          "key": "nism",
+          "country_code": "IN",
+          "heading": "Pass the mutual fund exam",
+          "detail": "People who sell mutual funds take this NISM exam. It has 100 questions in two hours. You need 50%, and wrong answers lose no marks.",
+          "status": "official",
+          "source_id": "nism-mutual-funds"
+        },
+        {
+          "key": "experience",
+          "country_code": "IN",
+          "heading": "Work with customers for two years",
+          "detail": "For its 2026 posts, Indian Bank wanted two years of work with investment customers at a bank, broker or fund company. It also asked for insurance certificates.",
+          "status": "official",
+          "source_id": "indian-bank-so-2026"
+        },
+        {
+          "key": "apply",
+          "country_code": "IN",
+          "heading": "Apply and do well in the interview",
+          "detail": "For Indian Bank’s 2026 posts you had to be 24 to 34 years old. The bank chooses people with an interview, sometimes after a written test.",
+          "status": "official",
+          "source_id": "indian-bank-so-2026"
         }
       ]
     }

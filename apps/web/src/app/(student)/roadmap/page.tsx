@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Portrait } from "@/components/student/portrait";
 import { buttonStyle } from "@/components/ui/button";
 import { SourceLink } from "@/features/careers/sources";
 import { type Resource } from "@/features/library/resource";
@@ -15,7 +16,7 @@ export const metadata: Metadata = { title: "Your roadmap | VIDYORA" };
 
 export default function RoadmapPage() {
   return (
-    <div className="max-w-3xl">
+    <div className="max-w-4xl">
       <Suspense fallback={<p className="text-lg text-evergreen/75">Opening your roadmap</p>}>
         <YourRoadmap />
       </Suspense>
@@ -36,12 +37,17 @@ async function YourRoadmap() {
   const home = profile.place.country_code;
   return (
     <>
-      <h1 className="type-display text-4xl sm:text-5xl">Your roadmap</h1>
-      <p className="mt-4 text-2xl font-semibold break-words">{goal}</p>
-      <p role="status" className="mt-1 text-xl">
-        {count(steps).text}
-      </p>
-      <p className="mt-2 text-lg text-evergreen/85">
+      <h1 className="type-display text-3xl sm:text-4xl">Your roadmap</h1>
+      <div className="mt-6 flex items-center gap-5">
+        <Portrait field={career.field} career={career.slug} size="large" />
+        <div className="min-w-0">
+          <p className="text-2xl font-semibold break-words">{goal}</p>
+          <p role="status" className="mt-1 text-xl">
+            {count(steps).text}
+          </p>
+        </div>
+      </div>
+      <p className="mt-5 text-lg text-evergreen/85">
         Mark what you’ve done, in any order. If a step isn’t part of your way there, choose “Not for me”.
       </p>
       {country && home !== country && (
@@ -51,7 +57,7 @@ async function YourRoadmap() {
         </p>
       )}
 
-      <ol className="mt-10">
+      <ol className="panel mt-6 p-5 pl-7 sm:p-7 sm:pl-9">
         {steps.map((step) => (
           <Step
             key={step.key}
@@ -63,12 +69,12 @@ async function YourRoadmap() {
         ))}
       </ol>
       {!next_key && (
-        <p className="mb-10 text-xl font-semibold">
+        <p className="my-6 text-xl font-semibold">
           You’ve been through every step we’ve confirmed. The list below is what to find out next.
         </p>
       )}
 
-      <section aria-labelledby="unknown" className="rounded-lg bg-mist p-6">
+      <section aria-labelledby="unknown" className="panel mt-4 p-5 sm:p-7">
         <h2 id="unknown" className="text-2xl font-semibold">
           Not on your roadmap yet
         </h2>
@@ -141,7 +147,7 @@ function Step({ slug, step, isNext, resources }: StepProps) {
 function NoSteps({ goal }: { goal: string | null }) {
   return (
     <>
-      <h1 className="type-display text-4xl break-words sm:text-5xl">
+      <h1 className="type-display text-3xl break-words sm:text-4xl">
         {goal ? `No roadmap for ${goal} yet` : "Your roadmap starts with a goal"}
       </h1>
       <p className="mt-4 mb-8 text-lg text-evergreen/85">

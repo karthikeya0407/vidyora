@@ -10,8 +10,8 @@ export const metadata: Metadata = { title: "Your account | VIDYORA" };
 
 export default function AccountPage() {
   return (
-    <div className="max-w-xl">
-      <h1 className="type-display text-4xl sm:text-5xl">Your account</h1>
+    <div className="max-w-2xl">
+      <h1 className="type-display text-3xl sm:text-4xl">Your account</h1>
       <Suspense fallback={<p className="mt-10 text-lg text-evergreen/75">Opening your account</p>}>
         <Account />
       </Suspense>
@@ -22,8 +22,8 @@ export default function AccountPage() {
 async function Account() {
   const user = await getCurrentUser();
   return (
-    <div className="mt-10 space-y-14">
-      <section aria-label="Your details" className="space-y-6">
+    <div className="mt-8 space-y-4">
+      <section aria-label="Your details" className="panel space-y-6 p-5 sm:p-6">
         <p className="text-lg">
           <span className="block font-semibold">Email</span>
           <span className="break-all">{user.email}</span>
@@ -31,14 +31,14 @@ async function Account() {
         <NameForm savedName={user.display_name} />
       </section>
 
-      <section aria-labelledby="logout-heading">
+      <section aria-labelledby="logout-heading" className="panel p-5 sm:p-6">
         <h2 id="logout-heading" className="mb-5 text-2xl font-semibold">
           Log out
         </h2>
         <LogoutButtons />
       </section>
 
-      <section aria-labelledby="download-heading">
+      <section aria-labelledby="download-heading" className="panel p-5 sm:p-6">
         <h2 id="download-heading" className="text-2xl font-semibold">
           Download your data
         </h2>
@@ -50,7 +50,7 @@ async function Account() {
         </a>
       </section>
 
-      <section aria-labelledby="delete-heading">
+      <section aria-labelledby="delete-heading" className="panel p-5 sm:p-6">
         <h2 id="delete-heading" className="text-2xl font-semibold">
           Delete your account
         </h2>

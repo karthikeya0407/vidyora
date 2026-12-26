@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { StudentFrame } from "@/components/student/student-frame";
 import { IDEAS, type Chat, type ChatHome } from "@/features/chat/chat";
-import { ChatHeader } from "@/features/chat/chat-header";
 import { ChatList, ChatSide } from "@/features/chat/chat-list";
 import { Conversation } from "@/features/chat/conversation";
 import { DeleteChat } from "@/features/chat/delete-chat";
@@ -36,10 +36,10 @@ async function YourChats({ searchParams }: { searchParams: Search }) {
   const asked = roadmap.steps.find(({ key }) => key === step);
   const next = roadmap.steps.find(({ key }) => key === roadmap.next_key);
   return (
-    <div className="flex min-h-0 flex-1">
+    <div className="flex min-h-0 flex-1 lg:gap-4 lg:bg-mist/60 lg:p-4">
       <ChatSide chats={home.chats} open={chat?.id} />
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="flex min-w-0 flex-1 flex-col overflow-clip lg:panel">
         <div className="flex shrink-0 items-center gap-3 px-4 py-2 sm:px-6">
           <Panel id="chat-list" name="Chats" side className="lg:hidden">
             <ChatList chats={home.chats} open={chat?.id} />
@@ -74,18 +74,17 @@ async function YourChats({ searchParams }: { searchParams: Search }) {
 
 function BeforeYouStart({ home }: { home: ChatHome }) {
   return (
-    <>
-      <ChatHeader />
-      <div className="min-h-0 flex-1 overflow-y-auto">
-        <div className="mx-auto max-w-3xl px-5 py-10">
-          <h1 className="type-display text-4xl sm:text-5xl">Chat</h1>
+    <div className="min-h-0 flex-1 overflow-y-auto">
+      <StudentFrame>
+        <div className="max-w-4xl">
+          <h1 className="type-display text-3xl sm:text-4xl">Chat</h1>
           <p className="mt-4 text-lg text-evergreen/85">
             Ask about any school or college subject, your study plan or your roadmap. The AI is not a person, and it can
             be wrong. The facts with an official source are the ones to trust.
           </p>
           {home.practice && <PracticeNote />}
           {home.available ? (
-            <section aria-labelledby="before" className="mt-8 rounded-lg bg-mist p-6">
+            <section aria-labelledby="before" className="panel mt-6 p-5 sm:p-7">
               <h2 id="before" className="text-2xl font-semibold">
                 Before you start
               </h2>
@@ -111,14 +110,14 @@ function BeforeYouStart({ home }: { home: ChatHome }) {
             </div>
           )}
         </div>
-      </div>
-    </>
+      </StudentFrame>
+    </div>
   );
 }
 
 function PracticeNote() {
   return (
-    <p className="mt-6 rounded-lg border-2 border-dashed border-evergreen/75 p-4 text-lg">
+    <p className="mt-6 rounded-2xl border-2 border-dashed bg-white border-evergreen/75 p-4 text-lg">
       <strong>Practice mode.</strong> The real AI is not connected yet. Answers are samples, and nothing you type leaves
       VIDYORA.
     </p>
@@ -127,7 +126,7 @@ function PracticeNote() {
 
 function Details({ home }: { home: ChatHome }) {
   return (
-    <details className="mt-8 rounded-lg bg-mist p-6 text-lg">
+    <details className="panel mt-4 p-5 text-lg sm:p-6">
       <summary className="cursor-pointer text-xl font-semibold">What the AI is told about you</summary>
       <dl className="mt-4 space-y-3">
         {home.about_you.map(({ label, value }) => (

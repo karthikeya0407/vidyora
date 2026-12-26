@@ -81,7 +81,7 @@ export function StepFrame({
           </p>
         </div>
       )}
-      <h1 className="type-display text-4xl sm:text-5xl">{title}</h1>
+      <h1 className="type-display text-3xl sm:text-4xl">{title}</h1>
       <p className="mt-4 mb-9 text-lg text-evergreen/85">{why}</p>
       <PrivateForm
         onSubmit={save}

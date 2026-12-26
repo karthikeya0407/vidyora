@@ -1,22 +1,79 @@
-import Link from "next/link";
+"use client";
 
-const PAGES = [
-  ["/dashboard", "Dashboard"],
-  ["/roadmap", "Roadmap"],
-  ["/careers", "Careers"],
-  ["/learn", "Learn"],
-  ["/chat", "Chat"],
-  ["/profile", "Profile"],
-  ["/account", "Account"],
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Suspense } from "react";
+
+const GROUPS = [
+  {
+    name: "Menu",
+    pages: [
+      ["/dashboard", "Dashboard", "M4 15 16 5l12 10v12H4zM13 27v-8h6v8"],
+      ["/roadmap", "Roadmap", "M7 27h12a5 5 0 0 0 0-10h-6a5 5 0 0 1 0-10h12M25 4v6M7 24v6"],
+      ["/careers", "Careers", "M4 10h24v16H4zM11 10V6h10v4M4 17h24"],
+      ["/learn", "Learn", "M16 9C12 6 8 6 4 7v18c4-1 8-1 12 2 4-3 8-3 12-2V7c-4-1-8-1-12 2zM16 9v18"],
+      ["/chat", "Chat", "M5 6h22v16H15l-6 5v-5H5z"],
+    ],
+  },
+  {
+    name: "About you",
+    pages: [
+      ["/profile", "Profile", "M16 16a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11zM5 28c1-6 5-8 11-8s10 2 11 8"],
+      ["/account", "Account", "M7 14h18v13H7zM11 14V10a5 5 0 0 1 10 0v4M16 19v3"],
+    ],
+  },
 ] as const;
 
-export function MainMenu({ className }: { className: string }) {
+type Props = { className?: string; look?: "side" | "plain" };
+
+/** "side" is the list beside the pages, which becomes a small grid on phones. */
+export function MainMenu(props: Props) {
+  // The address is not known yet while a page such as /careers/[slug] is prepared in advance.
   return (
-    <nav aria-label="Main" className={className}>
-      {PAGES.map(([href, name]) => (
-        <Link key={href} href={href} className="py-2 underline-offset-4 hover:underline">
-          {name}
-        </Link>
+    <Suspense fallback={<Links {...props} here="" />}>
+      <LinksHere {...props} />
+    </Suspense>
+  );
+}
+
+function LinksHere(props: Props) {
+  return <Links {...props} here={usePathname()} />;
+}
+
+function Links({ className = "", look = "plain", here }: Props & { here: string }) {
+  const side = look === "side";
+  return (
+    <nav aria-label="Main" className={side ? `grid grid-cols-4 gap-1 lg:block ${className}` : className}>
+      {GROUPS.map(({ name, pages }) => (
+        <div key={name} className={side ? "contents lg:mb-6 lg:block" : "contents"}>
+          {side && <p className="mb-1 px-3 text-evergreen/75 max-lg:hidden">{name}</p>}
+          {pages.map(([href, page, shape]) => (
+            <Link
+              key={href}
+              href={href}
+              aria-current={here === href || here.startsWith(`${href}/`) ? "page" : undefined}
+              className={`flex items-center rounded-lg -outline-offset-3 hover:bg-mist aria-[current]:font-semibold ${
+                side
+                  ? "flex-col gap-1 py-2 text-sm aria-[current]:bg-mist aria-[current]:text-ocean lg:min-h-12 lg:flex-row lg:gap-3 lg:px-3 lg:text-lg"
+                  : "min-h-11 gap-2 px-3 aria-[current]:bg-mist aria-[current]:text-ocean"
+              }`}
+            >
+              <svg
+                viewBox="0 0 32 32"
+                aria-hidden="true"
+                className="size-6 shrink-0"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2.200"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              >
+                <path d={shape} />
+              </svg>
+              {page}
+            </Link>
+          ))}
+        </div>
       ))}
     </nav>
   );

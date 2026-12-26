@@ -21,7 +21,7 @@ export const metadata: Metadata = { title: "Your profile | VIDYORA" };
 export default function ProfilePage() {
   return (
     <>
-      <h1 className="type-display text-4xl sm:text-5xl">Your profile</h1>
+      <h1 className="type-display text-3xl sm:text-4xl">Your profile</h1>
       <p className="mt-4 max-w-prose text-lg text-evergreen/85">
         Other students can’t see this. Change anything, whenever your situation changes.
       </p>
@@ -77,11 +77,11 @@ async function Answers() {
   const profile = await readPrivate<Profile>("/profile");
   const answers = rows(profile);
   return (
-    <div className="mt-10 max-w-3xl divide-y-2 divide-evergreen/15">
+    <div className="mt-8 grid items-start gap-4 xl:grid-cols-2">
       {STEPS.map(({ id, name }) => {
         const given = answers[id].filter(([, answer]) => answer);
         return (
-          <section key={id} aria-labelledby={`${id}-heading`} className="py-7">
+          <section key={id} aria-labelledby={`${id}-heading`} className="panel p-5 sm:p-6">
             <div className="flex items-baseline justify-between gap-6">
               <h2 id={`${id}-heading`} className="text-2xl font-semibold">
                 {name}
@@ -95,7 +95,7 @@ async function Answers() {
               </Link>
             </div>
             {given.length ? (
-              <dl className="mt-3 grid gap-x-8 gap-y-2 text-lg sm:grid-cols-[14rem_1fr]">
+              <dl className="mt-3 grid gap-x-8 gap-y-2 text-lg sm:grid-cols-[11rem_1fr]">
                 {given.map(([question, answer]) => (
                   <div key={question} className="contents">
                     <dt className="text-evergreen/75">{question}</dt>

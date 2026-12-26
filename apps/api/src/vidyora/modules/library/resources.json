@@ -455,7 +455,10 @@
     "note": "Written in the United States, so some examples and rules differ from India.",
     "checked_on": "2026-12-26",
     "steps": [
-      "hotel-manager/degree"
+      "hotel-manager/degree",
+      "marketing-officer/degree",
+      "hr-officer/degree",
+      "hr-officer/postgraduate"
     ]
   },
   {
@@ -489,7 +492,8 @@
     "note": null,
     "checked_on": "2026-12-26",
     "steps": [
-      "data-scientist/qualifier"
+      "data-scientist/qualifier",
+      "data-analyst/spreadsheets"
     ]
   },
   {
@@ -524,7 +528,8 @@
     "note": "Written in the United States, so some examples and rules differ from India.",
     "checked_on": "2026-12-26",
     "steps": [
-      "data-scientist/qualifier"
+      "data-scientist/qualifier",
+      "data-analyst/spreadsheets"
     ]
   },
   {
@@ -563,7 +568,9 @@
     "checked_on": "2026-12-26",
     "steps": [
       "software-developer/btech",
-      "software-developer/bca"
+      "software-developer/bca",
+      "data-analyst/degree",
+      "web-developer/bca"
     ]
   },
   {
@@ -582,7 +589,9 @@
     "steps": [
       "software-developer/btech",
       "software-developer/bca",
-      "data-scientist/qualifier"
+      "data-scientist/qualifier",
+      "data-analyst/python",
+      "web-developer/work"
     ]
   },
   {
@@ -600,7 +609,10 @@
     "checked_on": "2026-12-26",
     "steps": [
       "software-developer/btech",
-      "software-developer/bca"
+      "software-developer/bca",
+      "web-developer/pages",
+      "web-developer/javascript",
+      "web-developer/bca"
     ]
   },
   {
@@ -1105,6 +1117,167 @@
       "telangana-police-constable/first-test",
       "telangana-police-constable/physical",
       "telangana-police-constable/final-exam"
+    ]
+  },
+  {
+    "id": "openstax-marketing",
+    "title": "Principles of Marketing",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/principles-marketing",
+    "kind": "textbook",
+    "about": "A free college textbook on marketing.",
+    "subjects": [
+      "Marketing",
+      "Management"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "marketing-officer/degree",
+      "marketing-officer/mba",
+      "marketing-officer/mains",
+      "relationship-manager/mba"
+    ]
+  },
+  {
+    "id": "openstax-behaviour",
+    "title": "Organizational Behavior",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/organizational-behavior",
+    "kind": "textbook",
+    "about": "A free college textbook on how people work together.",
+    "subjects": [
+      "Human resources",
+      "Management"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "hr-officer/degree",
+      "hr-officer/postgraduate",
+      "hr-officer/mains"
+    ]
+  },
+  {
+    "id": "openstax-data-science",
+    "title": "Principles of Data Science",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/principles-data-science",
+    "kind": "textbook",
+    "about": "A free college textbook on working with data.",
+    "subjects": [
+      "Data science",
+      "Statistics"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "data-analyst/python",
+      "data-analyst/charts",
+      "data-analyst/project",
+      "data-scientist/qualifier"
+    ]
+  },
+  {
+    "id": "openstax-finance",
+    "title": "Principles of Finance",
+    "publisher": "OpenStax, Rice University",
+    "url": "https://openstax.org/details/books/principles-finance",
+    "kind": "textbook",
+    "about": "A free college textbook on finance.",
+    "subjects": [
+      "Finance",
+      "Banking"
+    ],
+    "note": "Written in the United States, so some examples and rules differ from India.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "relationship-manager/degree",
+      "relationship-manager/mba"
+    ]
+  },
+  {
+    "id": "nielit-data-syllabus",
+    "title": "Data analyst course syllabus",
+    "publisher": "NIELIT Gorakhpur",
+    "url": "https://regn.nielitvte.edu.in/user/student_uploaded_docs/Brochure/C19_Data_Analyst_20260505.pdf",
+    "kind": "syllabus",
+    "about": "Every topic in the 90-hour course, a book list and ten practice tasks.",
+    "subjects": [
+      "Data science",
+      "Statistics",
+      "Programming"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "data-analyst/course",
+      "data-analyst/spreadsheets",
+      "data-analyst/charts",
+      "data-analyst/project"
+    ]
+  },
+  {
+    "id": "bharat-copa",
+    "title": "Books and practice for the COPA course",
+    "publisher": "Bharat Skills, Directorate General of Training",
+    "url": "https://bharatskills.gov.in/Home/StudyMaterial?var=JIxDimHuy9umQFlgP7QPkA==",
+    "kind": "course",
+    "about": "E-books, question banks and earlier papers for this ITI course.",
+    "subjects": [
+      "Programming",
+      "Websites",
+      "ITI"
+    ],
+    "note": "The books are for the 2022 syllabus. The mock test needs a free account.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "web-developer/course",
+      "web-developer/pages",
+      "web-developer/javascript",
+      "web-developer/certificate"
+    ]
+  },
+  {
+    "id": "ibps-so-notice",
+    "title": "Bank HR and marketing officer exam pattern",
+    "publisher": "Institute of Banking Personnel Selection",
+    "url": "https://www.ibps.in/wp-content/uploads/Detailed-Notification-CRP-SPL-XVI_Final_V1_30.06.2026.pdf",
+    "kind": "syllabus",
+    "about": "The official notice. Its section on the exams shows every test, its marks and its time.",
+    "subjects": [
+      "Banking",
+      "Marketing",
+      "Human resources",
+      "Reasoning",
+      "English"
+    ],
+    "note": "This is for the 2026 exam. Check for the 2027 notice before you prepare.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "marketing-officer/bank-rules",
+      "marketing-officer/prelims",
+      "marketing-officer/mains",
+      "hr-officer/bank-rules",
+      "hr-officer/prelims",
+      "hr-officer/mains"
+    ]
+  },
+  {
+    "id": "nism-curriculum",
+    "title": "Syllabus for the mutual fund exam",
+    "publisher": "National Institute of Securities Markets",
+    "url": "https://nism.ac.in/curriculum-mutual-fund-distributors",
+    "kind": "syllabus",
+    "about": "Every topic in the exam, from how funds work to risk and tax.",
+    "subjects": [
+      "Finance",
+      "Banking"
+    ],
+    "note": null,
+    "checked_on": "2026-12-26",
+    "steps": [
+      "relationship-manager/nism"
     ]
   }
 ]

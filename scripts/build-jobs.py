@@ -49,7 +49,9 @@ SHORTER = {
 
 # careers.json already has these with steps checked for India.
 ALREADY_CHECKED = {
+    "13-1071.00",  # Human Resources Specialists
     "15-1252.00",  # Software Developers
+    "15-1254.00",  # Web Developers
     "15-2051.00",  # Data Scientists
     "17-1011.00",  # Architects, Except Landscape and Naval
     "17-2051.00",  # Civil Engineers

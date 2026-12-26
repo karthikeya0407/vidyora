@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Portrait } from "@/components/student/portrait";
 import { buttonStyle } from "@/components/ui/button";
 import { educationLevels, labelOf } from "@/features/onboarding/choices";
 import { STEPS, type Profile } from "@/features/onboarding/profile";
@@ -26,7 +27,7 @@ async function Dashboard() {
   ]);
   return (
     <>
-      <h1 className="type-display text-4xl break-words sm:text-5xl">Welcome, {user.display_name}</h1>
+      <h1 className="type-display text-3xl break-words sm:text-4xl">Welcome, {user.display_name}</h1>
       {profile.next_step ? <Continue step={profile.next_step} /> : <Journey profile={profile} roadmap={roadmap} />}
     </>
   );
@@ -53,7 +54,7 @@ function Journey({ profile, roadmap }: { profile: Profile; roadmap: Roadmap }) {
   const now = studies.education_detail ?? labelOf(educationLevels(place.country_code), studies.education_level);
   return (
     <>
-      <div className="mt-12 grid gap-x-6 gap-y-3 sm:grid-cols-[minmax(0,14rem)_minmax(3rem,1fr)_minmax(0,20rem)] sm:items-center">
+      <div className="panel mt-6 grid gap-x-6 gap-y-3 p-5 sm:grid-cols-[minmax(0,14rem)_minmax(3rem,1fr)_minmax(0,24rem)] sm:items-center sm:p-6">
         <p>
           <span className="block text-evergreen/75">Where you are</span>
           <span className="text-xl font-semibold break-words">{now ?? "Not answered yet"}</span>
@@ -63,12 +64,15 @@ function Journey({ profile, roadmap }: { profile: Profile; roadmap: Roadmap }) {
           <span className="route-line h-0.5 flex-1" />
           <span className="size-3 rounded-full bg-bright" />
         </span>
-        <p>
-          <span className="block text-evergreen/75">Where you want to be</span>
-          <span className="text-2xl font-semibold break-words">
-            {goal.goal ?? (goal.goal_undecided ? "Still exploring" : "Not answered yet")}
-          </span>
-        </p>
+        <div className="flex items-center gap-4">
+          {roadmap.career && <Portrait field={roadmap.career.field} career={roadmap.career.slug} />}
+          <p className="min-w-0">
+            <span className="block text-evergreen/75">Where you want to be</span>
+            <span className="text-2xl font-semibold break-words">
+              {goal.goal ?? (goal.goal_undecided ? "Still exploring" : "Not answered yet")}
+            </span>
+          </p>
+        </div>
       </div>
       <NextStep roadmap={roadmap} />
     </>
@@ -78,7 +82,7 @@ function Journey({ profile, roadmap }: { profile: Profile; roadmap: Roadmap }) {
 function NextStep({ roadmap: { career, steps, next_key } }: { roadmap: Roadmap }) {
   if (!career) {
     return (
-      <div className="mt-12">
+      <div className="panel mt-4 p-5 sm:p-7">
         <p className="mb-6 max-w-prose text-lg text-evergreen/85">
           Choose one of the careers we have checked steps for, and your roadmap will appear here.
         </p>
@@ -89,23 +93,41 @@ function NextStep({ roadmap: { career, steps, next_key } }: { roadmap: Roadmap }
     );
   }
   const next = steps.find(({ key }) => key === next_key);
+  const later = steps.filter(({ key, progress }) => key !== next_key && !progress);
   return (
-    <section aria-labelledby="next-step" className="mt-12 max-w-2xl rounded-lg bg-mist p-6 sm:p-8">
-      <h2 id="next-step" className="text-lg text-evergreen/85">
-        {next ? "Your next step" : "Every confirmed step is behind you"}
-      </h2>
-      {next && (
-        <>
-          <p className="mt-1 text-3xl font-semibold">{next.heading}</p>
-          <p className="mt-2 text-lg text-evergreen/85">{next.detail}</p>
-        </>
+    <>
+      <section aria-labelledby="next-step" className="panel mt-4 p-5 sm:p-7">
+        <h2 id="next-step" className="text-lg text-evergreen/85">
+          {next ? "Your next step" : "Every confirmed step is behind you"}
+        </h2>
+        {next && (
+          <>
+            <p className="mt-1 text-3xl font-semibold">{next.heading}</p>
+            <p className="mt-2 text-lg text-evergreen/85">{next.detail}</p>
+          </>
+        )}
+        <p className="mt-4 mb-6 text-lg">{count(steps).text}</p>
+        <p className="flex flex-wrap gap-4">
+          <Link href="/roadmap" className={buttonStyle()}>
+            Open your roadmap
+          </Link>
+        </p>
+      </section>
+      {later.length > 0 && (
+        <section aria-labelledby="later" className="panel mt-4 overflow-clip">
+          <h2 id="later" className="px-5 py-4 text-lg font-semibold sm:px-7">
+            After that
+          </h2>
+          <ol className="divide-y divide-evergreen/10 border-t border-evergreen/10">
+            {later.map(({ key, heading }) => (
+              <li key={key} className="flex items-center gap-4 px-5 py-3 text-lg sm:px-7">
+                <span aria-hidden="true" className="size-3 shrink-0 rounded-full border-2 border-bright" />
+                {heading}
+              </li>
+            ))}
+          </ol>
+        </section>
       )}
-      <p className="mt-4 mb-6 text-lg">{count(steps).text}</p>
-      <p className="flex flex-wrap gap-4">
-        <Link href="/roadmap" className={buttonStyle()}>
-          Open your roadmap
-        </Link>
-      </p>
-    </section>
+    </>
   );
 }

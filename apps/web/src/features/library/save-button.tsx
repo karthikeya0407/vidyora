@@ -24,7 +24,7 @@ export function SaveButton({ id, title, saved }: { id: string; title: string; sa
   }
 
   return (
-    <div className="mt-3 space-y-3">
+    <div className="space-y-3">
       <button
         type="button"
         aria-pressed={isSaved}
