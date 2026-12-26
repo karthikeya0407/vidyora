@@ -131,6 +131,21 @@ Last updated: 26 December 2026
 - **Not included yet:** reminders (they need a real email service), several exams and videos.
 - **Nobody has used these plans for real study yet**, so the lengths and the order are our own judgement. Ask a teacher and a few students.
 
+## Phase 7: Opportunities
+
+| Step | Status | Evidence |
+|---|---|---|
+| 7.1 Scholarships | Completed, tested | `test_scholarships.py` (2 files), `scholarship.test.ts` and 1 browser journey on desktop and phone sizes |
+
+- **25 scholarships**, in `modules/scholarships/scholarships.json`. Every fact was read on an official website on 26 December 2026: the National Scholarship Portal and its rule documents, Telangana ePASS, SBI Foundation and Reliance Foundation.
+- **Community, disability and family situation stay in the student's browser.** The backend always sends the whole list. A browser test checks that ticking sends nothing. The level and the state come from the profile, if the student gave them.
+- A scholarship closes by itself after its last date. Nothing guesses the next one.
+- **Read the dates again on 1 January 2027.** Most close on 31 December 2026, and the portal has moved its dates before: AICTE's notice of 19 June said 31 October. After that, read them about once a month from June to January.
+- **Not known, and the page says so:** the income limits and amounts of Telangana ePASS (its rules page did not open), the amounts for Scheduled Caste post-matric students, and the income limits for beedi, mine and cine workers' children (two official documents disagree).
+- Some official rules are old: UGC 2021, AICTE Pragati and Saksham 2020. They are the ones the portal links to today.
+- **Left out:** Azim Premji Scholarship (its website refuses automated reading), Foundation for Excellence (no amount or last date shown), and on the portal: ICAR, Jammu and Kashmir, NEC, statistics and renewable energy schemes. Of the states, only Telangana's own schemes are included.
+- **Not included yet:** saving a scholarship, reminders, admissions, and news.
+
 ## PDF reader
 
 - Students read PDFs they upload themselves. Library PDFs still open on the publisher's site, because we may not copy them.
@@ -215,7 +230,7 @@ Before students use the real AI:
 
 ## Pending
 
-Guardian consent, testing the real AI, the rest of Phase 3, then Phases 4 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
+Guardian consent, testing the real AI, the rest of Phase 3, then the rest of Phases 4 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
 
 ## Needed from the owner
 

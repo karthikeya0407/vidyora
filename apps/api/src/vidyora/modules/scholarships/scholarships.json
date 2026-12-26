@@ -1,0 +1,720 @@
+[
+  {
+    "id": "college-csss",
+    "title": "Central scholarship for college and university students (PM-USP CSSS)",
+    "provider": "Ministry of Education",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "groups": [],
+    "states": [],
+    "pays": "₹12,000 a year for the first three years, then ₹20,000 a year.",
+    "income": "Up to ₹4.5 lakh a year",
+    "rules": [
+      "You scored above the 80th percentile of your board, in your stream, in Class 12.",
+      "You are in the first year of a regular degree. Diploma and distance courses do not count.",
+      "You did not take a year off after Class 12.",
+      "You have no other scholarship or fee help."
+    ],
+    "note": null,
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/CSSS_GUIDLINES_07022024_updated.pdf",
+    "rules_dated": "For 2022-23 onwards",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "aicte-pragati",
+    "title": "AICTE Pragati scholarship for girls",
+    "provider": "All India Council for Technical Education (AICTE)",
+    "levels": [
+      "vocational",
+      "undergraduate"
+    ],
+    "groups": [
+      "girl"
+    ],
+    "states": [],
+    "pays": "₹50,000 a year, for up to 4 years of a degree or 3 years of a diploma.",
+    "income": "Up to ₹8 lakh a year",
+    "rules": [
+      "You are a girl in the first year of a technical degree or diploma, or joined its second year directly.",
+      "AICTE approves your college.",
+      "You started within two years of your last exam.",
+      "At most two girls from one family."
+    ],
+    "note": "Students are chosen by marks: Class 12 for degrees and Class 10 for diplomas. Since 18 August 2026, AICTE lets a student hold one merit based scholarship together with welfare based ones.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2010_G.pdf",
+    "rules_dated": "July 2020",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "aicte-saksham",
+    "title": "AICTE Saksham scholarship for students with a disability",
+    "provider": "All India Council for Technical Education (AICTE)",
+    "levels": [
+      "vocational",
+      "undergraduate"
+    ],
+    "groups": [
+      "disability"
+    ],
+    "states": [],
+    "pays": "₹50,000 a year, for up to 4 years of a degree or 3 years of a diploma.",
+    "income": "Up to ₹8 lakh a year",
+    "rules": [
+      "You have a disability of 40% or more.",
+      "You are in the first year of a technical degree or diploma, or joined its second year directly.",
+      "AICTE approves your college.",
+      "You started within two years of your last exam."
+    ],
+    "note": "The rules say every eligible student gets it. Since 18 August 2026, AICTE lets a student hold one merit based scholarship together with welfare based ones.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_2012_G.pdf",
+    "rules_dated": "July 2020",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "aicte-swanath",
+    "title": "AICTE Swanath scholarship",
+    "provider": "All India Council for Technical Education (AICTE)",
+    "levels": [
+      "vocational",
+      "undergraduate"
+    ],
+    "groups": [
+      "family_loss",
+      "forces"
+    ],
+    "states": [],
+    "pays": "₹50,000 a year until the course ends, for up to 4 years of a degree or 3 years of a diploma.",
+    "income": "Up to ₹8 lakh a year",
+    "rules": [
+      "One of these is true: you are an orphan, a parent died of Covid-19, a parent in the armed or central paramilitary forces died in action, or a parent has a life-threatening illness, or died or was severely disabled in an accident.",
+      "You are in any year of a regular technical degree or diploma that AICTE approves."
+    ],
+    "note": "At most 2,000 students a year, chosen by marks. Since 18 August 2026, AICTE lets a student hold one merit based scholarship together with welfare based ones.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/AICTE/AICTE_3038_G.pdf",
+    "rules_dated": "May 2025",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "school-nmms",
+    "title": "National Means-cum-Merit Scholarship",
+    "provider": "Ministry of Education",
+    "levels": [
+      "secondary",
+      "upper_secondary"
+    ],
+    "groups": [],
+    "states": [],
+    "pays": "₹12,000 a year, from Class 9 to Class 12.",
+    "income": "Up to ₹3.5 lakh a year",
+    "rules": [
+      "You passed your state’s selection test in Class 8.",
+      "You had at least 55% in Class 8. Scheduled Caste and Scheduled Tribe students need 5% less.",
+      "You study in a government, government-aided or local body school.",
+      "Private schools, Kendriya Vidyalayas, Navodaya Vidyalayas and government boarding schools are not included."
+    ],
+    "note": "If you are in Class 8 now, ask your school about the selection test.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/NMMSSGuidelines.pdf",
+    "rules_dated": "March 2022",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "ugc-pg",
+    "title": "National Scholarship for Post Graduate Studies",
+    "provider": "University Grants Commission (UGC)",
+    "levels": [
+      "postgraduate"
+    ],
+    "groups": [],
+    "states": [],
+    "pays": "₹15,000 a month, for 10 months a year, for two years.",
+    "income": null,
+    "rules": [
+      "You are in the first year of your first master’s degree.",
+      "You were under 30 when you joined.",
+      "The course is regular and full time.",
+      "You have no other scholarship while you receive this one."
+    ],
+    "note": "10,000 scholarships, chosen by marks. 30% are for women, and an only girl child comes first. The rules show no income limit.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_NATIONAL_SCHOLARSHIP_FOR_POSTGRADUATE_STUDIES_UGC_2324.pdf",
+    "rules_dated": "2021",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "ugc-ishan-uday",
+    "title": "Ishan Uday scholarship for the North East",
+    "provider": "University Grants Commission (UGC)",
+    "levels": [
+      "undergraduate"
+    ],
+    "groups": [],
+    "states": [
+      "Arunachal Pradesh",
+      "Assam",
+      "Manipur",
+      "Meghalaya",
+      "Mizoram",
+      "Nagaland",
+      "Sikkim",
+      "Tripura"
+    ],
+    "pays": "₹8,000 a month, for 10 months a year, until the degree ends.",
+    "income": "Below ₹4.5 lakh a year",
+    "rules": [
+      "Your home state is in the North East, with a certificate to show it.",
+      "You passed Class 12 from a school there.",
+      "You are in the first year of your first bachelor’s degree, regular and full time.",
+      "You did not join through a management quota."
+    ],
+    "note": null,
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/Guidelines_ISHAN%20UDAY_2324.pdf",
+    "rules_dated": "2021",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "disability-post-matric",
+    "title": "Post-matric scholarship for students with disabilities",
+    "provider": "Department of Empowerment of Persons with Disabilities",
+    "levels": [
+      "upper_secondary",
+      "vocational",
+      "undergraduate",
+      "postgraduate"
+    ],
+    "groups": [
+      "disability"
+    ],
+    "states": [],
+    "pays": "Admission and tuition fees up to ₹1.4 lakh a year, ₹650 a month (₹1,200 in a hostel), and allowances for books and your disability.",
+    "income": "Up to ₹2.5 lakh a year",
+    "rules": [
+      "You have a disability of 40% or more, with a certificate and a UDID card or enrolment.",
+      "You study in Class 11 or above, up to a master’s degree.",
+      "You have no other scholarship.",
+      "At most two children from one family."
+    ],
+    "note": "The number of places is limited, so meeting the rules does not guarantee it.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+    "rules_dated": null,
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "disability-top-class",
+    "title": "Top class education scholarship for students with disabilities",
+    "provider": "Department of Empowerment of Persons with Disabilities",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "groups": [
+      "disability"
+    ],
+    "states": [],
+    "pays": "Fees up to ₹1.9 lakh a year, ₹1,500 a month (₹3,000 in a hostel), a further ₹2,000 a month, and ₹45,000 once for a computer.",
+    "income": "Up to ₹8 lakh a year",
+    "rules": [
+      "You have a disability of 40% or more, with a certificate and a UDID card or enrolment.",
+      "Your institute is on the department’s list of top institutes.",
+      "The course is full time."
+    ],
+    "note": "Only 300 places, and students who already have it are counted first.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/DEPDGuidelines_1.pdf",
+    "rules_dated": null,
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "st-top-class",
+    "title": "National Scholarship for higher education of Scheduled Tribe students",
+    "provider": "Ministry of Tribal Affairs",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "groups": [
+      "st"
+    ],
+    "states": [],
+    "pays": "Fees (up to ₹2.5 lakh a year in private institutes), ₹3,000 a month, ₹5,000 a year for books, and ₹45,000 once for a computer.",
+    "income": "Up to ₹6 lakh a year",
+    "rules": [
+      "You belong to a Scheduled Tribe.",
+      "You joined one of the listed top institutes on merit. The rules list 252.",
+      "You did not join through a management quota.",
+      "You have no other scholarship for the same course."
+    ],
+    "note": "The rules set no limit on the number of students. They were written for the years up to 2025-26, so check for newer ones.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/tribalfellowshipguideline.pdf",
+    "rules_dated": "For 2021-22 to 2025-26",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "sc-top-class",
+    "title": "Top class scholarship for Scheduled Caste students",
+    "provider": "Ministry of Social Justice and Empowerment",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "groups": [
+      "sc"
+    ],
+    "states": [],
+    "pays": "Fees (up to ₹2 lakh a year in private institutes), and ₹86,000 in the first year and ₹41,000 in later years for living costs, books and a computer.",
+    "income": "Up to ₹8 lakh a year",
+    "rules": [
+      "You belong to a Scheduled Caste.",
+      "You are in the first year of a full-time course at a listed top institute.",
+      "At most two children from one family."
+    ],
+    "note": "Each institute has a fixed number of places, given by merit.",
+    "closes_on": "2026-12-11",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/Top_Class_Education_Scheme_2018.pdf",
+    "rules_dated": "For 2025-26",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "obc-top-college",
+    "title": "PM YASASVI top class college scholarship",
+    "provider": "Ministry of Social Justice and Empowerment",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "groups": [
+      "obc"
+    ],
+    "states": [],
+    "pays": "Fees (up to ₹2 lakh a year in private institutes), ₹3,000 a month, ₹5,000 a year for books, and up to ₹45,000 once for a computer.",
+    "income": "Up to ₹2.5 lakh a year",
+    "rules": [
+      "You belong to an Other Backward Class, an Economically Backward Class or a De-notified Tribe.",
+      "You study full time at a listed top institute.",
+      "At most two children from one family."
+    ],
+    "note": "Each institute has a fixed number of places, given by merit.",
+    "closes_on": "2026-12-11",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/ApprovedmodifieddraftofTopClassCollege.pdf",
+    "rules_dated": "From 2023-24",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "obc-top-school",
+    "title": "PM YASASVI top class school scholarship",
+    "provider": "Ministry of Social Justice and Empowerment",
+    "levels": [
+      "secondary",
+      "upper_secondary"
+    ],
+    "groups": [
+      "obc"
+    ],
+    "states": [],
+    "pays": "School and hostel fees, up to ₹75,000 a year in Classes 9 and 10, and ₹1.25 lakh a year in Classes 11 and 12.",
+    "income": "Below ₹2.5 lakh a year",
+    "rules": [
+      "You belong to an Other Backward Class, an Economically Backward Class or a De-notified Tribe.",
+      "You are in Class 9 to 12 at a school the government lists as a top class school."
+    ],
+    "note": "Each state has a fixed number of places, given by last year’s marks. At least 30% are for girls.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/3061_G.pdf",
+    "rules_dated": null,
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "forces-pmss",
+    "title": "Prime Minister’s scholarship for police and Assam Rifles families",
+    "provider": "Ministry of Home Affairs",
+    "levels": [
+      "undergraduate"
+    ],
+    "groups": [
+      "forces"
+    ],
+    "states": [],
+    "pays": "₹3,000 a month for girls and ₹2,500 a month for boys, for up to 5 years.",
+    "income": null,
+    "rules": [
+      "A parent serves or served in the Central Armed Police Forces or Assam Rifles, below officer rank, or a parent in a state police force died in a terror or Naxal attack.",
+      "You had at least 60% in Class 12, your diploma or your degree.",
+      "You are starting your first professional degree, such as BTech, MBBS, BBA or BCA.",
+      "You have no other scholarship. At most two children from one family."
+    ],
+    "note": "2,500 new students a year, half of them girls. The official FAQ shows no income limit.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/FAQ/FAQonPMSSS.pdf",
+    "rules_dated": null,
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "railway-pmss",
+    "title": "Prime Minister’s scholarship for Railway Protection Force families",
+    "provider": "Ministry of Railways",
+    "levels": [
+      "undergraduate",
+      "postgraduate"
+    ],
+    "groups": [
+      "forces"
+    ],
+    "states": [],
+    "pays": "₹3,000 a month for girls and ₹2,500 a month for boys, for 2 to 5 years.",
+    "income": null,
+    "rules": [
+      "A parent serves or served in the Railway Protection Force or its special force, below officer rank.",
+      "You had at least 60% in the exam that let you join.",
+      "You are starting a professional degree, such as BTech, MBBS, BCA, BEd, MBA or MCA.",
+      "At most two children from one family."
+    ],
+    "note": "Only 150 new students a year, half of them girls. The rules show no income limit.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/MORB_GL.pdf",
+    "rules_dated": "For 2022-23 onwards",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "labour-education",
+    "title": "Education help for children of beedi, mine and cine workers",
+    "provider": "Ministry of Labour and Employment",
+    "levels": [
+      "upper_secondary",
+      "vocational",
+      "undergraduate"
+    ],
+    "groups": [
+      "labour"
+    ],
+    "states": [],
+    "pays": "₹3,000 a year in Classes 11 and 12, ₹6,000 in an ITI, polytechnic or degree course, and ₹25,000 in a professional course.",
+    "income": "There is a limit, but the official pages do not agree on it. Ask before you apply.",
+    "rules": [
+      "A parent has worked for at least six months in beedi, cinema, or iron, manganese, chrome, limestone or dolomite mines.",
+      "You passed your last exam at the first try.",
+      "The course is regular, not by correspondence."
+    ],
+    "note": "Help for younger classes closed on 31 October 2026.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/FAQ/MinistryofLabour_FAQ.pdf",
+    "rules_dated": null,
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "free-coaching",
+    "title": "Free coaching for exams, with a monthly allowance",
+    "provider": "Ministry of Social Justice and Empowerment",
+    "levels": [
+      "upper_secondary",
+      "undergraduate",
+      "postgraduate",
+      "not_studying"
+    ],
+    "groups": [
+      "sc",
+      "obc"
+    ],
+    "states": [],
+    "pays": "The coaching fee, and ₹4,000 a month for up to 12 months.",
+    "income": "Up to ₹8 lakh a year",
+    "rules": [
+      "You belong to a Scheduled Caste or an Other Backward Class, or you are in the PM CARES for Children scheme.",
+      "For exams after Class 12, such as JEE and NEET: you are in or have passed Class 12, with at least 50% in Class 10.",
+      "For exams after a degree, such as UPSC, SSC, railways and banks: you are in your final year or have finished, with at least 50% in Class 12.",
+      "You can use it at most twice."
+    ],
+    "note": "Central universities give the coaching, for 3,500 students a year. PM CARES children have no income limit.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/guid_3108.pdf",
+    "rules_dated": "From 2024-25",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "sc-post-matric",
+    "title": "Post-matric scholarship for Scheduled Caste students",
+    "provider": "Ministry of Social Justice and Empowerment, with your state",
+    "levels": [
+      "upper_secondary",
+      "vocational",
+      "undergraduate",
+      "postgraduate",
+      "doctorate"
+    ],
+    "groups": [
+      "sc"
+    ],
+    "states": [],
+    "pays": "It depends on your course. We could not find the present amounts on an official page.",
+    "income": "Up to ₹2.5 lakh a year",
+    "rules": [
+      "You belong to a Scheduled Caste.",
+      "You study after Class 10.",
+      "You apply again every year, and must pass or move up each year."
+    ],
+    "note": "Apply through your own state, on its scholarship website or the National Scholarship Portal. Each state sets its own last date.",
+    "closes_on": null,
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/meghalaya/FAQ_3054.pdf",
+    "rules_dated": null,
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "st-post-matric",
+    "title": "Post-matric scholarship for Scheduled Tribe students",
+    "provider": "Ministry of Tribal Affairs, with your state",
+    "levels": [
+      "upper_secondary",
+      "vocational",
+      "undergraduate",
+      "postgraduate",
+      "doctorate"
+    ],
+    "groups": [
+      "st"
+    ],
+    "states": [],
+    "pays": "Compulsory course fees (up to a limit in private colleges), and ₹2,300 to ₹12,000 a year.",
+    "income": "Up to ₹2.5 lakh a year",
+    "rules": [
+      "You belong to a Scheduled Tribe in your home state.",
+      "You study in a recognised course after Class 10.",
+      "You have no other scholarship.",
+      "Students at the listed top institutes use the National Scholarship instead."
+    ],
+    "note": "Apply through your own state, on its scholarship website or the National Scholarship Portal. Each state sets its own last date.",
+    "closes_on": null,
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/Post-matric-guidelines-ST.pdf",
+    "rules_dated": "From April 2022",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "obc-post-matric",
+    "title": "Post-matric scholarship for OBC, EBC and DNT students",
+    "provider": "Ministry of Social Justice and Empowerment, with your state",
+    "levels": [
+      "upper_secondary",
+      "vocational",
+      "undergraduate",
+      "postgraduate",
+      "doctorate"
+    ],
+    "groups": [
+      "obc"
+    ],
+    "states": [],
+    "pays": "₹5,000 to ₹20,000 a year, depending on your course.",
+    "income": "Up to ₹2.5 lakh a year",
+    "rules": [
+      "You belong to an Other Backward Class, an Economically Backward Class or a De-notified Tribe in your home state.",
+      "You study in a recognised course after Class 10.",
+      "You have no other scholarship.",
+      "At most two boys from one family. There is no limit for girls."
+    ],
+    "note": "Apply through your own state, on its scholarship website or the National Scholarship Portal. Each state sets its own last date.",
+    "closes_on": null,
+    "closed": false,
+    "apply_url": "https://scholarships.gov.in/All-Scholarships",
+    "rules_url": "https://scholarships.gov.in/public/schemeGuidelines/POST_MATRIC_OBC_GUIDELINES.pdf",
+    "rules_dated": null,
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "telangana-post-matric",
+    "title": "Telangana post-matric scholarship (ePASS)",
+    "provider": "Government of Telangana",
+    "levels": [
+      "upper_secondary",
+      "vocational",
+      "undergraduate",
+      "postgraduate",
+      "doctorate"
+    ],
+    "groups": [
+      "sc",
+      "st",
+      "obc",
+      "minority",
+      "disability"
+    ],
+    "states": [
+      "Telangana"
+    ],
+    "pays": "The registration page shows no amounts. Ask your college.",
+    "income": "There is a limit, but the website’s page about it did not open. Ask your college.",
+    "rules": [
+      "You are from Telangana and study after Class 10. Students in other states can register too.",
+      "It is for Scheduled Caste, Scheduled Tribe, Backward Class, Economically Backward Class and minority students, and students with a disability.",
+      "New Scheduled Caste students also confirm their identity at a MeeSeva centre."
+    ],
+    "note": "The same last date is for new students and for renewals.",
+    "closes_on": "2027-03-31",
+    "closed": false,
+    "apply_url": "https://telanganaepass.cgg.gov.in/epassonlinelinks.jsp",
+    "rules_url": "https://telanganaepass.cgg.gov.in/epassonlinelinks.jsp",
+    "rules_dated": null,
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "telangana-overseas-minority",
+    "title": "Telangana overseas scholarship for minorities",
+    "provider": "Government of Telangana",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "not_studying"
+    ],
+    "groups": [
+      "minority"
+    ],
+    "states": [
+      "Telangana"
+    ],
+    "pays": "Up to ₹20 lakh, and a one-way air ticket.",
+    "income": "Below ₹5 lakh a year",
+    "rules": [
+      "You are from a minority community in Telangana.",
+      "You had at least 60% in your degree.",
+      "You have the scores you need in GRE or GMAT, and in an English test.",
+      "You are going to the USA, UK, Canada, Australia, New Zealand, Germany, France, Singapore, Japan or South Korea.",
+      "Only one child from a family."
+    ],
+    "note": "Registration ends at 5 pm on the last day.",
+    "closes_on": "2026-12-31",
+    "closed": false,
+    "apply_url": "https://telanganaepass.cgg.gov.in/OverseasLinks.do",
+    "rules_url": "https://telanganaepass.cgg.gov.in/OverseasLinks.do",
+    "rules_dated": null,
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "telangana-overseas",
+    "title": "Telangana overseas scholarships for SC, ST, BC and EBC students",
+    "provider": "Government of Telangana",
+    "levels": [
+      "undergraduate",
+      "postgraduate",
+      "not_studying"
+    ],
+    "groups": [
+      "sc",
+      "st",
+      "obc"
+    ],
+    "states": [
+      "Telangana"
+    ],
+    "pays": "Up to ₹20 lakh, a one-way air ticket and the visa cost.",
+    "income": "Below ₹5 lakh a year",
+    "rules": [
+      "You are a Scheduled Caste, Scheduled Tribe, Backward Class or Economically Backward Class student from Telangana.",
+      "You had at least 60% in your degree.",
+      "You have the scores you need in GRE or GMAT, and in an English test.",
+      "You are going to the USA, UK, Canada, Australia, New Zealand, Germany, France, Singapore, Japan or South Korea.",
+      "Only one child from a family."
+    ],
+    "note": "Each group has its own registration. Backward Class and Economically Backward Class students apply after they have a visa.",
+    "closes_on": null,
+    "closed": false,
+    "apply_url": "https://telanganaepass.cgg.gov.in/OverseasLinks.do",
+    "rules_url": "https://telanganaepass.cgg.gov.in/OverseasLinks.do",
+    "rules_dated": null,
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "sbi-asha",
+    "title": "SBI Platinum Jubilee Asha Scholarship",
+    "provider": "SBI Foundation",
+    "levels": [
+      "secondary",
+      "upper_secondary",
+      "undergraduate",
+      "postgraduate"
+    ],
+    "groups": [],
+    "states": [],
+    "pays": "₹15,000 in Classes 9 to 12, ₹75,000 for a bachelor’s degree and ₹1.5 lakh for a master’s. More for medical, IIT, IIM and overseas students.",
+    "income": "Up to ₹3 lakh a year for school students, and ₹6 lakh for others",
+    "rules": [
+      "You had at least 75% last year. It is 65% for Scheduled Caste and Scheduled Tribe students, and 60% with a disability.",
+      "For most degrees, your college is in the top 300 of the NIRF ranking or has a NAAC grade of A or above."
+    ],
+    "note": "In 2026 it opened on 22 July. Half of the places are for girls. SBI Foundation says it never charges a fee.",
+    "closes_on": "2026-09-19",
+    "closed": false,
+    "apply_url": "https://www.sbiashascholarship.co.in/",
+    "rules_url": "https://www.sbiashascholarship.co.in/",
+    "rules_dated": "For 2026-27",
+    "checked_on": "2026-12-26"
+  },
+  {
+    "id": "reliance-ug",
+    "title": "Reliance Foundation Undergraduate Scholarship",
+    "provider": "Reliance Foundation",
+    "levels": [
+      "undergraduate"
+    ],
+    "groups": [],
+    "states": [],
+    "pays": "Up to ₹2 lakh in total, over the whole degree.",
+    "income": "Below ₹15 lakh a year",
+    "rules": [
+      "You had at least 60% in Class 12.",
+      "You are in the first year of a regular, full-time degree in any subject.",
+      "You take the foundation’s online aptitude test.",
+      "Students who did a diploma after Class 10 cannot apply."
+    ],
+    "note": "Up to 5,000 students a year.",
+    "closes_on": null,
+    "closed": true,
+    "apply_url": "https://www.scholarships.reliancefoundation.org/UG_Scholarship",
+    "rules_url": "https://www.scholarships.reliancefoundation.org/UG_Scholarship",
+    "rules_dated": "For 2026-27",
+    "checked_on": "2026-12-26"
+  }
+]

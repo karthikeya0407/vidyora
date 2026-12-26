@@ -14,6 +14,7 @@ const GROUPS = [
       ["/careers", "Careers", "M4 10h24v16H4zM11 10V6h10v4M4 17h24"],
       ["/learn", "Learn", "M16 9C12 6 8 6 4 7v18c4-1 8-1 12 2 4-3 8-3 12-2V7c-4-1-8-1-12 2zM16 9v18"],
       ["/practice", "Practice", "M9 5h14v23H9zM13 12h6M13 17h6M13 22h3M13 3h6v4h-6z"],
+      ["/scholarships", "Scholarships", "M3 12 16 6l13 6-13 6zM8 15v7c5 4 11 4 16 0v-7M29 12v8"],
       ["/chat", "Chat", "M5 6h22v16H15l-6 5v-5H5z"],
     ],
   },
@@ -28,7 +29,10 @@ const GROUPS = [
 
 type Props = { className?: string; look?: "side" | "plain" };
 
-/** "side" is the list beside the pages, which becomes a small grid on phones. */
+/**
+ * "side" is the list beside the pages, which becomes a small grid on phones. There the circle with
+ * the student's letter opens the profile, so the grid leaves it out.
+ */
 export function MainMenu(props: Props) {
   // The address is not known yet while a page such as /careers/[slug] is prepared in advance.
   return (
@@ -58,7 +62,7 @@ function Links({ className = "", look = "plain", here }: Props & { here: string 
                 side
                   ? "flex-col gap-1 py-2 text-sm aria-[current]:bg-mist aria-[current]:text-ocean lg:min-h-12 lg:flex-row lg:gap-3 lg:px-3 lg:text-lg"
                   : "min-h-11 gap-2 px-3 aria-[current]:bg-mist aria-[current]:text-ocean"
-              }`}
+              } ${side && href === "/profile" ? "max-lg:hidden" : ""}`}
             >
               <svg
                 viewBox="0 0 32 32"

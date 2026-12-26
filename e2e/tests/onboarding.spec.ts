@@ -5,7 +5,7 @@ const button = (page: Page, name: string | RegExp) => page.getByRole("button", {
 const title = (page: Page, name: string) => expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
 const next = (page: Page) => button(page, "Save and continue").click();
 
-test("a student answers every question, sees the profile and changes the goal", async ({ page, request }) => {
+test("a student answers every question, sees the profile and changes the goal", async ({ page, request, isMobile }) => {
   await logInAsNewStudent(page, request);
   await page.goto("/dashboard");
   await page.getByRole("link", { name: "Tell us about you" }).click();
@@ -61,7 +61,7 @@ test("a student answers every question, sees the profile and changes the goal", 
   await expect(page.getByText("वित्तीय विश्लेषक").filter({ visible: true })).toBeVisible();
   await expectGoodPage(page);
 
-  await page.getByRole("link", { name: "Profile", exact: true }).click();
+  await page.getByRole("link", { name: isMobile ? /^Signed in as/ : "Profile", exact: !isMobile }).click();
   await title(page, "Your profile");
   for (const answer of [
     "India", "Warangal", "Class 12", "Accounts, Economics, Maths", "cricket", "Excel (confident)", "Hindi",

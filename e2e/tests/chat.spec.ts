@@ -193,14 +193,18 @@ test("a student chooses how it explains, what it remembers and whether it sees r
 
 test("a tap before the page is ready never shows a choice that was not saved", async ({ page }) => {
   await page.request.post("/api/chats/turn-on", { headers });
+  // The page cannot react until its scripts arrive, so hold them back until we have looked.
+  let sendScripts = () => {};
+  const looked = new Promise<void>((done) => (sendScripts = done));
   await page.route(/_next\/.*\.js/, async (route) => {
-    await new Promise((done) => setTimeout(done, 1000));
+    await looked;
     await route.continue();
   });
   await page.goto("/chat", { waitUntil: "commit" });
   await page.getByRole("button", { name: "Settings" }).click();
   const share = page.getByRole("checkbox", { name: "Let the chat use my practice results" });
   await expect(share).toBeDisabled();
+  sendScripts();
   await share.click();
   await expect(share).toBeChecked();
   await expect
