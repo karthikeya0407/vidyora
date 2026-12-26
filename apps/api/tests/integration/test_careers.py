@@ -49,6 +49,15 @@ def test_every_career_opens_and_every_fact_has_a_source(asha: TestClient) -> Non
         ("designer graphic", ["Designer"]),
         ("health", ["Dentist", "Doctor", "Nurse", "Pharmacist", "Physiotherapist", "Veterinarian"]),
         ("upsc", ["IAS officer", "IPS officer"]),
+        (
+            "ssc",
+            [
+                "Constable in the central police forces",
+                "Government clerk through SSC",
+                "Government officer through SSC",
+            ],
+        ),
+        ("agniveer", ["Air Force Agniveer", "Navy Agniveer", "Soldier"]),
         ("astronaut", []),
         ("%", []),
         ("_", []),

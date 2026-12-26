@@ -295,6 +295,54 @@
       "url": "https://dciindia.gov.in/Admin/NewsArchives/M-1267.pdf",
       "dated": "14 July 2026",
       "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ssc-chsl-2026",
+      "publisher": "Staff Selection Commission",
+      "title": "Combined Higher Secondary Level Examination 2026 notice",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf",
+      "dated": "7 September 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ssc-gd-2026",
+      "publisher": "Staff Selection Commission",
+      "title": "Constable (GD) Examination 2026 notice",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf",
+      "dated": "1 December 2025",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "navy-selection",
+      "publisher": "Indian Navy",
+      "title": "Selection procedure for Agniveer SSR and MR",
+      "url": "https://www.joinindiannavy.gov.in/en/page/selection-procedure-agniveer-ssr-and-agniveer-mr.html",
+      "dated": "24 December 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "navy-faq",
+      "publisher": "Indian Navy",
+      "title": "Questions and answers",
+      "url": "https://www.joinindiannavy.gov.in/en/faq",
+      "dated": "24 December 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "navy-terms",
+      "publisher": "Indian Navy",
+      "title": "Terms for Agniveer SSR and MR",
+      "url": "https://www.joinindiannavy.gov.in/en/page/terms-conditions-agniveer-ssr-agniveer-mr.html",
+      "dated": "24 December 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "airforce-2027",
+      "publisher": "Indian Air Force",
+      "title": "Agniveervayu notice, intake 02/2027",
+      "url": "https://iafrecruitment.edcil.co.in/agniveervayu/pdffiles/Advt%20Agniveervayu%2002%20of%2027.pdf",
+      "dated": "July 2026",
+      "checked_on": "2026-12-26"
     }
   ],
   "careers": [
@@ -1204,7 +1252,7 @@
       "slug": "soldier",
       "title": "Soldier",
       "other_names": [
-        "Agniveer",
+        "Army Agniveer",
         "Indian Army",
         "Army soldier",
         "Jawan"
@@ -1220,7 +1268,6 @@
       "not_confirmed": [
         "The rules for women. The notice we read is for unmarried men",
         "How to become an officer",
-        "The navy and the air force",
         "The dates for the next intake"
       ],
       "facts": [
@@ -1715,10 +1762,9 @@
       "slug": "ssc-officer",
       "title": "Government officer through SSC",
       "other_names": [
-        "SSC",
         "SSC CGL",
         "CGL",
-        "Staff Selection Commission",
+        "Staff Selection Commission graduate exam",
         "Income tax inspector",
         "Assistant section officer",
         "Customs inspector"
@@ -1735,7 +1781,7 @@
         "The rules for the 2027 exam. We have not seen its notice",
         "The higher age limits for each group. The notice lists them",
         "The height, fitness and medical limits for each post. They are in the annexures of the notice",
-        "SSC jobs after Class 10 or Class 12. They have other exams"
+        "Other SSC exams. The clerk and constable jobs have their own pages here"
       ],
       "facts": [
         {
@@ -1913,6 +1959,276 @@
           "detail": "After the degree and internship, apply to your State Dental Council for permanent registration. Interns no longer need a provisional one.",
           "status": "official",
           "source_id": "ndc-registration-2026"
+        }
+      ]
+    },
+    {
+      "slug": "ssc-clerk",
+      "title": "Government clerk through SSC",
+      "other_names": [
+        "SSC CHSL",
+        "CHSL",
+        "LDC",
+        "Lower division clerk",
+        "Junior secretariat assistant",
+        "SSC data entry operator"
+      ],
+      "field": "Public service",
+      "summary": "These clerks keep records and type documents in central government offices. You can apply after Class 12.",
+      "tasks": [
+        "Type letters and documents",
+        "Enter information into computers",
+        "Keep files in order",
+        "Help officers with office work"
+      ],
+      "not_confirmed": [
+        "The rules for the 2027 exam. We have not seen its notice",
+        "The higher age limits for each group. The notice lists them",
+        "The physical and medical rules for each post"
+      ],
+      "facts": [
+        {
+          "key": "class-12",
+          "country_code": "IN",
+          "heading": "Pass Class 12 and check the rules",
+          "detail": "Any stream is accepted for most posts. A few data entry posts need Science with Mathematics. For the 2026 exam you had to be 18 to 27 years old on 1 August, with higher limits for some groups.",
+          "status": "official",
+          "source_id": "ssc-chsl-2026"
+        },
+        {
+          "key": "tier-1",
+          "country_code": "IN",
+          "heading": "Pass the first exam, Tier 1",
+          "detail": "It is a one-hour computer test of English, reasoning, number skills and general awareness. Each wrong answer loses half a mark.",
+          "status": "official",
+          "source_id": "ssc-chsl-2026"
+        },
+        {
+          "key": "tier-2",
+          "country_code": "IN",
+          "heading": "Pass the second exam, Tier 2",
+          "detail": "It tests maths, reasoning, English, general awareness and computer knowledge. You must pass every section, and each wrong answer loses one mark.",
+          "status": "official",
+          "source_id": "ssc-chsl-2026"
+        },
+        {
+          "key": "typing",
+          "country_code": "IN",
+          "heading": "Pass the typing or data entry test",
+          "detail": "This is part of Tier 2. Clerks need 35 words a minute in English or 30 in Hindi. You only have to pass it.",
+          "status": "official",
+          "source_id": "ssc-chsl-2026"
+        },
+        {
+          "key": "documents",
+          "country_code": "IN",
+          "heading": "Show your documents",
+          "detail": "The department checks your certificates. Jobs are given by your marks and the choices you made.",
+          "status": "official",
+          "source_id": "ssc-chsl-2026"
+        }
+      ]
+    },
+    {
+      "slug": "central-police-constable",
+      "title": "Constable in the central police forces",
+      "other_names": [
+        "SSC GD",
+        "GD constable",
+        "BSF constable",
+        "CRPF constable",
+        "CISF constable",
+        "ITBP constable",
+        "SSB constable",
+        "Assam Rifles rifleman"
+      ],
+      "field": "Public service",
+      "summary": "These constables guard borders, airports and important places, and help to keep people safe. You can apply after Class 10.",
+      "tasks": [
+        "Guard borders and important places",
+        "Help to control crowds",
+        "Patrol in all kinds of weather",
+        "Help people in emergencies"
+      ],
+      "not_confirmed": [
+        "The rules for the 2027 exam. We could not find its notice, so check the official SSC website",
+        "The higher age limits for each group. The notice lists them",
+        "The lower height limits for some areas and groups. The notice lists them",
+        "State police constable jobs. Each state has its own rules"
+      ],
+      "facts": [
+        {
+          "key": "class-10",
+          "country_code": "IN",
+          "heading": "Pass Class 10 and check the rules",
+          "detail": "You need a certificate that shows your home state. For the 2026 exam you had to be 18 to 23 years old on 1 January, with higher limits for some groups.",
+          "status": "official",
+          "source_id": "ssc-gd-2026"
+        },
+        {
+          "key": "exam",
+          "country_code": "IN",
+          "heading": "Pass the computer exam",
+          "detail": "It is a one-hour test of reasoning, general knowledge, basic maths, and English or Hindi. Each wrong answer loses a quarter of a mark.",
+          "status": "official",
+          "source_id": "ssc-gd-2026"
+        },
+        {
+          "key": "race",
+          "country_code": "IN",
+          "heading": "Pass the race",
+          "detail": "Men run 5 km in 24 minutes. Women run 1.6 km in 8½ minutes. The limits are different for people from Ladakh.",
+          "status": "official",
+          "source_id": "ssc-gd-2026"
+        },
+        {
+          "key": "measurements",
+          "country_code": "IN",
+          "heading": "Meet the height rules",
+          "detail": "Men must be at least 170 cm tall, and women 157 cm. Some groups have lower limits. Men also have a chest measurement.",
+          "status": "official",
+          "source_id": "ssc-gd-2026"
+        },
+        {
+          "key": "medical",
+          "country_code": "IN",
+          "heading": "Pass the medical check and show your documents",
+          "detail": "Doctors check your health and your certificates are checked. You can be sent to work anywhere in India.",
+          "status": "official",
+          "source_id": "ssc-gd-2026"
+        }
+      ]
+    },
+    {
+      "slug": "navy-agniveer",
+      "title": "Navy Agniveer",
+      "other_names": [
+        "Indian Navy",
+        "Navy sailor",
+        "Sailor",
+        "Navy SSR",
+        "Navy MR"
+      ],
+      "field": "Defence",
+      "summary": "Navy Agniveers work on ships and at naval bases. You can apply after Class 10 or Class 12.",
+      "tasks": [
+        "Work with radar, radio and other equipment",
+        "Keep watch on a ship",
+        "Cook, serve or keep the ship clean, in the Class 10 entry",
+        "Train to use weapons safely"
+      ],
+      "not_confirmed": [
+        "If you need a third subject. One navy page asks for Maths and Physics, and another also asks for Chemistry, Biology or Computer Science",
+        "The dates and the number of places for the next group",
+        "The eyesight and health limits. The navy website lists them",
+        "How to become a navy officer"
+      ],
+      "facts": [
+        {
+          "key": "ready",
+          "country_code": "IN",
+          "heading": "Meet the rules",
+          "detail": "For the SSR entry, pass Class 12 with Maths and Physics and at least 50%. For the MR entry, pass Class 10 with at least 50%.",
+          "status": "official",
+          "source_id": "navy-selection"
+        },
+        {
+          "key": "age",
+          "country_code": "IN",
+          "heading": "Check your age",
+          "detail": "For both entries you must be between 17½ and 22 on the day you join, and unmarried.",
+          "status": "official",
+          "source_id": "navy-faq"
+        },
+        {
+          "key": "entrance-test",
+          "country_code": "IN",
+          "heading": "Pass the online entrance test",
+          "detail": "This is Stage 1, called INET. SSR tests Science, Maths, English and general awareness. MR tests Science and Maths, and general awareness.",
+          "status": "official",
+          "source_id": "navy-faq"
+        },
+        {
+          "key": "fitness",
+          "country_code": "IN",
+          "heading": "Pass the fitness test, written exam and medical",
+          "detail": "This is Stage 2. The usual minimum height is 157 cm. Men run 1.6 km in 6½ minutes and women in 8 minutes, followed by squats, push-ups and sit-ups.",
+          "status": "official",
+          "source_id": "navy-selection"
+        },
+        {
+          "key": "serve",
+          "country_code": "IN",
+          "heading": "Serve for four years",
+          "detail": "You join for four years. Afterwards you can apply to stay on, but the navy keeps no more than 25% of each group.",
+          "status": "official",
+          "source_id": "navy-terms"
+        }
+      ]
+    },
+    {
+      "slug": "air-force-agniveer",
+      "title": "Air Force Agniveer",
+      "other_names": [
+        "Agniveervayu",
+        "Indian Air Force",
+        "Agniveer Vayu",
+        "IAF"
+      ],
+      "field": "Defence",
+      "summary": "Air Force Agniveers support the work of air force bases. You can apply after Class 12.",
+      "tasks": [
+        "Look after equipment",
+        "Help to run an air force base",
+        "Train every day to stay fit",
+        "Do any duty that the air force needs"
+      ],
+      "not_confirmed": [
+        "The dates for the next intake",
+        "The full eyesight and health limits. The notice lists them",
+        "The entry for people who finished only Class 10. It has its own notice",
+        "How to become a pilot or an officer in the air force"
+      ],
+      "facts": [
+        {
+          "key": "class-12",
+          "country_code": "IN",
+          "heading": "Pass Class 12 with good marks",
+          "detail": "You need at least 50% overall and 50% in English. Any stream is accepted. For the science group you need Maths, Physics and English.",
+          "status": "official",
+          "source_id": "airforce-2027"
+        },
+        {
+          "key": "age",
+          "country_code": "IN",
+          "heading": "Check your age and height",
+          "detail": "You must be unmarried and no older than 22 on the day you join. The usual minimum height is 152 cm. The notice gives the exact birth dates for each intake.",
+          "status": "official",
+          "source_id": "airforce-2027"
+        },
+        {
+          "key": "online-test",
+          "country_code": "IN",
+          "heading": "Pass the online test",
+          "detail": "The science group is tested in Physics, Maths and English. The other group is tested in English, reasoning and general awareness. Each wrong answer loses a quarter of a mark.",
+          "status": "official",
+          "source_id": "airforce-2027"
+        },
+        {
+          "key": "fitness",
+          "country_code": "IN",
+          "heading": "Pass the fitness and other tests",
+          "detail": "Men run 1.6 km in 7 minutes and women in 8 minutes, followed by exercises. Then there are two tests of how well you adapt to air force life, and a medical check.",
+          "status": "official",
+          "source_id": "airforce-2027"
+        },
+        {
+          "key": "serve",
+          "country_code": "IN",
+          "heading": "Serve for four years",
+          "detail": "You must stay unmarried during this time. Afterwards you can apply to stay on, but the air force keeps no more than 25% of each group.",
+          "status": "official",
+          "source_id": "airforce-2027"
         }
       ]
     }

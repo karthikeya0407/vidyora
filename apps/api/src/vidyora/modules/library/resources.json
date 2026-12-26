@@ -40,7 +40,11 @@
       "ias-officer/prelims",
       "physiotherapist/subjects",
       "dentist/subjects",
-      "ssc-officer/tier-1"
+      "ssc-officer/tier-1",
+      "ssc-clerk/tier-1",
+      "central-police-constable/exam",
+      "navy-agniveer/entrance-test",
+      "air-force-agniveer/online-test"
     ]
   },
   {
@@ -156,7 +160,9 @@
     "checked_on": "2026-12-26",
     "steps": [
       "doctor/subjects",
-      "pilot/subjects"
+      "pilot/subjects",
+      "navy-agniveer/entrance-test",
+      "air-force-agniveer/online-test"
     ]
   },
   {
@@ -963,6 +969,120 @@
       "railway-staff/choose-posts",
       "railway-staff/first-test",
       "railway-staff/second-test"
+    ]
+  },
+  {
+    "id": "ssc-chsl-syllabus",
+    "title": "SSC Class 12 exam syllabus",
+    "publisher": "Staff Selection Commission",
+    "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_chsl_2026.pdf",
+    "kind": "syllabus",
+    "about": "The official notice. Section 13 has the exam pattern, the syllabus and the typing test.",
+    "subjects": [
+      "General studies",
+      "Reasoning",
+      "Mathematics",
+      "English"
+    ],
+    "note": "This is for the 2026 exam. Check for the 2027 notice before you prepare.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "ssc-clerk/tier-1",
+      "ssc-clerk/tier-2",
+      "ssc-clerk/typing"
+    ]
+  },
+  {
+    "id": "ssc-gd-syllabus",
+    "title": "SSC constable exam syllabus",
+    "publisher": "Staff Selection Commission",
+    "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_CTGD_2026.pdf",
+    "kind": "syllabus",
+    "about": "The official notice. Section 12 has the exam pattern, the syllabus, the race times and the height rules.",
+    "subjects": [
+      "General studies",
+      "Reasoning",
+      "Mathematics",
+      "English"
+    ],
+    "note": "This is for the 2026 exam. Check for the 2027 notice before you prepare.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "central-police-constable/exam",
+      "central-police-constable/race",
+      "central-police-constable/measurements"
+    ]
+  },
+  {
+    "id": "navy-ssr-syllabus",
+    "title": "Navy SSR syllabus",
+    "publisher": "Indian Navy",
+    "url": "https://www.joinindiannavy.gov.in/files/agniveers/SYLLABUS_AGNIVEERS_SSR.pdf",
+    "kind": "syllabus",
+    "about": "The topics for the Class 12 entry: Science, Maths, English and general awareness.",
+    "subjects": [
+      "Physics",
+      "Mathematics",
+      "English"
+    ],
+    "note": "Check the notice for your own group too.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "navy-agniveer/entrance-test",
+      "navy-agniveer/fitness"
+    ]
+  },
+  {
+    "id": "navy-ssr-samples",
+    "title": "Navy SSR sample questions",
+    "publisher": "Indian Navy",
+    "url": "https://www.joinindiannavy.gov.in/files/agniveers/AGNIVEERS_SSR_SAMPLE_QUESTION_PAPERS.pdf",
+    "kind": "practice",
+    "about": "Official sample questions for the Class 12 entry.",
+    "subjects": [
+      "Physics",
+      "Mathematics",
+      "English"
+    ],
+    "note": "These are older questions, so use them only to see the style.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "navy-agniveer/entrance-test"
+    ]
+  },
+  {
+    "id": "navy-mr-syllabus",
+    "title": "Navy MR syllabus",
+    "publisher": "Indian Navy",
+    "url": "https://www.joinindiannavy.gov.in/files/agniveers/SYLLABUS_AGNIVEERS_MR.pdf",
+    "kind": "syllabus",
+    "about": "The topics for the Class 10 entry: Science and Maths, and general awareness.",
+    "subjects": [
+      "Science",
+      "Mathematics"
+    ],
+    "note": "Check the notice for your own group too.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "navy-agniveer/entrance-test",
+      "navy-agniveer/fitness"
+    ]
+  },
+  {
+    "id": "navy-mr-samples",
+    "title": "Navy MR sample questions",
+    "publisher": "Indian Navy",
+    "url": "https://www.joinindiannavy.gov.in/files/agniveers/AGNIVEERS_MR_SAMPLE_QUESTION_PAPERS.pdf",
+    "kind": "practice",
+    "about": "Official sample questions for the Class 10 entry.",
+    "subjects": [
+      "Science",
+      "Mathematics"
+    ],
+    "note": "These are older questions, so use them only to see the style.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "navy-agniveer/entrance-test"
     ]
   }
 ]
