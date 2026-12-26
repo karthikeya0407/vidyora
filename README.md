@@ -1,16 +1,89 @@
 # VIDYORA
 
-Learn. Build. Evolve.
+**Learn. Build. Evolve.**
 
-A student guidance platform that turns an ambition into a personal roadmap. It is in early development: see [docs/STATUS.md](docs/STATUS.md) for what works today and [docs/BLUEPRINT.md](docs/BLUEPRINT.md) for the full plan.
+VIDYORA helps students turn "I want to become a doctor" into clear steps they can follow. Every requirement links to its official source, so students don't have to rely on guesses.
 
-## Before you start
+![The VIDYORA home page, with a ring of particles and the words "Every dream deserves a roadmap"](docs/images/home.png)
 
-You need Docker Desktop (open and running), Node.js 26 and PowerShell 7. Python is not needed on your computer because the backend runs inside Docker.
+> **In development.** VIDYORA runs on your own computer and is not open to the public yet. The AI adviser gives sample answers until a real AI is connected.
 
-Open PowerShell in the project folder: `cd "E:\github projects\vidyora"`. The quotation marks matter because the path has a space. Administrator rights are not needed.
+## What it does today
 
-## Everyday commands
+- **Explore careers:** 20 careers in India, with what people do each day and what it takes to get there.
+- **Follow a roadmap:** mark steps as done or "Not for me", and always see what comes next.
+- **Ask for advice:** get a step explained, or a plan that fits your subjects and free time. *Sample answers for now.*
+- **Tell it about you:** six short questions, and every one can be skipped.
+- **Stay in control:** download everything VIDYORA stores about you, correct it, or delete your account.
+
+### A roadmap with official sources
+
+![A roadmap to becoming a doctor. The first step is done, and each step links to the National Medical Commission](docs/images/roadmap.png)
+
+When something could not be confirmed, the page says so instead of guessing.
+
+### Your next step, ready when you log in
+
+![The dashboard, showing Class 12 at the start, Doctor at the end, and the next step](docs/images/dashboard.png)
+
+### Advice that keeps facts and AI apart
+
+![The advice page in practice mode, with an official fact and its source below the sample answer](docs/images/advice.png)
+
+<details>
+<summary>More screenshots</summary>
+
+The career explorer:
+
+![A searchable list of careers with a short description of each](docs/images/careers.png)
+
+The roadmap on a phone:
+
+<img src="docs/images/roadmap-phone.png" alt="The same roadmap on a phone screen" width="320">
+
+</details>
+
+The student in these pictures is made up.
+
+## How it protects students
+
+- **Private by design:** PostgreSQL itself shows students only their own profile, progress and advice, even if the code forgets to check.
+- **Permission before AI:** nothing goes to an AI company until the student agrees. The page shows what the AI is told about them, and their name and email are never added.
+- **Limited spending:** each student has a daily question limit, and there is a monthly limit for everyone together.
+- **Adults only for now:** students under 18 cannot join until parental consent has had legal review.
+- **Usable by more people:** automatic accessibility checks run on the main pages, at desktop and phone sizes.
+
+## Built with
+
+| Part | Technology |
+|---|---|
+| Website | Next.js 16, React 19, TypeScript, Tailwind CSS 4 |
+| Backend | Python 3.14, FastAPI, SQLAlchemy, Alembic |
+| Database | PostgreSQL 18 |
+| AI | Claude Haiku 5.5, through one replaceable module |
+| Tests | pytest, Vitest, Playwright, axe |
+| Running it | Docker Compose |
+
+## What comes next
+
+Testing the AI adviser with real answers, then learning materials, practice tests and a study planner. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md).
+
+## Run it yourself
+
+You need Windows, [Docker Desktop](https://www.docker.com/products/docker-desktop/) (open and running), Node.js 26 and PowerShell 7. Python is not needed, because the backend runs inside Docker. Administrator rights are not needed.
+
+In PowerShell:
+
+```powershell
+git clone https://github.com/karthikeya0407/vidyora.git
+cd vidyora
+.\scripts\setup.ps1
+.\scripts\start.ps1
+```
+
+Then open http://localhost:3100. Confirmation emails arrive in the test mailbox at http://localhost:8025.
+
+### Everyday commands
 
 | Command | What it does |
 |---|---|
@@ -20,7 +93,7 @@ Open PowerShell in the project folder: `cd "E:\github projects\vidyora"`. The qu
 | `.\scripts\check.ps1 -Browser` | The same, plus complete journeys in Microsoft Edge |
 | `.\scripts\stop.ps1` | Stops the database and backend. Your data is kept |
 
-## Addresses
+### Addresses
 
 | Address | What it is |
 |---|---|
@@ -29,7 +102,7 @@ Open PowerShell in the project folder: `cd "E:\github projects\vidyora"`. The qu
 | http://localhost:8025 | Test mailbox: every email VIDYORA sends lands here, and nothing goes to real people |
 | http://localhost:8100/health/ready | Backend and database check |
 
-## If something goes wrong
+### If something goes wrong
 
 | You see | What to do |
 |---|---|
@@ -44,8 +117,8 @@ Open PowerShell in the project folder: `cd "E:\github projects\vidyora"`. The qu
 
 | Folder | Contents |
 |---|---|
-| `apps/web` | Website (Next.js, TypeScript) |
-| `apps/api` | Backend (Python, FastAPI) and database migrations |
+| `apps/web` | Website |
+| `apps/api` | Backend and database migrations |
 | `e2e` | Tests that use VIDYORA like a person, in a real browser |
 | `docs` | Plan, status and decisions |
 | `scripts` | The commands above |
