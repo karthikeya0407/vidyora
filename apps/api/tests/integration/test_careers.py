@@ -57,6 +57,7 @@ def test_every_career_opens_and_every_fact_has_a_source(asha: TestClient) -> Non
                 "Government officer through SSC",
             ],
         ),
+        ("telangana police", ["Telangana police constable"]),
         ("agniveer", ["Air Force Agniveer", "Navy Agniveer", "Soldier"]),
         ("astronaut", []),
         ("%", []),

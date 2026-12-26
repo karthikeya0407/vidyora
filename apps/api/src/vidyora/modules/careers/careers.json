@@ -343,6 +343,22 @@
       "url": "https://iafrecruitment.edcil.co.in/agniveervayu/pdffiles/Advt%20Agniveervayu%2002%20of%2027.pdf",
       "dated": "July 2026",
       "checked_on": "2026-12-26"
+    },
+    {
+      "id": "telangana-pc-2026",
+      "publisher": "Telangana State Level Police Recruitment Board",
+      "title": "Police constable notice 2026",
+      "url": "https://www.tgprb.in/SI_PC_2026/PC%20(Civil%20et%20al)%202026%20Notification%20dated%2029-07-2026.pdf",
+      "dated": "29 July 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "telangana-age-2026",
+      "publisher": "Telangana State Level Police Recruitment Board",
+      "title": "Press note on the higher age limit",
+      "url": "https://www.tgprb.in/SI_PC_2026/Press%20Note%20Second%20Supplementary%20Notification%202026%20%20dated%2010%20Sep%202026.pdf",
+      "dated": "10 September 2026",
+      "checked_on": "2026-12-26"
     }
   ],
   "careers": [
@@ -2054,7 +2070,7 @@
         "The rules for the 2027 exam. We could not find its notice, so check the official SSC website",
         "The higher age limits for each group. The notice lists them",
         "The lower height limits for some areas and groups. The notice lists them",
-        "State police constable jobs. Each state has its own rules"
+        "State police constable jobs. Each state has its own rules, and only Telangana has a page here so far"
       ],
       "facts": [
         {
@@ -2229,6 +2245,81 @@
           "detail": "You must stay unmarried during this time. Afterwards you can apply to stay on, but the air force keeps no more than 25% of each group.",
           "status": "official",
           "source_id": "airforce-2027"
+        }
+      ]
+    },
+    {
+      "slug": "telangana-police-constable",
+      "title": "Telangana police constable",
+      "other_names": [
+        "Telangana police",
+        "TGPRB constable",
+        "TSLPRB constable",
+        "Telangana PC civil",
+        "Police constable in Telangana"
+      ],
+      "field": "Public service",
+      "summary": "Police constables in Telangana keep people safe and help to stop crime. You can apply after Intermediate (Class 12).",
+      "tasks": [
+        "Patrol streets and public places",
+        "Help people who come to the police station",
+        "Help officers to look into crimes",
+        "Control crowds and traffic"
+      ],
+      "not_confirmed": [
+        "The rules and dates for the next recruitment. The 2026 applications are closed",
+        "If the higher age limit will continue. The government raised it by 10 years in 2026",
+        "The dates for the 2026 physical tests and final exam",
+        "Police jobs in other states. Each state has its own rules"
+      ],
+      "facts": [
+        {
+          "key": "intermediate",
+          "country_code": "IN",
+          "heading": "Pass Intermediate and check the rules",
+          "detail": "You need Intermediate or an equal exam. Your eyesight must be 6/6 in each eye, and you must not be colour blind.",
+          "status": "official",
+          "source_id": "telangana-pc-2026"
+        },
+        {
+          "key": "age",
+          "country_code": "IN",
+          "heading": "Check your age",
+          "detail": "For 2026 you had to be at least 18 and under 32 on 1 July. The usual limit is 22, and the government added 10 years. SC, ST, BC and EWS candidates get 5 years more.",
+          "status": "official",
+          "source_id": "telangana-age-2026"
+        },
+        {
+          "key": "first-test",
+          "country_code": "IN",
+          "heading": "Pass the first written test",
+          "detail": "It has 200 questions in three hours. Each wrong answer loses a fifth of a mark. The general category needs 30% to pass, BC 25%, and SC and ST 20%.",
+          "status": "official",
+          "source_id": "telangana-pc-2026"
+        },
+        {
+          "key": "physical",
+          "country_code": "IN",
+          "heading": "Pass the physical tests",
+          "detail": "Men run 1,600 m in 7 minutes 15 seconds and must be 167.6 cm tall. Women run 800 m in 5 minutes 20 seconds and must be 152.5 cm tall. Everyone then does long jump and shot put.",
+          "status": "official",
+          "source_id": "telangana-pc-2026"
+        },
+        {
+          "key": "final-exam",
+          "country_code": "IN",
+          "heading": "Do well in the final written exam",
+          "detail": "It is one three-hour exam. For the main police jobs, called Civil, these marks decide who is chosen. For some other posts, your running marks count too.",
+          "status": "official",
+          "source_id": "telangana-pc-2026"
+        },
+        {
+          "key": "documents",
+          "country_code": "IN",
+          "heading": "Show your documents and pass the medical check",
+          "detail": "Your certificates are checked and a hospital tests your health. Most Civil posts, 95%, go to people from that police district, so keep your Class 1 to 7 school certificates.",
+          "status": "official",
+          "source_id": "telangana-pc-2026"
         }
       ]
     }

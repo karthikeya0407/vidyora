@@ -40,8 +40,6 @@ class ChatHome(BaseModel):
     practice: bool
     company: str
     agreed: bool
-    messages_a_day: int
-    left_today: int
     # Exactly what the AI is told about the student, so they can see it before asking.
     about_you: list[AboutLine]
     chats: list[ChatSummary]

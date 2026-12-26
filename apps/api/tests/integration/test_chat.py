@@ -108,7 +108,7 @@ def test_practice_mode_needs_no_key_and_costs_nothing(asha: TestClient, engine: 
     shown, chat_id = ask(asha)
     assert "No AI wrote it" in shown
     page = home(asha)
-    assert (page["practice"], page["left_today"]) == (True, 19)
+    assert page["practice"]
     turn = read(asha, chat_id)["turns"][0]
     assert turn["practice"] and turn["answer"] == shown.strip()
     assert spent(engine) == (0, 0)
@@ -232,20 +232,11 @@ def test_the_ai_is_told_only_what_the_page_shows(asha: TestClient, model: Preten
     assert "Sanskrit" not in instructions and "Zebra" not in instructions
 
 
-def test_each_student_has_a_daily_limit(
-    asha: TestClient, model: PretendModel, make_member: MakeMember
+def test_a_student_can_send_as_many_messages_as_they_like(
+    asha: TestClient, model: PretendModel
 ) -> None:
-    assert all(ask(asha)[0] for _ in range(20))
-    assert ask(asha)[1] == "too_many_messages"
-    assert len(model.seen) == 20
-    # Deleting the chats does not bring the limit back.
-    asha.post("/chats/turn-off")
-    asha.post("/chats/turn-on")
-    assert ask(asha)[1] == "too_many_messages"
-    assert home(asha)["left_today"] == 0
-    ravi = make_member("ravi@example.com")
-    ravi.post("/chats/turn-on")
-    assert ask(ravi)[0]
+    assert all(ask(asha)[0] for _ in range(25))
+    assert len(model.seen) == 25
 
 
 def test_spending_stops_before_the_monthly_limit(
@@ -256,19 +247,17 @@ def test_spending_stops_before_the_monthly_limit(
     assert ask(asha)[0] and ask(asha)[0]
     assert ask(asha) == ("", "ai_month_full")
     assert spent(engine) == (200, 2)
-    assert home(asha)["left_today"] == 18
     assert len(model.seen) == 2
 
 
 @pytest.mark.parametrize(("may_have_cost", "cost"), [(False, 0), (True, WORST)])
-def test_a_failure_gives_the_message_back_and_never_hides_a_cost(
+def test_a_failure_saves_nothing_and_never_hides_a_cost(
     asha: TestClient, model: PretendModel, engine: Engine, may_have_cost: bool, cost: int
 ) -> None:
     model.failure = ModelFailed("test", may_have_cost)
     assert ask(asha)[1] == "ai_no_answer"
     assert spent(engine)[0] == cost
-    page = home(asha)
-    assert (page["left_today"], page["chats"]) == (20, [])
+    assert home(asha)["chats"] == []
 
 
 def test_an_unexpected_mistake_is_reported_without_the_students_words(
@@ -290,8 +279,7 @@ def test_half_answers_are_not_saved_but_are_paid_for(
     declined = ending == "declined"
     assert ask(asha)[1] == ("ai_declined" if declined else "ai_no_answer")
     assert spent(engine) == (100, 1)
-    page = home(asha)
-    assert (page["left_today"], page["chats"]) == (19 if declined else 20, [])
+    assert home(asha)["chats"] == []
 
 
 def test_an_empty_answer_is_a_failure_and_a_long_one_is_marked(

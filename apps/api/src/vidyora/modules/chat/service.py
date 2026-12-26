@@ -30,7 +30,6 @@ from vidyora.modules.chat.schemas import (
     ChatSummary,
     TurnOutput,
 )
-from vidyora.modules.identity.rate_limits import CHAT_MESSAGES, allow, give_back, left
 from vidyora.modules.profiles.service import get_profile
 from vidyora.modules.roadmaps.service import get_roadmap, steps_for
 
@@ -100,8 +99,6 @@ def get_home(session: Session, user_id: UUID, ai: AI) -> ChatHome:
         practice=ai.practice,
         company=COMPANY,
         agreed=_permission(session, user_id) is not None,
-        messages_a_day=CHAT_MESSAGES.attempts,
-        left_today=left(session, CHAT_MESSAGES, str(user_id)),
         about_you=prompt.about(get_profile(session, user_id), get_roadmap(session, user_id)),
         chats=[ChatSummary.model_validate(chat) for chat in chats],
     )
@@ -221,15 +218,8 @@ def prepare(
     instructions = prompt.instructions(known, titles)
     turns = prompt.turns(prompt.about(profile, roadmap), earlier, question)
 
-    if not allow(session, CHAT_MESSAGES, str(user_id)):
-        raise AppError(
-            429, "too_many_messages", "You have used all your messages for now. Try tomorrow."
-        )
-    try:
-        budget = gateway.set_aside(session, ai, instructions, turns)
-    except AppError:
-        give_back(session, CHAT_MESSAGES, str(user_id))
-        raise
+    # There is no limit per student. The monthly budget is what stops the costs.
+    budget = gateway.set_aside(session, ai, instructions, turns)
     fact_ids = [f"{career.slug}/{fact.key}" for career in known for fact in career.facts]
     return Prepared(user_id, chat_id, question, instructions, turns, fact_ids, budget)
 
@@ -252,25 +242,20 @@ def write_answer(bind: Engine | Connection, ai: AI, job: Prepared, send: Send) -
 def _write(session: Session, ai: AI, job: Prepared, send: Send) -> UUID:
     facts = FactsFilter()
     answer, finished = "", True
-    try:
-        for part in gateway.write(
-            session, ai, job.budget, job.instructions, job.turns, PRACTICE_ANSWER
-        ):
-            if isinstance(part, Reply):
-                finished = part.ending == "finished"
-            elif shown := facts.add(part).replace("\x00", ""):
-                answer += shown
-                send({"type": "text", "text": shown})
-        rest, named = facts.finish()
-        if rest:
-            answer += rest
-            send({"type": "text", "text": rest})
-        if not answer.strip():
-            raise gateway.NO_ANSWER
-    except AppError as error:
-        if error is not gateway.DECLINED:
-            give_back(session, CHAT_MESSAGES, str(job.user_id))
-        raise
+    for part in gateway.write(
+        session, ai, job.budget, job.instructions, job.turns, PRACTICE_ANSWER
+    ):
+        if isinstance(part, Reply):
+            finished = part.ending == "finished"
+        elif shown := facts.add(part).replace("\x00", ""):
+            answer += shown
+            send({"type": "text", "text": shown})
+    rest, named = facts.finish()
+    if rest:
+        answer += rest
+        send({"type": "text", "text": rest})
+    if not answer.strip():
+        raise gateway.NO_ANSWER
 
     # The student may have turned the AI off, deleted the chat or left VIDYORA meanwhile.
     if _permission(session, job.user_id, lock=True) is None:

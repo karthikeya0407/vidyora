@@ -1,4 +1,3 @@
-import "katex/dist/katex.min.css";
 import { memo } from "react";
 import Markdown, { type Components } from "react-markdown";
 import rehypeKatex from "rehype-katex";

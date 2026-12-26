@@ -18,8 +18,6 @@ export type ChatHome = {
   practice: boolean;
   company: string;
   agreed: boolean;
-  messages_a_day: number;
-  left_today: number;
   about_you: { label: string; value: string }[];
   chats: { id: string; title: string; updated_at: string }[];
 };

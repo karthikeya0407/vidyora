@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "katex/dist/katex.min.css";
 
 /* The six official brand colours. Contrast rules are in docs/BLUEPRINT.md, section 3. */
 @theme {

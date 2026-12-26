@@ -30,7 +30,7 @@ Last updated: 26 December 2026
 | 2.2 Roadmap from official steps: marking steps, next step on the dashboard | Completed, tested | New backend tests in `test_roadmaps.py`; 3 browser journeys on desktop and phone sizes |
 | 2.3 AI chat for studies and roadmaps | **Built, real AI not connected yet** | Works with practice answers. `test_chat.py`, `test_claude.py`, `chat.test.tsx` and 4 browser journeys on desktop and phone sizes. The quality of real answers has not been tested |
 
-- Thirty-three careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
+- Thirty-four careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
 - Each requirement was read in an official document on 26 December 2026. What we could not confirm is listed on the career's own page. **Facts must be read again at least once a year**; nothing reminds us to do this yet.
 - Descriptions of daily work are written by us and labelled that way.
 - Each step has a lasting `key` in `careers.json`. **Never change a key once it is published**, because students' progress refers to it.
@@ -44,7 +44,8 @@ Last updated: 26 December 2026
 - **SBI officer, bank clerk, SSC and railway pages also use 2026 notices, so check them again in 2027:** SBI around June, bank clerk around August, SSC around May, and railways around October.
 - **SSC clerk and SSC constable** use the 2026 exam notices. The constable notice for 2027 was planned for September 2026, but we could not find it. **Look for it first.** The clerk notice comes around September.
 - **Navy and Air Force Agniveer** change with each intake. The age limit went up from 21 to 22 during 2026. Two navy pages disagree about a third Class 12 subject, and the page says so.
-- **Not added:** railway jobs after Class 12, because we could not open an official notice, and state police constable, because each state has its own rules.
+- **Not added:** railway jobs after Class 12, because we could not open an official notice. Other states' police constable jobs are also missing, because each state has its own rules.
+- **Telangana police constable** uses the 2026 notice and two later age changes. The age limit is 22 in the notice, and orders in May, August and September 2026 added 5, 2 and 3 years. **Check the limit again when a new notice comes.**
 - **Railway staff** uses the government's press release. The railway website refused to open the full notice for us, so the page does not give the exam subjects or the medical limits.
 - **Dentist:** the National Dental Commission replaced the Dental Council in March 2026. We used its 2026 notices, and the older course rules for marks and course length. The law plans a National Exit Test for dentists. **Check when it starts.**
 - **Physiotherapist and NEET:** the commission's correction of 27 January 2026 gives seats by NEET marks. News reports say this was delayed to 2027-28, but we did not find that order on the commission's website. The page tells students to ask their state. The commission says it can change the rules, so check them each year.
@@ -60,7 +61,7 @@ Last updated: 26 December 2026
 | 3.2 Videos | Not started | Needs a free YouTube key from Google |
 | 3.3 PDF reading, notes, progress and uploads | Completed, tested | `test_pdfs.py`, `pdf.test.ts` and 2 browser journeys on desktop and phone sizes |
 
-- 56 free resources, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
+- 57 free resources, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
 - Every link was opened on 26 December 2026. We checked what each page offers, **not every lesson or book inside it**. Nothing reminds us to check the links again yet.
 - We only link to resources. Nothing is copied, so each publisher's own licence applies on its own site. We do not show licence names yet.
 - Every career has at least one resource. Steps such as registering or a medical test have none, because there is nothing to study.
@@ -81,11 +82,12 @@ Last updated: 26 December 2026
 
 ## AI chat
 
-- **Two ways in:** the Ask AI page fills the screen. A round icon at the bottom right of every student page opens the same chat in a small window (`chat-icon.tsx`), which stays open from page to page.
+- **One full page:** "Chat" in the menu opens it. On a computer, old chats are on the left, can be searched by name, and the list folds away (`chat-list.tsx`). On a phone they are behind the "Chats" button. Answers can be copied.
+- **Removed at the owner's request:** the round icon with its small chat window, and the "Ask the AI" buttons on the dashboard and roadmap. "Explain this step" on the roadmap still opens the chat.
 - **Company and model:** Claude Sonnet 5.6 from Anthropic, chosen for clear teaching. If a safety check wrongly declines a question, Anthropic's own backup model tries once. Only `modules/ai/claude.py` knows about Claude. The company's name is in `modules/ai/gateway.py`; changing it makes VIDYORA ask every student for permission again.
 - **Practice mode:** without `AI_API_KEY` in `.env`, answers are samples and nothing is sent anywhere. In production, a missing key switches the AI off instead.
 - **Connecting the real AI:** the owner runs `scripts/add-ai-key.ps1`, which asks for the key without showing it and saves it in `.env`. Never put a key in a chat, in code or in `.env.example`.
-- **Costs:** 20 messages per student in 24 hours, and `AI_MONTHLY_LIMIT_USD` (5 dollars) for everyone together. The highest possible cost is taken off the budget before each message, which can be up to about 40 cents, so the AI stops a little before the limit. Real costs are in the `ai_spending` table, without names. An answer is estimated to cost about 2 cents, so 5 dollars is about 250 answers. Set a limit at the company too, as a second safety net.
+- **Costs:** students can send as many messages as they like, as the owner asked. `AI_MONTHLY_LIMIT_USD` (5 dollars) is the only limit, for everyone together, so one very active student can use it up for all. The highest possible cost is taken off the budget before each message, which can be up to about 40 cents, so the AI stops a little before the limit. Real costs are in the `ai_spending` table, without names. An answer is estimated to cost about 2 cents, so 5 dollars is about 250 answers. Set a limit at the company too, as a second safety net.
 - **Prices are written in `claude.py`.** Update them if Anthropic changes its prices.
 - **Privacy:** a student must agree first. The page shows everything the AI is told about them. Name, email, age, city, school and other careers are never added. Each message sends the latest part of the chat again. Students can delete one chat, and turning the AI off deletes all of them.
 - **Facts:** the AI may teach subjects from its own knowledge, but for entrance rules, dates, fees and marks it is told to use only our official facts. We show those facts ourselves below the answer. **It can still be wrong**, and nothing checks its sentences automatically.

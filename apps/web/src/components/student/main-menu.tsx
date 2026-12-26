@@ -5,7 +5,7 @@ const PAGES = [
   ["/roadmap", "Roadmap"],
   ["/careers", "Careers"],
   ["/learn", "Learn"],
-  ["/chat", "Ask AI"],
+  ["/chat", "Chat"],
   ["/profile", "Profile"],
   ["/account", "Account"],
 ] as const;

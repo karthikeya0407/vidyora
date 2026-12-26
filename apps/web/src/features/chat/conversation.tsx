@@ -2,11 +2,12 @@
 
 import { useRouter } from "next/navigation";
 import { useDeferredValue, useEffect, useId, useRef, useState, type FormEvent, type KeyboardEvent } from "react";
-import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { SourceLink } from "@/features/careers/sources";
 import { AnswerText } from "./answer-text";
 import type { ChatTurn } from "./chat";
+import { CopyButton } from "./copy-button";
+import { Icon } from "./icon";
 import { sendMessage } from "./send-message";
 
 const LONGEST = 4000;
@@ -16,17 +17,13 @@ type Props = {
   turns: ChatTurn[];
   start: string;
   ideas: string[];
-  left: number;
-  aDay: number;
   practice: boolean;
-  /** For a chat outside its own page: loads the saved copy after each message. */
-  onChange?: (chatId: string | null) => void;
 };
 
 /** A message on its way. It stays on the page until the saved copy has arrived. */
 type Pending = { question: string; answer: string; before: number; savedIn: string | null };
 
-export function Conversation({ chatId, turns, start, ideas, left, aDay, practice, onChange }: Props) {
+export function Conversation({ chatId, turns, start, ideas, practice }: Props) {
   const id = useId();
   const router = useRouter();
   const [text, setText] = useState(start);
@@ -34,6 +31,8 @@ export function Conversation({ chatId, turns, start, ideas, left, aDay, practice
   const [problem, setProblem] = useState<string | null>(null);
   const [place, setPlace] = useState({ chatId, start });
   const reading = useRef<AbortController | null>(null);
+  const readingIn = useRef(chatId);
+  const leaving = useRef<ReturnType<typeof setTimeout>>(undefined);
   const list = useRef<HTMLDivElement>(null);
   const following = useRef(true);
   const box = useRef<HTMLTextAreaElement>(null);
@@ -50,16 +49,24 @@ export function Conversation({ chatId, turns, start, ideas, left, aDay, practice
 
   // Leaving only stops the reading. VIDYORA still finishes and saves the answer.
   // Next.js can keep this page hidden and show it again, so nothing may stay half done.
-  useEffect(
-    () => () => {
+  // React can also hide it for only a moment, which must not lose a message. So wait before stopping.
+  useEffect(() => {
+    clearTimeout(leaving.current);
+    if (readingIn.current !== chatId) {
+      readingIn.current = chatId;
       reading.current?.abort();
-      setPending(null);
-    },
-    [chatId],
-  );
+    }
+    return () => {
+      leaving.current = setTimeout(() => {
+        reading.current?.abort();
+        setPending(null);
+      });
+    };
+  }, [chatId]);
 
   const shown = pending && !(pending.savedIn && turns.length > pending.before) ? pending : null;
   const busy = shown !== null;
+  const empty = turns.length === 0 && !busy;
   const writing = useDeferredValue(shown?.answer ?? "");
 
   // Keep the newest words in sight, unless the student has scrolled up to read.
@@ -77,7 +84,7 @@ export function Conversation({ chatId, turns, start, ideas, left, aDay, practice
 
   async function ask(message: string) {
     const question = message.trim();
-    if (busy || left === 0 || question.length < 2) return;
+    if (busy || question.length < 2) return;
     const controller = new AbortController();
     reading.current = controller;
     setProblem(null);
@@ -97,14 +104,13 @@ export function Conversation({ chatId, turns, start, ideas, left, aDay, practice
     if (controller.signal.aborted) return;
     if (result.ok) {
       setPending((now) => now && { ...now, savedIn: result.chatId });
-      if (!chatId && !onChange) router.replace(`/chat?id=${result.chatId}`, { scroll: false });
+      if (!chatId) router.replace(`/chat?id=${result.chatId}`, { scroll: false });
     } else {
       setPending(null);
       setText(question);
       setProblem(result.message);
     }
-    if (onChange) onChange(result.ok ? result.chatId : chatId);
-    else router.refresh();
+    router.refresh();
   }
 
   function submit(event: FormEvent) {
@@ -120,44 +126,34 @@ export function Conversation({ chatId, turns, start, ideas, left, aDay, practice
     void ask(text);
   }
 
+  // An empty chat keeps everything together in the middle. The message box stays the same one, so typing is never lost.
   return (
-    <>
+    <div
+      className={`flex min-h-0 flex-1 flex-col ${empty ? "overflow-y-auto pb-[12vh] before:flex-1 after:flex-1" : ""}`}
+    >
       <div
         ref={list}
         onScroll={noticeScroll}
         role="region"
         aria-label="Conversation"
-        tabIndex={0}
-        className="min-h-0 flex-1 overflow-y-auto -outline-offset-4"
+        tabIndex={empty ? undefined : 0}
+        className={empty ? "shrink-0" : "min-h-0 flex-1 overflow-y-auto -outline-offset-4"}
       >
-        <div className="mx-auto flex min-h-full max-w-3xl flex-col justify-end gap-8 px-4 py-6 sm:px-6">
-          {turns.length === 0 && !busy && (
-            <div>
-              <Speaker>{practice ? "Practice mode" : "AI, not a person"}</Speaker>
-              <div className="w-fit max-w-[90%] rounded-3xl rounded-tl-md bg-mist px-5 py-4 text-lg">
-                <p>Hi! Ask me about any subject, your roadmap or your study plan.</p>
-                {practice && (
-                  <p className="mt-2">
-                    The real AI is not connected yet, so my answers are samples. Nothing you type leaves VIDYORA.
-                  </p>
-                )}
-              </div>
-              <div role="group" aria-label="Ideas for a question" className="mt-4 flex flex-wrap gap-2">
-                {ideas.map((idea) => (
-                  <button
-                    key={idea}
-                    type="button"
-                    disabled={left === 0}
-                    onClick={() => void ask(idea)}
-                    className="min-h-11 rounded-3xl border-2 border-ocean px-4 py-1.5 text-left text-lg text-ocean hover:bg-ocean hover:text-white disabled:opacity-60"
-                  >
-                    {idea}
-                  </button>
-                ))}
-              </div>
+        <div className="mx-auto max-w-3xl px-4 py-6 sm:px-6">
+          {empty ? (
+            <div className="text-center">
+              <h1 className="type-display text-4xl sm:text-5xl">What do you want to learn?</h1>
+              {practice && (
+                <p className="mx-auto mt-4 max-w-xl text-lg">
+                  <strong>Practice mode.</strong> The real AI is not connected yet, so answers are samples. Nothing you
+                  type leaves VIDYORA.
+                </p>
+              )}
             </div>
+          ) : (
+            !chatId && <h1 className="sr-only">New chat</h1>
           )}
-          <ol aria-label="Messages" className="space-y-8 empty:hidden">
+          <ol aria-label="Messages" className="space-y-10 empty:hidden">
             {turns.map((turn) => (
               <li key={turn.id}>
                 <Question>{turn.question}</Question>
@@ -169,7 +165,13 @@ export function Conversation({ chatId, turns, start, ideas, left, aDay, practice
             {shown && (
               <li>
                 <Question>{shown.question}</Question>
-                {writing ? <Answer practice={practice}>{writing}</Answer> : <Typing />}
+                {writing ? (
+                  <Answer practice={practice} writing>
+                    {writing}
+                  </Answer>
+                ) : (
+                  <Typing />
+                )}
               </li>
             )}
           </ol>
@@ -183,7 +185,7 @@ export function Conversation({ chatId, turns, start, ideas, left, aDay, practice
         <Notice>{problem}</Notice>
         <form
           onSubmit={submit}
-          className="mt-2 flex items-end gap-2 rounded-[1.75rem] border-2 border-slate bg-white p-1.5 focus-within:border-ocean"
+          className="mt-2 flex items-end gap-2 rounded-3xl border-2 border-slate/60 bg-white p-2 shadow-[0_6px_24px] shadow-evergreen/10 has-[textarea:focus]:border-ocean has-[textarea:focus]:ring-2 has-[textarea:focus]:ring-bright"
         >
           <label htmlFor={id} className="sr-only">
             Your message
@@ -195,50 +197,65 @@ export function Conversation({ chatId, turns, start, ideas, left, aDay, practice
             value={text}
             onChange={(event) => setText(event.target.value)}
             onKeyDown={pressKey}
-            placeholder="Type your message"
+            placeholder="Ask anything about your studies"
             maxLength={LONGEST}
             rows={1}
-            className="field-sizing-content max-h-40 min-h-11 min-w-0 flex-1 resize-none rounded-3xl px-4 py-2 text-lg outline-none placeholder:text-evergreen/70"
+            className="field-sizing-content max-h-52 min-h-12 min-w-0 flex-1 resize-none rounded-2xl px-3 py-2.5 text-lg outline-none! placeholder:text-evergreen/70"
           />
-          <Button type="submit" disabled={busy || left === 0 || text.trim().length < 2}>
-            {busy ? "Writing" : "Send"}
-          </Button>
+          <button
+            type="submit"
+            disabled={busy || text.trim().length < 2}
+            aria-label={busy ? "Writing" : "Send"}
+            title={busy ? "Writing" : "Send"}
+            className="grid size-12 shrink-0 place-items-center rounded-2xl bg-ocean text-white hover:bg-slate disabled:bg-slate/60"
+          >
+            <Icon name="send" />
+          </button>
         </form>
         <p id={`${id}-hint`} className="mt-2 text-center text-evergreen/80">
-          {left === 0 ? "No messages left. Try tomorrow." : `${left} of ${aDay} messages left today.`} AI can be wrong.
-          Don’t type private details. Feeling unsafe? Call{" "}
+          AI can be wrong. Don’t type private details. Feeling unsafe? Call{" "}
           <a href="tel:14416" className="font-semibold underline underline-offset-4">
             14416
           </a>{" "}
           in India.
         </p>
       </div>
-    </>
+
+      {empty && (
+        <div
+          role="group"
+          aria-label="Ideas for a question"
+          className="mx-auto flex w-full max-w-3xl shrink-0 flex-wrap justify-center gap-2 px-4 pt-3 pb-4 sm:px-6"
+        >
+          {ideas.map((idea) => (
+            <button
+              key={idea}
+              type="button"
+              onClick={() => void ask(idea)}
+              className="min-h-11 rounded-2xl border-2 border-evergreen/25 px-4 py-1.5 text-left text-lg hover:border-ocean hover:bg-mist"
+            >
+              {idea}
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
   );
 }
 
 function Question({ children }: { children: string }) {
   return (
-    <h2 className="ml-auto w-fit max-w-[85%] rounded-3xl rounded-br-md bg-ocean px-5 py-3 text-lg break-words whitespace-pre-line text-white">
+    <h2 className="ml-auto w-fit max-w-[85%] rounded-2xl bg-mist px-5 py-3 text-lg break-words whitespace-pre-line">
       <span className="sr-only">You asked: </span>
       {children}
     </h2>
   );
 }
 
-function Speaker({ children }: { children: string }) {
-  return (
-    <p className="mb-2">
-      <strong>VIDYORA AI</strong> <span className="ml-1 text-evergreen/75">{children}</span>
-    </p>
-  );
-}
-
 function Typing() {
   return (
-    <div className="mt-6">
-      <Speaker>is typing</Speaker>
-      <div aria-hidden className="flex w-fit gap-1.5 rounded-3xl rounded-tl-md bg-mist px-5 py-4">
+    <div className="mt-6 flex items-center gap-3">
+      <span aria-hidden className="flex gap-1.5">
         {[0, 200, 400].map((delay) => (
           <span
             key={delay}
@@ -246,17 +263,23 @@ function Typing() {
             className="size-2.5 rounded-full bg-ocean motion-safe:animate-pulse"
           />
         ))}
-      </div>
+      </span>
+      <p className="text-lg text-evergreen/75">Thinking</p>
     </div>
   );
 }
 
-type AnswerProps = { children: string; practice: boolean; finished?: boolean; facts?: ChatTurn["facts"] };
+type AnswerProps = {
+  children: string;
+  practice: boolean;
+  writing?: boolean;
+  finished?: boolean;
+  facts?: ChatTurn["facts"];
+};
 
-function Answer({ children, practice, finished = true, facts = [] }: AnswerProps) {
+function Answer({ children, practice, writing = false, finished = true, facts = [] }: AnswerProps) {
   return (
     <div className="mt-6">
-      <Speaker>{practice ? "Practice answer, not from an AI" : "Written by AI, not checked"}</Speaker>
       <AnswerText>{children}</AnswerText>
       {!finished && (
         <p className="mt-4 text-lg font-semibold">This answer was too long to finish. Ask for the next part.</p>
@@ -274,6 +297,12 @@ function Answer({ children, practice, finished = true, facts = [] }: AnswerProps
           ))}
         </div>
       )}
+      <div className="mt-3 flex flex-wrap items-center gap-x-3">
+        {!writing && <CopyButton text={children} />}
+        <p className="text-evergreen/75">
+          {practice ? "Practice answer, not from an AI" : "Written by AI, not checked"}
+        </p>
+      </div>
     </div>
   );
 }

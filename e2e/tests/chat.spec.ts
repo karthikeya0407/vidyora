@@ -9,6 +9,8 @@ const openList = async (page: Page) => {
   if (await button.isVisible()) await button.click();
 };
 const messages = (page: Page) => page.getByRole("list", { name: "Messages" }).filter({ visible: true });
+// Every finished answer has one.
+const copies = (page: Page) => messages(page).getByRole("button", { name: "Copy", exact: true });
 
 test.beforeEach(async ({ page, request }) => {
   await logInAsNewStudent(page, request);
@@ -25,8 +27,8 @@ test("a student turns on the AI, chats, returns to a chat and turns it off", asy
   await expectGoodPage(page);
   await page.getByRole("button", { name: "I agree, turn on the AI" }).click();
 
-  await expect(page.getByRole("heading", { name: "New chat" })).toBeVisible();
-  await expect(page.getByText("20 of 20 messages left today")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What do you want to learn?" })).toBeVisible();
+  await expect(page.getByText(/messages left/)).toHaveCount(0);
   await expectGoodPage(page);
   await page.getByRole("button", { name: "Teach me quadratic equations" }).click();
   // The answer appears while it is being written.
@@ -35,21 +37,23 @@ test("a student turns on the AI, chats, returns to a chat and turns it off", asy
   await expect(page.getByRole("button", { name: "Writing" })).toBeVisible();
   await expect(messages(page).locator("pre")).toContainText("Hello, VIDYORA");
   await expect(messages(page).locator(".katex").first()).toBeVisible();
+  // The second copy of a formula is only for screen readers.
+  await expect(messages(page).locator(".katex-mathml").first()).toHaveCSS("position", "absolute");
   await expect(page).toHaveURL(/chat\?id=/);
-  await expect(page.getByText("19 of 20 messages left today")).toBeVisible();
+  await expect(copies(page)).toHaveCount(1);
   await expect(messages(page).getByRole("listitem").filter({ has: page.getByRole("heading", { level: 2 }) })).toHaveCount(1);
   await expectGoodPage(page);
 
   await field(page, "Your message").fill("And an example?");
   await send(page).click();
-  await expect(page.getByText("18 of 20 messages left today")).toBeVisible();
+  await expect(copies(page)).toHaveCount(2);
   await expect(messages(page).getByRole("heading", { level: 2 })).toHaveCount(2);
 
   await page.reload();
   await expect(messages(page).getByRole("heading", { level: 2 })).toHaveCount(2);
   await openList(page);
   await page.getByRole("link", { name: "New chat" }).filter({ visible: true }).click();
-  await expect(page.getByRole("heading", { name: "New chat" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What do you want to learn?" })).toBeVisible();
   await openList(page);
   await expectGoodPage(page);
   await page.getByRole("link", { name: /^Teach me quadratic/ }).filter({ visible: true }).click();
@@ -63,7 +67,7 @@ test("a student turns on the AI, chats, returns to a chat and turns it off", asy
   await page.getByRole("button", { name: "Delete this chat" }).click();
   await expectGoodPage(page);
   await page.getByRole("button", { name: "Delete", exact: true }).click();
-  await expect(page.getByRole("heading", { name: "New chat" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "What do you want to learn?" })).toBeVisible();
   await expect(page.getByRole("link", { name: /^Teach me quadratic/ })).toHaveCount(0);
 
   await page.getByRole("button", { name: "Settings" }).click();
@@ -100,36 +104,46 @@ test("a computer sends with Enter and a phone starts a new line", async ({ page,
   else await expect(messages(page).getByText("This is a practice answer.")).toBeVisible();
 });
 
-test("the round icon opens a small chat that stays open from page to page", async ({ page }) => {
-  const box = page.getByRole("dialog", { name: "AI chat" });
-  await page.goto("/careers");
-  await page.getByRole("button", { name: "Open the AI chat" }).click();
-  await expect(box.getByRole("link", { name: "Turn on the AI" })).toBeVisible();
-  await expectGoodPage(page);
+test("one menu link opens the chat, and the chat list can be searched and folded away", async ({ page, isMobile }) => {
   await page.request.post("/api/chats/turn-on", { headers });
-
   await page.goto("/careers");
-  await page.getByRole("button", { name: "Open the AI chat" }).click();
-  await box.getByRole("button", { name: "Make a weekly plan" }).click();
-  await expect(box.getByText("This is a practice answer.")).toBeVisible();
-  await expect(box.getByText("19 of 20 messages left today")).toBeVisible();
-  await expect(page).toHaveURL(/careers$/);
-  await field(page, "Your message").fill("And on Sunday?");
-  await box.getByRole("button", { name: "Send", exact: true }).click();
-  await expect(box.getByText("18 of 20 messages left today")).toBeVisible();
-  await expect(box.getByRole("heading", { level: 2 })).toHaveCount(2);
+  await expect(page.getByRole("button", { name: /AI chat/ })).toHaveCount(0);
+  await page.getByRole("link", { name: "Chat", exact: true }).filter({ visible: true }).click();
+  await expect(page.getByRole("heading", { name: "What do you want to learn?" })).toBeVisible();
+  await page.getByRole("button", { name: "Make a weekly plan" }).click();
+  await expect(copies(page)).toHaveCount(1);
+  await expect(messages(page).getByRole("button", { name: "Copy", exact: true })).toBeVisible();
+
+  await openList(page);
+  const search = page.getByRole("searchbox", { name: "Find a chat" }).filter({ visible: true });
+  const chat = page.getByRole("link", { name: /^Make a weekly plan/ }).filter({ visible: true });
+  await search.fill("nothing like this");
+  await expect(page.getByText("No chat has this name.").filter({ visible: true })).toBeVisible();
+  await expect(chat).toHaveCount(0);
+  await search.fill("WEEKLY");
+  await expect(chat).toBeVisible();
+  await expect(page.getByRole("link", { name: "Dashboard", exact: true }).filter({ visible: true })).toBeVisible();
   await expectGoodPage(page);
 
-  await page.keyboard.press("Escape");
-  await expect(box).toBeHidden();
-  await page.getByRole("link", { name: "Learn", exact: true }).click();
-  await expect(page.getByRole("heading", { level: 1, name: "Learn" })).toBeVisible();
-  await page.getByRole("button", { name: "Open the AI chat" }).click();
-  await expect(box.getByRole("heading", { level: 2 })).toHaveCount(2);
-  await box.getByRole("link", { name: "Full screen" }).click();
-  await expect(page).toHaveURL(/chat\?id=/);
-  await expect(messages(page).getByRole("heading", { level: 2 })).toHaveCount(2);
+  if (!isMobile) {
+    await page.getByRole("button", { name: "Chat list" }).click();
+    await expect(chat).toHaveCount(0);
+    await expectGoodPage(page);
+    await page.getByRole("link", { name: "New chat" }).click();
+    await expect(page.getByRole("heading", { name: "What do you want to learn?" })).toBeVisible();
+  }
 
   await page.goto("/chat?id=01a2b17d-0000-7000-8000-000000000000");
   await expect(page.getByRole("heading", { name: "We don’t have this chat" })).toBeVisible();
+  await expectGoodPage(page);
+});
+
+test("an answer can be copied", async ({ page, context }) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+  await page.request.post("/api/chats/turn-on", { headers });
+  await page.goto("/chat");
+  await page.getByRole("button", { name: "Make a weekly plan" }).click();
+  await messages(page).getByRole("button", { name: "Copy", exact: true }).click();
+  await expect(messages(page).getByRole("button", { name: "Copied" })).toBeVisible();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toContain("This is a practice answer.");
 });

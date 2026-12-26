@@ -62,8 +62,8 @@ test("says so when an answer fails or stops halfway", async () => {
 });
 
 test("shows the backend's reason when a message is refused", async () => {
-  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ code: "too_many_messages", message: "Try tomorrow." }, { status: 429 })));
-  expect((await send()).result).toMatchObject({ code: "too_many_messages", message: "Try tomorrow." });
+  vi.stubGlobal("fetch", vi.fn(async () => Response.json({ code: "ai_month_full", message: "Try next month." }, { status: 429 })));
+  expect((await send()).result).toMatchObject({ code: "ai_month_full", message: "Try next month." });
   vi.stubGlobal("fetch", vi.fn(async () => Promise.reject(new Error("offline"))));
   expect((await send()).result).toMatchObject({ code: "no_connection" });
 });

@@ -28,12 +28,6 @@ export async function send(method: "POST" | "PUT", path: string, body: object = 
   return result.ok ? { ok: true } : result;
 }
 
-/** For what a part of the page needs only after it is opened. Pages themselves use lib/backend. */
-export async function read<T>(path: string): Promise<{ ok: true; found: T } | ApiFailure> {
-  const result = await call("GET", path);
-  return result.ok ? { ok: true, found: JSON.parse(result.text) } : result;
-}
-
 /** Like the others, for when the backend answers with what it made. */
 export async function create<T>(path: string, body: object | File): Promise<{ ok: true; made: T } | ApiFailure> {
   const isFile = body instanceof File;

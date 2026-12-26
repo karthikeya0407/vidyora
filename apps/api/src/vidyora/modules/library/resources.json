@@ -44,7 +44,8 @@
       "ssc-clerk/tier-1",
       "central-police-constable/exam",
       "navy-agniveer/entrance-test",
-      "air-force-agniveer/online-test"
+      "air-force-agniveer/online-test",
+      "telangana-police-constable/first-test"
     ]
   },
   {
@@ -1083,6 +1084,27 @@
     "checked_on": "2026-12-26",
     "steps": [
       "navy-agniveer/entrance-test"
+    ]
+  },
+  {
+    "id": "telangana-pc-syllabus",
+    "title": "Telangana police constable syllabus",
+    "publisher": "Telangana State Level Police Recruitment Board",
+    "url": "https://www.tgprb.in/SI_PC_2026/PC%20(Civil%20et%20al)%202026%20Notification%20dated%2029-07-2026.pdf",
+    "kind": "syllabus",
+    "about": "The official notice. Annexures 2 and 3 have the syllabus for both written exams, and section 16 has the physical tests.",
+    "subjects": [
+      "General studies",
+      "Reasoning",
+      "Mathematics",
+      "English"
+    ],
+    "note": "This is for the 2026 recruitment. Check for a newer notice before you prepare.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "telangana-police-constable/first-test",
+      "telangana-police-constable/physical",
+      "telangana-police-constable/final-exam"
     ]
   }
 ]

@@ -27,7 +27,7 @@ export function Panel({ id, name, side = false, className = "", children }: Prop
         onClick={closeAfterLink}
         className={`overflow-y-auto bg-white p-6 text-evergreen backdrop:bg-evergreen/45 ${
           side
-            ? "h-dvh max-h-none w-72 max-w-[85vw]"
+            ? "h-dvh max-h-none w-76 max-w-[85vw] open:flex open:flex-col"
             : "m-auto max-h-[85dvh] w-[min(40rem,calc(100vw-2rem))] rounded-2xl"
         }`}
       >
@@ -35,7 +35,7 @@ export function Panel({ id, name, side = false, className = "", children }: Prop
           type="button"
           popoverTarget={id}
           popoverTargetAction="hide"
-          className="mb-3 min-h-11 text-lg font-semibold underline underline-offset-4"
+          className="mb-3 min-h-11 shrink-0 self-start text-lg font-semibold underline underline-offset-4"
         >
           Close
         </button>

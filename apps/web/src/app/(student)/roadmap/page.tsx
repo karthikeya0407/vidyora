@@ -50,11 +50,6 @@ async function YourRoadmap() {
           {home && ` We haven’t checked the rules for ${countryName(home)} yet.`}
         </p>
       )}
-      <p className="mt-6">
-        <Link href="/chat" className={buttonStyle("quiet")}>
-          Ask the AI
-        </Link>
-      </p>
 
       <ol className="mt-10">
         {steps.map((step) => (

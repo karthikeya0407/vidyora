@@ -105,9 +105,6 @@ function NextStep({ roadmap: { career, steps, next_key } }: { roadmap: Roadmap }
         <Link href="/roadmap" className={buttonStyle()}>
           Open your roadmap
         </Link>
-        <Link href="/chat" className={buttonStyle("quiet")}>
-          Ask the AI
-        </Link>
       </p>
     </section>
   );
