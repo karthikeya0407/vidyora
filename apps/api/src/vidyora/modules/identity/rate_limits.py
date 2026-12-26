@@ -23,7 +23,7 @@ class Limit:
 
 PASSWORD_TRIES = Limit("password", 10, timedelta(minutes=15))
 ACCOUNT_EMAILS = Limit("email", 3, timedelta(hours=1))
-ADVICE_QUESTIONS = Limit("advice", 10, timedelta(days=1))
+CHAT_MESSAGES = Limit("chat", 20, timedelta(days=1))
 
 
 def allow(session: Session, limit: Limit, subject: str) -> bool:

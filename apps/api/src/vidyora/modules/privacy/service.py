@@ -7,8 +7,8 @@ from sqlalchemy.orm import Session
 
 from vidyora.core.errors import AppError
 from vidyora.core.mail import Mail
-from vidyora.modules.advice.models import AIPermission
-from vidyora.modules.advice.service import all_entries
+from vidyora.modules.chat.models import AIPermission
+from vidyora.modules.chat.service import all_chats
 from vidyora.modules.identity import emails
 from vidyora.modules.identity.models import AuditEvent, LoginSession, User
 from vidyora.modules.identity.passwords import verify_password
@@ -17,8 +17,9 @@ from vidyora.modules.identity.service import TOO_MANY_TRIES
 from vidyora.modules.privacy.schemas import (
     AccountRecord,
     ActivityRecord,
-    AdviceRecord,
     AIPermissionRecord,
+    ChatRecord,
+    ChatTurnRecord,
     ExportOutput,
     LoginRecord,
     StepRecord,
@@ -67,15 +68,21 @@ def export(session: Session, user: User) -> ExportOutput:
         ai_permission=AIPermissionRecord(company=permission.company, agreed_at=permission.agreed_at)
         if permission
         else None,
-        ai_advice=[
-            AdviceRecord(
-                asked_at=entry.created_at,
-                career=entry.career_slug,
-                question=entry.question,
-                answer=entry.answer,
-                practice_answer=entry.practice,
+        ai_chats=[
+            ChatRecord(
+                title=chat.title,
+                started_at=chat.created_at,
+                questions=[
+                    ChatTurnRecord(
+                        asked_at=turn.created_at,
+                        question=turn.question,
+                        answer=turn.answer,
+                        practice_answer=turn.practice,
+                    )
+                    for turn in chat.turns
+                ],
             )
-            for entry in all_entries(session, user.id)
+            for chat in all_chats(session, user.id)
         ],
         current_logins=[
             LoginRecord(

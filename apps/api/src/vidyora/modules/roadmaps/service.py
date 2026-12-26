@@ -16,7 +16,7 @@ from vidyora.modules.roadmaps.models import StepProgress
 from vidyora.modules.roadmaps.schemas import RoadmapOutput, StepOutput, StepStatus
 
 
-def _steps_for(career: Career, home: str | None) -> list[CareerFact]:
+def steps_for(career: Career, home: str | None) -> list[CareerFact]:
     """The student's own country if we have it, otherwise the first country we do have."""
     countries = [fact.country_code for fact in career.facts]
     if not countries:
@@ -51,7 +51,7 @@ def get_roadmap(session: Session, user_id: UUID) -> RoadmapOutput:
                 "changed_at": progress[fact.key].changed_at if fact.key in progress else None,
             }
         )
-        for fact in _steps_for(career, home)
+        for fact in steps_for(career, home)
     ]
     return RoadmapOutput(
         goal=goal,

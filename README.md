@@ -6,13 +6,13 @@ VIDYORA helps students turn "I want to become a doctor" into clear steps they ca
 
 ![The VIDYORA home page, with a ring of particles and the words "Every dream deserves a roadmap"](docs/images/home.png)
 
-> **In development.** VIDYORA runs on your own computer and is not open to the public yet. The AI adviser gives sample answers until a real AI is connected.
+> **In development.** VIDYORA runs on your own computer and is not open to the public yet. The AI gives sample answers until a real AI is connected.
 
 ## What it does today
 
 - **Explore careers:** 20 careers in India, with what people do each day and what it takes to get there.
 - **Follow a roadmap:** mark steps as done or "Not for me", and always see what comes next.
-- **Ask for advice:** get a step explained, or a plan that fits your subjects and free time. *Sample answers for now.*
+- **Chat with an AI mentor:** ask about any school or college subject, your study plan or your roadmap. It remembers the chat and shows maths, tables and code. *Sample answers for now.*
 - **Tell it about you:** six short questions, and every one can be skipped.
 - **Stay in control:** download everything VIDYORA stores about you, correct it, or delete your account.
 
@@ -26,9 +26,11 @@ When something could not be confirmed, the page says so instead of guessing.
 
 ![The dashboard, showing Class 12 at the start, Doctor at the end, and the next step](docs/images/dashboard.png)
 
-### Advice that keeps facts and AI apart
+### A chat that keeps facts and AI apart
 
-![The advice page in practice mode, with an official fact and its source below the sample answer](docs/images/advice.png)
+![A saved chat in practice mode, with a sample answer that shows a formula and code](docs/images/chat.png)
+
+When an answer uses an official fact, VIDYORA shows that fact and its source below it, word for word.
 
 <details>
 <summary>More screenshots</summary>
@@ -47,9 +49,9 @@ The student in these pictures is made up.
 
 ## How it protects students
 
-- **Private by design:** PostgreSQL itself shows students only their own profile, progress and advice, even if the code forgets to check.
+- **Private by design:** PostgreSQL itself shows students only their own profile, progress and chats, even if the code forgets to check.
 - **Permission before AI:** nothing goes to an AI company until the student agrees. The page shows what the AI is told about them, and their name and email are never added.
-- **Limited spending:** each student has a daily question limit, and there is a monthly limit for everyone together.
+- **Limited spending:** each student has a daily message limit, and there is a monthly limit for everyone together.
 - **Adults only for now:** students under 18 cannot join until parental consent has had legal review.
 - **Usable by more people:** automatic accessibility checks run on the main pages, at desktop and phone sizes.
 
@@ -91,7 +93,7 @@ Then open http://localhost:3100. Confirmation emails arrive in the test mailbox 
 | `.\scripts\start.ps1` | Starts everything. Keep the window open; press Ctrl+C to stop the website |
 | `.\scripts\check.ps1` | Runs all tests and checks. Use a second window while VIDYORA is running |
 | `.\scripts\check.ps1 -Browser` | The same, plus complete journeys in Microsoft Edge |
-| `.\scripts\try-ai.ps1` | Asks the real AI 20 test questions and writes a report. Needs an AI key and costs a few cents |
+| `.\scripts\try-ai.ps1` | Asks the real AI 25 test questions and writes a report. Needs an AI key and costs up to about 50 cents |
 | `.\scripts\stop.ps1` | Stops the database and backend. Your data is kept |
 
 ### Addresses

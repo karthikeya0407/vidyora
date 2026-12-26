@@ -8,67 +8,100 @@ import httpx2
 import pytest
 
 from vidyora.core.settings import Settings
-from vidyora.modules.advice.schemas import Advice
 from vidyora.modules.ai import gateway
-from vidyora.modules.ai.claude import SECONDS_PER_TRY, TRIES, Claude
+from vidyora.modules.ai.claude import MODEL, TRIES, Claude
 from vidyora.modules.ai.shapes import ModelFailed, Reply, Turn
 
-GOOD = '{"answer": "Hello", "fact_keys": []}'
 Handler = Callable[[httpx2.Request], httpx2.Response]
+USAGE = {"input_tokens": 1000, "output_tokens": 200}
 
 
 def claude(handler: Handler) -> Claude:
     return Claude("test-key", transport=httpx2.MockTransport(handler))
 
 
-def message(stop_reason: str = "end_turn", text: str = GOOD) -> httpx2.Response:
-    body = {
-        "id": "msg_1",
-        "type": "message",
-        "role": "assistant",
-        "model": "claude-haiku-5-5",
-        "content": [
-            {"type": "thinking", "thinking": "", "signature": "x"},
-            {"type": "text", "text": text},
-        ],
-        "stop_reason": stop_reason,
-        "stop_sequence": None,
-        "usage": {"input_tokens": 1000, "output_tokens": 200},
-    }
-    return httpx2.Response(200, json=body)
+def stream(
+    stop_reason: str | None = "end_turn", usage: dict[str, Any] | None = None
+) -> httpx2.Response:
+    """What Claude sends, as in its documentation. Without a stop reason it breaks off halfway."""
+    start = {
+        "id": "msg_1", "type": "message", "role": "assistant", "model": MODEL, "content": [],
+        "stop_reason": None, "stop_sequence": None,
+        "usage": {"input_tokens": 1000, "output_tokens": 1},
+    }  # fmt: skip
+    events: list[dict[str, Any]] = [
+        {"type": "message_start", "message": start},
+        {"type": "content_block_start", "index": 0, "content_block": {"type": "text", "text": ""}},
+        *(
+            {"type": "content_block_delta", "index": 0, "delta": {"type": "text_delta", "text": t}}
+            for t in ("Hel", "lo")
+        ),
+    ]
+    if stop_reason:
+        events += [
+            {"type": "content_block_stop", "index": 0},
+            {
+                "type": "message_delta",
+                "delta": {"stop_reason": stop_reason, "stop_sequence": None},
+                "usage": usage or USAGE,
+            },
+            {"type": "message_stop"},
+        ]
+    else:
+        error = {"type": "overloaded_error", "message": "Overloaded"}
+        events.append({"type": "error", "error": error})
+    body = "".join(f"event: {event['type']}\ndata: {json.dumps(event)}\n\n" for event in events)
+    return httpx2.Response(200, text=body, headers={"content-type": "text/event-stream"})
 
 
-def ask(handler: Handler) -> Reply:
-    return claude(handler).reply("Rules", [Turn("user", "Hi")], Advice)
+def ask(handler: Handler) -> tuple[str, Reply]:
+    *pieces, reply = claude(handler).write("Rules", [Turn("user", "Hi"), Turn("assistant", "Yes?")])
+    assert isinstance(reply, Reply)
+    return "".join(str(piece) for piece in pieces), reply
 
 
 def test_the_request_and_the_reply() -> None:
-    sent: list[Any] = []
+    sent: list[httpx2.Request] = []
 
     def handler(request: httpx2.Request) -> httpx2.Response:
-        sent.append(
-            (request.url.host, request.headers["authorization"], json.loads(request.content))
-        )
-        return message()
+        sent.append(request)
+        return stream()
 
-    reply = ask(handler)
-    host, key, body = sent[0]
-    assert (host, key) == ("api.anthropic.com", "Bearer test-key")
-    assert body["model"] == "claude-haiku-5-5"
-    assert body["system"] == "Rules"
-    assert body["messages"] == [{"role": "user", "content": "Hi"}]
-    assert body["output_config"]["format"]["schema"]["required"] == ["answer", "fact_keys"]
+    text, reply = ask(handler)
+    request, body = sent[0], json.loads(sent[0].content)
+    assert request.url.host == "api.anthropic.com"
+    assert request.headers["authorization"] == "Bearer test-key"
+    assert (body["model"], body["stream"]) == ("claude-sonnet-5-6", True)
+    assert body["system"][0]["text"] == "Rules"
+    assert body["messages"] == [
+        {"role": "user", "content": "Hi"},
+        {"role": "assistant", "content": "Yes?"},
+    ]
+    assert body["fallbacks"] == "default"
     assert "metadata" not in body  # nothing that identifies a student
-    assert Advice.model_validate_json(reply.text).answer == "Hello"
-    # 1,000 x $0.10 and 200 x $0.50 for each million tokens is $0.0002.
-    assert claude(handler).cost(reply) == 200_000
+    assert text == "Hello"
+    # 1,000 x $2 and 200 x $10 for each million tokens is $0.004.
+    assert reply == Reply("finished", 4_000_000, 1000, 200)
 
 
-@pytest.mark.parametrize("reason", ["max_tokens", "refusal", "schema_enforcement_failed"])
-def test_unfinished_replies_have_no_text(reason: str) -> None:
-    reply = ask(lambda _: message(reason, "half an ans"))
-    assert (reply.text, reply.declined) == ("", reason == "refusal")
-    assert reply.output_tokens == 200
+def test_the_cost_counts_remembered_text_and_every_attempt() -> None:
+    first = {"cache_creation_input_tokens": 1000, "cache_read_input_tokens": 10_000, **USAGE}
+    second = {"cache_creation_input_tokens": 0, "cache_read_input_tokens": 0, **USAGE}
+    attempts = [
+        {"type": "message", "model": MODEL, "cache_creation": None, **first},
+        {"type": "fallback_message", "model": "claude-sonnet-5", "cache_creation": None, **second},
+    ]
+    _, reply = ask(lambda _: stream(usage=USAGE | {"iterations": attempts}))
+    assert reply == Reply("finished", 2 * 4_000_000 + 2_500_000 + 1_000_000, 13_000, 400)
+
+
+@pytest.mark.parametrize(
+    ("reason", "ending"),
+    [("max_tokens", "too_long"), ("refusal", "declined"), ("something_new", "broken")],
+)
+def test_every_other_ending_is_told_apart(reason: str, ending: str) -> None:
+    _, reply = ask(lambda _: stream(reason))
+    assert (reply.ending, reply.output_tokens) == (ending, 200)
 
 
 def test_a_wrong_key_costs_nothing_and_is_not_repeated_in_the_error() -> None:
@@ -77,6 +110,12 @@ def test_a_wrong_key_costs_nothing_and_is_not_repeated_in_the_error() -> None:
         ask(lambda _: httpx2.Response(401, json=error))
     assert str(caught.value) == "status 401"
     assert not caught.value.may_have_cost
+
+
+def test_a_stream_that_breaks_off_may_have_cost() -> None:
+    with pytest.raises(ModelFailed) as caught:
+        ask(lambda _: stream(None))
+    assert caught.value.may_have_cost
 
 
 def test_a_lost_connection_is_tried_twice_and_may_have_cost() -> None:
@@ -90,14 +129,14 @@ def test_a_lost_connection_is_tried_twice_and_may_have_cost() -> None:
         ask(handler)
     assert caught.value.may_have_cost
     assert len(tries) == TRIES
-    assert SECONDS_PER_TRY * TRIES < 28  # the website gives up after 30
 
 
 def test_the_most_it_can_cost_covers_any_language() -> None:
-    model = claude(lambda _: message())
+    model = claude(lambda _: stream())
     hindi = model.most_it_can_cost("", [Turn("user", "नमस्ते" * 100)])
     assert hindi > model.most_it_can_cost("", [Turn("user", "hello!" * 100)])
-    assert hindi < 10_000_000  # one cent
+    # Even the longest chat must fit the monthly limit of $5 many times.
+    assert model.most_it_can_cost("x" * 20_000, [Turn("user", "x" * 40_000)]) < 500_000_000
 
 
 @pytest.mark.parametrize(

@@ -1,0 +1,62 @@
+"""A student's permission to use the AI, and their chats with it.
+
+Row-level security (see the migrations) means PostgreSQL only shows a student their own rows.
+"""
+
+from datetime import datetime
+from uuid import UUID, uuid7
+
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String, Text, func
+from sqlalchemy.dialects.postgresql import ARRAY
+from sqlalchemy.orm import Mapped, mapped_column, relationship
+
+from vidyora.core.database import Base
+
+Moment = DateTime(timezone=True)
+
+
+class AIPermission(Base):
+    __tablename__ = "ai_permissions"
+
+    user_id: Mapped[UUID] = mapped_column(
+        ForeignKey("users.id", ondelete="CASCADE"), primary_key=True
+    )
+    # Permission is for one company. If VIDYORA changes company, we must ask again.
+    company: Mapped[str] = mapped_column(String(60))
+    agreed_at: Mapped[datetime] = mapped_column(Moment, server_default=func.now())
+
+
+class Chat(Base):
+    __tablename__ = "chats"
+    __table_args__ = (Index("ix_chats_user_id_updated_at", "user_id", "updated_at"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    title: Mapped[str] = mapped_column(String(80))
+    created_at: Mapped[datetime] = mapped_column(Moment, server_default=func.now())
+    updated_at: Mapped[datetime] = mapped_column(Moment, server_default=func.now())
+
+    turns: Mapped[list[ChatTurn]] = relationship(
+        order_by=lambda: (ChatTurn.created_at, ChatTurn.id), passive_deletes=True
+    )
+
+
+class ChatTurn(Base):
+    """One question and its answer. They are saved together, so neither is ever alone."""
+
+    __tablename__ = "chat_turns"
+    __table_args__ = (Index("ix_chat_turns_chat_id_created_at", "chat_id", "created_at"),)
+
+    id: Mapped[UUID] = mapped_column(primary_key=True, default=uuid7)
+    chat_id: Mapped[UUID] = mapped_column(ForeignKey("chats.id", ondelete="CASCADE"))
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    question: Mapped[str] = mapped_column(Text)
+    answer: Mapped[str] = mapped_column(Text)
+    # Official facts the answer is about, such as "doctor/neet". We show those ourselves,
+    # word for word.
+    facts: Mapped[list[str]] = mapped_column(ARRAY(String(121)))
+    # A practice answer was not written by an AI.
+    practice: Mapped[bool] = mapped_column(Boolean)
+    # False if the AI ran out of room.
+    finished: Mapped[bool] = mapped_column(Boolean)
+    created_at: Mapped[datetime] = mapped_column(Moment, server_default=func.now())

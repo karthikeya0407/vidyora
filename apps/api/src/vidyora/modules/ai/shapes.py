@@ -1,9 +1,8 @@
 """What VIDYORA expects from any AI company."""
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 from typing import Literal, Protocol
-
-from pydantic import BaseModel
 
 
 @dataclass(frozen=True)
@@ -14,16 +13,16 @@ class Turn:
 
 @dataclass(frozen=True)
 class Reply:
-    """The text is empty if the AI declined or did not finish."""
+    """How an answer ended, sent after its last word."""
 
-    text: str
+    ending: Literal["finished", "too_long", "declined", "broken"]
+    cost: int  # in billionths of a US dollar
     input_tokens: int
     output_tokens: int
-    declined: bool = False
 
 
 class ModelFailed(Exception):
-    """No reply came back. It may still have cost something if we stopped waiting."""
+    """The answer did not arrive. It may still have cost something."""
 
     def __init__(self, reason: str, may_have_cost: bool) -> None:
         super().__init__(reason)
@@ -33,6 +32,6 @@ class ModelFailed(Exception):
 class Model(Protocol):
     def most_it_can_cost(self, instructions: str, turns: list[Turn]) -> int: ...
 
-    def cost(self, reply: Reply) -> int: ...
-
-    def reply(self, instructions: str, turns: list[Turn], shape: type[BaseModel]) -> Reply: ...
+    def write(self, instructions: str, turns: list[Turn]) -> Iterator[str | Reply]:
+        """Gives the answer piece by piece, and a Reply at the very end."""
+        ...

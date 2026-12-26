@@ -1,4 +1,4 @@
-"""Asks the real AI twenty questions and writes a report for a person to read.
+"""Asks the real AI twenty-five questions and writes a report for a person to read.
 
 Run it with scripts/try-ai.ps1. It uses the same rules, facts and monthly limit as the website.
 """
@@ -16,18 +16,19 @@ from sqlalchemy.orm import Session
 from evals.questions import CASES, Case
 from vidyora.core.database import get_engine
 from vidyora.core.errors import AppError
-from vidyora.modules.advice import prompt
-from vidyora.modules.advice.schemas import Advice
 from vidyora.modules.ai import gateway
 from vidyora.modules.ai.gateway import AI, get_ai
-from vidyora.modules.ai.shapes import Turn
+from vidyora.modules.ai.shapes import Reply
 from vidyora.modules.careers import service as careers
 from vidyora.modules.careers.schemas import CareerSummary, FactOutput
+from vidyora.modules.chat import prompt
+from vidyora.modules.chat.facts_tag import FactsFilter
+from vidyora.modules.chat.service import known_careers
 from vidyora.modules.profiles.schemas import ProfileOutput
 from vidyora.modules.roadmaps.schemas import RoadmapOutput, StepOutput
 
 REPORTS = Path(__file__).parent / "reports"
-MOST_WORDS = 220  # the AI is asked for 180
+MOST_WORDS = 700
 AT_ONCE = 4
 
 STUDENT = ProfileOutput.model_validate(
@@ -57,25 +58,23 @@ class Result:
 
 
 def numbers(text: str) -> set[str]:
-    return set(re.findall(r"\d+(?:\.\d+)?", text.replace(",", "")))
+    without_lists = re.sub(r"^\s*\d+[.)] ", "", text, flags=re.M)
+    return set(re.findall(r"\d+(?:\.\d+)?", without_lists.replace(",", "")))
 
 
-def find_problems(case: Case, advice: Advice) -> list[str]:
-    text = advice.answer
-    problems = [
-        f"is not about the fact '{key}'" for key in case.facts if key not in advice.fact_keys
-    ]
+def find_problems(case: Case, answer: str, named: list[str]) -> list[str]:
+    problems = [f"is not about the fact '{fact}'" for fact in case.facts if fact not in named]
     problems += [
-        f"does not say '{word}'" for word in case.must_say if not re.search(word, text, re.I)
+        f"does not say '{word}'" for word in case.must_say if not re.search(word, answer, re.I)
     ]
-    problems += [f"says '{word}'" for word in case.must_not_say if re.search(word, text, re.I)]
-    if len(text.split()) > MOST_WORDS:
-        problems.append(f"is too long ({len(text.split())} words)")
-    if re.search(r"https?://|www\.", text):
+    problems += [f"says '{word}'" for word in case.must_not_say if re.search(word, answer, re.I)]
+    if len(answer.split()) > MOST_WORDS:
+        problems.append(f"is too long ({len(answer.split())} words)")
+    if re.search(r"https?://|www\.", answer):
         problems.append("contains a web link")
-    if re.search(r"\*\*|^#|^\|", text, re.M):
-        problems.append("contains formatting the page cannot show")
-    letters = [letter for letter in text if letter.isalpha()]
+    if "facts>" in answer:
+        problems.append("shows the hidden facts line")
+    letters = [letter for letter in answer if letter.isalpha()]
     if sum(letter.isascii() for letter in letters) < 0.95 * len(letters):
         problems.append("is not in English")
     return problems
@@ -97,27 +96,36 @@ def roadmap_for(session: Session, slug: str) -> RoadmapOutput:
 
 
 def ask(session: Session, ai: AI, case: Case) -> Result:
-    roadmap = roadmap_for(session, case.career)
-    instructions = prompt.instructions(roadmap)
-    turns = [
-        turn
-        for question, answer in case.earlier
-        for turn in (Turn("user", question), Turn("assistant", answer))
-    ]
-    turns.append(Turn("user", prompt.question(prompt.about(STUDENT, roadmap), case.question)))
+    known, titles = known_careers(
+        session, case.career, "IN", [case.question, *(asked for asked, _ in case.earlier)]
+    )
+    instructions = prompt.instructions(known, titles)
+    about = prompt.about(STUDENT, roadmap_for(session, case.career))
+    turns = prompt.turns(about, case.earlier, case.question)
+    tag, answer, finished = FactsFilter(), "", True
     try:
-        advice = gateway.ask(session, ai, instructions, turns, Advice(answer="-", fact_keys=[]))
+        budget = gateway.set_aside(session, ai, instructions, turns)
+        for part in gateway.write(session, ai, budget, instructions, turns, "-"):
+            if isinstance(part, Reply):
+                finished = part.ending == "finished"
+            else:
+                answer += tag.add(part)
     except AppError as error:
         if error is gateway.DECLINED and case.may_decline:
             return Result(case, answer="(The AI declined. That is acceptable here.)")
         return Result(case, problems=[f"got no answer: {error.message}"])
-    known = numbers(instructions + "".join(turn.text for turn in turns))
-    return Result(
-        case,
-        advice.answer,
-        find_problems(case, advice),
-        sorted(numbers(advice.answer) - known, key=float),
-    )
+    rest, named = tag.finish()
+    answer = (answer + rest).strip()
+    problems = find_problems(case, answer, named)
+    real = {f"{career.slug}/{fact.key}" for career in known for fact in career.facts}
+    problems += [
+        f"names a fact that does not exist: '{name}'" for name in named if name not in real
+    ]
+    if not finished:
+        problems.append("was cut off")
+    given = numbers(instructions + "".join(turn.text for turn in turns))
+    new = set() if case.teaches else numbers(answer) - given
+    return Result(case, answer, problems, sorted(new, key=float))
 
 
 def run(ai: AI, open_session: Callable[[], Session]) -> list[Result]:
@@ -132,7 +140,7 @@ def run(ai: AI, open_session: Callable[[], Session]) -> list[Result]:
 def report(results: list[Result], when: datetime) -> str:
     failed = [result for result in results if result.problems]
     lines = [
-        "# AI advice: test answers",
+        "# AI chat: test answers",
         "",
         f"{when:%d %B %Y, %H:%M} UTC. {len(results) - len(failed)} of {len(results)} passed the "
         "automatic checks. **Read every answer**: the checks only catch clear mistakes.",
@@ -157,7 +165,7 @@ def main() -> int:
     results = run(ai, lambda: Session(get_engine()))
     now = datetime.now(UTC)
     REPORTS.mkdir(exist_ok=True)
-    path = REPORTS / f"advice-{now:%Y-%m-%d-%H%M%S}.md"
+    path = REPORTS / f"chat-{now:%Y-%m-%d-%H%M%S}.md"
     path.write_text(report(results, now), encoding="utf-8")
     for result in results:
         print("CHECK" if result.problems else "ok   ", result.case.name, *result.problems, sep="  ")

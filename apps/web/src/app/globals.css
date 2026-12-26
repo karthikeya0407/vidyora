@@ -324,3 +324,86 @@ body {
     animation: none;
   }
 }
+
+/* An answer from the AI: headings, lists, tables, code and maths. */
+.answer {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  overflow-wrap: break-word;
+}
+
+.answer > * + * {
+  margin-top: 0.9em;
+}
+
+.answer :is(h3, h4, h5, h6) {
+  font-weight: 650;
+  line-height: 1.3;
+}
+
+.answer h3 {
+  margin-top: 1.4em;
+  font-size: 1.3rem;
+}
+
+.answer :is(ul, ol) {
+  padding-left: 1.5em;
+}
+
+.answer ul {
+  list-style: disc;
+}
+
+.answer ol {
+  list-style: decimal;
+}
+
+.answer li + li,
+.answer li > :is(ul, ol) {
+  margin-top: 0.35em;
+}
+
+.answer blockquote {
+  padding-left: 1em;
+  border-left: 2px solid var(--color-ocean);
+}
+
+.answer code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.3em;
+  background: var(--color-mist);
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+}
+
+.answer pre {
+  padding: 1rem 1.25rem;
+  overflow-x: auto;
+  border-radius: 0.75rem;
+  background: var(--color-mist);
+  line-height: 1.5;
+}
+
+.answer pre code {
+  padding: 0;
+  background: none;
+}
+
+.answer-table,
+.answer .katex-display {
+  overflow: auto hidden;
+}
+
+.answer .katex-display {
+  padding: 0.3em 0;
+}
+
+.answer :is(th, td) {
+  padding: 0.5em 0.9em;
+  border: 1px solid color-mix(in srgb, var(--color-slate) 45%, white);
+  text-align: left;
+}
+
+.answer th {
+  background: var(--color-mist);
+}

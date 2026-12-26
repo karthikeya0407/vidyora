@@ -29,5 +29,7 @@ def add_web_security(app: FastAPI, settings: Settings) -> None:
                 {"code": "wrong_origin", "message": "This request did not come from VIDYORA."}, 403
             )
         response = await call_next(request)
-        response.headers["Cache-Control"] = "no-store"  # personal data must not be cached
+        # Personal data must not be cached. A live answer already says so, and a little more.
+        if "no-store" not in response.headers.get("Cache-Control", ""):
+            response.headers["Cache-Control"] = "no-store"
         return response

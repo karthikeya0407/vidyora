@@ -28,33 +28,35 @@ Last updated: 26 December 2026
 |---|---|---|
 | 2.1 Career explorer: search, career pages with official sources, choosing a goal | Completed, tested | New backend tests in `test_careers.py`; 3 browser journeys on desktop and phone sizes |
 | 2.2 Roadmap from official steps: marking steps, next step on the dashboard | Completed, tested | New backend tests in `test_roadmaps.py`; 3 browser journeys on desktop and phone sizes |
-| 2.3 Personal advice with AI | **Built, real AI not connected yet** | Works with practice answers. `test_advice.py`, `test_claude.py` and 2 browser journeys on desktop and phone sizes. The quality of real answers has not been tested |
+| 2.3 AI chat for studies and roadmaps | **Built, real AI not connected yet** | Works with practice answers. `test_chat.py`, `test_claude.py`, `chat.test.tsx` and 3 browser journeys on desktop and phone sizes. The quality of real answers has not been tested |
 
 - Twenty careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
 - Each requirement was read in an official document on 26 December 2026. What we could not confirm is listed on the career's own page. **Facts must be read again at least once a year**; nothing reminds us to do this yet.
 - Descriptions of daily work are written by us and labelled that way.
 - Each step has a lasting `key` in `careers.json`. **Never change a key once it is published**, because students' progress refers to it.
 - Progress is kept for each career, so it is still there if a student changes goal and comes back.
-- The roadmap's steps are the same for everyone. Only AI advice uses a student's subjects, study time and difficulties.
+- The roadmap's steps are the same for everyone. Only the AI chat uses a student's subjects, study time and difficulties.
 - Not included yet: civil servant and physiotherapist, because their official documents could not be opened. Unofficial coaching sites were not used.
 - Some careers show one official way in, not every way. Their pages say so.
 - The database refuses a verified fact that has no source, and the backend cannot change facts.
 
-## AI advice
+## AI chat
 
-- **Company and model:** Claude Haiku 5.5 from Anthropic, compared with OpenAI and Google on 26 December 2026. Only `modules/ai/claude.py` knows about Claude. The company's name is in `modules/ai/gateway.py`; changing it makes VIDYORA ask every student for permission again.
-- **Practice mode:** without `AI_API_KEY` in `.env`, answers are samples and nothing is sent anywhere. In production, a missing key switches AI advice off instead.
+- **Company and model:** Claude Sonnet 5.6 from Anthropic, chosen for clear teaching. If a safety check wrongly declines a question, Anthropic's own backup model tries once. Only `modules/ai/claude.py` knows about Claude. The company's name is in `modules/ai/gateway.py`; changing it makes VIDYORA ask every student for permission again.
+- **Practice mode:** without `AI_API_KEY` in `.env`, answers are samples and nothing is sent anywhere. In production, a missing key switches the AI off instead.
 - **Connecting the real AI:** the owner puts the key in `.env` as `AI_API_KEY`, then runs `scripts/start.ps1`. Never put a key in a chat, in code or in `.env.example`.
-- **Costs:** 10 questions per student in 24 hours, and `AI_MONTHLY_LIMIT_USD` (5 dollars) for everyone together. The highest possible cost is taken off the budget before each question. Real costs are in the `ai_spending` table, without names. Set a limit at the company too, as a second safety net.
+- **Costs:** 20 messages per student in 24 hours, and `AI_MONTHLY_LIMIT_USD` (5 dollars) for everyone together. The highest possible cost is taken off the budget before each message, which can be up to about 40 cents, so the AI stops a little before the limit. Real costs are in the `ai_spending` table, without names. An answer is estimated to cost about 2 cents, so 5 dollars is about 250 answers. Set a limit at the company too, as a second safety net.
 - **Prices are written in `claude.py`.** Update them if Anthropic changes its prices.
-- **Privacy:** a student must agree first. The page shows everything the AI is told about them. Name, email, age, city, school and other careers are never added. Turning it off deletes all questions and answers.
-- **Facts:** the AI is told to use only our official facts, and we show those facts ourselves below each answer. **It can still be wrong**, and nothing checks its sentences automatically.
+- **Privacy:** a student must agree first. The page shows everything the AI is told about them. Name, email, age, city, school and other careers are never added. Each message sends the latest part of the chat again. Students can delete one chat, and turning the AI off deletes all of them.
+- **Facts:** the AI may teach subjects from its own knowledge, but for entrance rules, dates, fees and marks it is told to use only our official facts. We show those facts ourselves below the answer. **It can still be wrong**, and nothing checks its sentences automatically.
 - **Helpline:** Tele MANAS 14416 was confirmed on Indian government pages on 26 December 2026. Check it at least once a year.
+- **Leaving during an answer** does not lose it: VIDYORA finishes and saves it. There is no Stop button yet.
+- **Not included yet:** web search, photos and PDFs.
 - The automatic tests cannot spend money: backend tests never receive the key, and the browser tests skip themselves if a real AI is connected.
 
 Before students use the real AI:
 
-- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 20 questions from `apps/api/evals/questions.py`, including sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. The automatic checks only catch clear mistakes. **Not run yet: it needs the key.**
+- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 25 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. The automatic checks only catch clear mistakes. **Not run yet: it needs the key.**
 - Run it again after changing the AI, its rules or the career facts.
 - Have the permission text and privacy notice checked with the other legal documents.
 

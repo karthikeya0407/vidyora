@@ -14,18 +14,20 @@ function useSwitch(path: string) {
     startSaving(async () => {
       setProblem(null);
       const result = await post(path);
-      if (result.ok) router.refresh();
-      else setProblem(result.message);
+      if (result.ok) {
+        router.replace("/chat");
+        router.refresh();
+      } else setProblem(result.message);
     });
   return { busy, problem, press };
 }
 
 export function TurnOn() {
-  const { busy, problem, press } = useSwitch("/advice/turn-on");
+  const { busy, problem, press } = useSwitch("/chats/turn-on");
   return (
     <div className="mt-6 space-y-4">
       <Button onClick={press} disabled={busy}>
-        {busy ? "Turning on" : "I agree, turn on AI advice"}
+        {busy ? "Turning on" : "I agree, turn on the AI"}
       </Button>
       <Notice>{problem}</Notice>
     </div>
@@ -34,18 +36,18 @@ export function TurnOn() {
 
 export function TurnOff() {
   const [sure, setSure] = useState(false);
-  const { busy, problem, press } = useSwitch("/advice/turn-off");
+  const { busy, problem, press } = useSwitch("/chats/turn-off");
   if (!sure) {
     return (
       <Button look="quiet" onClick={() => setSure(true)}>
-        Turn off AI advice
+        Turn off the AI
       </Button>
     );
   }
   return (
     <div className="space-y-5 rounded-2xl border-2 border-dashed border-evergreen/75 p-6">
       <p className="text-lg">
-        <strong>This cannot be undone.</strong> All your questions and answers will be deleted from VIDYORA.
+        <strong>This cannot be undone.</strong> All your chats will be deleted from VIDYORA.
       </p>
       <div className="flex flex-wrap gap-4">
         <Button onClick={press} disabled={busy} autoFocus>

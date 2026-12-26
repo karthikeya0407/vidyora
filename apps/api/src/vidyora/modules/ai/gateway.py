@@ -5,13 +5,15 @@ production they are switched off instead, so nobody can mistake a practice answe
 """
 
 import logging
+import re
+from collections.abc import Iterator
 from dataclasses import dataclass
 from datetime import UTC, date, datetime
 from functools import lru_cache
+from time import sleep
 from typing import Annotated
 
 from fastapi import Depends
-from pydantic import BaseModel, ValidationError
 from sqlalchemy import update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
@@ -24,6 +26,8 @@ from vidyora.modules.ai.shapes import Model, ModelFailed, Reply, Turn
 
 # The company that receives what students ask. Changing it means asking students again.
 COMPANY = "Anthropic"
+
+PRACTICE_PAUSE = 0.02  # seconds between words, so practice looks like the real thing
 
 log = logging.getLogger("vidyora.ai")
 
@@ -52,11 +56,11 @@ def get_ai() -> AI:
 
 ActiveAI = Annotated[AI, Depends(get_ai)]
 
-UNAVAILABLE = AppError(503, "ai_unavailable", "AI advice is not available right now.")
+UNAVAILABLE = AppError(503, "ai_unavailable", "The AI is not available right now.")
 MONTH_IS_FULL = AppError(
     503,
     "ai_month_full",
-    "AI advice has reached its limit for this month. Your roadmap still works.",
+    "The AI has reached its limit for this month. Your roadmap still works.",
 )
 NO_ANSWER = AppError(
     502, "ai_no_answer", "The AI could not answer just now. Try again in a minute."
@@ -64,7 +68,7 @@ NO_ANSWER = AppError(
 DECLINED = AppError(
     422,
     "ai_declined",
-    "The AI would not answer that. Try asking about your studies or your roadmap.",
+    "The AI would not answer that. Try asking about your studies.",
 )
 
 
@@ -104,37 +108,62 @@ def _correct(session: Session, month: date, difference: int, reply: Reply | None
     session.commit()
 
 
-def ask[Shape: BaseModel](
-    session: Session, ai: AI, instructions: str, turns: list[Turn], practice_answer: Shape
-) -> Shape:
-    """Returns an answer with the same shape as the practice answer.
+@dataclass(frozen=True)
+class SetAside:
+    month: date
+    amount: int
 
-    This saves the session first, so no database connection is held while the AI is writing.
-    """
+
+def set_aside(session: Session, ai: AI, instructions: str, turns: list[Turn]) -> SetAside | None:
+    """Checks that there is an AI and enough budget. Saves the session."""
     session.commit()
     if ai.model is None:
         if ai.practice:
-            return practice_answer
+            return None
         raise UNAVAILABLE
-
     month = datetime.now(UTC).date().replace(day=1)
-    set_aside = ai.model.most_it_can_cost(instructions, turns)
-    if not _set_aside(session, month, set_aside, ai.monthly_limit):
+    amount = ai.model.most_it_can_cost(instructions, turns)
+    if not _set_aside(session, month, amount, ai.monthly_limit):
         log.warning("The monthly AI limit has been reached")
         raise MONTH_IS_FULL
+    return SetAside(month, amount)
+
+
+def write(
+    session: Session,
+    ai: AI,
+    budget: SetAside | None,
+    instructions: str,
+    turns: list[Turn],
+    practice_answer: str,
+) -> Iterator[str | Reply]:
+    """Gives the answer piece by piece, then how it ended. Read it to the end, or the cost is
+    never corrected. No database connection is held while the AI is writing."""
+    if ai.model is None or budget is None:
+        for word in re.findall(r"\S+\s*", practice_answer):
+            sleep(PRACTICE_PAUSE)
+            yield word
+        yield Reply("finished", 0, 0, 0)
+        return
+    reply = None
     try:
-        reply = ai.model.reply(instructions, turns, type(practice_answer))
+        for part in ai.model.write(instructions, turns):
+            if isinstance(part, Reply):
+                reply = part
+            else:
+                yield part
     except ModelFailed as error:
         # Logs say what went wrong, never what a student wrote.
-        log.warning("The AI did not reply: %s", error)
+        log.warning("The AI did not answer: %s", error)
         if not error.may_have_cost:
-            _correct(session, month, -set_aside)
+            _correct(session, budget.month, -budget.amount)
         raise NO_ANSWER from None
-    _correct(session, month, ai.model.cost(reply) - set_aside, reply)
-    if reply.declined:
+    if reply is None:
+        raise NO_ANSWER
+    _correct(session, budget.month, reply.cost - budget.amount, reply)
+    if reply.ending == "declined":
         raise DECLINED
-    try:
-        return type(practice_answer).model_validate_json(reply.text)
-    except ValidationError:
-        log.warning("The AI's answer was cut off or had the wrong shape")
-        raise NO_ANSWER from None
+    if reply.ending == "broken":
+        log.warning("The AI stopped for an unexpected reason")
+        raise NO_ANSWER
+    yield reply

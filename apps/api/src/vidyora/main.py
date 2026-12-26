@@ -5,8 +5,8 @@ from fastapi import FastAPI
 from vidyora.core.errors import add_error_handlers
 from vidyora.core.settings import get_settings
 from vidyora.core.web_security import add_web_security
-from vidyora.modules.advice.router import router as advice_router
 from vidyora.modules.careers.router import router as careers_router
+from vidyora.modules.chat.router import router as chat_router
 from vidyora.modules.identity.router import router as identity_router
 from vidyora.modules.privacy.router import router as privacy_router
 from vidyora.modules.profiles.router import router as profiles_router
@@ -32,7 +32,7 @@ def create_app() -> FastAPI:
     app.include_router(profiles_router)
     app.include_router(careers_router)
     app.include_router(roadmaps_router)
-    app.include_router(advice_router)
+    app.include_router(chat_router)
     app.include_router(privacy_router)
     return app
 

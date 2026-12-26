@@ -38,12 +38,17 @@ class AIPermissionRecord(BaseModel):
     agreed_at: datetime
 
 
-class AdviceRecord(BaseModel):
+class ChatTurnRecord(BaseModel):
     asked_at: datetime
-    career: str
     question: str
     answer: str
     practice_answer: bool
+
+
+class ChatRecord(BaseModel):
+    title: str
+    started_at: datetime
+    questions: list[ChatTurnRecord]
 
 
 class LoginRecord(BaseModel):
@@ -66,6 +71,6 @@ class ExportOutput(BaseModel):
     profile: ProfileOutput
     roadmap_progress: list[StepRecord]
     ai_permission: AIPermissionRecord | None
-    ai_advice: list[AdviceRecord]
+    ai_chats: list[ChatRecord]
     current_logins: list[LoginRecord]
     account_activity: list[ActivityRecord]
