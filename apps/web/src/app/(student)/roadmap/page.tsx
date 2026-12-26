@@ -47,6 +47,11 @@ async function YourRoadmap() {
           {home && ` We haven’t checked the rules for ${countryName(home)} yet.`}
         </p>
       )}
+      <p className="mt-6">
+        <Link href="/advice" className={buttonStyle("quiet")}>
+          Ask for advice
+        </Link>
+      </p>
 
       <ol className="mt-10">
         {steps.map((step) => (
@@ -102,6 +107,11 @@ function Step({ slug, step, isNext }: { slug: string; step: RoadmapStep; isNext:
         </>
       )}
       <StepChoice slug={slug} step={key} heading={heading} saved={progress} />
+      {!aside && (
+        <Link href={`/advice?step=${key}`} className="mt-3 inline-block py-2 text-lg underline underline-offset-4">
+          Explain this step<span className="sr-only">: {heading}</span>
+        </Link>
+      )}
     </li>
   );
 }

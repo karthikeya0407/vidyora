@@ -7,6 +7,8 @@ from sqlalchemy.orm import Session
 
 from vidyora.core.errors import AppError
 from vidyora.core.mail import Mail
+from vidyora.modules.advice.models import AIPermission
+from vidyora.modules.advice.service import all_entries
 from vidyora.modules.identity import emails
 from vidyora.modules.identity.models import AuditEvent, LoginSession, User
 from vidyora.modules.identity.passwords import verify_password
@@ -15,6 +17,8 @@ from vidyora.modules.identity.service import TOO_MANY_TRIES
 from vidyora.modules.privacy.schemas import (
     AccountRecord,
     ActivityRecord,
+    AdviceRecord,
+    AIPermissionRecord,
     ExportOutput,
     LoginRecord,
     StepRecord,
@@ -38,6 +42,7 @@ def export(session: Session, user: User) -> ExportOutput:
     activity = session.scalars(
         select(AuditEvent).where(AuditEvent.user_id == user.id).order_by(AuditEvent.id)
     )
+    permission = session.get(AIPermission, user.id)
     return ExportOutput(
         downloaded_at=datetime.now(UTC),
         account=AccountRecord(
@@ -58,6 +63,19 @@ def export(session: Session, user: User) -> ExportOutput:
                 }
             )
             for row in all_progress(session, user.id)
+        ],
+        ai_permission=AIPermissionRecord(company=permission.company, agreed_at=permission.agreed_at)
+        if permission
+        else None,
+        ai_advice=[
+            AdviceRecord(
+                asked_at=entry.created_at,
+                career=entry.career_slug,
+                question=entry.question,
+                answer=entry.answer,
+                practice_answer=entry.practice,
+            )
+            for entry in all_entries(session, user.id)
         ],
         current_logins=[
             LoginRecord(

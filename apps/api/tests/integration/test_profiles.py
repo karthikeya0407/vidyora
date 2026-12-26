@@ -12,7 +12,7 @@ pytestmark = pytest.mark.integration
 
 MakeMember = Callable[[str], TestClient]
 PROFILE_TABLES = ["student_profiles", "career_goals", "profile_items"]
-PROTECTED_TABLES = [*PROFILE_TABLES, "step_progress"]
+PROTECTED_TABLES = [*PROFILE_TABLES, "step_progress", "ai_permissions", "advice_entries"]
 
 
 @pytest.fixture
@@ -189,7 +189,12 @@ def test_the_backend_account_is_restricted(app_engine: Engine) -> None:
             text("SELECT relname FROM pg_class WHERE relrowsecurity AND relkind = 'r'")
         ).scalars()
         assert set(protected) == set(PROTECTED_TABLES)
-    for forbidden in ["DROP TABLE users", "DELETE FROM audit_events", "CREATE TABLE x (y int)"]:
+    for forbidden in [
+        "DROP TABLE users",
+        "DELETE FROM audit_events",
+        "DELETE FROM ai_spending",
+        "CREATE TABLE x (y int)",
+    ]:
         with (
             pytest.raises(DBAPIError, match="must be owner|permission denied"),
             app_engine.begin() as connection,

@@ -28,17 +28,34 @@ Last updated: 26 December 2026
 |---|---|---|
 | 2.1 Career explorer: search, career pages with official sources, choosing a goal | Completed, tested | New backend tests in `test_careers.py`; 3 browser journeys on desktop and phone sizes |
 | 2.2 Roadmap from official steps: marking steps, next step on the dashboard | Completed, tested | New backend tests in `test_roadmaps.py`; 3 browser journeys on desktop and phone sizes |
-| 2.3 Personal advice with AI | Pending | Needs an AI provider key |
+| 2.3 Personal advice with AI | **Built, real AI not connected yet** | Works with practice answers. `test_advice.py`, `test_claude.py` and 2 browser journeys on desktop and phone sizes. The quality of real answers has not been tested |
 
 - Twenty careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
 - Each requirement was read in an official document on 26 December 2026. What we could not confirm is listed on the career's own page. **Facts must be read again at least once a year**; nothing reminds us to do this yet.
 - Descriptions of daily work are written by us and labelled that way.
 - Each step has a lasting `key` in `careers.json`. **Never change a key once it is published**, because students' progress refers to it.
 - Progress is kept for each career, so it is still there if a student changes goal and comes back.
-- The roadmap does not use a student's subjects, study time or difficulties yet. That needs the next step, 2.3.
+- The roadmap's steps are the same for everyone. Only AI advice uses a student's subjects, study time and difficulties.
 - Not included yet: civil servant and physiotherapist, because their official documents could not be opened. Unofficial coaching sites were not used.
 - Some careers show one official way in, not every way. Their pages say so.
 - The database refuses a verified fact that has no source, and the backend cannot change facts.
+
+## AI advice
+
+- **Company and model:** Claude Haiku 5.5 from Anthropic, compared with OpenAI and Google on 26 December 2026. Only `modules/ai/claude.py` knows about Claude. The company's name is in `modules/ai/gateway.py`; changing it makes VIDYORA ask every student for permission again.
+- **Practice mode:** without `AI_API_KEY` in `.env`, answers are samples and nothing is sent anywhere. In production, a missing key switches AI advice off instead.
+- **Connecting the real AI:** the owner puts the key in `.env` as `AI_API_KEY`, then runs `scripts/start.ps1`. Never put a key in a chat, in code or in `.env.example`.
+- **Costs:** 10 questions per student in 24 hours, and `AI_MONTHLY_LIMIT_USD` (5 dollars) for everyone together. The highest possible cost is taken off the budget before each question. Real costs are in the `ai_spending` table, without names. Set a limit at the company too, as a second safety net.
+- **Prices are written in `claude.py`.** Update them if Anthropic changes its prices.
+- **Privacy:** a student must agree first. The page shows everything the AI is told about them. Name, email, age, city, school and other careers are never added. Turning it off deletes all questions and answers.
+- **Facts:** the AI is told to use only our official facts, and we show those facts ourselves below each answer. **It can still be wrong**, and nothing checks its sentences automatically.
+- **Helpline:** Tele MANAS 14416 was confirmed on Indian government pages on 26 December 2026. Check it at least once a year.
+- The automatic tests cannot spend money: backend tests never receive the key, and the browser tests skip themselves if a real AI is connected.
+
+Before students use the real AI:
+
+- Try about 20 real questions and read every answer, including sad, unsafe and off-topic ones, and attempts to make it ignore its rules.
+- Have the permission text and privacy notice checked with the other legal documents.
 
 ## Must be done before real users
 

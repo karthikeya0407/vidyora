@@ -3,7 +3,7 @@
 from dataclasses import dataclass
 from datetime import timedelta
 
-from sqlalchemy import case, delete, func
+from sqlalchemy import case, delete, func, select, update
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
@@ -23,6 +23,7 @@ class Limit:
 
 PASSWORD_TRIES = Limit("password", 10, timedelta(minutes=15))
 ACCOUNT_EMAILS = Limit("email", 3, timedelta(hours=1))
+ADVICE_QUESTIONS = Limit("advice", 10, timedelta(days=1))
 
 
 def allow(session: Session, limit: Limit, subject: str) -> bool:
@@ -49,3 +50,22 @@ def allow(session: Session, limit: Limit, subject: str) -> bool:
 
 def clear(session: Session, limit: Limit, subject: str) -> None:
     session.execute(delete(RateLimit).where(RateLimit.key_hash == limit.key(subject)))
+
+
+def left(session: Session, limit: Limit, subject: str) -> int:
+    used = session.scalar(
+        select(RateLimit.attempts).where(
+            RateLimit.key_hash == limit.key(subject), RateLimit.resets_at >= func.now()
+        )
+    )
+    return max(0, limit.attempts - (used or 0))
+
+
+def give_back(session: Session, limit: Limit, subject: str) -> None:
+    """Takes back one counted attempt, when the failure was ours. Saves immediately."""
+    session.execute(
+        update(RateLimit)
+        .where(RateLimit.key_hash == limit.key(subject), RateLimit.attempts > 0)
+        .values(attempts=RateLimit.attempts - 1)
+    )
+    session.commit()

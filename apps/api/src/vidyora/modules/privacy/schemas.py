@@ -33,6 +33,19 @@ class StepRecord(BaseModel):
     changed_at: datetime
 
 
+class AIPermissionRecord(BaseModel):
+    company: str
+    agreed_at: datetime
+
+
+class AdviceRecord(BaseModel):
+    asked_at: datetime
+    career: str
+    question: str
+    answer: str
+    practice_answer: bool
+
+
 class LoginRecord(BaseModel):
     logged_in_at: datetime
     last_used_at: datetime
@@ -52,5 +65,7 @@ class ExportOutput(BaseModel):
     account: AccountRecord
     profile: ProfileOutput
     roadmap_progress: list[StepRecord]
+    ai_permission: AIPermissionRecord | None
+    ai_advice: list[AdviceRecord]
     current_logins: list[LoginRecord]
     account_activity: list[ActivityRecord]

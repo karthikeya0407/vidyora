@@ -1,9 +1,9 @@
 """Reads settings from environment variables. Docker Compose fills them from the .env file."""
 
 from functools import lru_cache
-from typing import Literal, Self
+from typing import Annotated, Literal, Self
 
-from pydantic import SecretStr, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings
 from sqlalchemy import URL
 
@@ -29,6 +29,10 @@ class Settings(BaseSettings):
     smtp_username: str = ""
     smtp_password: SecretStr = SecretStr("")
     mail_from: str = "VIDYORA <no-reply@vidyora.localhost>"
+
+    # Without a key there are only practice answers, and in production no AI at all.
+    ai_api_key: SecretStr = SecretStr("")
+    ai_monthly_limit_usd: Annotated[float, Field(ge=0, le=1000)] = 5
 
     @model_validator(mode="after")
     def production_must_be_secure(self) -> Self:

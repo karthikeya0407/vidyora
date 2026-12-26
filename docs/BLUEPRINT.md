@@ -414,7 +414,6 @@ This is why the gateway picks the model by task. We will compare quality in eval
 
 - The exact date India's child-data duties take effect. I believe it is around May 2027, but could not confirm it.
 - The exact YouTube search quota and data-storage rules. Google's pages show different versions, so we check your own console in Phase 3.
-- Full wording of the AI provider's rules for minors. I have seen summaries only.
 
 ### Sources
 

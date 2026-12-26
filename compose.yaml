@@ -66,6 +66,11 @@ services:
 
   api:
     <<: *api
+    environment:
+      <<: *api-environment
+      # Only the running backend gets the key. Tests run in "migrate", so they can never spend money.
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_MONTHLY_LIMIT_USD: ${AI_MONTHLY_LIMIT_USD:-5}
     ports:
       - "127.0.0.1:8100:8100"
     depends_on:

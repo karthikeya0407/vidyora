@@ -101,9 +101,14 @@ function NextStep({ roadmap: { career, steps, next_key } }: { roadmap: Roadmap }
         </>
       )}
       <p className="mt-4 mb-6 text-lg">{count(steps).text}</p>
-      <Link href="/roadmap" className={buttonStyle()}>
-        Open your roadmap
-      </Link>
+      <p className="flex flex-wrap gap-4">
+        <Link href="/roadmap" className={buttonStyle()}>
+          Open your roadmap
+        </Link>
+        <Link href="/advice" className={buttonStyle("quiet")}>
+          Ask for advice
+        </Link>
+      </p>
     </section>
   );
 }
