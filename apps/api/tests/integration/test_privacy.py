@@ -81,6 +81,7 @@ def test_no_table_about_people_is_forgotten() -> None:
         "pdfs",
         "pdf_files",
         "pdf_notes",
+        "practice_tests",
     }
     only_temporary_secrets = {"email_tokens"}
     assert about_people == in_the_download | only_temporary_secrets

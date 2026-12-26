@@ -16,6 +16,7 @@ from vidyora.modules.identity.rate_limits import PASSWORD_TRIES, allow, clear
 from vidyora.modules.identity.service import TOO_MANY_TRIES
 from vidyora.modules.library.service import all_saved
 from vidyora.modules.pdfs.service import all_pdfs
+from vidyora.modules.practice.service import records
 from vidyora.modules.privacy.schemas import (
     AccountRecord,
     ActivityRecord,
@@ -26,6 +27,7 @@ from vidyora.modules.privacy.schemas import (
     LoginRecord,
     PdfNoteRecord,
     PdfRecord,
+    PracticeTestRecord,
     SavedResourceRecord,
     StepRecord,
 )
@@ -93,6 +95,9 @@ def export(session: Session, user: User) -> ExportOutput:
                 ],
             )
             for pdf in all_pdfs(session, user.id)
+        ],
+        practice_tests=[
+            PracticeTestRecord.model_validate(record) for record in records(session, user.id)
         ],
         ai_permission=AIPermissionRecord(company=permission.company, agreed_at=permission.agreed_at)
         if permission

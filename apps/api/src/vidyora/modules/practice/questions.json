@@ -1,0 +1,959 @@
+[
+  {
+    "id": "maths",
+    "name": "Maths",
+    "about": "Percentages, averages, money, speed and work.",
+    "questions": [
+      {
+        "id": "maths-percentages-1",
+        "topic": "Percentages",
+        "question": "What is 15% of 240?",
+        "options": [
+          "24",
+          "30",
+          "36",
+          "40"
+        ],
+        "answer": 2,
+        "why": "10% of 240 is 24 and 5% is 12. Together they make 36."
+      },
+      {
+        "id": "maths-percentages-2",
+        "topic": "Percentages",
+        "question": "A phone costs ₹12,000. Its price falls by 20%. What is the new price?",
+        "options": [
+          "₹9,000",
+          "₹9,600",
+          "₹10,000",
+          "₹10,400"
+        ],
+        "answer": 1,
+        "why": "20% of 12,000 is 2,400. Take it away from 12,000 to get 9,600."
+      },
+      {
+        "id": "maths-percentages-3",
+        "topic": "Percentages",
+        "question": "Asha scored 72 out of 90. What percentage is that?",
+        "options": [
+          "72%",
+          "75%",
+          "80%",
+          "82%"
+        ],
+        "answer": 2,
+        "why": "72 divided by 90 is 0.8, which is 80%."
+      },
+      {
+        "id": "maths-percentages-4",
+        "topic": "Percentages",
+        "question": "A number increased by 25% becomes 150. What was the number?",
+        "options": [
+          "112.5",
+          "120",
+          "125",
+          "130"
+        ],
+        "answer": 1,
+        "why": "150 is 125% of the number. 150 divided by 1.25 is 120."
+      },
+      {
+        "id": "maths-percentages-5",
+        "topic": "Percentages",
+        "question": "A price goes up by 10% and then down by 10%. What happens overall?",
+        "options": [
+          "It rises by 1%",
+          "It falls by 2%",
+          "It falls by 1%",
+          "It stays the same"
+        ],
+        "answer": 2,
+        "why": "Start with 100. Up 10% gives 110. Down 10% of 110 gives 99, which is 1% less."
+      },
+      {
+        "id": "maths-percentages-6",
+        "topic": "Percentages",
+        "question": "In a class of 40 students, 60% are girls. How many are boys?",
+        "options": [
+          "14",
+          "16",
+          "20",
+          "24"
+        ],
+        "answer": 1,
+        "why": "If 60% are girls, 40% are boys. 40% of 40 is 16."
+      },
+      {
+        "id": "maths-ratios-1",
+        "topic": "Ratios and averages",
+        "question": "Share ₹600 between two people in the ratio 2 : 3. How much is the larger share?",
+        "options": [
+          "₹240",
+          "₹300",
+          "₹360",
+          "₹400"
+        ],
+        "answer": 2,
+        "why": "There are 5 parts of ₹120 each. The larger share is 3 parts, which is ₹360."
+      },
+      {
+        "id": "maths-ratios-2",
+        "topic": "Ratios and averages",
+        "question": "What is the average of 12, 18, 20 and 30?",
+        "options": [
+          "18",
+          "19",
+          "20",
+          "22"
+        ],
+        "answer": 2,
+        "why": "The total is 80. Divide by 4 to get 20."
+      },
+      {
+        "id": "maths-ratios-3",
+        "topic": "Ratios and averages",
+        "question": "The average of 5 numbers is 14. Four of them add up to 50. What is the fifth?",
+        "options": [
+          "14",
+          "16",
+          "20",
+          "24"
+        ],
+        "answer": 2,
+        "why": "The total must be 5 × 14 = 70. The fifth number is 70 − 50 = 20."
+      },
+      {
+        "id": "maths-ratios-4",
+        "topic": "Ratios and averages",
+        "question": "If 4 pens cost ₹36, how much do 7 pens cost?",
+        "options": [
+          "₹54",
+          "₹56",
+          "₹63",
+          "₹72"
+        ],
+        "answer": 2,
+        "why": "One pen costs ₹9, so 7 pens cost ₹63."
+      },
+      {
+        "id": "maths-ratios-5",
+        "topic": "Ratios and averages",
+        "question": "The ratio of boys to girls is 5 : 4. There are 45 students. How many are girls?",
+        "options": [
+          "16",
+          "20",
+          "25",
+          "36"
+        ],
+        "answer": 1,
+        "why": "There are 9 parts of 5 students each. Girls are 4 parts, which is 20."
+      },
+      {
+        "id": "maths-ratios-6",
+        "topic": "Ratios and averages",
+        "question": "The average age of 3 friends is 20. A fourth friend aged 24 joins. What is the new average?",
+        "options": [
+          "20.5",
+          "21",
+          "22",
+          "23"
+        ],
+        "answer": 1,
+        "why": "The total was 60. With 24 it is 84. Divide by 4 to get 21."
+      },
+      {
+        "id": "maths-profit-1",
+        "topic": "Profit and interest",
+        "question": "A book bought for ₹200 is sold for ₹250. What is the profit as a percentage of the cost?",
+        "options": [
+          "20%",
+          "25%",
+          "30%",
+          "50%"
+        ],
+        "answer": 1,
+        "why": "The profit is ₹50. As a part of ₹200, that is 25%."
+      },
+      {
+        "id": "maths-profit-2",
+        "topic": "Profit and interest",
+        "question": "What is the simple interest on ₹5,000 at 8% a year for 3 years?",
+        "options": [
+          "₹400",
+          "₹1,000",
+          "₹1,200",
+          "₹1,240"
+        ],
+        "answer": 2,
+        "why": "One year gives 8% of 5,000, which is ₹400. Three years give ₹1,200."
+      },
+      {
+        "id": "maths-profit-3",
+        "topic": "Profit and interest",
+        "question": "A shirt costs the shopkeeper ₹400. At what price must it be sold to make a 15% profit?",
+        "options": [
+          "₹415",
+          "₹440",
+          "₹460",
+          "₹475"
+        ],
+        "answer": 2,
+        "why": "15% of 400 is 60. Add it to 400 to get 460."
+      },
+      {
+        "id": "maths-profit-4",
+        "topic": "Profit and interest",
+        "question": "₹10,000 earns 10% compound interest a year. How much is there after 2 years?",
+        "options": [
+          "₹11,000",
+          "₹12,000",
+          "₹12,100",
+          "₹12,200"
+        ],
+        "answer": 2,
+        "why": "After one year there is ₹11,000. The second year adds 10% of that, ₹1,100, to make ₹12,100."
+      },
+      {
+        "id": "maths-profit-5",
+        "topic": "Profit and interest",
+        "question": "An item marked ₹800 is sold with a 12% discount. What is the selling price?",
+        "options": [
+          "₹688",
+          "₹704",
+          "₹712",
+          "₹788"
+        ],
+        "answer": 1,
+        "why": "12% of 800 is 96. Take it away from 800 to get 704."
+      },
+      {
+        "id": "maths-profit-6",
+        "topic": "Profit and interest",
+        "question": "A chair is sold for ₹540 at a loss of 10%. What did it cost?",
+        "options": [
+          "₹486",
+          "₹594",
+          "₹600",
+          "₹620"
+        ],
+        "answer": 2,
+        "why": "₹540 is 90% of the cost. 540 divided by 0.9 is 600."
+      },
+      {
+        "id": "maths-speed-1",
+        "topic": "Speed and work",
+        "question": "A train travels 180 km in 3 hours. What is its speed?",
+        "options": [
+          "45 km/h",
+          "54 km/h",
+          "60 km/h",
+          "90 km/h"
+        ],
+        "answer": 2,
+        "why": "Speed is distance divided by time. 180 divided by 3 is 60."
+      },
+      {
+        "id": "maths-speed-2",
+        "topic": "Speed and work",
+        "question": "How long does it take to travel 150 km at 50 km/h?",
+        "options": [
+          "2 hours",
+          "2.5 hours",
+          "3 hours",
+          "4 hours"
+        ],
+        "answer": 2,
+        "why": "Time is distance divided by speed. 150 divided by 50 is 3."
+      },
+      {
+        "id": "maths-speed-3",
+        "topic": "Speed and work",
+        "question": "Ravi can do a job in 6 days and Meena in 12 days. How long do they need together?",
+        "options": [
+          "3 days",
+          "4 days",
+          "9 days",
+          "18 days"
+        ],
+        "answer": 1,
+        "why": "In one day they do 1/6 + 1/12 = 1/4 of the job. So they need 4 days."
+      },
+      {
+        "id": "maths-speed-4",
+        "topic": "Speed and work",
+        "question": "If 8 workers build a wall in 15 days, how many days do 10 workers need at the same speed?",
+        "options": [
+          "10 days",
+          "12 days",
+          "13 days",
+          "18 days"
+        ],
+        "answer": 1,
+        "why": "The work is 8 × 15 = 120 worker-days. Shared by 10 workers, that is 12 days."
+      },
+      {
+        "id": "maths-speed-5",
+        "topic": "Speed and work",
+        "question": "A car moves at 72 km/h. What is this in metres per second?",
+        "options": [
+          "12 m/s",
+          "18 m/s",
+          "20 m/s",
+          "25 m/s"
+        ],
+        "answer": 2,
+        "why": "72 km is 72,000 metres and an hour is 3,600 seconds. 72,000 divided by 3,600 is 20."
+      },
+      {
+        "id": "maths-speed-6",
+        "topic": "Speed and work",
+        "question": "A train 120 metres long passes a pole in 6 seconds. What is its speed?",
+        "options": [
+          "12 m/s",
+          "15 m/s",
+          "20 m/s",
+          "24 m/s"
+        ],
+        "answer": 2,
+        "why": "To pass the pole, the train moves its own length. 120 divided by 6 is 20."
+      }
+    ]
+  },
+  {
+    "id": "reasoning",
+    "name": "Reasoning",
+    "about": "Patterns, codes, directions and clear thinking.",
+    "questions": [
+      {
+        "id": "reasoning-number-1",
+        "topic": "Number series",
+        "question": "What comes next: 3, 7, 11, 15, …?",
+        "options": [
+          "17",
+          "18",
+          "19",
+          "20"
+        ],
+        "answer": 2,
+        "why": "Each number is 4 more than the one before."
+      },
+      {
+        "id": "reasoning-number-2",
+        "topic": "Number series",
+        "question": "What comes next: 2, 6, 18, 54, …?",
+        "options": [
+          "108",
+          "148",
+          "162",
+          "216"
+        ],
+        "answer": 2,
+        "why": "Each number is 3 times the one before."
+      },
+      {
+        "id": "reasoning-number-3",
+        "topic": "Number series",
+        "question": "What comes next: 1, 4, 9, 16, 25, …?",
+        "options": [
+          "30",
+          "34",
+          "36",
+          "49"
+        ],
+        "answer": 2,
+        "why": "These are 1×1, 2×2, 3×3 and so on. Next is 6×6."
+      },
+      {
+        "id": "reasoning-number-4",
+        "topic": "Number series",
+        "question": "What comes next: 5, 6, 8, 11, 15, …?",
+        "options": [
+          "18",
+          "19",
+          "20",
+          "21"
+        ],
+        "answer": 2,
+        "why": "The steps grow by one each time: 1, 2, 3, 4, then 5."
+      },
+      {
+        "id": "reasoning-number-5",
+        "topic": "Number series",
+        "question": "What comes next: 1, 1, 2, 3, 5, 8, …?",
+        "options": [
+          "11",
+          "12",
+          "13",
+          "16"
+        ],
+        "answer": 2,
+        "why": "Each number is the sum of the two before it. 5 + 8 = 13."
+      },
+      {
+        "id": "reasoning-number-6",
+        "topic": "Number series",
+        "question": "What comes next: 100, 50, 52, 26, 28, …?",
+        "options": [
+          "12",
+          "14",
+          "30",
+          "56"
+        ],
+        "answer": 1,
+        "why": "The rule is halve, then add 2, again and again. Half of 28 is 14."
+      },
+      {
+        "id": "reasoning-letters-1",
+        "topic": "Letters and codes",
+        "question": "If CAT is written as DBU, how is DOG written?",
+        "options": [
+          "EPI",
+          "EPH",
+          "CNF",
+          "FQI"
+        ],
+        "answer": 1,
+        "why": "Each letter moves one place forward: D to E, O to P and G to H."
+      },
+      {
+        "id": "reasoning-letters-2",
+        "topic": "Letters and codes",
+        "question": "What comes next: A, C, E, G, …?",
+        "options": [
+          "I",
+          "J",
+          "H",
+          "F"
+        ],
+        "answer": 0,
+        "why": "One letter is skipped each time. After G, skip H."
+      },
+      {
+        "id": "reasoning-letters-3",
+        "topic": "Letters and codes",
+        "question": "If each letter is replaced by its place in the alphabet, what do the letters of BAD add up to?",
+        "options": [
+          "6",
+          "7",
+          "8",
+          "9"
+        ],
+        "answer": 1,
+        "why": "B is 2, A is 1 and D is 4. They add up to 7."
+      },
+      {
+        "id": "reasoning-letters-4",
+        "topic": "Letters and codes",
+        "question": "What comes next: AZ, BY, CX, …?",
+        "options": [
+          "DX",
+          "DW",
+          "EW",
+          "DV"
+        ],
+        "answer": 1,
+        "why": "The first letter moves forward and the second moves back. After C comes D, and before X comes W."
+      },
+      {
+        "id": "reasoning-letters-5",
+        "topic": "Letters and codes",
+        "question": "If PEN is written as NEP, how is BOX written?",
+        "options": [
+          "BXO",
+          "XBO",
+          "OXB",
+          "XOB"
+        ],
+        "answer": 3,
+        "why": "The letters are written backwards."
+      },
+      {
+        "id": "reasoning-letters-6",
+        "topic": "Letters and codes",
+        "question": "Which one is different from the others: BD, FH, JL, NQ?",
+        "options": [
+          "JL",
+          "BD",
+          "NQ",
+          "FH"
+        ],
+        "answer": 2,
+        "why": "In the others, one letter is skipped between the two. Between N and Q there are two letters."
+      },
+      {
+        "id": "reasoning-directions-1",
+        "topic": "Directions and order",
+        "question": "You face north and turn right. Which way do you face?",
+        "options": [
+          "North",
+          "East",
+          "South",
+          "West"
+        ],
+        "answer": 1,
+        "why": "A right turn from north leads to east."
+      },
+      {
+        "id": "reasoning-directions-2",
+        "topic": "Directions and order",
+        "question": "Ravi walks 3 km north and then 4 km east. How far is he from the start in a straight line?",
+        "options": [
+          "1 km",
+          "5 km",
+          "6 km",
+          "7 km"
+        ],
+        "answer": 1,
+        "why": "The path makes a right angle. 3×3 + 4×4 = 25, and 5×5 = 25."
+      },
+      {
+        "id": "reasoning-directions-3",
+        "topic": "Directions and order",
+        "question": "You face south and turn left twice. Which way do you face?",
+        "options": [
+          "South",
+          "North",
+          "West",
+          "East"
+        ],
+        "answer": 1,
+        "why": "Left from south is east. Left from east is north."
+      },
+      {
+        "id": "reasoning-directions-4",
+        "topic": "Directions and order",
+        "question": "Asha is taller than Meena. Meena is taller than Ravi. Who is the shortest?",
+        "options": [
+          "Ravi",
+          "It can’t be known",
+          "Meena",
+          "Asha"
+        ],
+        "answer": 0,
+        "why": "The order from tallest is Asha, Meena, Ravi."
+      },
+      {
+        "id": "reasoning-directions-5",
+        "topic": "Directions and order",
+        "question": "In a row of 20 students, Kiran is 8th from the left. What is Kiran’s place from the right?",
+        "options": [
+          "11th",
+          "12th",
+          "13th",
+          "14th"
+        ],
+        "answer": 2,
+        "why": "There are 20 − 8 = 12 students to the right of Kiran, so Kiran is 13th from the right."
+      },
+      {
+        "id": "reasoning-directions-6",
+        "topic": "Directions and order",
+        "question": "If 1 January is a Monday, what day is 15 January?",
+        "options": [
+          "Sunday",
+          "Wednesday",
+          "Tuesday",
+          "Monday"
+        ],
+        "answer": 3,
+        "why": "15 January is 14 days later. That is exactly two weeks, so the day is the same."
+      },
+      {
+        "id": "reasoning-conclusions-1",
+        "topic": "Conclusions",
+        "question": "All roses are flowers. All flowers need water. What must be true?",
+        "options": [
+          "Only roses need water",
+          "All roses need water",
+          "Some roses need no water",
+          "All flowers are roses"
+        ],
+        "answer": 1,
+        "why": "Roses are flowers, and every flower needs water. So every rose does too."
+      },
+      {
+        "id": "reasoning-conclusions-2",
+        "topic": "Conclusions",
+        "question": "All cats in a house are black. Tom is a cat in that house. What must be true?",
+        "options": [
+          "Tom is black",
+          "Some cats there are white",
+          "All black animals are cats",
+          "Tom is the only cat"
+        ],
+        "answer": 0,
+        "why": "Tom is one of the cats, and all of them are black."
+      },
+      {
+        "id": "reasoning-conclusions-3",
+        "topic": "Conclusions",
+        "question": "No fish can fly. Goldie is a fish. What must be true?",
+        "options": [
+          "Everything that can’t fly is a fish",
+          "Goldie is not a fish",
+          "Goldie can fly",
+          "Goldie can’t fly"
+        ],
+        "answer": 3,
+        "why": "The rule covers every fish, and Goldie is one."
+      },
+      {
+        "id": "reasoning-conclusions-4",
+        "topic": "Conclusions",
+        "question": "Some students play cricket. All who play cricket are fit. What must be true?",
+        "options": [
+          "Some students are fit",
+          "All fit people are students",
+          "All students are fit",
+          "No student is fit"
+        ],
+        "answer": 0,
+        "why": "The students who play cricket are fit. We know nothing about the others."
+      },
+      {
+        "id": "reasoning-conclusions-5",
+        "topic": "Conclusions",
+        "question": "If it rains, the match stops. The match did not stop. What must be true?",
+        "options": [
+          "It did not rain",
+          "It rained after the match",
+          "It rained",
+          "The match was cancelled"
+        ],
+        "answer": 0,
+        "why": "Rain would have stopped the match. It did not stop, so it did not rain."
+      },
+      {
+        "id": "reasoning-conclusions-6",
+        "topic": "Conclusions",
+        "question": "Pointing to a boy, Meena says, “He is the son of my mother’s only daughter.” Who is Meena to the boy?",
+        "options": [
+          "His grandmother",
+          "His mother",
+          "His sister",
+          "His aunt"
+        ],
+        "answer": 1,
+        "why": "The only daughter of Meena’s mother is Meena herself. So the boy is her son."
+      }
+    ]
+  },
+  {
+    "id": "english",
+    "name": "English",
+    "about": "Grammar, meanings, opposites and spelling.",
+    "questions": [
+      {
+        "id": "english-grammar-1",
+        "topic": "Grammar",
+        "question": "Choose the right words: She ___ to school every day.",
+        "options": [
+          "gone",
+          "goes",
+          "going",
+          "go"
+        ],
+        "answer": 1,
+        "why": "With “she”, a daily habit takes the verb with “-es”: goes."
+      },
+      {
+        "id": "english-grammar-2",
+        "topic": "Grammar",
+        "question": "Choose the right words: I have lived here ___ 2015.",
+        "options": [
+          "during",
+          "for",
+          "from",
+          "since"
+        ],
+        "answer": 3,
+        "why": "Use “since” with the point in time when something began, and “for” with a length of time."
+      },
+      {
+        "id": "english-grammar-3",
+        "topic": "Grammar",
+        "question": "Choose the right words: Neither of the answers ___ correct.",
+        "options": [
+          "were",
+          "is",
+          "are",
+          "have"
+        ],
+        "answer": 1,
+        "why": "In standard written English, “neither” means not one and not the other, so it takes a singular verb."
+      },
+      {
+        "id": "english-grammar-4",
+        "topic": "Grammar",
+        "question": "Choose the right words: If I ___ you, I would apply today.",
+        "options": [
+          "am",
+          "will be",
+          "have been",
+          "were"
+        ],
+        "answer": 3,
+        "why": "For something imagined, formal English uses “were” after “if I”."
+      },
+      {
+        "id": "english-grammar-5",
+        "topic": "Grammar",
+        "question": "Choose the right words: He is good ___ mathematics.",
+        "options": [
+          "with",
+          "in",
+          "on",
+          "at"
+        ],
+        "answer": 3,
+        "why": "We say “good at” a subject or a skill."
+      },
+      {
+        "id": "english-grammar-6",
+        "topic": "Grammar",
+        "question": "Choose the right words: The letter ___ by the manager yesterday.",
+        "options": [
+          "was signed",
+          "has signed",
+          "signed",
+          "is signed"
+        ],
+        "answer": 0,
+        "why": "The letter did not sign anything. It was signed, and “yesterday” needs the past."
+      },
+      {
+        "id": "english-word-1",
+        "topic": "Word meanings",
+        "question": "Which word means nearly the same as “rapid”?",
+        "options": [
+          "Late",
+          "Heavy",
+          "Fast",
+          "Calm"
+        ],
+        "answer": 2,
+        "why": "Something rapid happens quickly."
+      },
+      {
+        "id": "english-word-2",
+        "topic": "Word meanings",
+        "question": "Which word means nearly the same as “assist”?",
+        "options": [
+          "Ask",
+          "Follow",
+          "Help",
+          "Stop"
+        ],
+        "answer": 2,
+        "why": "To assist someone is to help them."
+      },
+      {
+        "id": "english-word-3",
+        "topic": "Word meanings",
+        "question": "Which word means nearly the same as “accurate”?",
+        "options": [
+          "Careless",
+          "Quick",
+          "Correct",
+          "Long"
+        ],
+        "answer": 2,
+        "why": "Something accurate is free from mistakes."
+      },
+      {
+        "id": "english-word-4",
+        "topic": "Word meanings",
+        "question": "Which word means nearly the same as “begin”?",
+        "options": [
+          "Continue",
+          "Commence",
+          "Conclude",
+          "Collect"
+        ],
+        "answer": 1,
+        "why": "“Commence” is a formal word for begin. “Conclude” means end."
+      },
+      {
+        "id": "english-word-5",
+        "topic": "Word meanings",
+        "question": "Which word means nearly the same as “brief”?",
+        "options": [
+          "Short",
+          "Clear",
+          "Strong",
+          "Bright"
+        ],
+        "answer": 0,
+        "why": "A brief talk lasts only a short time."
+      },
+      {
+        "id": "english-word-6",
+        "topic": "Word meanings",
+        "question": "Which word means nearly the same as “vacant”?",
+        "options": [
+          "Clean",
+          "Full",
+          "Empty",
+          "Hidden"
+        ],
+        "answer": 2,
+        "why": "A vacant seat has nobody in it."
+      },
+      {
+        "id": "english-opposites-1",
+        "topic": "Opposites",
+        "question": "Which word is the opposite of “ancient”?",
+        "options": [
+          "Old",
+          "Modern",
+          "Famous",
+          "Broken"
+        ],
+        "answer": 1,
+        "why": "Ancient means very old. Modern means of the present time."
+      },
+      {
+        "id": "english-opposites-2",
+        "topic": "Opposites",
+        "question": "Which word is the opposite of “expand”?",
+        "options": [
+          "Grow",
+          "Repeat",
+          "Shrink",
+          "Open"
+        ],
+        "answer": 2,
+        "why": "To expand is to become larger. To shrink is to become smaller."
+      },
+      {
+        "id": "english-opposites-3",
+        "topic": "Opposites",
+        "question": "Which word is the opposite of “generous”?",
+        "options": [
+          "Selfish",
+          "Rich",
+          "Kind",
+          "Honest"
+        ],
+        "answer": 0,
+        "why": "A generous person gives freely. A selfish person keeps things for themselves."
+      },
+      {
+        "id": "english-opposites-4",
+        "topic": "Opposites",
+        "question": "Which word is the opposite of “victory”?",
+        "options": [
+          "Prize",
+          "Success",
+          "Defeat",
+          "Battle"
+        ],
+        "answer": 2,
+        "why": "Victory is winning. Defeat is losing."
+      },
+      {
+        "id": "english-opposites-5",
+        "topic": "Opposites",
+        "question": "Which word is the opposite of “temporary”?",
+        "options": [
+          "Recent",
+          "Sudden",
+          "Brief",
+          "Permanent"
+        ],
+        "answer": 3,
+        "why": "Temporary things last for a time. Permanent things stay."
+      },
+      {
+        "id": "english-opposites-6",
+        "topic": "Opposites",
+        "question": "Which word is the opposite of “accept”?",
+        "options": [
+          "Receive",
+          "Refuse",
+          "Agree",
+          "Expect"
+        ],
+        "answer": 1,
+        "why": "To accept is to say yes. To refuse is to say no."
+      },
+      {
+        "id": "english-spelling-1",
+        "topic": "Spelling",
+        "question": "Which spelling is correct?",
+        "options": [
+          "Necessary",
+          "Necesary",
+          "Neccesary",
+          "Neccessary"
+        ],
+        "answer": 0,
+        "why": "One c and two s: necessary."
+      },
+      {
+        "id": "english-spelling-2",
+        "topic": "Spelling",
+        "question": "Which spelling is correct?",
+        "options": [
+          "Separate",
+          "Separete",
+          "Seperete",
+          "Seperate"
+        ],
+        "answer": 0,
+        "why": "The middle has an a: sep-a-rate."
+      },
+      {
+        "id": "english-spelling-3",
+        "topic": "Spelling",
+        "question": "Which spelling is correct?",
+        "options": [
+          "Accommodation",
+          "Acommodation",
+          "Acomodation",
+          "Accomodation"
+        ],
+        "answer": 0,
+        "why": "Two c’s and two m’s: accommodation."
+      },
+      {
+        "id": "english-spelling-4",
+        "topic": "Spelling",
+        "question": "Which spelling is correct?",
+        "options": [
+          "Received",
+          "Receeved",
+          "Receved",
+          "Recieved"
+        ],
+        "answer": 0,
+        "why": "After c, the e comes before the i: received."
+      },
+      {
+        "id": "english-spelling-5",
+        "topic": "Spelling",
+        "question": "Which spelling is correct?",
+        "options": [
+          "Government",
+          "Governmant",
+          "Govermment",
+          "Goverment"
+        ],
+        "answer": 0,
+        "why": "It comes from “govern”, so the n stays: government."
+      },
+      {
+        "id": "english-spelling-6",
+        "topic": "Spelling",
+        "question": "Which spelling is correct?",
+        "options": [
+          "Tomorrow",
+          "Tomorow",
+          "Tommorrow",
+          "Tommorow"
+        ],
+        "answer": 0,
+        "why": "One m and two r’s: tomorrow."
+      }
+    ]
+  }
+]

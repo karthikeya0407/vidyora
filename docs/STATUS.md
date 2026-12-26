@@ -30,7 +30,7 @@ Last updated: 26 December 2026
 | 2.2 Roadmap from official steps: marking steps, next step on the dashboard | Completed, tested | New backend tests in `test_roadmaps.py`; 3 browser journeys on desktop and phone sizes |
 | 2.3 AI chat for studies and roadmaps | **Built, real AI not connected yet** | Works with practice answers. `test_chat.py`, `test_claude.py`, `chat.test.tsx` and 4 browser journeys on desktop and phone sizes. The quality of real answers has not been tested |
 
-- Thirty-four careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
+- Thirty-nine careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
 - Each requirement was read in an official document on 26 December 2026. What we could not confirm is listed on the career's own page. **Facts must be read again at least once a year**; nothing reminds us to do this yet.
 - Descriptions of daily work are written by us and labelled that way.
 - Each step has a lasting `key` in `careers.json`. **Never change a key once it is published**, because students' progress refers to it.
@@ -66,13 +66,27 @@ Last updated: 26 December 2026
 | 3.2 Videos | Not started | Needs a free YouTube key from Google |
 | 3.3 PDF reading, notes, progress and uploads | Completed, tested | `test_pdfs.py`, `pdf.test.ts` and 2 browser journeys on desktop and phone sizes |
 
-- 57 free resources, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
+- 65 free resources, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
 - Every link was opened on 26 December 2026. We checked what each page offers, **not every lesson or book inside it**. Nothing reminds us to check the links again yet.
 - We only link to resources. Nothing is copied, so each publisher's own licence applies on its own site. We do not show licence names yet.
 - Every career has at least one resource. Steps such as registering or a medical test have none, because there is nothing to study.
 - Syllabuses and brochures for one year say so in a note, and must be replaced when the next one comes out.
 - Some resources are American. Their notes say that rules and examples can differ from India.
 - Not included: Khan Academy and the National Testing Agency's practice site, because we could not open them to check.
+
+## Phase 4: Assessments
+
+| Step | Status | Evidence |
+|---|---|---|
+| 4.1 Practice tests: maths, reasoning and English, clock, explained results, weak topics | Completed, tested | `test_practice.py`, `practice.test.tsx` and 3 browser journeys on desktop and phone sizes |
+| 4.2 More subjects and longer tests like the real exams | Not started | |
+| 4.3 Assignments and feedback | Not started | Feedback on written work needs the real AI |
+
+- 72 questions, 24 for each subject, in `apps/api/src/vidyora/modules/practice/questions.json`. We wrote them ourselves; none comes from a past paper. The answers to the maths and number series questions were also worked out by a script. **No teacher has checked them yet.**
+- **Never change the id of a question or the order of its options**, because finished tests refer to them. To take one out of use, add `"retired": true`.
+- The correct answers never reach the browser before the test is finished. The time is kept by the backend, so changing the clock on a computer does not help.
+- Every test can also be taken without a clock, for students who need more time.
+- A topic is marked "study this again" when fewer than 60% of at least 3 answers in the last 5 tests of that subject are right. This is our own rule, not an official one.
 
 ## PDF reader
 

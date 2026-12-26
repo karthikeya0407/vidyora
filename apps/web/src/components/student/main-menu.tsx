@@ -12,6 +12,7 @@ const GROUPS = [
       ["/roadmap", "Roadmap", "M7 27h12a5 5 0 0 0 0-10h-6a5 5 0 0 1 0-10h12M25 4v6M7 24v6"],
       ["/careers", "Careers", "M4 10h24v16H4zM11 10V6h10v4M4 17h24"],
       ["/learn", "Learn", "M16 9C12 6 8 6 4 7v18c4-1 8-1 12 2 4-3 8-3 12-2V7c-4-1-8-1-12 2zM16 9v18"],
+      ["/practice", "Practice", "M9 5h14v23H9zM13 12h6M13 17h6M13 22h3M13 3h6v4h-6z"],
       ["/chat", "Chat", "M5 6h22v16H15l-6 5v-5H5z"],
     ],
   },
