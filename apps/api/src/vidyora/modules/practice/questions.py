@@ -18,6 +18,7 @@ class Question(BaseModel):
     options: Annotated[list[str], Field(min_length=4, max_length=4)]
     answer: Annotated[int, Field(ge=0, le=3)]
     why: str
+    passage: str | None = None
     retired: bool = False
 
     @model_validator(mode="after")
@@ -43,3 +44,8 @@ def subjects() -> dict[str, Subject]:
 @lru_cache
 def questions() -> dict[str, Question]:
     return {one.id: one for subject in subjects().values() for one in subject.questions}
+
+
+@lru_cache
+def subject_of() -> dict[str, str]:
+    return {one.id: subject.id for subject in subjects().values() for one in subject.questions}

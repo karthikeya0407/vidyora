@@ -8,6 +8,7 @@ from vidyora.modules.identity.dependencies import CurrentUser, DatabaseSession
 from vidyora.modules.practice import service
 from vidyora.modules.practice.schemas import (
     AnswerInput,
+    NextInput,
     PracticeHome,
     StartedOutput,
     StartInput,
@@ -39,6 +40,11 @@ def read(test_id: UUID, user: CurrentUser, session: DatabaseSession) -> TestOutp
 @router.put("/tests/{test_id}/answer", status_code=204)
 def answer(test_id: UUID, data: AnswerInput, user: CurrentUser, session: DatabaseSession) -> None:
     service.answer(session, user.id, test_id, data)
+
+
+@router.post("/tests/{test_id}/next", status_code=204)
+def next_part(test_id: UUID, data: NextInput, user: CurrentUser, session: DatabaseSession) -> None:
+    service.next_part(session, user.id, test_id, data.part)
 
 
 @router.post("/tests/{test_id}/finish", status_code=204)

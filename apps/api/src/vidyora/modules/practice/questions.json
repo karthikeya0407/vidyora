@@ -315,6 +315,630 @@
         ],
         "answer": 2,
         "why": "To pass the pole, the train moves its own length. 120 divided by 6 is 20."
+      },
+      {
+        "id": "maths-percentages-7",
+        "topic": "Percentages",
+        "question": "What is 35% of 640?",
+        "options": [
+          "192",
+          "214",
+          "224",
+          "256"
+        ],
+        "answer": 2,
+        "why": "10% is 64, so 30% is 192. 5% is 32. Together they make 224."
+      },
+      {
+        "id": "maths-percentages-8",
+        "topic": "Percentages",
+        "question": "40% of a number is 72. What is the number?",
+        "options": [
+          "180",
+          "144",
+          "200",
+          "160"
+        ],
+        "answer": 0,
+        "why": "10% of the number is 18, so the whole number is 180."
+      },
+      {
+        "id": "maths-percentages-9",
+        "topic": "Percentages",
+        "question": "A salary of ₹25,000 is raised by 12%. What is the new salary?",
+        "options": [
+          "₹28,500",
+          "₹27,500",
+          "₹30,000",
+          "₹28,000"
+        ],
+        "answer": 3,
+        "why": "12% of 25,000 is 3,000. Add it to get 28,000."
+      },
+      {
+        "id": "maths-percentages-10",
+        "topic": "Percentages",
+        "question": "In an exam, 65% is needed to pass. A student gets 247 of 400. How many more marks were needed?",
+        "options": [
+          "13",
+          "7",
+          "18",
+          "23"
+        ],
+        "answer": 0,
+        "why": "65% of 400 is 260. 260 − 247 = 13."
+      },
+      {
+        "id": "maths-percentages-11",
+        "topic": "Percentages",
+        "question": "A town has 50,000 people. The number grows by 10% each year. How many are there after 2 years?",
+        "options": [
+          "61,000",
+          "60,500",
+          "60,000",
+          "55,000"
+        ],
+        "answer": 1,
+        "why": "After one year there are 55,000. 10% of that is 5,500, which makes 60,500."
+      },
+      {
+        "id": "maths-percentages-12",
+        "topic": "Percentages",
+        "question": "The price of sugar rises by 25%. By what percentage must a family use less, to spend the same?",
+        "options": [
+          "15%",
+          "20%",
+          "30%",
+          "25%"
+        ],
+        "answer": 1,
+        "why": "If the price was 4 parts it is now 5. The family can buy 4/5 of the old amount, which is 20% less."
+      },
+      {
+        "id": "maths-ratios-7",
+        "topic": "Ratios and averages",
+        "question": "If A : B = 2 : 3 and B : C = 3 : 5, what is A : C?",
+        "options": [
+          "2 : 5",
+          "3 : 5",
+          "4 : 5",
+          "2 : 3"
+        ],
+        "answer": 0,
+        "why": "B is 3 parts in both ratios. So A is 2 parts when C is 5 parts."
+      },
+      {
+        "id": "maths-ratios-8",
+        "topic": "Ratios and averages",
+        "question": "₹1,260 is shared in the ratio 2 : 3 : 4. How much is the smallest share?",
+        "options": [
+          "₹420",
+          "₹280",
+          "₹560",
+          "₹140"
+        ],
+        "answer": 1,
+        "why": "There are 9 parts of ₹140 each. The smallest share is 2 parts, ₹280."
+      },
+      {
+        "id": "maths-ratios-9",
+        "topic": "Ratios and averages",
+        "question": "The average of 10 numbers is 24. One number, 42, is taken away. What is the average of the rest?",
+        "options": [
+          "21",
+          "20",
+          "23",
+          "22"
+        ],
+        "answer": 3,
+        "why": "The total was 240. Without 42 it is 198. 198 divided by 9 is 22."
+      },
+      {
+        "id": "maths-ratios-10",
+        "topic": "Ratios and averages",
+        "question": "A mixture of 40 litres has milk and water in the ratio 3 : 1. How much water must be added to make it 2 : 1?",
+        "options": [
+          "10 litres",
+          "5 litres",
+          "3 litres",
+          "8 litres"
+        ],
+        "answer": 1,
+        "why": "There are 30 litres of milk and 10 of water. For 2 : 1 we need 15 litres of water, so add 5."
+      },
+      {
+        "id": "maths-ratios-11",
+        "topic": "Ratios and averages",
+        "question": "A batter’s average in 9 matches is 40. How many runs in the 10th match make the average 42?",
+        "options": [
+          "42",
+          "52",
+          "60",
+          "62"
+        ],
+        "answer": 2,
+        "why": "10 matches at 42 is 420 runs. 9 matches at 40 is 360. The difference is 60."
+      },
+      {
+        "id": "maths-ratios-12",
+        "topic": "Ratios and averages",
+        "question": "The ages of two sisters are in the ratio 3 : 4. In 5 years the ratio will be 4 : 5. How old is the younger one now?",
+        "options": [
+          "18 years",
+          "20 years",
+          "12 years",
+          "15 years"
+        ],
+        "answer": 3,
+        "why": "The ages are 3 parts and 4 parts. With 5-year parts they are 15 and 20. In 5 years they are 20 and 25, which is 4 : 5."
+      },
+      {
+        "id": "maths-profit-7",
+        "topic": "Profit and interest",
+        "question": "A shopkeeper buys 12 pens for ₹10 each and sells them all for ₹150. What is the profit?",
+        "options": [
+          "₹25",
+          "₹20",
+          "₹50",
+          "₹30"
+        ],
+        "answer": 3,
+        "why": "The pens cost 12 × 10 = ₹120. 150 − 120 = 30."
+      },
+      {
+        "id": "maths-profit-8",
+        "topic": "Profit and interest",
+        "question": "A watch is sold for ₹1,150, which is a 15% profit. What did it cost?",
+        "options": [
+          "₹1,035",
+          "₹1,100",
+          "₹1,000",
+          "₹977.50"
+        ],
+        "answer": 2,
+        "why": "₹1,150 is 115% of the cost. 1,150 divided by 1.15 is 1,000."
+      },
+      {
+        "id": "maths-profit-9",
+        "topic": "Profit and interest",
+        "question": "At what yearly rate of simple interest does ₹4,000 earn ₹960 in 4 years?",
+        "options": [
+          "5%",
+          "12%",
+          "8%",
+          "6%"
+        ],
+        "answer": 3,
+        "why": "The interest is ₹240 a year. 240 out of 4,000 is 6%."
+      },
+      {
+        "id": "maths-profit-10",
+        "topic": "Profit and interest",
+        "question": "A shop gives a 20% discount and then 10% off the lower price. What single discount is the same?",
+        "options": [
+          "30%",
+          "32%",
+          "28%",
+          "15%"
+        ],
+        "answer": 2,
+        "why": "Start with 100. After 20% off it is 80. After 10% off that it is 72, so 28 is gone."
+      },
+      {
+        "id": "maths-profit-11",
+        "topic": "Profit and interest",
+        "question": "How many years does ₹2,500 need to become ₹3,250 at 10% simple interest a year?",
+        "options": [
+          "5 years",
+          "2 years",
+          "3 years",
+          "4 years"
+        ],
+        "answer": 2,
+        "why": "It earns ₹250 a year and needs ₹750. 750 divided by 250 is 3."
+      },
+      {
+        "id": "maths-profit-12",
+        "topic": "Profit and interest",
+        "question": "What is the difference between compound and simple interest on ₹8,000 at 5% a year for 2 years?",
+        "options": [
+          "₹20",
+          "₹80",
+          "₹40",
+          "₹10"
+        ],
+        "answer": 0,
+        "why": "Simple interest is ₹800. Compound interest is ₹400 and then ₹420, which is ₹820. The difference is ₹20."
+      },
+      {
+        "id": "maths-speed-7",
+        "topic": "Speed and work",
+        "question": "A bus covers 45 km in 50 minutes. What is its speed in km/h?",
+        "options": [
+          "45 km/h",
+          "50 km/h",
+          "60 km/h",
+          "54 km/h"
+        ],
+        "answer": 3,
+        "why": "In 10 minutes it covers 9 km. In 60 minutes it covers 54 km."
+      },
+      {
+        "id": "maths-speed-8",
+        "topic": "Speed and work",
+        "question": "Two trains 300 km apart move towards each other at 70 km/h and 80 km/h. When do they meet?",
+        "options": [
+          "After 2 hours",
+          "After 1.5 hours",
+          "After 4 hours",
+          "After 3 hours"
+        ],
+        "answer": 0,
+        "why": "Together they close 150 km every hour. 300 divided by 150 is 2."
+      },
+      {
+        "id": "maths-speed-9",
+        "topic": "Speed and work",
+        "question": "A train 200 metres long crosses a bridge 250 metres long in 25 seconds. What is its speed?",
+        "options": [
+          "18 m/s",
+          "10 m/s",
+          "20 m/s",
+          "8 m/s"
+        ],
+        "answer": 0,
+        "why": "It moves its own length and the bridge, 450 metres. 450 divided by 25 is 18."
+      },
+      {
+        "id": "maths-speed-10",
+        "topic": "Speed and work",
+        "question": "A tap fills a tank in 4 hours and a leak empties it in 12 hours. With both open, how long does it take to fill?",
+        "options": [
+          "16 hours",
+          "5 hours",
+          "8 hours",
+          "6 hours"
+        ],
+        "answer": 3,
+        "why": "In one hour, 1/4 − 1/12 = 1/6 of the tank is filled. So it takes 6 hours."
+      },
+      {
+        "id": "maths-speed-11",
+        "topic": "Speed and work",
+        "question": "Asha goes to school at 4 km/h and comes back at 6 km/h on the same road. What is her average speed?",
+        "options": [
+          "5 km/h",
+          "5.2 km/h",
+          "4.8 km/h",
+          "4.5 km/h"
+        ],
+        "answer": 2,
+        "why": "Take a 12 km road. She needs 3 hours and then 2 hours, so 24 km in 5 hours, which is 4.8 km/h."
+      },
+      {
+        "id": "maths-speed-12",
+        "topic": "Speed and work",
+        "question": "A and B can do a job in 10 days together. A alone needs 15 days. How long does B alone need?",
+        "options": [
+          "20 days",
+          "25 days",
+          "35 days",
+          "30 days"
+        ],
+        "answer": 3,
+        "why": "B does 1/10 − 1/15 = 1/30 of the job in a day. So B needs 30 days."
+      },
+      {
+        "id": "maths-simplification-1",
+        "topic": "Simplification",
+        "question": "What is 18 + 6 × 4 − 10?",
+        "options": [
+          "86",
+          "22",
+          "32",
+          "96"
+        ],
+        "answer": 2,
+        "why": "Multiply first: 6 × 4 = 24. Then 18 + 24 − 10 = 32."
+      },
+      {
+        "id": "maths-simplification-2",
+        "topic": "Simplification",
+        "question": "What is 144 ÷ 12 × 3?",
+        "options": [
+          "24",
+          "36",
+          "4",
+          "48"
+        ],
+        "answer": 1,
+        "why": "Work from left to right: 144 ÷ 12 = 12, and 12 × 3 = 36."
+      },
+      {
+        "id": "maths-simplification-3",
+        "topic": "Simplification",
+        "question": "What is 3/4 + 5/8?",
+        "options": [
+          "11/8",
+          "9/8",
+          "15/32",
+          "8/12"
+        ],
+        "answer": 0,
+        "why": "3/4 is 6/8. 6/8 + 5/8 = 11/8."
+      },
+      {
+        "id": "maths-simplification-4",
+        "topic": "Simplification",
+        "question": "What is the square root of 1,764?",
+        "options": [
+          "42",
+          "38",
+          "48",
+          "44"
+        ],
+        "answer": 0,
+        "why": "40 × 40 is 1,600. 42 × 42 is 1,764."
+      },
+      {
+        "id": "maths-simplification-5",
+        "topic": "Simplification",
+        "question": "What is 0.25 × 0.4?",
+        "options": [
+          "0.1",
+          "0.01",
+          "1",
+          "10"
+        ],
+        "answer": 0,
+        "why": "25 × 4 = 100. There are three decimal places in all, so the answer is 0.100."
+      },
+      {
+        "id": "maths-simplification-6",
+        "topic": "Simplification",
+        "question": "If 3x + 7 = 31, what is x?",
+        "options": [
+          "6",
+          "12",
+          "9",
+          "8"
+        ],
+        "answer": 3,
+        "why": "Take 7 from both sides: 3x = 24. Then x = 8."
+      },
+      {
+        "id": "maths-simplification-7",
+        "topic": "Simplification",
+        "question": "What is 25² − 24²?",
+        "options": [
+          "25",
+          "49",
+          "576",
+          "1"
+        ],
+        "answer": 1,
+        "why": "625 − 576 = 49. A quicker way is (25 − 24) × (25 + 24)."
+      },
+      {
+        "id": "maths-simplification-8",
+        "topic": "Simplification",
+        "question": "What is the smallest number that both 12 and 18 divide exactly?",
+        "options": [
+          "36",
+          "72",
+          "54",
+          "24"
+        ],
+        "answer": 0,
+        "why": "The multiples of 18 are 18, 36 and so on. 36 is the first one that 12 also divides."
+      },
+      {
+        "id": "maths-simplification-9",
+        "topic": "Simplification",
+        "question": "What is the largest number that divides both 48 and 60 exactly?",
+        "options": [
+          "6",
+          "12",
+          "24",
+          "4"
+        ],
+        "answer": 1,
+        "why": "48 = 12 × 4 and 60 = 12 × 5. Nothing larger divides both."
+      },
+      {
+        "id": "maths-simplification-10",
+        "topic": "Simplification",
+        "question": "What is 2/3 of 3/5 of 250?",
+        "options": [
+          "100",
+          "150",
+          "75",
+          "166"
+        ],
+        "answer": 0,
+        "why": "3/5 of 250 is 150. 2/3 of 150 is 100."
+      },
+      {
+        "id": "maths-simplification-11",
+        "topic": "Simplification",
+        "question": "If x + y = 15 and x − y = 3, what is x?",
+        "options": [
+          "9",
+          "8",
+          "12",
+          "6"
+        ],
+        "answer": 0,
+        "why": "Add the two lines: 2x = 18, so x = 9."
+      },
+      {
+        "id": "maths-simplification-12",
+        "topic": "Simplification",
+        "question": "What is (−6) × (−7) + (−12)?",
+        "options": [
+          "54",
+          "30",
+          "18",
+          "−54"
+        ],
+        "answer": 1,
+        "why": "Two negatives multiply to a positive: 42. Then 42 − 12 = 30."
+      },
+      {
+        "id": "maths-shapes-1",
+        "topic": "Shapes and area",
+        "question": "A rectangle is 15 cm long and 8 cm wide. What is its area?",
+        "options": [
+          "120 cm²",
+          "60 cm²",
+          "46 cm²",
+          "150 cm²"
+        ],
+        "answer": 0,
+        "why": "Area is length × width. 15 × 8 = 120."
+      },
+      {
+        "id": "maths-shapes-2",
+        "topic": "Shapes and area",
+        "question": "The edges of a square garden add up to 48 metres. What is its area?",
+        "options": [
+          "144 m²",
+          "192 m²",
+          "576 m²",
+          "96 m²"
+        ],
+        "answer": 0,
+        "why": "Each side is 48 ÷ 4 = 12 metres. 12 × 12 = 144."
+      },
+      {
+        "id": "maths-shapes-3",
+        "topic": "Shapes and area",
+        "question": "A triangle has a base of 14 cm and a height of 9 cm. What is its area?",
+        "options": [
+          "63 cm²",
+          "112 cm²",
+          "46 cm²",
+          "126 cm²"
+        ],
+        "answer": 0,
+        "why": "Area is half of base × height. Half of 126 is 63."
+      },
+      {
+        "id": "maths-shapes-4",
+        "topic": "Shapes and area",
+        "question": "What is the area of a circle with a radius of 7 cm? Use 22/7 for π.",
+        "options": [
+          "44 cm²",
+          "88 cm²",
+          "308 cm²",
+          "154 cm²"
+        ],
+        "answer": 3,
+        "why": "Area is π × radius × radius. 22/7 × 49 = 154."
+      },
+      {
+        "id": "maths-shapes-5",
+        "topic": "Shapes and area",
+        "question": "What is the distance around a circle with a radius of 14 cm? Use 22/7 for π.",
+        "options": [
+          "616 cm",
+          "44 cm",
+          "176 cm",
+          "88 cm"
+        ],
+        "answer": 3,
+        "why": "It is 2 × π × radius. 2 × 22/7 × 14 = 88."
+      },
+      {
+        "id": "maths-shapes-6",
+        "topic": "Shapes and area",
+        "question": "A box is 5 cm long, 4 cm wide and 3 cm high. How much space is inside?",
+        "options": [
+          "94 cm³",
+          "47 cm³",
+          "12 cm³",
+          "60 cm³"
+        ],
+        "answer": 3,
+        "why": "Volume is length × width × height. 5 × 4 × 3 = 60."
+      },
+      {
+        "id": "maths-shapes-7",
+        "topic": "Shapes and area",
+        "question": "Two angles of a triangle are 65° and 45°. What is the third?",
+        "options": [
+          "80°",
+          "70°",
+          "60°",
+          "110°"
+        ],
+        "answer": 1,
+        "why": "The three angles add up to 180°. 180 − 110 = 70."
+      },
+      {
+        "id": "maths-shapes-8",
+        "topic": "Shapes and area",
+        "question": "The two shorter sides of a right-angled triangle are 9 cm and 12 cm. How long is the longest side?",
+        "options": [
+          "13 cm",
+          "15 cm",
+          "18 cm",
+          "21 cm"
+        ],
+        "answer": 1,
+        "why": "9 × 9 + 12 × 12 = 225, and 15 × 15 = 225."
+      },
+      {
+        "id": "maths-shapes-9",
+        "topic": "Shapes and area",
+        "question": "Every side of a square is doubled. How many times larger is the new area?",
+        "options": [
+          "6 times",
+          "8 times",
+          "2 times",
+          "4 times"
+        ],
+        "answer": 3,
+        "why": "Both the length and the width double, so the area becomes 2 × 2 = 4 times as large."
+      },
+      {
+        "id": "maths-shapes-10",
+        "topic": "Shapes and area",
+        "question": "A floor is 6 metres by 4 metres. How many square tiles with 50 cm sides cover it?",
+        "options": [
+          "24",
+          "96",
+          "120",
+          "48"
+        ],
+        "answer": 1,
+        "why": "12 tiles fit along 6 metres and 8 along 4 metres. 12 × 8 = 96."
+      },
+      {
+        "id": "maths-shapes-11",
+        "topic": "Shapes and area",
+        "question": "What is the total outside area of a cube with 6 cm edges?",
+        "options": [
+          "256 cm²",
+          "36 cm²",
+          "144 cm²",
+          "216 cm²"
+        ],
+        "answer": 3,
+        "why": "Each face is 36 cm². A cube has 6 faces, so 216."
+      },
+      {
+        "id": "maths-shapes-12",
+        "topic": "Shapes and area",
+        "question": "A rectangular field is 80 metres by 60 metres. How far is it from corner to opposite corner?",
+        "options": [
+          "70 metres",
+          "140 metres",
+          "120 metres",
+          "100 metres"
+        ],
+        "answer": 3,
+        "why": "The path makes a right-angled triangle. 80 × 80 + 60 × 60 = 10,000, which is 100 × 100."
       }
     ]
   },
@@ -634,6 +1258,630 @@
         ],
         "answer": 1,
         "why": "The only daughter of Meena’s mother is Meena herself. So the boy is her son."
+      },
+      {
+        "id": "reasoning-number-7",
+        "topic": "Number series",
+        "question": "What comes next: 7, 14, 28, 56, …?",
+        "options": [
+          "84",
+          "120",
+          "98",
+          "112"
+        ],
+        "answer": 3,
+        "why": "Each number is twice the one before."
+      },
+      {
+        "id": "reasoning-number-8",
+        "topic": "Number series",
+        "question": "What comes next: 4, 9, 19, 39, …?",
+        "options": [
+          "59",
+          "78",
+          "79",
+          "69"
+        ],
+        "answer": 2,
+        "why": "Double the number and add 1. 39 × 2 + 1 = 79."
+      },
+      {
+        "id": "reasoning-number-9",
+        "topic": "Number series",
+        "question": "What comes next: 90, 81, 73, 66, …?",
+        "options": [
+          "61",
+          "60",
+          "59",
+          "57"
+        ],
+        "answer": 1,
+        "why": "The steps down get smaller by one: 9, 8, 7, then 6."
+      },
+      {
+        "id": "reasoning-number-10",
+        "topic": "Number series",
+        "question": "What comes next: 1, 8, 27, 64, …?",
+        "options": [
+          "81",
+          "216",
+          "100",
+          "125"
+        ],
+        "answer": 3,
+        "why": "These are 1×1×1, 2×2×2 and so on. Next is 5×5×5."
+      },
+      {
+        "id": "reasoning-number-11",
+        "topic": "Number series",
+        "question": "Which number does not fit: 11, 13, 17, 21, 23?",
+        "options": [
+          "17",
+          "11",
+          "21",
+          "13"
+        ],
+        "answer": 2,
+        "why": "The others are prime numbers. 21 is 3 × 7."
+      },
+      {
+        "id": "reasoning-number-12",
+        "topic": "Number series",
+        "question": "What is missing: 3, 6, 12, …, 48?",
+        "options": [
+          "20",
+          "36",
+          "24",
+          "18"
+        ],
+        "answer": 2,
+        "why": "Each number is twice the one before: 3, 6, 12, 24, 48."
+      },
+      {
+        "id": "reasoning-letters-7",
+        "topic": "Letters and codes",
+        "question": "If each letter moves two places forward, how is RAIN written?",
+        "options": [
+          "TCKP",
+          "TCKO",
+          "PYGL",
+          "SBJO"
+        ],
+        "answer": 0,
+        "why": "R becomes T, A becomes C, I becomes K and N becomes P."
+      },
+      {
+        "id": "reasoning-letters-8",
+        "topic": "Letters and codes",
+        "question": "If each letter moves one place back, how is MOON written?",
+        "options": [
+          "LNNM",
+          "NPPO",
+          "LNNO",
+          "LMMN"
+        ],
+        "answer": 0,
+        "why": "M becomes L, each O becomes N, and N becomes M."
+      },
+      {
+        "id": "reasoning-letters-9",
+        "topic": "Letters and codes",
+        "question": "In a code, A is written as Z, B as Y, C as X and so on. How is GOLD written?",
+        "options": [
+          "TLOW",
+          "TLOX",
+          "SLOW",
+          "TKOW"
+        ],
+        "answer": 0,
+        "why": "G becomes T, O becomes L, L becomes O and D becomes W."
+      },
+      {
+        "id": "reasoning-letters-10",
+        "topic": "Letters and codes",
+        "question": "If A is 1, B is 2 and so on, what do the letters of FACE add up to?",
+        "options": [
+          "14",
+          "13",
+          "16",
+          "15"
+        ],
+        "answer": 3,
+        "why": "F is 6, A is 1, C is 3 and E is 5. They add up to 15."
+      },
+      {
+        "id": "reasoning-letters-11",
+        "topic": "Letters and codes",
+        "question": "What comes next: B, E, H, K, …?",
+        "options": [
+          "M",
+          "L",
+          "N",
+          "O"
+        ],
+        "answer": 2,
+        "why": "Each letter is three places after the one before. K, L, M, N."
+      },
+      {
+        "id": "reasoning-letters-12",
+        "topic": "Letters and codes",
+        "question": "In a code, “ka mi” means “red car” and “mi to” means “fast car”. What means “fast”?",
+        "options": [
+          "mi",
+          "ka",
+          "to",
+          "It can’t be known"
+        ],
+        "answer": 2,
+        "why": "“mi” is in both, so it means “car”. That leaves “to” for “fast”."
+      },
+      {
+        "id": "reasoning-directions-7",
+        "topic": "Directions and order",
+        "question": "Meena walks 5 km east, 3 km north and 5 km west. How far is she from the start?",
+        "options": [
+          "8 km",
+          "5 km",
+          "3 km",
+          "13 km"
+        ],
+        "answer": 2,
+        "why": "East and west cancel out. She is 3 km north of the start."
+      },
+      {
+        "id": "reasoning-directions-8",
+        "topic": "Directions and order",
+        "question": "You face east, turn right, and then turn right again. Which way do you face?",
+        "options": [
+          "West",
+          "South",
+          "East",
+          "North"
+        ],
+        "answer": 0,
+        "why": "Right from east is south. Right from south is west."
+      },
+      {
+        "id": "reasoning-directions-9",
+        "topic": "Directions and order",
+        "question": "Ravi walks 6 km south and then 8 km west. How far is he from the start in a straight line?",
+        "options": [
+          "10 km",
+          "12 km",
+          "2 km",
+          "14 km"
+        ],
+        "answer": 0,
+        "why": "6 × 6 + 8 × 8 = 100, and 10 × 10 = 100."
+      },
+      {
+        "id": "reasoning-directions-10",
+        "topic": "Directions and order",
+        "question": "P is north of Q. R is east of Q. In which direction is P from R?",
+        "options": [
+          "South-east",
+          "South-west",
+          "North-west",
+          "North-east"
+        ],
+        "answer": 2,
+        "why": "From R, go west to reach Q and then north to reach P. So P is to the north-west."
+      },
+      {
+        "id": "reasoning-directions-11",
+        "topic": "Directions and order",
+        "question": "In a line, Asha is 7th from the front and 12th from the back. How many people are in the line?",
+        "options": [
+          "17",
+          "19",
+          "20",
+          "18"
+        ],
+        "answer": 3,
+        "why": "7 + 12 counts Asha twice. 19 − 1 = 18."
+      },
+      {
+        "id": "reasoning-directions-12",
+        "topic": "Directions and order",
+        "question": "Today is Monday. What day will it be after 100 days?",
+        "options": [
+          "Tuesday",
+          "Thursday",
+          "Wednesday",
+          "Sunday"
+        ],
+        "answer": 2,
+        "why": "98 days are exactly 14 weeks, so 98 days later is a Monday. Two more days make it Wednesday."
+      },
+      {
+        "id": "reasoning-conclusions-7",
+        "topic": "Conclusions",
+        "question": "All pens are tools. Some tools are red. What must be true?",
+        "options": [
+          "No pen is red",
+          "None of these",
+          "Some pens are red",
+          "All red things are tools"
+        ],
+        "answer": 1,
+        "why": "The red tools may or may not be pens. We are not told, so nothing here must be true."
+      },
+      {
+        "id": "reasoning-conclusions-8",
+        "topic": "Conclusions",
+        "question": "No doctor in the town is young. Kiran is a doctor in the town. What must be true?",
+        "options": [
+          "Kiran is the only doctor",
+          "Kiran is young",
+          "All old people there are doctors",
+          "Kiran is not young"
+        ],
+        "answer": 3,
+        "why": "The rule covers every doctor in the town, and Kiran is one."
+      },
+      {
+        "id": "reasoning-conclusions-9",
+        "topic": "Conclusions",
+        "question": "Pointing to a man, Asha says, “His mother is my mother’s mother.” Who is the man to Asha?",
+        "options": [
+          "Her father",
+          "Her cousin",
+          "Her brother",
+          "Her uncle"
+        ],
+        "answer": 3,
+        "why": "Asha’s mother’s mother is her grandmother. A son of her grandmother is her mother’s brother."
+      },
+      {
+        "id": "reasoning-conclusions-10",
+        "topic": "Conclusions",
+        "question": "A is the father of B. B is the sister of C. C is the mother of D. Who is A to D?",
+        "options": [
+          "Uncle",
+          "Brother",
+          "Father",
+          "Grandfather"
+        ],
+        "answer": 3,
+        "why": "B and C are sisters, so A is also C’s father. C is D’s mother, so A is D’s grandfather."
+      },
+      {
+        "id": "reasoning-conclusions-11",
+        "topic": "Conclusions",
+        "question": "Everyone who passed got at least 40 marks. Sita got 35. What must be true?",
+        "options": [
+          "Everyone with 40 marks passed",
+          "Nobody got less than 35",
+          "Sita passed",
+          "Sita did not pass"
+        ],
+        "answer": 3,
+        "why": "Passing needs at least 40 marks. Sita has fewer."
+      },
+      {
+        "id": "reasoning-conclusions-12",
+        "topic": "Conclusions",
+        "question": "Some books are old. All old things are dusty. What must be true?",
+        "options": [
+          "All dusty things are books",
+          "No new book is dusty",
+          "All books are dusty",
+          "Some books are dusty"
+        ],
+        "answer": 3,
+        "why": "The books that are old are dusty. We know nothing about the other books."
+      },
+      {
+        "id": "reasoning-puzzles-1",
+        "topic": "Puzzles and seating",
+        "question": "Five friends sit in a row. A is at the left end. C is in the middle. B is just to the right of C. D is not at an end. Who is at the right end?",
+        "options": [
+          "A",
+          "B",
+          "E",
+          "D"
+        ],
+        "answer": 2,
+        "why": "The order is A, D, C, B, E. D cannot be at the end, so E is."
+      },
+      {
+        "id": "reasoning-puzzles-2",
+        "topic": "Puzzles and seating",
+        "question": "P is older than Q. Q is older than R. S is older than P. Who is the oldest?",
+        "options": [
+          "P",
+          "S",
+          "R",
+          "Q"
+        ],
+        "answer": 1,
+        "why": "From youngest to oldest they are R, Q, P, S."
+      },
+      {
+        "id": "reasoning-puzzles-3",
+        "topic": "Puzzles and seating",
+        "question": "Five people finish a race. A is before B, and B is before C. D is before A. E is after C. Who is third?",
+        "options": [
+          "C",
+          "D",
+          "B",
+          "A"
+        ],
+        "answer": 2,
+        "why": "The order is D, A, B, C, E. The third is B."
+      },
+      {
+        "id": "reasoning-puzzles-4",
+        "topic": "Puzzles and seating",
+        "question": "J, K, L and M have exams on Monday, Tuesday, Wednesday and Thursday, one each. K’s is on Tuesday and M’s on Thursday. J’s is not on Monday. When is J’s exam?",
+        "options": [
+          "Tuesday",
+          "Monday",
+          "Thursday",
+          "Wednesday"
+        ],
+        "answer": 3,
+        "why": "Only Monday and Wednesday are left for J and L. J’s is not on Monday, so it is on Wednesday."
+      },
+      {
+        "id": "reasoning-puzzles-5",
+        "topic": "Puzzles and seating",
+        "question": "P, Q, R, S and T live on five floors, one on each. P is on the lowest and T on the highest. R is on the third. Q is just above R. Who is on the second floor?",
+        "options": [
+          "P",
+          "S",
+          "Q",
+          "R"
+        ],
+        "answer": 1,
+        "why": "Q is on the fourth floor. Only the second floor is left for S."
+      },
+      {
+        "id": "reasoning-puzzles-6",
+        "topic": "Puzzles and seating",
+        "question": "Four people sit at the four sides of a square table. A sits opposite B. Who sits opposite C?",
+        "options": [
+          "D",
+          "It can’t be known",
+          "B",
+          "A"
+        ],
+        "answer": 0,
+        "why": "A and B face each other. C and D have the two other sides, which also face each other."
+      },
+      {
+        "id": "reasoning-puzzles-7",
+        "topic": "Puzzles and seating",
+        "question": "Six friends sit in a circle facing the centre. Going one way around, they begin A, B, C, D, E. Who sits between E and A?",
+        "options": [
+          "F",
+          "B",
+          "D",
+          "C"
+        ],
+        "answer": 0,
+        "why": "The sixth friend takes the only seat left, between E and A."
+      },
+      {
+        "id": "reasoning-puzzles-8",
+        "topic": "Puzzles and seating",
+        "question": "A box has red, blue and green balls. There are 12 in all. Half are red and a third are blue. How many are green?",
+        "options": [
+          "3",
+          "4",
+          "6",
+          "2"
+        ],
+        "answer": 3,
+        "why": "6 are red and 4 are blue. 12 − 10 = 2."
+      },
+      {
+        "id": "reasoning-puzzles-9",
+        "topic": "Puzzles and seating",
+        "question": "Some cows and hens have 10 heads and 28 legs together. How many cows are there?",
+        "options": [
+          "4",
+          "6",
+          "5",
+          "3"
+        ],
+        "answer": 0,
+        "why": "If all were hens there would be 20 legs. Each cow adds 2 more. 8 extra legs mean 4 cows."
+      },
+      {
+        "id": "reasoning-puzzles-10",
+        "topic": "Puzzles and seating",
+        "question": "In a class, 20 students play cricket, 15 play football and 5 play both. How many play at least one?",
+        "options": [
+          "30",
+          "25",
+          "40",
+          "35"
+        ],
+        "answer": 0,
+        "why": "20 + 15 counts the 5 twice. 35 − 5 = 30."
+      },
+      {
+        "id": "reasoning-puzzles-11",
+        "topic": "Puzzles and seating",
+        "question": "Everyone in a group of 6 shakes hands once with everyone else. How many handshakes are there?",
+        "options": [
+          "30",
+          "36",
+          "15",
+          "12"
+        ],
+        "answer": 2,
+        "why": "Each of 6 people shakes 5 hands, which is 30. Each handshake was counted twice, so 15."
+      },
+      {
+        "id": "reasoning-puzzles-12",
+        "topic": "Puzzles and seating",
+        "question": "A clock shows 3 o’clock. What is the angle between its hands?",
+        "options": [
+          "60°",
+          "90°",
+          "45°",
+          "120°"
+        ],
+        "answer": 1,
+        "why": "The hands are 3 hours apart. Each hour is 30°, so 90°."
+      },
+      {
+        "id": "reasoning-matching-1",
+        "topic": "Matching pairs",
+        "question": "Bird is to nest as bee is to what?",
+        "options": [
+          "Hive",
+          "Wing",
+          "Honey",
+          "Flower"
+        ],
+        "answer": 0,
+        "why": "A bird lives in a nest. A bee lives in a hive."
+      },
+      {
+        "id": "reasoning-matching-2",
+        "topic": "Matching pairs",
+        "question": "Doctor is to hospital as teacher is to what?",
+        "options": [
+          "School",
+          "Student",
+          "Book",
+          "Lesson"
+        ],
+        "answer": 0,
+        "why": "The second word is the place of work."
+      },
+      {
+        "id": "reasoning-matching-3",
+        "topic": "Matching pairs",
+        "question": "Pen is to write as knife is to what?",
+        "options": [
+          "Metal",
+          "Kitchen",
+          "Sharp",
+          "Cut"
+        ],
+        "answer": 3,
+        "why": "The second word is what the tool does."
+      },
+      {
+        "id": "reasoning-matching-4",
+        "topic": "Matching pairs",
+        "question": "4 is to 16 as 7 is to what?",
+        "options": [
+          "42",
+          "49",
+          "28",
+          "56"
+        ],
+        "answer": 1,
+        "why": "16 is 4 × 4, so the pair of 7 is 7 × 7 = 49."
+      },
+      {
+        "id": "reasoning-matching-5",
+        "topic": "Matching pairs",
+        "question": "6 is to 18 as 9 is to what?",
+        "options": [
+          "24",
+          "21",
+          "27",
+          "36"
+        ],
+        "answer": 2,
+        "why": "18 is 3 times 6, so the pair of 9 is 27."
+      },
+      {
+        "id": "reasoning-matching-6",
+        "topic": "Matching pairs",
+        "question": "Which one is different: apple, mango, carrot, banana?",
+        "options": [
+          "Apple",
+          "Carrot",
+          "Banana",
+          "Mango"
+        ],
+        "answer": 1,
+        "why": "A carrot is a root vegetable. The others are fruits."
+      },
+      {
+        "id": "reasoning-matching-7",
+        "topic": "Matching pairs",
+        "question": "Which one is different: square, triangle, circle, rectangle?",
+        "options": [
+          "Square",
+          "Triangle",
+          "Rectangle",
+          "Circle"
+        ],
+        "answer": 3,
+        "why": "A circle has no straight sides."
+      },
+      {
+        "id": "reasoning-matching-8",
+        "topic": "Matching pairs",
+        "question": "Hot is to cold as heavy is to what?",
+        "options": [
+          "Light",
+          "Large",
+          "Weight",
+          "Warm"
+        ],
+        "answer": 0,
+        "why": "The two words are opposites."
+      },
+      {
+        "id": "reasoning-matching-9",
+        "topic": "Matching pairs",
+        "question": "Kilometre is to distance as kilogram is to what?",
+        "options": [
+          "Time",
+          "Length",
+          "Volume",
+          "Mass"
+        ],
+        "answer": 3,
+        "why": "The first word is a unit, and the second is what it measures."
+      },
+      {
+        "id": "reasoning-matching-10",
+        "topic": "Matching pairs",
+        "question": "Which one is different: 16, 25, 36, 48?",
+        "options": [
+          "48",
+          "25",
+          "16",
+          "36"
+        ],
+        "answer": 0,
+        "why": "The others are square numbers: 4 × 4, 5 × 5 and 6 × 6."
+      },
+      {
+        "id": "reasoning-matching-11",
+        "topic": "Matching pairs",
+        "question": "Puppy is to dog as calf is to what?",
+        "options": [
+          "Sheep",
+          "Horse",
+          "Goat",
+          "Cow"
+        ],
+        "answer": 3,
+        "why": "The first word is the young animal, and the second is the grown one."
+      },
+      {
+        "id": "reasoning-matching-12",
+        "topic": "Matching pairs",
+        "question": "Author is to book as composer is to what?",
+        "options": [
+          "Music",
+          "Painting",
+          "Stage",
+          "Singer"
+        ],
+        "answer": 0,
+        "why": "The second word is what the person creates."
       }
     ]
   },
@@ -953,6 +2201,1143 @@
         ],
         "answer": 0,
         "why": "One m and two r’s: tomorrow."
+      },
+      {
+        "id": "english-grammar-7",
+        "topic": "Grammar",
+        "question": "Choose the right words: Each of the students ___ given a book.",
+        "options": [
+          "were",
+          "was",
+          "have",
+          "are"
+        ],
+        "answer": 1,
+        "why": "“Each” means one at a time, so it takes a singular verb."
+      },
+      {
+        "id": "english-grammar-8",
+        "topic": "Grammar",
+        "question": "Choose the right words: She has been working here ___ five years.",
+        "options": [
+          "since",
+          "at",
+          "for",
+          "from"
+        ],
+        "answer": 2,
+        "why": "Use “for” with a length of time."
+      },
+      {
+        "id": "english-grammar-9",
+        "topic": "Grammar",
+        "question": "Choose the right words: By the time we arrived, the train ___.",
+        "options": [
+          "had left",
+          "is leaving",
+          "has left",
+          "leaves"
+        ],
+        "answer": 0,
+        "why": "The train left before another past event, so use “had left”."
+      },
+      {
+        "id": "english-word-7",
+        "topic": "Word meanings",
+        "question": "Which word means nearly the same as “reluctant”?",
+        "options": [
+          "Careful",
+          "Angry",
+          "Unwilling",
+          "Eager"
+        ],
+        "answer": 2,
+        "why": "A reluctant person does not want to do something."
+      },
+      {
+        "id": "english-word-8",
+        "topic": "Word meanings",
+        "question": "Which word means nearly the same as “abundant”?",
+        "options": [
+          "Plentiful",
+          "Distant",
+          "Rare",
+          "Useful"
+        ],
+        "answer": 0,
+        "why": "If something is abundant, there is a lot of it."
+      },
+      {
+        "id": "english-word-9",
+        "topic": "Word meanings",
+        "question": "What does “once in a blue moon” mean?",
+        "options": [
+          "At night",
+          "Suddenly",
+          "Every month",
+          "Very rarely"
+        ],
+        "answer": 3,
+        "why": "We use it for something that hardly ever happens."
+      },
+      {
+        "id": "english-opposites-7",
+        "topic": "Opposites",
+        "question": "Which word is the opposite of “transparent”?",
+        "options": [
+          "Thin",
+          "Clear",
+          "Opaque",
+          "Smooth"
+        ],
+        "answer": 2,
+        "why": "You can see through something transparent, but not through something opaque."
+      },
+      {
+        "id": "english-opposites-8",
+        "topic": "Opposites",
+        "question": "Which word is the opposite of “scarce”?",
+        "options": [
+          "Afraid",
+          "Plentiful",
+          "Costly",
+          "Small"
+        ],
+        "answer": 1,
+        "why": "Scarce means there is too little. Plentiful means there is a lot."
+      },
+      {
+        "id": "english-opposites-9",
+        "topic": "Opposites",
+        "question": "Which word is the opposite of “humble”?",
+        "options": [
+          "Polite",
+          "Poor",
+          "Quiet",
+          "Proud"
+        ],
+        "answer": 3,
+        "why": "A humble person does not think they are better than others. A proud person may."
+      },
+      {
+        "id": "english-spelling-7",
+        "topic": "Spelling",
+        "question": "Which spelling is correct?",
+        "options": [
+          "Committee",
+          "Commitee",
+          "Committe",
+          "Comittee"
+        ],
+        "answer": 0,
+        "why": "Two m’s, two t’s and two e’s: committee."
+      },
+      {
+        "id": "english-spelling-8",
+        "topic": "Spelling",
+        "question": "Which spelling is correct?",
+        "options": [
+          "Maintenance",
+          "Maintenence",
+          "Maintanance",
+          "Maintainance"
+        ],
+        "answer": 0,
+        "why": "It comes from “maintain”, but the middle changes to “ten”: maintenance."
+      },
+      {
+        "id": "english-spelling-9",
+        "topic": "Spelling",
+        "question": "Which spelling is correct?",
+        "options": [
+          "Occasion",
+          "Occassion",
+          "Ocasion",
+          "Ocassion"
+        ],
+        "answer": 0,
+        "why": "Two c’s and one s: occasion."
+      },
+      {
+        "id": "english-find-1",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “The list of names are on the table near the door.”",
+        "options": [
+          "The list of names",
+          "are on",
+          "near the door",
+          "the table"
+        ],
+        "answer": 1,
+        "why": "The list is one thing, so it must be “is on”."
+      },
+      {
+        "id": "english-find-2",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “He did not went to the office last Friday.”",
+        "options": [
+          "last Friday",
+          "He did not",
+          "the office",
+          "went to"
+        ],
+        "answer": 3,
+        "why": "After “did not”, use the base form: “go to”."
+      },
+      {
+        "id": "english-find-3",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “One of my friend lives in the next street.”",
+        "options": [
+          "the next street",
+          "One of my",
+          "lives in",
+          "friend"
+        ],
+        "answer": 3,
+        "why": "“One of my” is followed by a plural: “friends”."
+      },
+      {
+        "id": "english-find-4",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “She is more taller than her older brother.”",
+        "options": [
+          "more taller",
+          "than her",
+          "She is",
+          "older brother"
+        ],
+        "answer": 0,
+        "why": "“Taller” already compares. Say “taller”, without “more”."
+      },
+      {
+        "id": "english-find-5",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “If it will rain tomorrow, we will stay at home.”",
+        "options": [
+          "at home",
+          "tomorrow,",
+          "If it will rain",
+          "we will stay"
+        ],
+        "answer": 2,
+        "why": "After “if”, use the present for the future: “If it rains”."
+      },
+      {
+        "id": "english-find-6",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “The informations you gave me was very useful for my work.”",
+        "options": [
+          "was very useful",
+          "you gave me",
+          "for my work",
+          "The informations"
+        ],
+        "answer": 3,
+        "why": "“Information” has no plural form."
+      },
+      {
+        "id": "english-find-7",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “I am looking forward to meet you next week.”",
+        "options": [
+          "I am looking",
+          "forward to",
+          "next week",
+          "meet you"
+        ],
+        "answer": 3,
+        "why": "After “looking forward to”, use the “-ing” form: “meeting you”."
+      },
+      {
+        "id": "english-find-8",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “Both the manager as well as the clerk were present.”",
+        "options": [
+          "as well as",
+          "the clerk",
+          "were present",
+          "Both the manager"
+        ],
+        "answer": 0,
+        "why": "“Both” goes with “and”: “both the manager and the clerk”."
+      },
+      {
+        "id": "english-find-9",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “He has completed his course two years ago.”",
+        "options": [
+          "two years",
+          "ago",
+          "his course",
+          "He has completed"
+        ],
+        "answer": 3,
+        "why": "With “ago”, use the simple past: “He completed”."
+      },
+      {
+        "id": "english-find-10",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “She was married with a doctor when she was thirty.”",
+        "options": [
+          "when she",
+          "was thirty",
+          "with a doctor",
+          "She was married"
+        ],
+        "answer": 2,
+        "why": "We say “married to” someone."
+      },
+      {
+        "id": "english-find-11",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “Hardly had I sat down than the phone rang.”",
+        "options": [
+          "than",
+          "the phone rang",
+          "Hardly had",
+          "I sat down"
+        ],
+        "answer": 0,
+        "why": "“Hardly” goes with “when”. “Than” goes with “no sooner”."
+      },
+      {
+        "id": "english-find-12",
+        "topic": "Find the mistake",
+        "question": "Which part has a mistake? “The police has caught the two thieves this morning.”",
+        "options": [
+          "the two thieves",
+          "The police",
+          "this morning",
+          "has caught"
+        ],
+        "answer": 3,
+        "why": "“Police” takes a plural verb: “have caught”."
+      },
+      {
+        "id": "english-reading-1",
+        "topic": "Reading",
+        "question": "Why did the council give Lakshmi a room?",
+        "options": [
+          "She asked to teach there",
+          "The books were being stolen",
+          "There were many more books",
+          "Her house was sold"
+        ],
+        "answer": 2,
+        "why": "The passage says people added so many books that the council gave her a room.",
+        "passage": "The village once had no library. In 2015 a retired teacher, Lakshmi, put 60 of her own books on a shelf outside her house. Anyone could take one, as long as they brought it back. Within a year people had added so many books that the village council gave her a room."
+      },
+      {
+        "id": "english-reading-2",
+        "topic": "Reading",
+        "question": "What was the one condition for taking a book?",
+        "options": [
+          "Giving another book",
+          "Being a student",
+          "Bringing it back",
+          "Paying a small fee"
+        ],
+        "answer": 2,
+        "why": "Anyone could take one “as long as they brought it back”.",
+        "passage": "The village once had no library. In 2015 a retired teacher, Lakshmi, put 60 of her own books on a shelf outside her house. Anyone could take one, as long as they brought it back. Within a year people had added so many books that the village council gave her a room."
+      },
+      {
+        "id": "english-reading-3",
+        "topic": "Reading",
+        "question": "How do mangroves protect the coast?",
+        "options": [
+          "They grow far from the sea",
+          "Their leaves stop the rain",
+          "They block the rivers",
+          "Their roots hold the mud"
+        ],
+        "answer": 3,
+        "why": "The passage says the roots hold the mud in place.",
+        "passage": "Mangroves are trees that grow where rivers meet the sea. Their roots hold the mud in place, so waves wash away less of the coast. Young fish hide among the roots. When mangroves are cut down, storms do more damage, and fishing families catch less."
+      },
+      {
+        "id": "english-reading-4",
+        "topic": "Reading",
+        "question": "Why do fishing families catch less when mangroves are cut down?",
+        "options": [
+          "The sea becomes deeper",
+          "Boats cannot move",
+          "The water becomes sweet",
+          "Young fish lose their hiding place"
+        ],
+        "answer": 3,
+        "why": "Young fish hide among the roots. Without the trees they lose that shelter.",
+        "passage": "Mangroves are trees that grow where rivers meet the sea. Their roots hold the mud in place, so waves wash away less of the coast. Young fish hide among the roots. When mangroves are cut down, storms do more damage, and fishing families catch less."
+      },
+      {
+        "id": "english-reading-5",
+        "topic": "Reading",
+        "question": "What is the main point of the passage?",
+        "options": [
+          "Work should be done quickly",
+          "Studies are often wrong",
+          "Doing several things at once slows us down",
+          "The mind never rests"
+        ],
+        "answer": 2,
+        "why": "The passage says changing between tasks costs time and causes mistakes.",
+        "passage": "Many people believe that they work better when they do several things at once. Studies suggest the opposite. Each time we move from one task to another, the mind needs a little time to settle. These small delays add up, and mistakes increase."
+      },
+      {
+        "id": "english-reading-6",
+        "topic": "Reading",
+        "question": "What do “these small delays” refer to?",
+        "options": [
+          "The time the mind needs to settle",
+          "Late replies from others",
+          "Hours lost in travel",
+          "Breaks for food"
+        ],
+        "answer": 0,
+        "why": "The sentence before says the mind needs a little time to settle after each change.",
+        "passage": "Many people believe that they work better when they do several things at once. Studies suggest the opposite. Each time we move from one task to another, the mind needs a little time to settle. These small delays add up, and mistakes increase."
+      },
+      {
+        "id": "english-reading-7",
+        "topic": "Reading",
+        "question": "What did the notebook show Arjun?",
+        "options": [
+          "He earned too little",
+          "His phone bill was wrong",
+          "Tea was bad for him",
+          "Small purchases cost him a lot"
+        ],
+        "answer": 3,
+        "why": "Tea and snacks together cost more than his phone bill.",
+        "passage": "Arjun kept a notebook of everything he spent. At first it felt like a burden. After two months he saw that tea and snacks near his office cost him more than his phone bill. He did not stop buying tea, but he began to carry snacks from home."
+      },
+      {
+        "id": "english-reading-8",
+        "topic": "Reading",
+        "question": "What did Arjun change?",
+        "options": [
+          "He stopped using the notebook",
+          "He carried snacks from home",
+          "He changed his office",
+          "He stopped drinking tea"
+        ],
+        "answer": 1,
+        "why": "The last sentence says he still bought tea but began to carry snacks from home.",
+        "passage": "Arjun kept a notebook of everything he spent. At first it felt like a burden. After two months he saw that tea and snacks near his office cost him more than his phone bill. He did not stop buying tea, but he began to carry snacks from home."
+      },
+      {
+        "id": "english-reading-9",
+        "topic": "Reading",
+        "question": "Which problem do the batteries solve?",
+        "options": [
+          "Homes use no power at noon",
+          "Panels are hard to clean",
+          "Power is made at a different time from when it is used",
+          "The sun is too hot"
+        ],
+        "answer": 2,
+        "why": "Panels work in the day, but homes need most power in the evening. Batteries store it.",
+        "passage": "Solar panels make electricity only while the sun shines, yet homes use most power in the evening. Batteries can store the power made at noon. They were once too costly for most homes, but their price has fallen, and more families now buy both together."
+      },
+      {
+        "id": "english-reading-10",
+        "topic": "Reading",
+        "question": "Why do more families buy batteries now?",
+        "options": [
+          "Panels no longer work alone",
+          "Evenings have become longer",
+          "The law asks for them",
+          "They have become cheaper"
+        ],
+        "answer": 3,
+        "why": "The passage says their price has fallen.",
+        "passage": "Solar panels make electricity only while the sun shines, yet homes use most power in the evening. Batteries can store the power made at noon. They were once too costly for most homes, but their price has fallen, and more families now buy both together."
+      },
+      {
+        "id": "english-reading-11",
+        "topic": "Reading",
+        "question": "What did the manager do in the first month?",
+        "options": [
+          "She hired new people",
+          "She changed many rules",
+          "She closed some counters",
+          "She listened to the staff"
+        ],
+        "answer": 3,
+        "why": "She asked the staff what slowed them down and wrote down the answers.",
+        "passage": "The new manager did not speak much in the first month. She visited every counter, asked the staff what slowed them down, and wrote down the answers. In the second month she changed only two things. The queues became shorter by half."
+      },
+      {
+        "id": "english-reading-12",
+        "topic": "Reading",
+        "question": "Which word describes the manager best?",
+        "options": [
+          "Boastful",
+          "Patient",
+          "Lazy",
+          "Careless"
+        ],
+        "answer": 1,
+        "why": "She took a month to listen before changing anything.",
+        "passage": "The new manager did not speak much in the first month. She visited every counter, asked the staff what slowed them down, and wrote down the answers. In the second month she changed only two things. The queues became shorter by half."
+      }
+    ]
+  },
+  {
+    "id": "awareness",
+    "name": "General awareness",
+    "about": "Government, history, geography, science and money.",
+    "questions": [
+      {
+        "id": "awareness-government-1",
+        "topic": "Government",
+        "question": "On what date did India’s Constitution come into force?",
+        "options": [
+          "26 November 1949",
+          "30 January 1948",
+          "15 August 1947",
+          "26 January 1950"
+        ],
+        "answer": 3,
+        "why": "It was adopted on 26 November 1949 and came into force on 26 January 1950. We celebrate it as Republic Day."
+      },
+      {
+        "id": "awareness-government-2",
+        "topic": "Government",
+        "question": "Who led the committee that drafted India’s Constitution?",
+        "options": [
+          "Vallabhbhai Patel",
+          "B. R. Ambedkar",
+          "Rajendra Prasad",
+          "Jawaharlal Nehru"
+        ],
+        "answer": 1,
+        "why": "Ambedkar was the chairman of the Drafting Committee. Rajendra Prasad was the president of the whole Constituent Assembly."
+      },
+      {
+        "id": "awareness-government-3",
+        "topic": "Government",
+        "question": "How old must a person be to vote in India?",
+        "options": [
+          "18 years",
+          "21 years",
+          "25 years",
+          "16 years"
+        ],
+        "answer": 0,
+        "why": "The voting age was lowered from 21 to 18 by the 61st Amendment."
+      },
+      {
+        "id": "awareness-government-4",
+        "topic": "Government",
+        "question": "What are the two houses of India’s Parliament called?",
+        "options": [
+          "Lok Sabha and Vidhan Sabha",
+          "Lok Sabha and Rajya Sabha",
+          "Rajya Sabha and Vidhan Parishad",
+          "Gram Sabha and Lok Sabha"
+        ],
+        "answer": 1,
+        "why": "Vidhan Sabha and Vidhan Parishad are the houses of a state."
+      },
+      {
+        "id": "awareness-government-5",
+        "topic": "Government",
+        "question": "How long is the full term of the Lok Sabha?",
+        "options": [
+          "6 years",
+          "5 years",
+          "4 years",
+          "3 years"
+        ],
+        "answer": 1,
+        "why": "Its normal term is 5 years. A member of the Rajya Sabha serves for 6 years."
+      },
+      {
+        "id": "awareness-government-6",
+        "topic": "Government",
+        "question": "Who leads the meetings of the Rajya Sabha as its chairperson?",
+        "options": [
+          "The President",
+          "The Vice-President",
+          "The Prime Minister",
+          "The Speaker"
+        ],
+        "answer": 1,
+        "why": "The Vice-President of India is the chairperson of the Rajya Sabha. The Speaker leads the Lok Sabha."
+      },
+      {
+        "id": "awareness-government-7",
+        "topic": "Government",
+        "question": "Which part of the Constitution lists the Fundamental Rights?",
+        "options": [
+          "Part I",
+          "Part II",
+          "Part III",
+          "Part IV"
+        ],
+        "answer": 2,
+        "why": "Part III holds the Fundamental Rights. Part IV holds the Directive Principles."
+      },
+      {
+        "id": "awareness-government-8",
+        "topic": "Government",
+        "question": "Which article of the Constitution promises equality before the law?",
+        "options": [
+          "Article 19",
+          "Article 21",
+          "Article 14",
+          "Article 32"
+        ],
+        "answer": 2,
+        "why": "Article 14 is about equality before the law. Article 21 protects life and personal liberty."
+      },
+      {
+        "id": "awareness-government-9",
+        "topic": "Government",
+        "question": "How old must a person be to become the President of India?",
+        "options": [
+          "At least 30 years",
+          "At least 25 years",
+          "At least 35 years",
+          "At least 40 years"
+        ],
+        "answer": 2,
+        "why": "Article 58 of the Constitution sets the age at 35."
+      },
+      {
+        "id": "awareness-government-10",
+        "topic": "Government",
+        "question": "Which law gives citizens the right to ask public offices for information?",
+        "options": [
+          "Right to Information Act, 2005",
+          "Representation of the People Act, 1951",
+          "Consumer Protection Act, 2019",
+          "Right to Education Act, 2009"
+        ],
+        "answer": 0,
+        "why": "It is often called the RTI Act."
+      },
+      {
+        "id": "awareness-history-1",
+        "topic": "History",
+        "question": "In which year did the Battle of Plassey take place?",
+        "options": [
+          "1857",
+          "1764",
+          "1657",
+          "1757"
+        ],
+        "answer": 3,
+        "why": "The East India Company defeated the Nawab of Bengal at Plassey in 1757. The Battle of Buxar was in 1764."
+      },
+      {
+        "id": "awareness-history-2",
+        "topic": "History",
+        "question": "Which march did Gandhi begin at Sabarmati in 1930?",
+        "options": [
+          "The Quit India march",
+          "The march to Jallianwala Bagh",
+          "The Salt March to Dandi",
+          "The march to Champaran"
+        ],
+        "answer": 2,
+        "why": "He walked to Dandi to break the British salt law."
+      },
+      {
+        "id": "awareness-history-3",
+        "topic": "History",
+        "question": "When did the Quit India Movement begin?",
+        "options": [
+          "1942",
+          "1930",
+          "1947",
+          "1920"
+        ],
+        "answer": 0,
+        "why": "It began in August 1942, during the Second World War."
+      },
+      {
+        "id": "awareness-history-4",
+        "topic": "History",
+        "question": "In which city did the Jallianwala Bagh killings take place in 1919?",
+        "options": [
+          "Lahore",
+          "Kolkata",
+          "Amritsar",
+          "Delhi"
+        ],
+        "answer": 2,
+        "why": "Troops fired on a crowd in Jallianwala Bagh in Amritsar on 13 April 1919."
+      },
+      {
+        "id": "awareness-history-5",
+        "topic": "History",
+        "question": "Who founded the Maurya Empire?",
+        "options": [
+          "Bindusara",
+          "Harsha",
+          "Chandragupta Maurya",
+          "Ashoka"
+        ],
+        "answer": 2,
+        "why": "Chandragupta founded it. Ashoka was his grandson."
+      },
+      {
+        "id": "awareness-history-6",
+        "topic": "History",
+        "question": "Which war made Ashoka turn towards peace and Buddhism?",
+        "options": [
+          "The Battle of Plassey",
+          "The Battle of Panipat",
+          "The Battle of Haldighati",
+          "The Kalinga War"
+        ],
+        "answer": 3,
+        "why": "The great loss of life in Kalinga changed him."
+      },
+      {
+        "id": "awareness-history-7",
+        "topic": "History",
+        "question": "Who founded the Mughal Empire in India?",
+        "options": [
+          "Humayun",
+          "Akbar",
+          "Shah Jahan",
+          "Babur"
+        ],
+        "answer": 3,
+        "why": "Babur won the First Battle of Panipat in 1526."
+      },
+      {
+        "id": "awareness-history-8",
+        "topic": "History",
+        "question": "Who had the Taj Mahal built?",
+        "options": [
+          "Aurangzeb",
+          "Jahangir",
+          "Shah Jahan",
+          "Akbar"
+        ],
+        "answer": 2,
+        "why": "Shah Jahan had it built in memory of Mumtaz Mahal."
+      },
+      {
+        "id": "awareness-history-9",
+        "topic": "History",
+        "question": "Who was the first Prime Minister of India?",
+        "options": [
+          "Lal Bahadur Shastri",
+          "B. R. Ambedkar",
+          "Rajendra Prasad",
+          "Jawaharlal Nehru"
+        ],
+        "answer": 3,
+        "why": "Nehru was Prime Minister from 1947 to 1964. Rajendra Prasad was the first President."
+      },
+      {
+        "id": "awareness-history-10",
+        "topic": "History",
+        "question": "In which year was the Indian National Congress founded?",
+        "options": [
+          "1919",
+          "1857",
+          "1885",
+          "1905"
+        ],
+        "answer": 2,
+        "why": "Its first session was held in Bombay in December 1885."
+      },
+      {
+        "id": "awareness-geography-1",
+        "topic": "Geography",
+        "question": "Which line passes through the middle of India?",
+        "options": [
+          "The Tropic of Cancer",
+          "The Tropic of Capricorn",
+          "The Equator",
+          "The Arctic Circle"
+        ],
+        "answer": 0,
+        "why": "The Tropic of Cancer crosses eight Indian states."
+      },
+      {
+        "id": "awareness-geography-2",
+        "topic": "Geography",
+        "question": "Which is the longest river that flows only in peninsular India?",
+        "options": [
+          "Krishna",
+          "Narmada",
+          "Godavari",
+          "Kaveri"
+        ],
+        "answer": 2,
+        "why": "The Godavari is about 1,465 km long, the longest of the peninsular rivers."
+      },
+      {
+        "id": "awareness-geography-3",
+        "topic": "Geography",
+        "question": "Which is the largest state of India by area?",
+        "options": [
+          "Madhya Pradesh",
+          "Maharashtra",
+          "Uttar Pradesh",
+          "Rajasthan"
+        ],
+        "answer": 3,
+        "why": "Rajasthan has the largest area. Uttar Pradesh has the most people."
+      },
+      {
+        "id": "awareness-geography-4",
+        "topic": "Geography",
+        "question": "Which is the smallest state of India by area?",
+        "options": [
+          "Goa",
+          "Sikkim",
+          "Tripura",
+          "Nagaland"
+        ],
+        "answer": 0,
+        "why": "Goa has an area of about 3,700 square kilometres."
+      },
+      {
+        "id": "awareness-geography-5",
+        "topic": "Geography",
+        "question": "Which ocean lies to the south of India?",
+        "options": [
+          "The Pacific Ocean",
+          "The Indian Ocean",
+          "The Arctic Ocean",
+          "The Atlantic Ocean"
+        ],
+        "answer": 1,
+        "why": "The Arabian Sea is to the west and the Bay of Bengal to the east."
+      },
+      {
+        "id": "awareness-geography-6",
+        "topic": "Geography",
+        "question": "Which is the largest planet in our solar system?",
+        "options": [
+          "Jupiter",
+          "Neptune",
+          "Saturn",
+          "Earth"
+        ],
+        "answer": 0,
+        "why": "Jupiter is larger than all the other planets put together."
+      },
+      {
+        "id": "awareness-geography-7",
+        "topic": "Geography",
+        "question": "Which wind brings most of India’s rain?",
+        "options": [
+          "The south-west monsoon",
+          "The western disturbance",
+          "The north-east monsoon",
+          "The loo"
+        ],
+        "answer": 0,
+        "why": "It blows from about June to September. The loo is a hot, dry summer wind."
+      },
+      {
+        "id": "awareness-geography-8",
+        "topic": "Geography",
+        "question": "On which river is the Bhakra Dam built?",
+        "options": [
+          "Ganga",
+          "Beas",
+          "Mahanadi",
+          "Sutlej"
+        ],
+        "answer": 3,
+        "why": "The Bhakra Dam stands on the Sutlej in Himachal Pradesh."
+      },
+      {
+        "id": "awareness-geography-9",
+        "topic": "Geography",
+        "question": "Which soil is best known for growing cotton?",
+        "options": [
+          "Laterite soil",
+          "Black soil",
+          "Desert soil",
+          "Red soil"
+        ],
+        "answer": 1,
+        "why": "Black soil holds water well. It is also called regur or black cotton soil."
+      },
+      {
+        "id": "awareness-geography-10",
+        "topic": "Geography",
+        "question": "How long does the Earth take to turn once around itself?",
+        "options": [
+          "About 12 hours",
+          "About 30 days",
+          "About 365 days",
+          "About 24 hours"
+        ],
+        "answer": 3,
+        "why": "One turn makes a day and a night. Going once around the Sun takes about 365 days."
+      },
+      {
+        "id": "awareness-science-1",
+        "topic": "Science",
+        "question": "Which gas do plants take from the air to make food?",
+        "options": [
+          "Nitrogen",
+          "Carbon dioxide",
+          "Oxygen",
+          "Hydrogen"
+        ],
+        "answer": 1,
+        "why": "In photosynthesis, plants use carbon dioxide, water and sunlight, and give out oxygen."
+      },
+      {
+        "id": "awareness-science-2",
+        "topic": "Science",
+        "question": "What is the chemical formula of common salt?",
+        "options": [
+          "NaCl",
+          "NaOH",
+          "CaCO₃",
+          "KCl"
+        ],
+        "answer": 0,
+        "why": "Common salt is sodium chloride."
+      },
+      {
+        "id": "awareness-science-3",
+        "topic": "Science",
+        "question": "Which vitamin does the skin make in sunlight?",
+        "options": [
+          "Vitamin C",
+          "Vitamin A",
+          "Vitamin D",
+          "Vitamin B12"
+        ],
+        "answer": 2,
+        "why": "Vitamin D helps the body use calcium for the bones."
+      },
+      {
+        "id": "awareness-science-4",
+        "topic": "Science",
+        "question": "Lack of which vitamin causes scurvy?",
+        "options": [
+          "Vitamin K",
+          "Vitamin A",
+          "Vitamin D",
+          "Vitamin C"
+        ],
+        "answer": 3,
+        "why": "Oranges, lemons and amla are rich in vitamin C."
+      },
+      {
+        "id": "awareness-science-5",
+        "topic": "Science",
+        "question": "What is the unit of force?",
+        "options": [
+          "Joule",
+          "Pascal",
+          "Watt",
+          "Newton"
+        ],
+        "answer": 3,
+        "why": "The joule is for energy, the watt for power and the pascal for pressure."
+      },
+      {
+        "id": "awareness-science-6",
+        "topic": "Science",
+        "question": "Which part of the blood carries oxygen?",
+        "options": [
+          "Platelets",
+          "Red blood cells",
+          "Plasma",
+          "White blood cells"
+        ],
+        "answer": 1,
+        "why": "They hold haemoglobin, which carries oxygen. White blood cells fight disease."
+      },
+      {
+        "id": "awareness-science-7",
+        "topic": "Science",
+        "question": "Which gas makes up most of the air around us?",
+        "options": [
+          "Nitrogen",
+          "Argon",
+          "Oxygen",
+          "Carbon dioxide"
+        ],
+        "answer": 0,
+        "why": "About 78% of dry air is nitrogen and about 21% is oxygen."
+      },
+      {
+        "id": "awareness-science-8",
+        "topic": "Science",
+        "question": "What is the pH of pure water at 25 °C?",
+        "options": [
+          "5",
+          "0",
+          "7",
+          "14"
+        ],
+        "answer": 2,
+        "why": "7 is neutral. Lower numbers are acids and higher numbers are bases."
+      },
+      {
+        "id": "awareness-science-9",
+        "topic": "Science",
+        "question": "Which travels fastest?",
+        "options": [
+          "Sound in steel",
+          "Light in empty space",
+          "Sound in air",
+          "Light in glass"
+        ],
+        "answer": 1,
+        "why": "Light covers about 3 lakh kilometres a second in empty space. It is slower in glass."
+      },
+      {
+        "id": "awareness-science-10",
+        "topic": "Science",
+        "question": "Which organ makes insulin?",
+        "options": [
+          "The kidney",
+          "The liver",
+          "The pancreas",
+          "The heart"
+        ],
+        "answer": 2,
+        "why": "Insulin controls the sugar in the blood."
+      },
+      {
+        "id": "awareness-economy-1",
+        "topic": "Economy",
+        "question": "Which is the central bank of India?",
+        "options": [
+          "NABARD",
+          "Bank of India",
+          "State Bank of India",
+          "Reserve Bank of India"
+        ],
+        "answer": 3,
+        "why": "The Reserve Bank of India controls money supply and watches over the banks."
+      },
+      {
+        "id": "awareness-economy-2",
+        "topic": "Economy",
+        "question": "In which year was the Reserve Bank of India set up?",
+        "options": [
+          "1969",
+          "1935",
+          "1921",
+          "1947"
+        ],
+        "answer": 1,
+        "why": "It began work on 1 April 1935 and was nationalised in 1949."
+      },
+      {
+        "id": "awareness-economy-3",
+        "topic": "Economy",
+        "question": "What do we call a general rise in prices over time?",
+        "options": [
+          "Depreciation",
+          "Interest",
+          "Inflation",
+          "Deflation"
+        ],
+        "answer": 2,
+        "why": "When prices fall in general, it is called deflation."
+      },
+      {
+        "id": "awareness-economy-4",
+        "topic": "Economy",
+        "question": "What is the repo rate?",
+        "options": [
+          "The tax on company profit",
+          "The rate at which RBI lends to banks",
+          "The rate banks pay on savings",
+          "The price of gold in rupees"
+        ],
+        "answer": 1,
+        "why": "RBI lends to banks for a short time against government bonds at the repo rate."
+      },
+      {
+        "id": "awareness-economy-5",
+        "topic": "Economy",
+        "question": "When did GST begin in India?",
+        "options": [
+          "1 April 2016",
+          "1 July 2017",
+          "8 November 2016",
+          "1 April 2018"
+        ],
+        "answer": 1,
+        "why": "The Goods and Services Tax replaced many older taxes on goods and services."
+      },
+      {
+        "id": "awareness-economy-6",
+        "topic": "Economy",
+        "question": "What does GDP measure?",
+        "options": [
+          "The number of people at work",
+          "The value of goods and services made in a country",
+          "The gold a country owns",
+          "The money a country has borrowed"
+        ],
+        "answer": 1,
+        "why": "GDP stands for gross domestic product. It is counted for a year or a quarter."
+      },
+      {
+        "id": "awareness-economy-7",
+        "topic": "Economy",
+        "question": "What does UPI let people do?",
+        "options": [
+          "Pay only in shops with a card",
+          "Pay from bank to bank with a phone",
+          "Buy shares only",
+          "Get a passport"
+        ],
+        "answer": 1,
+        "why": "UPI stands for Unified Payments Interface. NPCI runs it."
+      },
+      {
+        "id": "awareness-economy-8",
+        "topic": "Economy",
+        "question": "Which of these is a direct tax?",
+        "options": [
+          "Income tax",
+          "Customs duty",
+          "GST",
+          "Excise duty"
+        ],
+        "answer": 0,
+        "why": "The person who earns the income pays the tax directly to the government."
+      },
+      {
+        "id": "awareness-economy-9",
+        "topic": "Economy",
+        "question": "Which bank helps farming and villages as its main work?",
+        "options": [
+          "SIDBI",
+          "NABARD",
+          "EXIM Bank",
+          "National Housing Bank"
+        ],
+        "answer": 1,
+        "why": "NABARD stands for National Bank for Agriculture and Rural Development. SIDBI is for small industries."
+      },
+      {
+        "id": "awareness-economy-10",
+        "topic": "Economy",
+        "question": "What does a KYC check do?",
+        "options": [
+          "It sets the interest rate",
+          "It insures a loan",
+          "It counts the cash in a bank",
+          "It confirms who a customer is"
+        ],
+        "answer": 3,
+        "why": "KYC stands for “know your customer”."
       }
     ]
   }

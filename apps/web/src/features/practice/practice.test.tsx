@@ -8,6 +8,8 @@ vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
 
 const question = (id: string, topic: string, chosen: number | null = null): Question => ({
   id,
+  part: 0,
+  passage: null,
   topic,
   question: `Question ${id}?`,
   options: ["one", "two", "three", "four"],
@@ -21,6 +23,10 @@ const running: PracticeTest = {
   finished: false,
   seconds_left: 62,
   right: null,
+  parts: [],
+  part: 0,
+  marks: null,
+  out_of: null,
   questions: [question("a", "Ratios"), question("b", "Speed")],
 };
 
@@ -29,7 +35,10 @@ const answer = (status = 204) =>
 
 beforeEach(() => {
   vi.useFakeTimers();
-  vi.stubGlobal("fetch", vi.fn(async () => answer()));
+  vi.stubGlobal(
+    "fetch",
+    vi.fn(async () => answer()),
+  );
 });
 afterEach(() => {
   cleanup();
@@ -45,13 +54,16 @@ test("the clock is easy to read", () => {
   expect([600, 65, 9, 0].map(clock)).toEqual(["10:00", "1:05", "0:09", "0:00"]);
 });
 
-test("topics with a wrong or empty answer are studied again, once each", () => {
+test("the three topics with the most mistakes are studied first", () => {
   const done = [
     { ...question("a", "Ratios", 1), answer: 1 },
     { ...question("b", "Speed", 0), answer: 1 },
     { ...question("c", "Speed"), answer: 1 },
   ];
   expect(toStudyAgain(done)).toEqual(["Speed"]);
+  const more = ["Grammar", "Spelling", "Reading"].map((topic) => ({ ...question(topic, topic), answer: 1 }));
+  const half = { ...question("d", "Ratios"), answer: 1 };
+  expect(toStudyAgain([...done, half, ...more])).toEqual(["Speed", "Grammar", "Spelling"]);
 });
 
 test("the test finishes by itself when the time is over, only once", async () => {
@@ -89,4 +101,30 @@ test("finishing asks first if questions are empty, and waits for answers still b
   save(answer());
   await pass(1);
   expect(calls()).toEqual(["/api/practice/tests/t/answer", "/api/practice/tests/t/finish"]);
+});
+
+const part = (name: string) => ({ name, questions: 2, out_of: 2, right: null, wrong: null, marks: null });
+const exam: PracticeTest = { ...running, parts: [part("English"), part("Maths")], out_of: 4 };
+
+test("an exam goes to the next part, and only the last part finishes it", async () => {
+  const { rerender } = render(<RunningTest key="0" test={exam} />);
+  expect(screen.getByRole("heading", { name: "Part 1 of 2: English" })).toBeTruthy();
+  fireEvent.click(screen.getByRole("button", { name: "Next part" }));
+  expect(screen.getByRole("alert").textContent).toContain("You can’t come back to this part.");
+  fireEvent.click(screen.getByRole("button", { name: "Next part anyway" }));
+  await pass(1);
+  expect(vi.mocked(fetch).mock.calls.map(([to, { body } = {}]) => [to, body])).toEqual([
+    ["/api/practice/tests/t/next", JSON.stringify({ part: 0 })],
+  ]);
+  rerender(<RunningTest key="1" test={{ ...exam, part: 1 }} />);
+  expect(document.activeElement?.textContent).toBe("Part 2 of 2: Maths");
+  expect(screen.getByRole("button", { name: "Finish" })).toBeTruthy();
+});
+
+test("keep going takes the student to the first empty question", () => {
+  render(<RunningTest test={running} />);
+  fireEvent.click(screen.getAllByRole("radio", { name: "two" })[0]);
+  fireEvent.click(screen.getByRole("button", { name: "Finish" }));
+  fireEvent.click(screen.getByRole("button", { name: "Keep going" }));
+  expect((document.activeElement as HTMLInputElement).name).toBe("b");
 });

@@ -78,11 +78,15 @@ Last updated: 26 December 2026
 
 | Step | Status | Evidence |
 |---|---|---|
-| 4.1 Practice tests: maths, reasoning and English, clock, explained results, weak topics | Completed, tested | `test_practice.py`, `practice.test.tsx` and 3 browser journeys on desktop and phone sizes |
-| 4.2 More subjects and longer tests like the real exams | Not started | |
+| 4.1 Short practice tests: four subjects, clock, explained results, weak topics | Completed, tested | `test_practice.py`, `practice.test.tsx` and browser journeys on desktop and phone sizes |
+| 4.2 Full-length exams: IBPS officer and clerk, SSC graduate and clerk | Completed, tested | The same files. Rules in `exams.py` |
 | 4.3 Assignments and feedback | Not started | Feedback on written work needs the real AI |
 
-- 72 questions, 24 for each subject, in `apps/api/src/vidyora/modules/practice/questions.json`. We wrote them ourselves; none comes from a past paper. The answers to the maths and number series questions were also worked out by a script. **No teacher has checked them yet.**
+- 254 questions (maths 72, reasoning 72, English 60, general awareness 50) in `apps/api/src/vidyora/modules/practice/questions.json`. We wrote them ourselves; none comes from a past paper. A script also worked out the number answers and solved most seating puzzles. **No teacher has checked them yet**, and the general awareness facts were written from general knowledge, not checked against sources.
+- The number of questions, marks, minutes and the quarter mark lost for a wrong answer were read in the official 2026 notices on 26 December 2026. **Check them again when the 2027 notices come.** A finished test keeps the rules it was taken with.
+- Our exams are not the same as the real ones: the questions are often easier, all have four options, and there are no picture puzzles or data tables. The pool is small, so questions begin to repeat after about two exams.
+- Extra time is a third more, as the notices give to some candidates with disabilities.
+- When a part's time ends, the next part starts by itself, even if the student has closed the page.
 - **Never change the id of a question or the order of its options**, because finished tests refer to them. To take one out of use, add `"retired": true`.
 - The correct answers never reach the browser before the test is finished. The time is kept by the backend, so changing the clock on a computer does not help.
 - Every test can also be taken without a clock, for students who need more time.

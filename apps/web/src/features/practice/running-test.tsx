@@ -7,7 +7,14 @@ import { Notice } from "@/components/ui/notice";
 import { post, put, type ApiResult } from "@/lib/api";
 import { clock, type PracticeTest } from "./practice";
 
-/** Saves each answer at once, so closing the page loses nothing. */
+/** Closes this part of an exam, or the whole short test. */
+const close = ({ id, parts, part }: PracticeTest) =>
+  parts.length ? post(`/practice/tests/${id}/next`, { part }) : post(`/practice/tests/${id}/finish`);
+
+/**
+ * Saves each answer at once, so closing the page loses nothing.
+ * Give it a new key for each part of an exam, so that every part starts fresh.
+ */
 export function RunningTest({ test }: { test: PracticeTest }) {
   const router = useRouter();
   const [chosen, setChosen] = useState(() => new Map(test.questions.map(({ id, chosen }) => [id, chosen])));
@@ -20,6 +27,11 @@ export function RunningTest({ test }: { test: PracticeTest }) {
   const saving = useRef<Promise<unknown>>(Promise.resolve());
   const empty = test.questions.filter(({ id }) => chosen.get(id) == null).length;
   const timeIsUp = left === 0;
+  const heading = useRef<HTMLHeadingElement>(null);
+  const list = useRef<HTMLOListElement>(null);
+  const { parts, part } = test;
+  const goesOn = part + 1 < parts.length;
+  const action = goesOn ? "Next part" : "Finish";
 
   function choose(question: string, choice: number | null) {
     const before = chosen.get(question) ?? null;
@@ -44,8 +56,19 @@ export function RunningTest({ test }: { test: PracticeTest }) {
     setProblem(null);
     setFinishing(true);
     await saving.current;
-    show(await post(`/practice/tests/${test.id}/finish`));
+    show(await close(test));
   }
+
+  function keepGoing() {
+    setAsking(false);
+    const first = test.questions.find(({ id }) => chosen.get(id) == null);
+    list.current?.querySelector<HTMLInputElement>(`input[name="${first?.id}"]`)?.focus();
+  }
+
+  useEffect(() => {
+    // The first part opens like any other page. Later parts replace the one before.
+    if (part > 0) heading.current?.focus();
+  }, [part]);
 
   useEffect(() => {
     if (test.seconds_left === null) return;
@@ -64,7 +87,7 @@ export function RunningTest({ test }: { test: PracticeTest }) {
     if (!timeIsUp) return;
     let current = true;
     void saving.current
-      .then(() => post(`/practice/tests/${test.id}/finish`))
+      .then(() => close(test))
       .then((result) => {
         if (!current) return;
         if (result.ok) router.refresh();
@@ -73,10 +96,15 @@ export function RunningTest({ test }: { test: PracticeTest }) {
     return () => {
       current = false;
     };
-  }, [timeIsUp, test.id, router]);
+  }, [timeIsUp, test, router]);
 
   return (
     <>
+      {parts.length > 0 && (
+        <h2 ref={heading} tabIndex={-1} className="mt-3 scroll-mt-28 text-2xl font-semibold outline-none">
+          Part {part + 1} of {parts.length}: {parts[part].name}
+        </h2>
+      )}
       <div className="panel sticky top-2 z-10 mt-6 flex flex-wrap items-center gap-x-6 gap-y-2 px-5 py-3 text-lg lg:top-4">
         {left !== null && (
           <p>
@@ -97,17 +125,18 @@ export function RunningTest({ test }: { test: PracticeTest }) {
           disabled={finishing}
           onClick={() => (empty > 0 && !timeIsUp ? setAsking(true) : void finish())}
         >
-          {finishing ? "Finishing" : "Finish"}
+          {finishing ? "One moment" : action}
         </Button>
         {asking && !finishing && (
           <div role="alert" className="flex w-full flex-wrap items-center gap-4 border-t border-evergreen/10 pt-3">
             <p className="font-semibold">
               {empty} {empty === 1 ? "question has" : "questions have"} no answer.
+              {goesOn && " You can’t come back to this part."}
             </p>
             <Button look="quiet" onClick={() => void finish()}>
-              Finish anyway
+              {action} anyway
             </Button>
-            <Button look="quiet" onClick={() => setAsking(false)}>
+            <Button look="quiet" onClick={keepGoing}>
               Keep going
             </Button>
           </div>
@@ -115,10 +144,15 @@ export function RunningTest({ test }: { test: PracticeTest }) {
         <div className="w-full empty:hidden">{problem && <Notice>{problem}</Notice>}</div>
       </div>
 
-      <ol className="mt-4 space-y-4">
-        {test.questions.map(({ id, question, options }, index) => (
+      <ol ref={list} className="mt-4 space-y-4">
+        {test.questions.map(({ id, passage, question, options }, index) => (
           <li key={id} className="panel p-5 sm:p-6">
-            <fieldset disabled={timeIsUp || finishing}>
+            {passage && (
+              <p id={`${id}-text`} className="mb-4 max-w-prose rounded-lg bg-mist px-4 py-3 text-lg">
+                {passage}
+              </p>
+            )}
+            <fieldset aria-describedby={passage ? `${id}-text` : undefined} disabled={timeIsUp || finishing}>
               <legend className="text-xl font-semibold">
                 {index + 1}. {question}
               </legend>

@@ -94,6 +94,8 @@ class PracticeTestRecord(BaseModel):
     started_at: datetime
     finished_at: datetime | None
     right: int | None
+    marks: float | None
+    out_of: int | None
     answers: list[PracticeAnswerRecord]
 
 

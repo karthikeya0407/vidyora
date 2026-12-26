@@ -13,7 +13,7 @@ VIDYORA helps students turn "I want to become a doctor" into clear steps they ca
 - **Explore careers:** 39 careers checked against official sources in India, with a roadmap for each, and 925 more jobs in every field from the free O*NET® list of the U.S. Department of Labor ([CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)). Search by name, field or education.
 - **Follow a roadmap:** mark steps as done or "Not for me", and always see what comes next.
 - **Study for free:** 65 textbooks, courses, past papers and virtual labs, matched to roadmap steps. Search, filter and save them.
-- **Practise for exams:** short tests in maths, reasoning and English, with or without a clock. Every answer is explained, and weak topics are marked.
+- **Practise for exams:** short tests in maths, reasoning, English and general awareness, and four full-length bank and SSC exams with separately timed parts and marks taken off for wrong answers. Every answer is explained, and weak topics are marked.
 - **Read your own PDFs:** add books and class notes, write notes on any page, and carry on where you stopped.
 - **Chat with an AI mentor:** ask about any school or college subject, your study plan or your roadmap. It remembers the chat and shows maths, tables and code. *Sample answers for now.*
 - **Tell it about you:** six short questions, and every one can be skipped.

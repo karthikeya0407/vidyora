@@ -22,7 +22,7 @@ test("a student takes a timed test, leaves, comes back and learns from the resul
   await expect(page.getByText("1 of 10 answered")).toBeVisible();
 
   await page.goto("/practice");
-  await expect(page.getByRole("heading", { name: "Your Maths test is still open" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your test is still open: Maths" })).toBeVisible();
   await expect(page.getByRole("button", { name: /Start/ })).toHaveCount(0);
   await expectGoodPage(page);
   await page.getByRole("link", { name: "Continue the test" }).click();
@@ -38,7 +38,7 @@ test("a student takes a timed test, leaves, comes back and learns from the resul
   await expectGoodPage(page);
 
   await page.getByRole("link", { name: "Take another test" }).click();
-  await expect(page.getByText("(study this again)").filter({ visible: true }).first()).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Your last tests" })).toHaveCount(1);
   await expect(page.getByRole("link", { name: /^Maths on/ })).toBeVisible();
   await expectGoodPage(page);
 });
@@ -70,4 +70,47 @@ test("an answer is taken back if saving fails", async ({ page, request }) => {
   await expect(page.getByText("VIDYORA could not be reached.")).toBeVisible();
   await expect(choice).not.toBeChecked();
   await expect(page.getByText("0 of 10 answered")).toBeVisible();
+});
+
+test("a full-length exam goes part by part and takes marks off for wrong answers", async ({ page, request }) => {
+  await logInAsNewStudent(page, request);
+  await page.goto("/practice");
+  await page.getByRole("link", { name: "Bank officer, first exam" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Bank officer, first exam" })).toBeVisible();
+  await expect(page.getByRole("link", { name: /IBPS officer notice, 2026/ })).toBeVisible();
+  await expectGoodPage(page);
+  await button(page, "Bank officer, first exam: Start, 60 minutes").click();
+
+  const part = (name: string) => page.getByRole("heading", { level: 2, name });
+  await expect(part("Part 1 of 3: English")).toBeVisible();
+  await expect(page.getByRole("timer")).toHaveText(/^(20:00|19:\d\d)$/);
+  await expect(page.getByText("0 of 30 answered")).toBeVisible();
+  await expectGoodPage(page);
+  const saved = page.waitForResponse("**/answer");
+  await question(page, 1).getByRole("radio").first().check();
+  await saved;
+  await button(page, "Next part").click();
+  await expect(page.getByText(/^29 questions have no answer. You can’t come back to this part.$/)).toBeVisible();
+  await button(page, "Next part anyway").click();
+
+  await expect(part("Part 2 of 3: Maths")).toBeFocused();
+  await expect(page.getByText("0 of 35 answered")).toBeVisible();
+  await page.reload();
+  await expect(part("Part 2 of 3: Maths")).toBeVisible();
+  await button(page, "Next part").click();
+  await button(page, "Next part anyway").click();
+  await expect(part("Part 3 of 3: Reasoning")).toBeVisible();
+  await button(page, "Finish").click();
+  await button(page, "Finish anyway").click();
+
+  // One answer in English is worth 1 mark if it is right and takes 0.25 if it is wrong.
+  await expect(page.getByText(/^(1|-0.25) of 100 marks$/)).toBeVisible();
+  await expect(page.getByRole("row", { name: /^Maths 0 0 35 0 of 30$/ })).toBeVisible();
+  await expectGoodPage(page);
+  await page.getByText("Reasoning: answers and explanations").click();
+  await expect(page.getByText("Correct answer").filter({ visible: true })).toHaveCount(35);
+  await page.goto("/practice");
+  await expect(page.getByText(/of 100 marks$/)).toBeVisible();
+  await expect(page.getByText("(study this again)").filter({ visible: true }).first()).toBeVisible();
+  await expectGoodPage(page);
 });

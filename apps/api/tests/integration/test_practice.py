@@ -9,6 +9,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy import Engine, text
 
 from vidyora.modules.practice import service
+from vidyora.modules.practice.exams import EXAMS
 from vidyora.modules.practice.questions import questions, subjects
 
 pytestmark = pytest.mark.integration
@@ -63,7 +64,7 @@ def test_a_test_covers_every_topic_and_hides_the_answers(asha: TestClient) -> No
     data = asha.get(test).json()
     assert len({one["id"] for one in data["questions"]}) == service.QUESTIONS
     counts = Counter(one["topic"] for one in data["questions"])
-    assert sorted(counts.values()) == [2, 2, 3, 3]
+    assert sorted(counts.values()) == [1, 1, 2, 2, 2, 2]
     assert 590 <= data["seconds_left"] <= 600
     assert data["right"] is None
     assert all(one["answer"] is None and one["why"] is None for one in data["questions"])
@@ -95,9 +96,10 @@ def test_results_show_the_answers_and_the_weak_topics(asha: TestClient) -> None:
     assert result["right"] == 10 - percentages
     assert all(one["why"] and one["answer"] is not None for one in result["questions"])
 
-    take(asha, lambda one: one["topic"] != "Percentages")
+    for _ in range(2):
+        take(asha, lambda one: one["topic"] != "Percentages")
     home = asha.get("/practice").json()
-    assert [past["total"] for past in home["past"]] == [10, 10]
+    assert [past["total"] for past in home["past"]] == [10, 10, 10]
     topics = {one["name"]: one for one in home["subjects"][0]["topics"]}
     assert [name for name, one in topics.items() if one["weak"]] == ["Percentages"]
     assert topics["Percentages"]["right"] == 0
@@ -108,8 +110,7 @@ def test_results_show_the_answers_and_the_weak_topics(asha: TestClient) -> None:
 def test_a_few_answers_are_not_enough_to_call_a_topic_weak(asha: TestClient) -> None:
     take(asha, lambda one: False)
     topics = asha.get("/practice").json()["subjects"][0]["topics"]
-    assert all(one["weak"] == (one["asked"] >= 3) for one in topics)
-    assert not all(one["weak"] for one in topics)
+    assert all(one["asked"] < 3 and not one["weak"] for one in topics)
 
 
 def test_old_mistakes_stop_counting(asha: TestClient) -> None:
@@ -185,3 +186,106 @@ def test_tests_are_in_the_download(asha: TestClient) -> None:
     assert (record["subject"], record["right"]) == ("Maths", 10)
     assert record["answers"][0]["question"]
     assert record["answers"][0]["your_answer"]
+
+
+def test_every_exam_can_be_filled_with_our_questions() -> None:
+    for exam in EXAMS.values():
+        assert sum(part.questions for part in exam.parts) == 100
+        assert sum(part.minutes for part in exam.parts) == 60
+        for part in exam.parts:
+            ready = [one for one in subjects()[part.subject].questions if not one.retired]
+            assert len(ready) >= part.questions
+
+
+def test_an_exam_opens_one_part_at_a_time(asha: TestClient) -> None:
+    test = started(asha, "ibps-officer")
+    first = asha.get(test).json()
+    assert (len(first["questions"]), first["part"], first["out_of"]) == (30, 0, 100)
+    assert [part["name"] for part in first["parts"]] == ["English", "Maths", "Reasoning"]
+    assert 1190 <= first["seconds_left"] <= 1200
+    assert first["marks"] is None
+    assert all(part["marks"] is None for part in first["parts"])
+    question = first["questions"][0]["id"]
+
+    for _ in range(2):  # pressing twice must not jump over a part
+        assert asha.post(f"{test}/next", json={"part": 0}).status_code == 204
+    second = asha.get(test).json()
+    assert (len(second["questions"]), second["part"]) == (35, 1)
+    assert not {one["id"] for one in second["questions"]} & {
+        one["id"] for one in first["questions"]
+    }
+    assert give(asha, test, question, 0).json()["code"] == "part_closed"
+
+    asha.post(f"{test}/next", json={"part": 1})
+    asha.post(f"{test}/next", json={"part": 2})
+    done = asha.get(test).json()
+    assert (done["finished"], len(done["questions"]), done["marks"]) == (True, 100, 0)
+    assert Counter(one["part"] for one in done["questions"]) == {0: 30, 1: 35, 2: 35}
+
+
+def test_wrong_answers_lose_a_quarter_of_the_marks(asha: TestClient) -> None:
+    test = started(asha, "ibps-officer")
+    for part in range(3):
+        for place, one in enumerate(asha.get(test).json()["questions"][:15]):
+            answer = questions()[one["id"]].answer
+            give(asha, test, one["id"], answer if place < 10 else (answer + 1) % 4)
+        asha.post(f"{test}/next", json={"part": part})
+    done = asha.get(test).json()
+    # 10 right and 5 wrong are worth 8.75 questions, of 1, 30/35 and 40/35 marks each.
+    assert [part["marks"] for part in done["parts"]] == [8.75, 7.5, 10]
+    assert all((part["right"], part["wrong"]) == (10, 5) for part in done["parts"])
+    assert (done["marks"], done["right"]) == (26.25, 30)
+    past = asha.get("/practice").json()["past"][0]
+    assert (past["subject"], past["marks"], past["out_of"]) == (
+        "Bank officer, first exam",
+        26.25,
+        100,
+    )
+    record = asha.get("/privacy/export").json()["practice_tests"][0]
+    assert (record["marks"], len(record["answers"])) == (26.25, 100)
+    # The exam also shows what to study again in each subject.
+    assert all(topic["asked"] for topic in asha.get("/practice").json()["subjects"][0]["topics"])
+
+
+def test_parts_follow_each_other_while_the_student_is_away(
+    asha: TestClient, engine: Engine
+) -> None:
+    def away(minutes: int) -> None:
+        with engine.begin() as connection:
+            connection.execute(
+                text("UPDATE practice_tests SET ends_at = ends_at - make_interval(mins => :m)"),
+                {"m": minutes},
+            )
+
+    test = started(asha, "ssc-clerk")
+    away(20)  # the first part lasts 15 minutes, so 10 are left of the second
+    data = asha.get(test).json()
+    assert (data["part"], len(data["questions"])) == (1, 25)
+    assert 590 <= data["seconds_left"] <= 600
+    away(60)
+    assert asha.get("/practice").json()["open"] is None
+    assert asha.get(test).json()["finished"]
+
+
+def test_extra_time_and_no_clock_in_an_exam(asha: TestClient) -> None:
+    body = {"subject": "ssc-graduate", "extra_time": True}
+    test = f"/practice/tests/{asha.post('/practice/tests', json=body).json()['id']}"
+    assert 1190 <= asha.get(test).json()["seconds_left"] <= 1200
+    asha.post(f"{test}/next", json={"part": 0})
+    assert 1190 <= asha.get(test).json()["seconds_left"] <= 1200
+    asha.post(f"{test}/finish")
+    assert asha.get(test).json()["finished"]
+
+    slow = started(asha, "ssc-graduate", timed=False)
+    asha.post(f"{slow}/next", json={"part": 0})
+    data = asha.get(slow).json()
+    assert (data["part"], data["seconds_left"]) == (1, None)
+
+
+def test_a_reading_question_comes_with_its_text(asha: TestClient) -> None:
+    test = started(asha, "ibps-clerk")
+    asked = asha.get(test).json()["questions"]
+    texts = [one["passage"] for one in asked if one["topic"] == "Reading"]
+    assert texts
+    assert all(texts)
+    assert [one["passage"] for one in asked[-len(texts) :]] == sorted(texts)

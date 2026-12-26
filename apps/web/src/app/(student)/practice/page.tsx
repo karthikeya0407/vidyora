@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { buttonStyle } from "@/components/ui/button";
 import { day } from "@/features/careers/sources";
-import type { PracticeHome, Subject } from "@/features/practice/practice";
+import { sum, type Exam, type PracticeHome, type Subject } from "@/features/practice/practice";
 import { StartButtons } from "@/features/practice/start-buttons";
 import { readPrivate } from "@/lib/backend";
 
@@ -21,18 +21,17 @@ export default function PracticePage() {
 }
 
 async function Practice() {
-  const { questions, minutes, subjects, open, past } = await readPrivate<PracticeHome>("/practice");
+  const { questions, minutes, subjects, open, past, exams } = await readPrivate<PracticeHome>("/practice");
   return (
     <>
       <p className="mt-4 max-w-prose text-lg text-evergreen/85">
-        Short tests of {questions} questions, with every answer explained. These subjects come up in many bank, railway
-        and government exams. We wrote the questions ourselves. They are not past papers, and the real exams are
-        longer and often harder.
+        Short tests of {questions} questions and full-length exams, with every answer explained. We wrote the questions
+        ourselves. They are not past papers, and the real exams are often harder.
       </p>
       {open && (
         <section aria-labelledby="open" className="panel mt-6 p-5 sm:p-6">
           <h2 id="open" className="text-2xl font-semibold">
-            Your {open.subject} test is still open
+            Your test is still open: {open.subject}
           </h2>
           <p className="mt-1 mb-5 text-lg text-evergreen/85">Finish it before you start another one.</p>
           <Link href={`/practice/${open.id}`} className={buttonStyle()}>
@@ -40,7 +39,9 @@ async function Practice() {
           </Link>
         </section>
       )}
-      <div className="mt-6 grid gap-4 xl:grid-cols-3">
+      <Exams exams={exams} />
+      <h2 className="mt-10 text-2xl font-semibold">Short tests</h2>
+      <div className="mt-4 grid gap-4 lg:grid-cols-2">
         {subjects.map((subject) => (
           <SubjectPanel key={subject.id} subject={subject}>
             {!open && <StartButtons subject={subject.id} name={subject.name} minutes={minutes} />}
@@ -53,18 +54,15 @@ async function Practice() {
             Your finished tests
           </h2>
           <ul className="divide-y divide-evergreen/10 border-t border-evergreen/10">
-            {past.map(({ id, subject, finished_at, right, total }) => (
+            {past.map(({ id, subject, finished_at, right, total, marks, out_of }) => (
               <li key={id} className="flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-3 text-lg sm:px-6">
                 <Link href={`/practice/${id}`} className="font-semibold underline underline-offset-4">
                   {subject}
-                  <span className="sr-only">
-                    {" "}
-                    on {day(finished_at)}, {right} of {total}
-                  </span>
+                  <span className="sr-only"> on {day(finished_at)}</span>
                 </Link>
                 <span className="text-evergreen/75">{day(finished_at)}</span>
                 <span className="ml-auto font-semibold">
-                  {right} of {total}
+                  {out_of ? `${marks} of ${out_of} marks` : `${right} of ${total} right`}
                 </span>
               </li>
             ))}
@@ -75,18 +73,44 @@ async function Practice() {
   );
 }
 
+function Exams({ exams }: { exams: Exam[] }) {
+  return (
+    <section aria-labelledby="exams" className="panel mt-6 overflow-clip">
+      <h2 id="exams" className="px-5 py-4 text-xl font-semibold sm:px-6">
+        Full-length exams
+      </h2>
+      <ul className="divide-y divide-evergreen/10 border-t border-evergreen/10">
+        {exams.map(({ id, name, about, parts }) => (
+          <li key={id} className="flex flex-wrap items-center gap-x-6 gap-y-1 px-5 py-4 text-lg sm:px-6">
+            <div className="grow">
+              <Link href={`/practice/exams/${id}`} className="font-semibold underline underline-offset-4">
+                {name}
+              </Link>
+              <p className="text-evergreen/75">{about}</p>
+            </div>
+            <p>
+              {sum(parts.map(({ questions }) => questions))} questions, {sum(parts.map(({ minutes }) => minutes))}{" "}
+              minutes
+            </p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
 function SubjectPanel({ subject, children }: { subject: Subject; children: React.ReactNode }) {
   const { id, name, about, topics } = subject;
   const started = topics.some(({ asked }) => asked > 0);
   return (
     <section aria-labelledby={id} className="panel flex flex-col p-5 sm:p-6">
-      <h2 id={id} className="text-2xl font-semibold">
+      <h3 id={id} className="text-xl font-semibold">
         {name}
-      </h2>
+      </h3>
       <p className="mt-1 text-lg text-evergreen/85">{about}</p>
       {started && (
         <>
-          <h3 className="mt-5 font-semibold">Your last tests</h3>
+          <h4 className="mt-5 font-semibold">Your last tests</h4>
           <ul className="mt-2 space-y-3">
             {topics.map((topic) => (
               <li key={topic.name}>
