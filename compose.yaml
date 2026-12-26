@@ -6,10 +6,11 @@ x-api: &api
   build:
     context: apps/api
     target: dev
-  environment:
+  environment: &api-environment
     ENVIRONMENT: ${ENVIRONMENT:-development}
-    POSTGRES_USER: ${POSTGRES_USER}
-    POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    # The restricted account. Only "migrate" below gets the database's main account.
+    POSTGRES_USER: vidyora_app
+    POSTGRES_PASSWORD: ${APP_DB_PASSWORD:?Run scripts/setup.ps1 first}
     POSTGRES_DB: ${POSTGRES_DB}
     POSTGRES_HOST: db
     POSTGRES_PORT: 5432
@@ -42,10 +43,23 @@ services:
     mem_limit: 512m
     restart: "no"
 
-  # Brings the database structure up to date, then exits.
+  # Catches every email VIDYORA sends. Read them at http://localhost:8025
+  mail:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:8025:8025"
+    mem_limit: 64m
+    restart: "no"
+
+  # Brings the database structure up to date, then exits. Also used to run the tests.
   migrate:
     <<: *api
-    command: ["alembic", "upgrade", "head"]
+    environment:
+      <<: *api-environment
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD}
+    command: ["python", "-m", "vidyora.core.prepare_database"]
     depends_on:
       db:
         condition: service_healthy
@@ -57,6 +71,8 @@ services:
     depends_on:
       migrate:
         condition: service_completed_successfully
+      mail:
+        condition: service_started
     healthcheck:
       # "live", not "ready": a database outage should not mark the backend itself as broken.
       test: ["CMD", "python", "-c", "import urllib.request as u; u.urlopen('http://127.0.0.1:8100/health/live', timeout=2)"]

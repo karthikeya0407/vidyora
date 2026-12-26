@@ -13,17 +13,45 @@ Last updated: 26 December 2026
 | 0.5 Live system status | Completed, tested | 6 automated tests; database and backend stopped and restarted by hand |
 | 0.6 Checks, README, status | Completed, tested | `scripts/check.ps1` |
 
+## Phase 1: Accounts and profile
+
+| Step | Status | Evidence |
+|---|---|---|
+| 1.1 Registration, email confirmation, login, logout, password reset (adults only) | Completed, tested | 41 new backend tests; browser journeys on desktop and phone sizes |
+| 1.2 Onboarding and student profile | Completed, tested | 20 new backend tests; 3 new browser journeys on desktop and phone sizes; accessibility checks on every question |
+| 1.3 Guardian consent, data export, correction and account deletion | Pending | Needs legal advice before minors can join |
+
+## Must be done before real users
+
+- **Limit by network address.** Password tries are limited per email. Limiting by network address needs the hosting setup, because locally everyone appears to be one visitor.
+- Terms of use and a privacy notice, written with legal advice, and agreement to them at registration.
+- A real email service. Emails go only to the local test mailbox today.
+- Someone could lock a known email out of login for 15 minutes by guessing wrongly on purpose. Resetting the password lifts it.
+
+## How profiles are protected
+
+- The backend uses a restricted database account, `vidyora_app`. It cannot change the database structure or erase the audit record.
+- PostgreSQL shows a student only their own profile, goals and lists, even if our code forgets to filter.
+- **Every new table with student data must be added to this protection in its migration.** A test lists the protected tables.
+- Account tables (`users`, `sessions`, `email_tokens`) cannot use this protection, because they are read before anyone is logged in.
+
+## Known limits of the profile
+
+- Familiar names for education levels exist for India only. Other countries see general names. Add more in `apps/web/src/features/onboarding/choices.ts`.
+- The questions are in English. Answers can be in any language.
+- Age is not asked again, because everyone is an adult for now.
+
 ## Not verified
 
-- Tests in a real browser are not automated yet. Playwright arrives with login in Phase 1.
-- Only one browser engine and two screen sizes were looked at.
+- Only Microsoft Edge has been tested. Safari and Firefox have not.
+- Not yet tried with a screen reader. Automated accessibility checks pass on every page.
 - Telugu and Hindi sentences on the home page need a check by a fluent speaker.
 
 ## Pending
 
-Phases 1 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
+The rest of Phase 1, then Phases 2 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
 
 ## Needed from the owner
 
-- Original logo file (SVG or large PNG).
+- Original logo file (SVG or large PNG), saved in `apps/web/public/brand`.
 - Legal advice on children's data before anyone under 18 uses VIDYORA.

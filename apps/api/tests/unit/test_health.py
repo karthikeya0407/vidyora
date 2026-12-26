@@ -54,7 +54,12 @@ def test_password_is_hidden_when_settings_are_printed() -> None:
 
 def test_api_docs_are_off_in_production(monkeypatch: pytest.MonkeyPatch) -> None:
     production = Settings(
-        environment="production", postgres_user="u", postgres_password="p", postgres_db="d"
+        environment="production",
+        postgres_user="u",
+        postgres_password="p",
+        postgres_db="d",
+        public_url="https://vidyora.example",
+        smtp_username="mailer",
     )
     monkeypatch.setattr("vidyora.main.get_settings", lambda: production)
     client = TestClient(create_app())

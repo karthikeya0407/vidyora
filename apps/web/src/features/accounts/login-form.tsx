@@ -1,0 +1,34 @@
+"use client";
+
+import Link from "next/link";
+import { Notice } from "@/components/ui/notice";
+import { PrivateForm } from "@/components/ui/private-form";
+import { TextField } from "@/components/ui/text-field";
+import { openFresh } from "@/lib/open-fresh";
+import { AccountPage } from "./account-page";
+import { useForm } from "./use-form";
+
+export function LoginForm() {
+  const { busy, failure, submit } = useForm("/auth/login", () => openFresh("/dashboard"));
+
+  return (
+    <AccountPage title="Log in">
+      <PrivateForm onSubmit={submit} busy={busy} action="Log in" busyLabel="Logging in">
+        <TextField label="Email" name="email" type="email" autoComplete="username" required />
+        <TextField label="Password" name="password" type="password" autoComplete="current-password" maxLength={128} required />
+        <Notice>{failure?.message}</Notice>
+      </PrivateForm>
+      <p>
+        <Link href="/forgot-password" className="font-semibold underline underline-offset-4">
+          I forgot my password
+        </Link>
+      </p>
+      <p>
+        New to VIDYORA?{" "}
+        <Link href="/register" className="font-semibold underline underline-offset-4">
+          Create an account
+        </Link>
+      </p>
+    </AccountPage>
+  );
+}

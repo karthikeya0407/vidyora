@@ -5,6 +5,8 @@ from sqlalchemy import create_engine, pool
 
 from vidyora.core.database import Base
 from vidyora.core.settings import get_settings
+from vidyora.modules.identity import models as identity_models  # noqa: F401  (registers tables)
+from vidyora.modules.profiles import models as profile_models  # noqa: F401
 
 
 def run_migrations() -> None:

@@ -70,9 +70,9 @@ None are needed for the first milestone.
 
 ## 2. Project creation plan
 
-`C:\dev` exists and `C:\dev\vidyora` does not, so the start is clean. No old project folder will be read or reused.
+**Location:** the project was started in `C:\dev\vidyora` and moved to `E:\github projects\vidyora` on 26 December 2026 at the owner's request. No old project folder will be read or reused.
 
-1. Create `C:\dev\vidyora` and turn on Git.
+1. Create the project folder and turn on Git.
 2. Add `.gitignore` **before anything else**, so secrets can never be saved into history.
 3. Add `.env.example`, which lists setting names with no real secrets. Your real `.env` stays only on your computer.
 4. Save this blueprint in `docs/`.
@@ -168,7 +168,7 @@ Errors will be shown with an icon and clear words, because your palette has no r
 ## 4. Folder structure
 
 ```
-C:\dev\vidyora\
+vidyora\
 ├─ apps\
 │  ├─ web\                     WEBSITE
 │  │  ├─ public\brand\         official logo files only
@@ -242,7 +242,7 @@ Each backend module has the same four files: `models.py` (tables), `schemas.py` 
 | Group | Tables |
 |---|---|
 | Identity | `users`, `sessions`, `roles`, `consents`, `guardian_links`, `audit_events` |
-| Profile | `student_profiles`, `education_records`, `student_subjects`, `student_interests`, `student_skills`, `career_goals`, `study_availability` |
+| Profile | `student_profiles` (place, studies, learning, study time), `career_goals`, `profile_items` (subjects, interests, skills, strengths, difficulties) |
 | Roadmap | `roadmaps`, `roadmap_versions`, `milestones`, `milestone_links`, `milestone_progress` |
 | Learning | `activities`, `bookmarks`, `notes`, `reading_progress`, `uploads` |
 | Assessment | `submissions`, `evaluations`, `criterion_scores`, `test_attempts`, `attempt_answers` |

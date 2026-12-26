@@ -1,0 +1,15 @@
+import "server-only";
+
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+
+const API_URL = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:8100";
+
+/** Reads something private for the person who is logged in. Everyone else goes to the login page. */
+export async function readPrivate<T>(path: string): Promise<T> {
+  const cookie = (await cookies()).toString();
+  const response = await fetch(`${API_URL}${path}`, { headers: { cookie }, cache: "no-store" });
+  if (response.status === 401) redirect("/login");
+  if (!response.ok) throw new Error(`The backend answered ${response.status}`);
+  return response.json();
+}

@@ -1,0 +1,153 @@
+"""Web addresses for accounts and login."""
+
+from typing import Annotated
+
+from fastapi import APIRouter, BackgroundTasks, Depends, Response
+from sqlalchemy import Engine
+
+from vidyora.core.database import get_engine
+from vidyora.core.errors import AppError
+from vidyora.core.mail import Mail, Mailer, get_mailer
+from vidyora.core.settings import Settings
+from vidyora.modules.identity import service
+from vidyora.modules.identity.dependencies import (
+    AppSettings,
+    CurrentUser,
+    DatabaseSession,
+    SessionToken,
+    cookie_name,
+)
+from vidyora.modules.identity.models import User
+from vidyora.modules.identity.schemas import (
+    Accepted,
+    CurrentUserOutput,
+    ForgotPasswordInput,
+    LoginInput,
+    RegisterInput,
+    ResetPasswordInput,
+    VerifyEmailInput,
+)
+
+router = APIRouter(prefix="/auth", tags=["accounts"])
+AppMailer = Annotated[Mailer, Depends(get_mailer)]
+
+
+def _set_cookie(response: Response, settings: Settings, token: str) -> None:
+    response.set_cookie(
+        cookie_name(settings),
+        token,
+        max_age=int(service.SESSION_LIFETIME.total_seconds()),
+        httponly=True,  # scripts on the page cannot read it
+        secure=settings.environment == "production",
+        samesite="lax",
+        path="/",
+    )
+
+
+def _clear_cookie(response: Response, settings: Settings) -> None:
+    response.delete_cookie(
+        cookie_name(settings),
+        httponly=True,
+        secure=settings.environment == "production",
+        samesite="lax",
+        path="/",
+    )
+
+
+def _describe(user: User) -> CurrentUserOutput:
+    return CurrentUserOutput(
+        id=user.id, display_name=user.display_name, email=user.email, role=user.role
+    )
+
+
+@router.post("/register", status_code=202)
+def register(
+    data: RegisterInput,
+    session: DatabaseSession,
+    settings: AppSettings,
+    mailer: AppMailer,
+    tasks: BackgroundTasks,
+) -> Accepted:
+    mail = service.register(session, data, settings.public_url)
+    if mail:
+        tasks.add_task(mailer.send, mail)
+    return Accepted()
+
+
+@router.post("/verify-email")
+def verify_email(
+    data: VerifyEmailInput, response: Response, session: DatabaseSession, settings: AppSettings
+) -> CurrentUserOutput:
+    user, token = service.verify_email(session, data.token, data.password)
+    _set_cookie(response, settings, token)
+    return _describe(user)
+
+
+@router.post("/login")
+def login(
+    data: LoginInput,
+    response: Response,
+    session: DatabaseSession,
+    settings: AppSettings,
+    mailer: AppMailer,
+    old_token: SessionToken,
+) -> CurrentUserOutput:
+    result = service.login(session, data, settings.public_url)
+    if result is None or isinstance(result, Mail):
+        if result:
+            # Sent now, not in the background: background work is skipped when we raise an error.
+            mailer.send(result)
+        raise AppError(
+            403, "email_not_confirmed", "Confirm your email first. Check your inbox for our link."
+        )
+    user, token = result
+    if old_token:
+        service.logout(session, old_token)
+    _set_cookie(response, settings, token)
+    return _describe(user)
+
+
+@router.get("/me")
+def me(user: CurrentUser) -> CurrentUserOutput:
+    return _describe(user)
+
+
+@router.post("/logout", status_code=204)
+def logout(
+    response: Response, session: DatabaseSession, settings: AppSettings, token: SessionToken
+) -> None:
+    if token:
+        service.logout(session, token)
+    _clear_cookie(response, settings)
+
+
+@router.post("/logout-everywhere", status_code=204)
+def logout_everywhere(
+    response: Response, session: DatabaseSession, settings: AppSettings, user: CurrentUser
+) -> None:
+    service.logout_everywhere(session, user)
+    _clear_cookie(response, settings)
+
+
+@router.post("/forgot-password", status_code=202)
+def forgot_password(
+    data: ForgotPasswordInput,
+    settings: AppSettings,
+    mailer: AppMailer,
+    engine: Annotated[Engine, Depends(get_engine)],
+    tasks: BackgroundTasks,
+) -> Accepted:
+    tasks.add_task(service.send_reset_email, engine, mailer, data.email, settings.public_url)
+    return Accepted()
+
+
+@router.post("/reset-password", status_code=204)
+def reset_password(
+    data: ResetPasswordInput,
+    session: DatabaseSession,
+    settings: AppSettings,
+    mailer: AppMailer,
+    tasks: BackgroundTasks,
+) -> None:
+    mail = service.reset_password(session, data.token, data.password, settings.public_url)
+    tasks.add_task(mailer.send, mail)

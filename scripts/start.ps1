@@ -11,5 +11,5 @@ if (Get-NetTCPConnection -State Listen -LocalPort 3100 -ErrorAction SilentlyCont
     Write-Host 'The website is already running: http://localhost:3100'
     exit 0
 }
-Write-Host 'Website: http://localhost:3100    Backend guide: http://localhost:8100/docs'
+Write-Host 'Website: http://localhost:3100    Backend guide: http://localhost:8100/docs    Test mailbox: http://localhost:8025'
 npm --prefix (Join-Path $root 'apps/web') run dev

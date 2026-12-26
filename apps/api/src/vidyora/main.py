@@ -2,13 +2,18 @@
 
 from fastapi import FastAPI
 
+from vidyora.core.errors import add_error_handlers
 from vidyora.core.settings import get_settings
+from vidyora.core.web_security import add_web_security
+from vidyora.modules.identity.router import router as identity_router
+from vidyora.modules.profiles.router import router as profiles_router
 from vidyora.modules.system.router import router as system_router
 
 
 def create_app() -> FastAPI:
     # The interactive API page is useful while building, but stays off in production.
-    show_docs = get_settings().environment != "production"
+    settings = get_settings()
+    show_docs = settings.environment != "production"
     app = FastAPI(
         title="VIDYORA API",
         version="0.1.0",
@@ -16,7 +21,11 @@ def create_app() -> FastAPI:
         redoc_url=None,
         openapi_url="/openapi.json" if show_docs else None,
     )
+    add_error_handlers(app)
+    add_web_security(app, settings)
     app.include_router(system_router)
+    app.include_router(identity_router)
+    app.include_router(profiles_router)
     return app
 
 

@@ -5,6 +5,8 @@ description = "VIDYORA backend"
 requires-python = ">=3.14,<3.15"
 dependencies = [
     "alembic>=1.20.1",
+    "argon2-cffi>=25.1.0",
+    "email-validator>=2.4.0",
     "fastapi>=0.168.5",
     "psycopg[binary]>=3.3.11",
     "pydantic-settings>=2.16.4",
@@ -17,7 +19,7 @@ package = false
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = ["src"]
+pythonpath = ["src", "."]
 addopts = "-q -p no:cacheprovider"
 markers = ["integration: needs the Docker database"]
 
@@ -29,7 +31,8 @@ src = ["src", "tests"]
 select = ["E", "F", "I", "UP", "B", "S", "SIM"]
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S105", "S106"]
+"tests/**" = ["S101", "S105", "S106", "S608"]
+"migrations/**" = ["E501"]
 
 [tool.mypy]
 strict = true
