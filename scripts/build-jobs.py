@@ -55,6 +55,7 @@ ALREADY_CHECKED = {
     "17-2051.00",  # Civil Engineers
     "17-2141.00",  # Mechanical Engineers
     "23-1011.00",  # Lawyers
+    "29-1021.00",  # Dentists, General
     "29-1051.00",  # Pharmacists
     "29-1123.00",  # Physical Therapists
     "29-1131.00",  # Veterinarians

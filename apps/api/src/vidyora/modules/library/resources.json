@@ -38,7 +38,9 @@
       "soldier/ready",
       "ips-officer/prelims",
       "ias-officer/prelims",
-      "physiotherapist/subjects"
+      "physiotherapist/subjects",
+      "dentist/subjects",
+      "ssc-officer/tier-1"
     ]
   },
   {
@@ -71,7 +73,9 @@
       "electrician/ready",
       "motor-mechanic/ready",
       "physiotherapist/subjects",
-      "physiotherapist/neet"
+      "physiotherapist/neet",
+      "dentist/subjects",
+      "dentist/neet"
     ]
   },
   {
@@ -92,7 +96,8 @@
     "steps": [
       "doctor/neet",
       "veterinarian/neet",
-      "physiotherapist/neet"
+      "physiotherapist/neet",
+      "dentist/neet"
     ]
   },
   {
@@ -113,7 +118,8 @@
     "steps": [
       "doctor/neet",
       "veterinarian/neet",
-      "physiotherapist/neet"
+      "physiotherapist/neet",
+      "dentist/neet"
     ]
   },
   {
@@ -132,7 +138,8 @@
       "doctor/subjects",
       "nurse/join-bsc",
       "veterinarian/subjects",
-      "physiotherapist/subjects"
+      "physiotherapist/subjects",
+      "dentist/subjects"
     ]
   },
   {
@@ -187,7 +194,8 @@
       "nurse/join-bsc",
       "nurse/join-gnm",
       "pharmacist/bpharm",
-      "physiotherapist/degree"
+      "physiotherapist/degree",
+      "dentist/degree"
     ]
   },
   {
@@ -243,7 +251,8 @@
     "checked_on": "2026-12-26",
     "steps": [
       "pharmacist/bpharm",
-      "veterinarian/degree"
+      "veterinarian/degree",
+      "dentist/degree"
     ]
   },
   {
@@ -873,7 +882,87 @@
     "note": "Examples are from the United States.",
     "checked_on": "2026-12-26",
     "steps": [
-      "bank-officer/mains"
+      "bank-officer/mains",
+      "sbi-officer/mains"
+    ]
+  },
+  {
+    "id": "sbi-po-notice",
+    "title": "SBI officer exam pattern",
+    "publisher": "State Bank of India",
+    "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf?t=1781759726353",
+    "kind": "syllabus",
+    "about": "The official notice. The part called “Selection procedure” shows every test, its marks and its time.",
+    "subjects": [
+      "Banking",
+      "Reasoning",
+      "Mathematics",
+      "English"
+    ],
+    "note": "This is for the 2026 exam. Check for the 2027 notice before you prepare.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "sbi-officer/prelims",
+      "sbi-officer/mains"
+    ]
+  },
+  {
+    "id": "ibps-csa-notice",
+    "title": "Bank clerk exam pattern",
+    "publisher": "Institute of Banking Personnel Selection",
+    "url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+    "kind": "syllabus",
+    "about": "The official notice, with every test, its marks, its time and the languages for each state.",
+    "subjects": [
+      "Banking",
+      "Reasoning",
+      "Mathematics",
+      "English"
+    ],
+    "note": "This is for the 2026 exam. Check for the 2027 notice before you prepare.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "bank-clerk/prelims",
+      "bank-clerk/mains",
+      "bank-clerk/language"
+    ]
+  },
+  {
+    "id": "ssc-cgl-syllabus",
+    "title": "SSC graduate exam syllabus",
+    "publisher": "Staff Selection Commission",
+    "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+    "kind": "syllabus",
+    "about": "The official notice. Section 13 has the exam pattern and the syllabus for both exams.",
+    "subjects": [
+      "General studies",
+      "Reasoning",
+      "Mathematics",
+      "English"
+    ],
+    "note": "This is for the 2026 exam. Check for the 2027 notice before you prepare.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "ssc-officer/tier-1",
+      "ssc-officer/tier-2"
+    ]
+  },
+  {
+    "id": "rrb-website",
+    "title": "Official railway recruitment website",
+    "publisher": "Railway Recruitment Boards",
+    "url": "https://rrb.indianrailways.gov.in/",
+    "kind": "guide",
+    "about": "Railway job notices and exam news. Open the full notice for the subjects, marks and rules of each exam.",
+    "subjects": [
+      "Railways"
+    ],
+    "note": "We could not open the full notice ourselves, so we have not checked it.",
+    "checked_on": "2026-12-26",
+    "steps": [
+      "railway-staff/choose-posts",
+      "railway-staff/first-test",
+      "railway-staff/second-test"
     ]
   }
 ]

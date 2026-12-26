@@ -231,6 +231,70 @@
       "url": "https://ncahp.abdm.gov.in/documents/Rules_Gazette.pdf",
       "dated": "28 March 2021",
       "checked_on": "2026-12-26"
+    },
+    {
+      "id": "sbi-po-2026",
+      "publisher": "State Bank of India",
+      "title": "Probationary officer notice, CRPD/PO/2026-27/09",
+      "url": "https://sbi.bank.in/csfile/18062026_1_Detailed_Adv.2026.pdf?t=1781759726353",
+      "dated": "18 June 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ibps-csa-2026",
+      "publisher": "Institute of Banking Personnel Selection",
+      "title": "Customer service associate notice, CRP CSA XVI",
+      "url": "https://www.ibps.in/wp-content/uploads/Notification_CRP_CSA_XVI-Final.pdf",
+      "dated": "August 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ssc-cgl-2026",
+      "publisher": "Staff Selection Commission",
+      "title": "Combined Graduate Level Examination 2026 notice",
+      "url": "https://ssc.gov.in/api/attachment/uploads/masterData/NoticeBoards/Notice_of_adv_cgl_2026.pdf",
+      "dated": "21 May 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "railway-ntpc-2026",
+      "publisher": "Ministry of Railways",
+      "title": "Press release on graduate jobs, CEN 06/2026",
+      "url": "https://rb.indianrailways.gov.in/public/cms/pdf/press_release/Indian_Railways_Announces_3,548_Graduate-Level_NTPC_Vacancies,_Opening_New_Career_Opportunities_for_Aspiring_Youth/2026/10/179178427260511OCT2026-1.pdf",
+      "dated": "11 October 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "bds-2012",
+      "publisher": "Dental Council of India",
+      "title": "Dental course rules, fifth change",
+      "url": "https://dciindia.gov.in/Rule_Regulation/Gazette/18.%20Revised%20BDS%20Course%20Regulations,%202007/Revised%20BDS%20Course%20Regulations,%202012%20(5th%20Amendment)%20-%20regarding%20implementation%20of%20NEET%20for%20UG%20courses%20from%202013-14.pdf",
+      "dated": "31 May 2012",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "bds-2013",
+      "publisher": "Dental Council of India",
+      "title": "Dental course rules, sixth change",
+      "url": "https://dciindia.gov.in/Rule_Regulation/Gazette/18.%20Revised%20BDS%20Course%20Regulations,%202007/Revised%20BDS%20Course%20Regulations,%202013%20(6th%20Amendment)%20-%20regarding%20BDS%20course%20duration.pdf",
+      "dated": "2013",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ndc-admission-2026",
+      "publisher": "National Dental Commission",
+      "title": "Advice to students and parents on BDS admission",
+      "url": "https://dciindia.gov.in/Admin/NewsArchives/Public%20Notice-Admission.pdf",
+      "dated": "22 September 2026",
+      "checked_on": "2026-12-26"
+    },
+    {
+      "id": "ndc-registration-2026",
+      "publisher": "National Dental Commission",
+      "title": "Circular on registration after the BDS course",
+      "url": "https://dciindia.gov.in/Admin/NewsArchives/M-1267.pdf",
+      "dated": "14 July 2026",
+      "checked_on": "2026-12-26"
     }
   ],
   "careers": [
@@ -1405,7 +1469,7 @@
       "not_confirmed": [
         "The rules for the 2027 exam. Its notice is not out yet",
         "The higher age limits for each group. The notice lists them",
-        "Joining SBI or a private bank. They choose their officers in other ways",
+        "Joining a private bank. They choose their officers in other ways. SBI has its own page here",
         "How long the training period is. Each bank decides"
       ],
       "facts": [
@@ -1514,6 +1578,341 @@
           "detail": "Only registered professionals may work as physiotherapists. After your degree, apply to the council in the state where you live.",
           "status": "official",
           "source_id": "ncahp-act"
+        }
+      ]
+    },
+    {
+      "slug": "sbi-officer",
+      "title": "SBI officer",
+      "other_names": [
+        "SBI PO",
+        "State Bank of India",
+        "SBI probationary officer",
+        "SBI"
+      ],
+      "field": "Business and finance",
+      "summary": "SBI officers serve customers, handle loans and accounts, and help to run branches of the State Bank of India.",
+      "tasks": [
+        "Help customers with accounts and services",
+        "Check loan requests",
+        "Make sure that money and records are correct",
+        "Guide the staff in a branch"
+      ],
+      "not_confirmed": [
+        "The rules for the 2027 exam. We have not seen its notice",
+        "The higher age limits for each group. The notice lists them",
+        "Other ways into SBI, such as clerk or specialist jobs"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Get a degree and check the rules",
+          "detail": "You need a degree in any subject. Final-year students can apply if they pass by the date in the notice. For the 2026 exam you had to be 21 to 30 years old on 1 April, with higher limits for some groups.",
+          "status": "official",
+          "source_id": "sbi-po-2026"
+        },
+        {
+          "key": "prelims",
+          "country_code": "IN",
+          "heading": "Pass the preliminary exam",
+          "detail": "It is a one-hour online test of English, number skills and reasoning. Wrong answers lose a quarter of the marks. These marks do not count in the final list.",
+          "status": "official",
+          "source_id": "sbi-po-2026"
+        },
+        {
+          "key": "mains",
+          "country_code": "IN",
+          "heading": "Pass the main exam",
+          "detail": "It tests reasoning and computers, data analysis, banking and general awareness, and English. You also type written answers. Each time you take this exam counts as one chance, and most people get six.",
+          "status": "official",
+          "source_id": "sbi-po-2026"
+        },
+        {
+          "key": "interview",
+          "country_code": "IN",
+          "heading": "Do well in the group exercise and interview",
+          "detail": "There is a personality test, a group exercise and an interview. The main exam counts for 75% of your final score, and the group exercise and interview for 25%.",
+          "status": "official",
+          "source_id": "sbi-po-2026"
+        },
+        {
+          "key": "join",
+          "country_code": "IN",
+          "heading": "Join and complete your training period",
+          "detail": "You may be on trial for two years. When you join, you sign an agreement to stay for three years or pay ₹2 lakh if you leave early.",
+          "status": "official",
+          "source_id": "sbi-po-2026"
+        }
+      ]
+    },
+    {
+      "slug": "bank-clerk",
+      "title": "Bank clerk",
+      "other_names": [
+        "Customer service associate",
+        "IBPS clerk",
+        "Bank cashier",
+        "Bank CSA"
+      ],
+      "field": "Business and finance",
+      "summary": "Bank clerks help customers at the counter, handle cash and keep records correct.",
+      "tasks": [
+        "Help customers at the counter",
+        "Take in and pay out money",
+        "Update accounts and records",
+        "Answer questions about bank services"
+      ],
+      "not_confirmed": [
+        "The rules for the 2027 exam. We have not seen its notice",
+        "The higher age limits for each group. The notice lists them",
+        "Joining SBI or a private bank as a clerk. They choose their staff in other ways"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Get a degree and check the rules",
+          "detail": "You need a degree in any subject, with your final result already declared when you apply. For the 2026 exam you had to be 20 to 28 years old on 1 August, with higher limits for some groups.",
+          "status": "official",
+          "source_id": "ibps-csa-2026"
+        },
+        {
+          "key": "computer",
+          "country_code": "IN",
+          "heading": "Learn to use a computer",
+          "detail": "You need a certificate, diploma or degree in computers, or to have studied computers as a subject at school or college.",
+          "status": "official",
+          "source_id": "ibps-csa-2026"
+        },
+        {
+          "key": "prelims",
+          "country_code": "IN",
+          "heading": "Pass the preliminary exam",
+          "detail": "It is a one-hour online test of English, number skills and reasoning. You must pass each part, and wrong answers lose a quarter of the marks.",
+          "status": "official",
+          "source_id": "ibps-csa-2026"
+        },
+        {
+          "key": "mains",
+          "country_code": "IN",
+          "heading": "Pass the main exam",
+          "detail": "It tests general and financial awareness, English, reasoning and number skills. Your place depends on these marks.",
+          "status": "official",
+          "source_id": "ibps-csa-2026"
+        },
+        {
+          "key": "language",
+          "country_code": "IN",
+          "heading": "Show that you know the local language",
+          "detail": "You must read, write, speak and understand a language of the state you apply for. You skip this test if you studied the language in Class 10 or above and can show the mark sheet.",
+          "status": "official",
+          "source_id": "ibps-csa-2026"
+        }
+      ]
+    },
+    {
+      "slug": "ssc-officer",
+      "title": "Government officer through SSC",
+      "other_names": [
+        "SSC",
+        "SSC CGL",
+        "CGL",
+        "Staff Selection Commission",
+        "Income tax inspector",
+        "Assistant section officer",
+        "Customs inspector"
+      ],
+      "field": "Public service",
+      "summary": "These officers work in central government offices, such as income tax, customs, audit and the ministries.",
+      "tasks": [
+        "Check records and applications",
+        "Prepare files, notes and reports",
+        "Make sure that rules are followed",
+        "Visit places to inspect them, in some posts"
+      ],
+      "not_confirmed": [
+        "The rules for the 2027 exam. We have not seen its notice",
+        "The higher age limits for each group. The notice lists them",
+        "The height, fitness and medical limits for each post. They are in the annexures of the notice",
+        "SSC jobs after Class 10 or Class 12. They have other exams"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Get a degree and check the rules",
+          "detail": "Most posts accept a degree in any subject, but some need Statistics or other subjects. Age limits differ by post. For the 2026 exam they were between 18 and 32 on 1 August, and many posts stopped at 27 or 30.",
+          "status": "official",
+          "source_id": "ssc-cgl-2026"
+        },
+        {
+          "key": "tier-1",
+          "country_code": "IN",
+          "heading": "Pass the first exam, Tier 1",
+          "detail": "It is a one-hour computer test of reasoning, general awareness, number skills and English. Each wrong answer loses half a mark.",
+          "status": "official",
+          "source_id": "ssc-cgl-2026"
+        },
+        {
+          "key": "tier-2",
+          "country_code": "IN",
+          "heading": "Pass the second exam, Tier 2",
+          "detail": "Everyone is tested in maths, reasoning, English, general awareness, computer knowledge and typing. A few posts need one more paper. Each wrong answer loses one mark.",
+          "status": "official",
+          "source_id": "ssc-cgl-2026"
+        },
+        {
+          "key": "choose-posts",
+          "country_code": "IN",
+          "heading": "Choose the posts you want",
+          "detail": "You list the posts in the order you prefer before the result comes out. You are not considered for a post that you leave out. Some posts have height, fitness or medical rules, so read them first.",
+          "status": "official",
+          "source_id": "ssc-cgl-2026"
+        },
+        {
+          "key": "documents",
+          "country_code": "IN",
+          "heading": "Show your documents",
+          "detail": "The department you are chosen for checks your certificates. It also does any physical and medical tests that your post needs.",
+          "status": "official",
+          "source_id": "ssc-cgl-2026"
+        }
+      ]
+    },
+    {
+      "slug": "railway-staff",
+      "title": "Railway staff",
+      "other_names": [
+        "Railway jobs",
+        "RRB",
+        "RRB NTPC",
+        "NTPC graduate",
+        "Goods train manager",
+        "Train guard",
+        "Railway clerk",
+        "Ticket supervisor"
+      ],
+      "field": "Public service",
+      "summary": "Railway staff keep trains, stations and railway offices running. This page is about the jobs for graduates.",
+      "tasks": [
+        "Look after the safe running of goods trains",
+        "Help with tickets and passenger services",
+        "Keep accounts and records",
+        "Work in shifts, in some posts"
+      ],
+      "not_confirmed": [
+        "The subjects and marks in each exam. We could not open the full notice, only the government’s press release about it",
+        "The eyesight and health limits for each post",
+        "The higher age limits for each group",
+        "Railway jobs after Class 10, Class 12, ITI or a diploma. They have other notices"
+      ],
+      "facts": [
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Get a degree and check the rules",
+          "detail": "You need a degree, and some posts have extra conditions. For the 2026 notice the age limit is 18 to 33 on 1 January 2027, with higher limits for some groups.",
+          "status": "official",
+          "source_id": "railway-ntpc-2026"
+        },
+        {
+          "key": "choose-posts",
+          "country_code": "IN",
+          "heading": "Choose your posts and apply",
+          "detail": "The 2026 notice has four kinds of jobs: goods train manager, ticket supervisor, accounts assistant and senior clerk. Read the conditions for each one on the official railway website, then apply online.",
+          "status": "official",
+          "source_id": "railway-ntpc-2026"
+        },
+        {
+          "key": "first-test",
+          "country_code": "IN",
+          "heading": "Pass the first computer test",
+          "detail": "This is the first stage of the selection.",
+          "status": "official",
+          "source_id": "railway-ntpc-2026"
+        },
+        {
+          "key": "second-test",
+          "country_code": "IN",
+          "heading": "Pass the second computer test",
+          "detail": "Selection is by merit. For clerk and accounts jobs there is no typing test in the 2026 notice, but your typing is checked after you join.",
+          "status": "official",
+          "source_id": "railway-ntpc-2026"
+        },
+        {
+          "key": "documents",
+          "country_code": "IN",
+          "heading": "Show your documents and pass the medical check",
+          "detail": "Your certificates are checked, and you have a medical examination as your post requires.",
+          "status": "official",
+          "source_id": "railway-ntpc-2026"
+        }
+      ]
+    },
+    {
+      "slug": "dentist",
+      "title": "Dentist",
+      "other_names": [
+        "Dental surgeon",
+        "BDS",
+        "Bachelor of Dental Surgery",
+        "Orthodontist"
+      ],
+      "field": "Health",
+      "summary": "Dentists treat problems of the teeth, gums and mouth, and teach people how to prevent them.",
+      "tasks": [
+        "Examine teeth and gums",
+        "Fill, clean and remove teeth",
+        "Explain treatment to patients",
+        "Teach people how to care for their teeth"
+      ],
+      "not_confirmed": [
+        "The minimum age for joining. We could not read that page of the rules",
+        "When the new National Exit Test for dentists will start. The law plans one, and you may need to pass it before you can work",
+        "The NEET marks needed in your year. The government can lower them",
+        "The fee and the steps for registering in your state"
+      ],
+      "facts": [
+        {
+          "key": "subjects",
+          "country_code": "IN",
+          "heading": "Study the right subjects",
+          "detail": "Pass Class 12 with Physics, Chemistry, Biology or Biotechnology, and English. You need 50% in the three sciences together. SC, ST and OBC need 40%, and some students with a disability need 45%.",
+          "status": "official",
+          "source_id": "bds-2012"
+        },
+        {
+          "key": "neet",
+          "country_code": "IN",
+          "heading": "Qualify in NEET-UG",
+          "detail": "The general category needs the 50th percentile or above. SC, ST and OBC need the 40th, and some students with a disability need the 45th.",
+          "status": "official",
+          "source_id": "bds-2012"
+        },
+        {
+          "key": "counselling",
+          "country_code": "IN",
+          "heading": "Get a seat through counselling",
+          "detail": "Seats are given only through official counselling, by your state or the Medical Counselling Committee. A letter that comes straight from a college is not valid.",
+          "status": "official",
+          "source_id": "ndc-admission-2026"
+        },
+        {
+          "key": "degree",
+          "country_code": "IN",
+          "heading": "Take the dental degree",
+          "detail": "The Bachelor of Dental Surgery takes four years, and then one year of paid internship.",
+          "status": "official",
+          "source_id": "bds-2013"
+        },
+        {
+          "key": "register",
+          "country_code": "IN",
+          "heading": "Register before you work",
+          "detail": "After the degree and internship, apply to your State Dental Council for permanent registration. Interns no longer need a provisional one.",
+          "status": "official",
+          "source_id": "ndc-registration-2026"
         }
       ]
     }

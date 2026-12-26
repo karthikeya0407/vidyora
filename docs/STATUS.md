@@ -30,17 +30,20 @@ Last updated: 26 December 2026
 | 2.2 Roadmap from official steps: marking steps, next step on the dashboard | Completed, tested | New backend tests in `test_roadmaps.py`; 3 browser journeys on desktop and phone sizes |
 | 2.3 AI chat for studies and roadmaps | **Built, real AI not connected yet** | Works with practice answers. `test_chat.py`, `test_claude.py`, `chat.test.tsx` and 4 browser journeys on desktop and phone sizes. The quality of real answers has not been tested |
 
-- Twenty-four careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
+- Twenty-nine careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
 - Each requirement was read in an official document on 26 December 2026. What we could not confirm is listed on the career's own page. **Facts must be read again at least once a year**; nothing reminds us to do this yet.
 - Descriptions of daily work are written by us and labelled that way.
 - Each step has a lasting `key` in `careers.json`. **Never change a key once it is published**, because students' progress refers to it.
 - Progress is kept for each career, so it is still there if a student changes goal and comes back.
 - The roadmap's steps are the same for everyone. Only the AI chat uses a student's subjects, study time and difficulties.
-- **Every other job:** 928 jobs from the O*NET 31.1 Database, in `modules/jobs/jobs.json`, with their own table and pages (`/jobs/...`). They are American information, are labelled "Not checked for India yet" and have no roadmap. `scripts/build-jobs.py` makes the file again when a new version comes out.
-- The O*NET licence (CC BY 4.0) requires the credit at the bottom of those pages. **Never remove it.** We left out 11 jobs that already have a checked career, and the "All Other" groups, which are not jobs. We show at most 8 tasks for each job and shortened one title.
+- **Every other job:** 927 jobs from the O*NET 31.1 Database, in `modules/jobs/jobs.json`, with their own table and pages (`/jobs/...`). They are American information, are labelled "Not checked for India yet" and have no roadmap. `scripts/build-jobs.py` makes the file again when a new version comes out.
+- The O*NET licence (CC BY 4.0) requires the credit at the bottom of those pages. **Never remove it.** We left out 12 jobs that already have a checked career, and the "All Other" groups, which are not jobs. We show at most 8 tasks for each job and shortened one title.
 - India's own list, the National Classification of Occupations 2015, has about 3,600 jobs, but its website does not allow copying without permission from the Directorate General of Employment. Some Indian jobs are therefore missing.
 - The IAS and IPS pages use the 2026 notice. **Check both again when the 2027 notice comes out on 13 January 2027.** They do not give the exact medical and physical limits, because we have not read the exam rules that contain them.
 - The bank officer page uses the 2026 IBPS notice. **Check it again when the 2027 notice comes out**, probably around July. It covers the public banks in that exam, not SBI or private banks.
+- **SBI officer, bank clerk, SSC and railway pages also use 2026 notices, so check them again in 2027:** SBI around June, bank clerk around August, SSC around May, and railways around October.
+- **Railway staff** uses the government's press release. The railway website refused to open the full notice for us, so the page does not give the exam subjects or the medical limits.
+- **Dentist:** the National Dental Commission replaced the Dental Council in March 2026. We used its 2026 notices, and the older course rules for marks and course length. The law plans a National Exit Test for dentists. **Check when it starts.**
 - **Physiotherapist and NEET:** the commission's correction of 27 January 2026 gives seats by NEET marks. News reports say this was delayed to 2027-28, but we did not find that order on the commission's website. The page tells students to ask their state. The commission says it can change the rules, so check them each year.
 - Unofficial coaching sites were not used.
 - Some careers show one official way in, not every way. Their pages say so.
@@ -54,7 +57,7 @@ Last updated: 26 December 2026
 | 3.2 Videos | Not started | Needs a free YouTube key from Google |
 | 3.3 PDF reading, notes, progress and uploads | Completed, tested | `test_pdfs.py`, `pdf.test.ts` and 2 browser journeys on desktop and phone sizes |
 
-- 46 free resources, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
+- 50 free resources, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
 - Every link was opened on 26 December 2026. We checked what each page offers, **not every lesson or book inside it**. Nothing reminds us to check the links again yet.
 - We only link to resources. Nothing is copied, so each publisher's own licence applies on its own site. We do not show licence names yet.
 - Every career has at least one resource. Steps such as registering or a medical test have none, because there is nothing to study.

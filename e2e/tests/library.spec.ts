@@ -33,7 +33,7 @@ test("a student finds resources for the goal, saves one and finds it again", asy
   await save(page, "CS50: Introduction to Computer Science").click();
   await expect(page.getByText("Nothing you’ve saved matches these choices.")).toBeVisible();
   await page.getByRole("link", { name: "See the whole library" }).click();
-  await expect(page.getByText("46 resources", { exact: true })).toBeVisible();
+  await expect(page.getByText("50 resources", { exact: true })).toBeVisible();
   await expectGoodPage(page);
 });
 
