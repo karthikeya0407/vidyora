@@ -10,6 +10,20 @@ async function fillRegistration(page: Page, email: string, birthDate = "2000-01-
   await page.getByRole("button", { name: "Create account" }).click();
 }
 
+test("logging in before confirming the email shows where the email is", async ({ page }) => {
+  const email = newEmail();
+  await fillRegistration(page, email);
+  await expect(page.getByRole("heading", { name: "Check your email" })).toBeVisible();
+  await page.goto("/login");
+  await expect(page.getByRole("link", { name: /test mailbox/ })).toHaveCount(0);
+  await field(page, "Email").fill(email);
+  await field(page, "Password").fill(PASSWORD);
+  await page.getByRole("button", { name: "Log in" }).click();
+  await expect(page.getByText("Confirm your email first.")).toBeVisible();
+  await expect(page.getByRole("link", { name: /test mailbox/ })).toHaveAttribute("href", "http://localhost:8025");
+  await expectGoodPage(page);
+});
+
 test("a student registers, confirms, logs out, resets the password and logs in", async ({ page, request }) => {
   const email = newEmail();
   await fillRegistration(page, email);
