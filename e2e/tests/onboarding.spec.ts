@@ -91,6 +91,8 @@ test("a student can skip, leave, come back, and say they are not sure", async ({
 
   await page.goto("/dashboard");
   await expect(page.getByText("4 of 6 questions left")).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Study tip for today" })).toBeVisible();
+  await expectGoodPage(page);
   await page.getByRole("link", { name: "Continue" }).click();
   await page.getByLabel("I’m not sure yet").check();
   await expect(field(page, "I want to become")).toHaveCount(0);

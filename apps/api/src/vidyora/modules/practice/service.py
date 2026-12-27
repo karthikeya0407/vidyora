@@ -264,6 +264,15 @@ def count_right(test: PracticeTest) -> int:
     return _count(test, test.questions)[0]
 
 
+def by_subject(test: PracticeTest) -> dict[str, tuple[int, int]]:
+    """How many answers were right, and how many questions there were, for each subject."""
+    names = [part["subject"] for part in test.parts or []] or [test.subject]
+    return {
+        name: (_count(test, keys)[0], len(keys))
+        for name, keys in zip(names, _split(test), strict=True)
+    }
+
+
 def _finish_late_tests(session: Session, user_id: UUID) -> None:
     """A student may close the page and never come back, so time runs out here.
 

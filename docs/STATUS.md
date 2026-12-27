@@ -111,12 +111,15 @@ Last updated: 26 December 2026
 | 5.4 Maths worked out by code | Not started | Needs the real AI |
 | 5.5 Finding and citing passages in long documents | Not started | Needs 5.3 |
 
-## Phase 6: Study planner
+## Phase 6: Study planner and Skill Passport
 
 | Step | Status | Evidence |
 |---|---|---|
 | 6.1 Daily plan: today's tasks, moving a task, breaks and the week | Completed, tested | `test_plan_rules.py`, `test_planner.py`, `plan.test.ts` and 3 browser journeys on desktop and phone sizes |
 | 6.2 Own tasks, exam date and what comes first | Completed, tested | More tests in the same files and 1 more browser journey on desktop and phone sizes |
+| 6.3 Skill Passport | Completed, tested | `test_skill_rules.py`, `test_skills.py`, `passport.test.ts` and 1 browser journey on desktop and phone sizes |
+
+### Study planner
 
 - **No AI is used.** The rules are in `modules/planner/rules.py` (what fits into a day) and `ideas.py` (what to suggest).
 - A plan never takes longer than the student's own study time. Until they choose one, it is 30 minutes from Monday to Saturday.
@@ -130,6 +133,17 @@ Last updated: 26 December 2026
 - **What comes first** changes how the time is shared, never the total. It counts more than the exam date.
 - **Not included yet:** reminders (they need a real email service), several exams and videos.
 - **Nobody has used these plans for real study yet**, so the lengths and the order are our own judgement. Ask a teacher and a few students.
+
+### Skill Passport
+
+- **A level comes only from answers in finished practice tests.** Nobody can type one in. The rules are in `modules/skills/rules.py`: at least 20 answers, then under 60% is Starting, 60% to 79% is Growing and 80% or more is Strong.
+- It looks at the last five tests of a subject, so a level can go up or down. Questions left empty count as not right.
+- **These limits are our own judgement, not an official standard**, and the page says it is not a certificate. Ask a teacher.
+- Only four skills have a level: maths, reasoning, English and general awareness, because only they have questions.
+- Writing gets no level. The passport lists what was handed in. Judging it needs the real AI or a teacher.
+- Finished roadmap steps are shown as marked by the student and not checked. Skills typed into the profile are shown as the student's own words, without proof.
+- Nothing new is stored. The page is worked out each time it opens, so deleting a piece of writing also removes it here. The plan suggested two tables, `skill_evidence` and `skill_states`; they would only repeat what is already saved.
+- **Not included yet:** sharing or printing the passport, projects and certificates as proof.
 
 ## Phase 7: Opportunities
 
@@ -219,6 +233,7 @@ Before students use the real AI:
 - Gestures: particles part around the mouse or finger, a drag turns the shape, and a quick sideways swipe changes it. The Learn, Build and Evolve buttons do the same for keyboard users.
 - The whole website uses a light theme, at the owner's request. Colours and contrast rules: [BLUEPRINT.md](BLUEPRINT.md), design system.
 - The account pages have a still drawing beside the form (`features/accounts/road-backdrop.tsx`). The owner asked for no moving particles there.
+- The pages behind the login have wide, still waves of colour (`components/student/page-backdrop.tsx`), because the owner found the plain background too empty. The owner turned down a first version with a road, rings and drawings. The faintest text has a calculated contrast of at least 5.0 on the darkest part, and 4.5 is needed. The automated check cannot measure text on a picture, so calculate this again if the colours change. An open chat on a phone stays white.
 - The connection check moved from the home page to `/status`.
 
 ## How profiles are protected

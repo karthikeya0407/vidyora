@@ -22,15 +22,17 @@ const GROUPS = [
   {
     name: "About you",
     pages: [
+      ["/skills", "Skills", "M16 4l10 4v8c0 6-4 10-10 12C10 26 6 22 6 16V8zM11 16l4 4 6-7"],
       ["/profile", "Profile", "M16 16a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11zM5 28c1-6 5-8 11-8s10 2 11 8"],
       ["/account", "Account", "M7 14h18v13H7zM11 14V10a5 5 0 0 1 10 0v4M16 19v3"],
     ],
   },
 ] as const;
 
-// The last link has a row of its own on phones.
+// The last two links share a row on phones.
 const PHONE: Partial<Record<string, string>> = {
   "/profile": "max-lg:hidden",
+  "/skills": "max-lg:col-span-3 max-lg:min-h-11 max-lg:justify-center max-lg:gap-2",
   "/account": "max-lg:col-span-3 max-lg:min-h-11 max-lg:justify-center max-lg:gap-2",
 };
 
@@ -56,7 +58,7 @@ function LinksHere(props: Props) {
 function Links({ className = "", look = "plain", here }: Props & { here: string }) {
   const side = look === "side";
   return (
-    <nav aria-label="Main" className={side ? `grid grid-cols-3 gap-1 lg:block ${className}` : className}>
+    <nav aria-label="Main" className={side ? `grid grid-cols-6 gap-1 lg:block ${className}` : className}>
       {GROUPS.map(({ name, pages }) => (
         <div key={name} className={side ? "contents lg:mb-4 lg:block" : "contents"}>
           {side && <p className="mb-1 px-3 text-evergreen/75 max-lg:hidden">{name}</p>}
@@ -67,9 +69,9 @@ function Links({ className = "", look = "plain", here }: Props & { here: string 
               aria-current={here === href || here.startsWith(`${href}/`) ? "page" : undefined}
               className={`flex items-center rounded-lg -outline-offset-3 hover:bg-mist aria-[current]:font-semibold ${
                 side
-                  ? "gap-1 py-2 text-sm aria-[current]:bg-mist aria-[current]:text-ocean lg:min-h-11 lg:flex-row lg:gap-3 lg:px-3 lg:text-lg"
+                  ? "gap-1 py-2 text-sm aria-[current]:bg-mist aria-[current]:text-ocean lg:min-h-10 lg:flex-row lg:gap-3 lg:px-3 lg:text-lg"
                   : "min-h-11 gap-2 px-3 aria-[current]:bg-mist aria-[current]:text-ocean"
-              } ${side ? (PHONE[href] ?? "flex-col") : ""}`}
+              } ${side ? (PHONE[href] ?? "flex-col max-lg:col-span-2") : ""}`}
             >
               <svg
                 viewBox="0 0 32 32"

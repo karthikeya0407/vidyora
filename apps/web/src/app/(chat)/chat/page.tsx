@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
+import { PageBackdrop } from "@/components/student/page-backdrop";
 import { StudentFrame } from "@/components/student/student-frame";
 import { IDEAS, type Chat, type ChatHome } from "@/features/chat/chat";
 import { ChatList, ChatSide } from "@/features/chat/chat-list";
@@ -38,7 +39,9 @@ async function YourChats({ searchParams }: { searchParams: Search }) {
   const asked = roadmap.steps.find(({ key }) => key === step);
   const next = roadmap.steps.find(({ key }) => key === roadmap.next_key);
   return (
-    <div className="flex min-h-0 flex-1 lg:gap-4 lg:bg-mist/60 lg:p-4">
+    <div className="isolate flex min-h-0 flex-1 lg:gap-4 lg:p-4">
+      {/* Phones have no white panel around the words, so they stay on plain white. */}
+      <PageBackdrop className="max-lg:hidden" />
       <ChatSide chats={home.chats} open={chat?.id} />
 
       <div className="flex min-w-0 flex-1 flex-col overflow-clip lg:panel">

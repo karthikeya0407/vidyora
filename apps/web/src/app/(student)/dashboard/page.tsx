@@ -6,6 +6,7 @@ import { buttonStyle } from "@/components/ui/button";
 import { educationLevels, labelOf } from "@/features/onboarding/choices";
 import { STEPS, type Profile } from "@/features/onboarding/profile";
 import { daysLeft, duration, minutesOf, tasksText, weekday, type Plan } from "@/features/plan/plan";
+import { tipFor } from "@/features/plan/tips";
 import { count, type Roadmap } from "@/features/roadmap/roadmap";
 import { readPrivate } from "@/lib/backend";
 import { getCurrentUser } from "@/lib/current-user";
@@ -31,7 +32,7 @@ async function Dashboard() {
     <>
       <h1 className="type-display text-3xl break-words sm:text-4xl">Welcome, {user.display_name}</h1>
       {profile.next_step ? (
-        <Continue step={profile.next_step} />
+        <Continue step={profile.next_step} tip={tipFor(plan.today)} />
       ) : (
         <Journey profile={profile} roadmap={roadmap} plan={plan} />
       )}
@@ -39,11 +40,14 @@ async function Dashboard() {
   );
 }
 
-function Continue({ step }: { step: NonNullable<Profile["next_step"]> }) {
+function Continue({ step, tip }: { step: NonNullable<Profile["next_step"]>; tip: string }) {
   const done = STEPS.findIndex(({ id }) => id === step);
   return (
     <>
-      <p className="mt-5 mb-8 max-w-prose text-lg text-evergreen/85">
+      <p className="mt-8 max-w-3xl text-2xl leading-snug font-semibold sm:text-4xl">
+        Big dreams are made of small steps. Let’s find yours, and take the first one today.
+      </p>
+      <p className="mt-6 mb-8 max-w-prose text-lg text-evergreen/85">
         {done === 0
           ? "Six short questions tell us where you are now and where you want to go. Skip any you don’t want to answer."
           : `Your answers so far are saved. ${STEPS.length - done} of ${STEPS.length} questions left.`}
@@ -51,6 +55,12 @@ function Continue({ step }: { step: NonNullable<Profile["next_step"]> }) {
       <Link href={`/onboarding/${step}`} className={buttonStyle()}>
         {done === 0 ? "Tell us about you" : "Continue"}
       </Link>
+      <section aria-labelledby="tip" className="mt-14 max-w-2xl">
+        <h2 id="tip" className="text-lg text-evergreen/85">
+          Study tip for today
+        </h2>
+        <p className="mt-1 text-xl font-semibold sm:text-2xl">{tip}</p>
+      </section>
     </>
   );
 }

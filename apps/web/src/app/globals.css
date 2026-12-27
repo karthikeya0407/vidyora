@@ -56,6 +56,11 @@ body {
   outline-offset: 4px;
 }
 
+/* The coloured waves behind the student pages would hide a teal ring. */
+.on-waves :focus-visible {
+  outline-color: var(--color-evergreen);
+}
+
 .type-display {
   font-stretch: 118%;
   font-weight: 700;
