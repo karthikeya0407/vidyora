@@ -1,0 +1,810 @@
+[
+  {
+    "id": "jee-main-1",
+    "title": "JEE Main 2027, Session 1",
+    "leads_to": "Engineering, architecture and planning degrees at NITs, IIITs and other colleges",
+    "subjects": [
+      "engineering"
+    ],
+    "careers": [
+      "software-developer",
+      "civil-engineer",
+      "mechanical-engineer",
+      "architect"
+    ],
+    "opens_on": "2026-10-24",
+    "closes_on": "2026-11-22",
+    "late_until": "2026-11-26",
+    "starts_on": "2027-01-20",
+    "ends_on": "2027-01-28",
+    "days": "20 to 24 January and 28 January 2027",
+    "note": "Admit cards come out on 13 January 2027. Your card shows your own exam day.",
+    "website": "https://jeemain.nta.nic.in/",
+    "source": "https://nta.ac.in/Download/Notice/Notice_20261024220013.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "jee-main-2",
+    "title": "JEE Main 2027, Session 2",
+    "leads_to": "Engineering, architecture and planning degrees at NITs, IIITs and other colleges",
+    "subjects": [
+      "engineering"
+    ],
+    "careers": [
+      "software-developer",
+      "civil-engineer",
+      "mechanical-engineer",
+      "architect"
+    ],
+    "opens_on": "2027-01-05",
+    "closes_on": "2027-02-03",
+    "late_until": "2027-02-07",
+    "starts_on": "2027-04-02",
+    "ends_on": "2027-04-07",
+    "days": null,
+    "note": "You can take it even if you did not take Session 1. Admit cards come out on 25 March 2027.",
+    "website": "https://jeemain.nta.nic.in/",
+    "source": "https://www.nta.gov.in/uploads/202610241890224107_99f99f3e0d.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "jee-advanced",
+    "title": "JEE Advanced 2027",
+    "leads_to": "Degrees at the IITs",
+    "subjects": [
+      "engineering"
+    ],
+    "careers": [
+      "software-developer",
+      "civil-engineer",
+      "mechanical-engineer"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": "2027-05-23",
+    "ends_on": null,
+    "days": null,
+    "note": "Only for the top 2,50,000 students in the engineering paper of JEE Main 2027.",
+    "website": "https://jeeadv.ac.in/",
+    "source": "https://jeeadv.ac.in/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "gate",
+    "title": "GATE 2027",
+    "leads_to": "Master’s degrees in engineering and science",
+    "subjects": [
+      "engineering",
+      "science"
+    ],
+    "careers": [
+      "software-developer",
+      "civil-engineer",
+      "mechanical-engineer"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": "2027-02-06",
+    "ends_on": "2027-02-21",
+    "days": "6, 7, 13, 14, 20 and 21 February 2027",
+    "note": "Each subject has its own day. The website has the list.",
+    "website": "https://gate2027.iitm.ac.in/",
+    "source": "https://gate2027.iitm.ac.in/",
+    "checked_on": "2026-12-26",
+    "closed": true
+  },
+  {
+    "id": "ese-prelims",
+    "title": "Engineering Services Preliminary Exam 2027",
+    "leads_to": "Engineering jobs in the central government",
+    "subjects": [
+      "engineering",
+      "government"
+    ],
+    "careers": [
+      "civil-engineer",
+      "mechanical-engineer"
+    ],
+    "opens_on": "2026-09-16",
+    "closes_on": "2026-10-06",
+    "late_until": null,
+    "starts_on": "2027-01-31",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://upsc.gov.in/",
+    "source": "https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "tg-eapcet",
+    "title": "TG EAPCET 2027",
+    "leads_to": "Engineering, agriculture and pharmacy degrees in Telangana",
+    "subjects": [
+      "engineering",
+      "health"
+    ],
+    "careers": [
+      "software-developer",
+      "civil-engineer",
+      "mechanical-engineer",
+      "pharmacist"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": "The website still showed the 2026 exam when we looked.",
+    "website": "https://eapcet.tgche.ac.in/",
+    "source": "https://eapcet.tgche.ac.in/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "neet-ug",
+    "title": "NEET UG 2027",
+    "leads_to": "Medical, dental, veterinary and some other health degrees",
+    "subjects": [
+      "health"
+    ],
+    "careers": [
+      "doctor",
+      "dentist",
+      "physiotherapist",
+      "veterinarian"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://nta.gov.in/exams/neet-ug/",
+    "source": "https://nta.gov.in/exams/neet-ug/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "cms",
+    "title": "Combined Medical Services Exam 2027",
+    "leads_to": "Government doctor jobs, after the MBBS",
+    "subjects": [
+      "health",
+      "government"
+    ],
+    "careers": [],
+    "opens_on": "2027-03-03",
+    "closes_on": "2027-03-23",
+    "late_until": null,
+    "starts_on": "2027-07-18",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://upsc.gov.in/",
+    "source": "https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "iat",
+    "title": "IISER Aptitude Test 2027",
+    "leads_to": "Science degrees at the IISERs",
+    "subjects": [
+      "science"
+    ],
+    "careers": [],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": "2027-06-06",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://iiseradmission.in/",
+    "source": "https://iiseradmission.in/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "niftee",
+    "title": "NIFT Entrance Exam 2027",
+    "leads_to": "Fashion and design degrees at NIFT",
+    "subjects": [
+      "design"
+    ],
+    "careers": [
+      "designer"
+    ],
+    "opens_on": "2026-10-16",
+    "closes_on": "2026-11-24",
+    "late_until": "2026-11-29",
+    "starts_on": "2027-01-10",
+    "ends_on": null,
+    "days": null,
+    "note": "Admit cards come out on 4 January 2027.",
+    "website": "https://nta.gov.in/exams/niftee/",
+    "source": "https://nta.gov.in/exams/niftee/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "uceed",
+    "title": "UCEED 2027",
+    "leads_to": "Bachelor’s degrees in design at IITs and other colleges",
+    "subjects": [
+      "design"
+    ],
+    "careers": [
+      "designer"
+    ],
+    "opens_on": "2026-10-01",
+    "closes_on": "2026-11-05",
+    "late_until": "2026-11-10",
+    "starts_on": "2027-01-17",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://www.uceed.iitb.ac.in/2027/",
+    "source": "https://www.uceed.iitb.ac.in/2027/important-dates.html",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "ceed",
+    "title": "CEED 2027",
+    "leads_to": "Master’s degrees in design at IITs and other colleges",
+    "subjects": [
+      "design"
+    ],
+    "careers": [
+      "designer"
+    ],
+    "opens_on": "2026-10-01",
+    "closes_on": "2026-11-05",
+    "late_until": "2026-11-10",
+    "starts_on": "2027-01-17",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://www.ceed.iitb.ac.in/2027/",
+    "source": "https://www.ceed.iitb.ac.in/2027/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "nid-dat-mains",
+    "title": "NID Design Aptitude Test 2027, Mains",
+    "leads_to": "Design degrees at the National Institutes of Design",
+    "subjects": [
+      "design"
+    ],
+    "careers": [
+      "designer"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": "Only for students chosen from the first stage, which was on 20 December 2026.",
+    "website": "https://admissions.nid.edu/",
+    "source": "https://admissions.nid.edu/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "nata",
+    "title": "NATA 2027",
+    "leads_to": "Bachelor of Architecture",
+    "subjects": [
+      "design",
+      "engineering"
+    ],
+    "careers": [
+      "architect"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": "The website says that registration will start soon.",
+    "website": "https://www.nata.in/",
+    "source": "https://www.nata.in/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "clat-2028",
+    "title": "CLAT 2028",
+    "leads_to": "Law degrees at the National Law Universities",
+    "subjects": [
+      "law"
+    ],
+    "careers": [
+      "advocate"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": "CLAT 2027 was on 6 December 2026.",
+    "website": "https://consortiumofnlus.ac.in/",
+    "source": "https://consortiumofnlus.ac.in/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "aibe-22",
+    "title": "All India Bar Examination XXII",
+    "leads_to": "A certificate to practise law in India, after a law degree",
+    "subjects": [
+      "law"
+    ],
+    "careers": [
+      "advocate"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://www.allindiabarexamination.com/",
+    "source": "https://www.allindiabarexamination.com/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "ca-foundation",
+    "title": "CA Foundation, May 2027",
+    "leads_to": "The first level of chartered accountancy",
+    "subjects": [
+      "business"
+    ],
+    "careers": [
+      "chartered-accountant"
+    ],
+    "opens_on": "2027-03-03",
+    "closes_on": "2027-03-16",
+    "late_until": "2027-03-19",
+    "starts_on": "2027-05-15",
+    "ends_on": "2027-05-23",
+    "days": "15, 18, 21 and 23 May 2027",
+    "note": "You must register for the course some months before the exam.",
+    "website": "https://www.icai.org/",
+    "source": "https://resource.cdn.icai.org/95537exam-may27announ.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "ca-intermediate",
+    "title": "CA Intermediate, May 2027",
+    "leads_to": "The second level of chartered accountancy",
+    "subjects": [
+      "business"
+    ],
+    "careers": [
+      "chartered-accountant"
+    ],
+    "opens_on": "2027-03-03",
+    "closes_on": "2027-03-16",
+    "late_until": "2027-03-19",
+    "starts_on": "2027-05-04",
+    "ends_on": "2027-05-14",
+    "days": "Group I: 4, 6 and 8 May 2027. Group II: 10, 12 and 14 May 2027",
+    "note": null,
+    "website": "https://www.icai.org/",
+    "source": "https://resource.cdn.icai.org/95537exam-may27announ.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "ca-final",
+    "title": "CA Final, May 2027",
+    "leads_to": "The last level of chartered accountancy",
+    "subjects": [
+      "business"
+    ],
+    "careers": [
+      "chartered-accountant"
+    ],
+    "opens_on": "2027-03-03",
+    "closes_on": "2027-03-16",
+    "late_until": "2027-03-19",
+    "starts_on": "2027-05-03",
+    "ends_on": "2027-05-13",
+    "days": "Group I: 3, 5 and 7 May 2027. Group II: 9, 11 and 13 May 2027",
+    "note": null,
+    "website": "https://www.icai.org/",
+    "source": "https://resource.cdn.icai.org/95537exam-may27announ.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "cmat",
+    "title": "CMAT 2027",
+    "leads_to": "MBA and other management courses",
+    "subjects": [
+      "business"
+    ],
+    "careers": [
+      "marketing-officer",
+      "hr-officer",
+      "relationship-manager"
+    ],
+    "opens_on": "2026-11-23",
+    "closes_on": "2026-12-20",
+    "late_until": "2026-12-28",
+    "starts_on": "2027-02-11",
+    "ends_on": null,
+    "days": null,
+    "note": "The exam moved from 7 to 11 February 2027.",
+    "website": "https://nta.gov.in/exams/cmat/",
+    "source": "https://nta.gov.in/exams/cmat/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "nchm-jee",
+    "title": "NCHM JEE 2027",
+    "leads_to": "The degree in hospitality and hotel administration",
+    "subjects": [
+      "business"
+    ],
+    "careers": [
+      "hotel-manager"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://nta.gov.in/exams/nchm-jee/",
+    "source": "https://nta.gov.in/exams/nchm-jee/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "cuet-ug",
+    "title": "CUET UG 2027",
+    "leads_to": "Bachelor’s degrees at central and many other universities",
+    "subjects": [
+      "university"
+    ],
+    "careers": [],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://nta.gov.in/exams/cuet-ug/",
+    "source": "https://nta.gov.in/exams/cuet-ug/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "cuet-pg",
+    "title": "CUET PG 2027",
+    "leads_to": "Master’s degrees at central and many other universities",
+    "subjects": [
+      "university"
+    ],
+    "careers": [
+      "college-lecturer"
+    ],
+    "opens_on": "2026-12-21",
+    "closes_on": "2027-01-11",
+    "late_until": "2027-01-15",
+    "starts_on": "2027-03-02",
+    "ends_on": "2027-03-31",
+    "days": "On some days from 2 to 31 March 2027",
+    "note": "Admit cards come out on 23 February 2027. Your card shows your own exam day.",
+    "website": "https://nta.gov.in/exams/cuet-pg",
+    "source": "https://nta.ac.in/Download/Notice/Notice_20261221224400.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "ugc-net",
+    "title": "UGC NET, next exam",
+    "leads_to": "College teaching jobs and research",
+    "subjects": [
+      "teaching"
+    ],
+    "careers": [
+      "college-lecturer"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": "The last one was in December 2026.",
+    "website": "https://nta.gov.in/exams/ugc-net/",
+    "source": "https://nta.gov.in/exams/ugc-net/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "ctet",
+    "title": "CTET, next exam",
+    "leads_to": "School teaching jobs, for Classes 1 to 8",
+    "subjects": [
+      "teaching"
+    ],
+    "careers": [
+      "school-teacher"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": "The last one was on 12 and 13 December 2026. Your state may have its own test.",
+    "website": "https://ctet.nic.in/",
+    "source": "https://ctet.nic.in/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "upsc-prelims",
+    "title": "Civil Services Preliminary Exam 2027",
+    "leads_to": "IAS, IPS and other central services",
+    "subjects": [
+      "government"
+    ],
+    "careers": [
+      "ias-officer",
+      "ips-officer"
+    ],
+    "opens_on": "2027-01-13",
+    "closes_on": "2027-02-02",
+    "late_until": null,
+    "starts_on": "2027-05-23",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://upsc.gov.in/",
+    "source": "https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "upsc-mains",
+    "title": "Civil Services Main Exam 2027",
+    "leads_to": "IAS, IPS and other central services",
+    "subjects": [
+      "government"
+    ],
+    "careers": [
+      "ias-officer",
+      "ips-officer"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": "2027-08-20",
+    "ends_on": null,
+    "days": "5 days, starting on 20 August 2027",
+    "note": "Only for those who pass the preliminary exam.",
+    "website": "https://upsc.gov.in/",
+    "source": "https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "ssc-cgl",
+    "title": "SSC Combined Graduate Level Exam 2027",
+    "leads_to": "Central government jobs after a degree",
+    "subjects": [
+      "government"
+    ],
+    "careers": [
+      "ssc-officer"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://ssc.gov.in/",
+    "source": "https://ssc.gov.in/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "ssc-chsl",
+    "title": "SSC Combined Higher Secondary Level Exam 2027",
+    "leads_to": "Central government clerk jobs after Class 12",
+    "subjects": [
+      "government"
+    ],
+    "careers": [
+      "ssc-clerk"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://ssc.gov.in/",
+    "source": "https://ssc.gov.in/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "ssc-gd",
+    "title": "SSC Constable (GD) Exam 2027",
+    "leads_to": "Constable jobs in the central police forces",
+    "subjects": [
+      "government",
+      "defence"
+    ],
+    "careers": [
+      "central-police-constable"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://ssc.gov.in/",
+    "source": "https://ssc.gov.in/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "ibps",
+    "title": "IBPS bank exams 2027",
+    "leads_to": "Officer and clerk jobs in public sector banks",
+    "subjects": [
+      "government",
+      "business"
+    ],
+    "careers": [
+      "bank-officer",
+      "bank-clerk",
+      "marketing-officer",
+      "hr-officer"
+    ],
+    "opens_on": null,
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": null,
+    "ends_on": null,
+    "days": null,
+    "note": "The website had no calendar for the next year when we looked.",
+    "website": "https://www.ibps.in/",
+    "source": "https://www.ibps.in/",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "nda-1",
+    "title": "NDA and Naval Academy Exam (I) 2027",
+    "leads_to": "Officer training in the Army, Navy and Air Force, after Class 12",
+    "subjects": [
+      "defence"
+    ],
+    "careers": [],
+    "opens_on": "2026-12-02",
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": "2027-04-11",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://upsc.gov.in/",
+    "source": "https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+    "checked_on": "2026-12-26",
+    "closed": true
+  },
+  {
+    "id": "nda-2",
+    "title": "NDA and Naval Academy Exam (II) 2027",
+    "leads_to": "Officer training in the Army, Navy and Air Force, after Class 12",
+    "subjects": [
+      "defence"
+    ],
+    "careers": [],
+    "opens_on": "2027-05-12",
+    "closes_on": "2027-06-01",
+    "late_until": null,
+    "starts_on": "2027-09-19",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://upsc.gov.in/",
+    "source": "https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "cds-1",
+    "title": "Combined Defence Services Exam (I) 2027",
+    "leads_to": "Officer training in the Army, Navy and Air Force, after a degree",
+    "subjects": [
+      "defence"
+    ],
+    "careers": [],
+    "opens_on": "2026-12-02",
+    "closes_on": null,
+    "late_until": null,
+    "starts_on": "2027-04-11",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://upsc.gov.in/",
+    "source": "https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+    "checked_on": "2026-12-26",
+    "closed": true
+  },
+  {
+    "id": "cds-2",
+    "title": "Combined Defence Services Exam (II) 2027",
+    "leads_to": "Officer training in the Army, Navy and Air Force, after a degree",
+    "subjects": [
+      "defence"
+    ],
+    "careers": [],
+    "opens_on": "2027-05-12",
+    "closes_on": "2027-06-01",
+    "late_until": null,
+    "starts_on": "2027-09-19",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://upsc.gov.in/",
+    "source": "https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  },
+  {
+    "id": "capf",
+    "title": "Central Armed Police Forces Exam 2027",
+    "leads_to": "Assistant Commandant jobs, after a degree",
+    "subjects": [
+      "defence",
+      "government"
+    ],
+    "careers": [],
+    "opens_on": "2027-02-17",
+    "closes_on": "2027-03-09",
+    "late_until": null,
+    "starts_on": "2027-07-04",
+    "ends_on": null,
+    "days": null,
+    "note": null,
+    "website": "https://upsc.gov.in/",
+    "source": "https://upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+    "checked_on": "2026-12-26",
+    "closed": false
+  }
+]

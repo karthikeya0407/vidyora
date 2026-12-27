@@ -136,6 +136,9 @@ Last updated: 26 December 2026
 | Step | Status | Evidence |
 |---|---|---|
 | 7.1 Scholarships | Completed, tested | `test_scholarships.py` (2 files), `scholarship.test.ts` and 1 browser journey on desktop and phone sizes |
+| 7.2 Exam calendar | Completed, tested | `test_exam_calendar.py` (2 files), `exam.test.ts` and 1 browser journey on desktop and phone sizes |
+
+### Scholarships
 
 - **25 scholarships**, in `modules/scholarships/scholarships.json`. Every fact was read on an official website on 26 December 2026: the National Scholarship Portal and its rule documents, Telangana ePASS, SBI Foundation and Reliance Foundation.
 - **Community, disability and family situation stay in the student's browser.** The backend always sends the whole list. A browser test checks that ticking sends nothing. The level and the state come from the profile, if the student gave them.
@@ -144,7 +147,18 @@ Last updated: 26 December 2026
 - **Not known, and the page says so:** the income limits and amounts of Telangana ePASS (its rules page did not open), the amounts for Scheduled Caste post-matric students, and the income limits for beedi, mine and cine workers' children (two official documents disagree).
 - Some official rules are old: UGC 2021, AICTE Pragati and Saksham 2020. They are the ones the portal links to today.
 - **Left out:** Azim Premji Scholarship (its website refuses automated reading), Foundation for Excellence (no amount or last date shown), and on the portal: ICAR, Jammu and Kashmir, NEC, statistics and renewable energy schemes. Of the states, only Telangana's own schemes are included.
-- **Not included yet:** saving a scholarship, reminders, admissions, and news.
+- **Not included yet:** saving a scholarship, reminders, and news.
+
+### Exam calendar
+
+- **36 exams**, in `modules/exam_calendar/exams.json`, read on official websites on 26 December 2026: 22 with an exam date and 14 whose next date was not shown. A missing date stays empty and is never guessed.
+- An exam moves by itself from "Apply later" to "Apply now", "Exam coming up" and "Finished".
+- It starts with the exams for the student's goal, if we have any. "Add to my plan" saves the first exam day in the planner, and asks before replacing another exam. Nothing new is stored.
+- **Read the dates again about once a month**, and first on these days: early January (JEE Main Session 2 opens on 5 January), 13 January (civil services notice) and mid-January (IBPS calendar). NTA, UPSC and the GATE institute say their dates can change. CMAT had already moved from 7 to 11 February.
+- NTA's JEE notice calls the Session 2 application dates tentative.
+- The UPSC dates come from its yearly calendar. Its page of current exams refuses automated reading, so changes shown only there are missed.
+- **Left out:** SBI and railway exams, the Telangana teacher test, AFCAT, Agniveer and BITSAT (their websites did not open or showed no date to our reader), and the other Telangana entrance tests, state exams outside Telangana and school board exams.
+- **Not included yet:** counselling dates, college admissions and reminders.
 
 ## PDF reader
 

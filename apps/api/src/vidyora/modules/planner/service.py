@@ -223,6 +223,14 @@ def set_exam(session: Session, user_id: UUID, exam: ExamInput | None, today: dat
     session.commit()
 
 
+def saved_exam(session: Session, user_id: UUID, today: date) -> ExamInput | None:
+    """The exam in the plan, until it is over."""
+    chosen = all_settings(session, user_id)
+    if not chosen or not chosen.exam_name or not chosen.exam_day or chosen.exam_day < today:
+        return None
+    return ExamInput(name=chosen.exam_name, day=chosen.exam_day)
+
+
 def take_break(session: Session, user_id: UUID, days: int | None, today: date) -> None:
     """Our unfinished tasks are dropped and chosen again later. The student's own ones wait."""
     _wait_for_turn(session, user_id)

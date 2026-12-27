@@ -14,6 +14,7 @@ const GROUPS = [
       ["/careers", "Careers", "M4 10h24v16H4zM11 10V6h10v4M4 17h24"],
       ["/learn", "Learn", "M16 9C12 6 8 6 4 7v18c4-1 8-1 12 2 4-3 8-3 12-2V7c-4-1-8-1-12 2zM16 9v18"],
       ["/practice", "Practice", "M9 5h14v23H9zM13 12h6M13 17h6M13 22h3M13 3h6v4h-6z"],
+      ["/exams", "Exams", "M5 7h22v20H5zM5 13h22M11 4v5M21 4v5M16 16v5l3 2"],
       ["/scholarships", "Scholarships", "M3 12 16 6l13 6-13 6zM8 15v7c5 4 11 4 16 0v-7M29 12v8"],
       ["/chat", "Chat", "M5 6h22v16H15l-6 5v-5H5z"],
     ],
@@ -26,6 +27,12 @@ const GROUPS = [
     ],
   },
 ] as const;
+
+// The last link has a row of its own on phones.
+const PHONE: Partial<Record<string, string>> = {
+  "/profile": "max-lg:hidden",
+  "/account": "max-lg:col-span-3 max-lg:min-h-11 max-lg:justify-center max-lg:gap-2",
+};
 
 type Props = { className?: string; look?: "side" | "plain" };
 
@@ -51,7 +58,7 @@ function Links({ className = "", look = "plain", here }: Props & { here: string 
   return (
     <nav aria-label="Main" className={side ? `grid grid-cols-3 gap-1 lg:block ${className}` : className}>
       {GROUPS.map(({ name, pages }) => (
-        <div key={name} className={side ? "contents lg:mb-6 lg:block" : "contents"}>
+        <div key={name} className={side ? "contents lg:mb-4 lg:block" : "contents"}>
           {side && <p className="mb-1 px-3 text-evergreen/75 max-lg:hidden">{name}</p>}
           {pages.map(([href, page, shape]) => (
             <Link
@@ -60,9 +67,9 @@ function Links({ className = "", look = "plain", here }: Props & { here: string 
               aria-current={here === href || here.startsWith(`${href}/`) ? "page" : undefined}
               className={`flex items-center rounded-lg -outline-offset-3 hover:bg-mist aria-[current]:font-semibold ${
                 side
-                  ? "flex-col gap-1 py-2 text-sm aria-[current]:bg-mist aria-[current]:text-ocean lg:min-h-12 lg:flex-row lg:gap-3 lg:px-3 lg:text-lg"
+                  ? "gap-1 py-2 text-sm aria-[current]:bg-mist aria-[current]:text-ocean lg:min-h-11 lg:flex-row lg:gap-3 lg:px-3 lg:text-lg"
                   : "min-h-11 gap-2 px-3 aria-[current]:bg-mist aria-[current]:text-ocean"
-              } ${side && href === "/profile" ? "max-lg:hidden" : ""}`}
+              } ${side ? (PHONE[href] ?? "flex-col") : ""}`}
             >
               <svg
                 viewBox="0 0 32 32"
