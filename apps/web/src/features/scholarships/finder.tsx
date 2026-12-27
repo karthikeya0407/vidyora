@@ -1,12 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import { SaveButton } from "@/components/ui/save-button";
 import { SelectField } from "@/components/ui/select-field";
 import { day } from "@/features/careers/sources";
 import { educationLevels, INDIAN_STATES } from "@/features/onboarding/choices";
-import { daysLeft } from "@/features/plan/plan";
 import { useReady } from "@/lib/use-ready";
-import { daysBetween, fits, GROUPS, type Group, type Scholarship } from "./scholarship";
+import { fits, GROUPS, lastDate, type Group, type Scholarship } from "./scholarship";
 
 const LEVELS = educationLevels("IN").filter(({ value }) => value !== "other");
 const STATES = INDIAN_STATES.map((name) => ({ value: name, label: name }));
@@ -81,6 +81,10 @@ export function ScholarshipFinder({ scholarships, today, ...known }: Props) {
       <p role="status" className="mt-8 text-lg">
         {found.length} {found.length === 1 ? "scholarship" : "scholarships"} may fit you, {open || "none"} open now
       </p>
+      <p className="mt-1 max-w-prose text-lg text-evergreen/85">
+        Save a scholarship to see its last date in your plan. VIDYORA then keeps its name in your account. If it is only
+        for one group of students, that name can show that you belong to the group.
+      </p>
       <div className="mt-4 space-y-4">
         {PARTS.map((part) => {
           const items = found.filter((one) => one.state === part.state);
@@ -115,15 +119,7 @@ function Row({ scholarship: one, today }: { scholarship: Scholarship; today: str
         <p className="text-evergreen/75">{one.provider}</p>
       </div>
       <div>
-        <p className="font-semibold">
-          {one.closes_on
-            ? one.state === "open"
-              ? `Last date: ${day(one.closes_on)} (${daysLeft(daysBetween(today, one.closes_on))})`
-              : `Closed on ${day(one.closes_on)}`
-            : one.state === "closed"
-              ? "Closed for this year"
-              : "Last date not shown"}
-        </p>
+        <p className="font-semibold">{lastDate(one, today)}</p>
         <p className="mt-1">{one.pays}</p>
         {one.income && <p className="mt-1">Family income: {one.income}</p>}
         <details className="mt-1">
@@ -150,6 +146,9 @@ function Row({ scholarship: one, today }: { scholarship: Scholarship; today: str
             </Official>
           )}
         </p>
+        <div className="mt-2">
+          <SaveButton path={`/scholarships/${one.id}/saved`} title={one.title} saved={one.saved} />
+        </div>
       </div>
     </li>
   );

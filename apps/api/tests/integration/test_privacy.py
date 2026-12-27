@@ -79,6 +79,7 @@ def test_no_table_about_people_is_forgotten() -> None:
         "chat_turns",
         "chat_settings",
         "saved_resources",
+        "saved_scholarships",
         "pdfs",
         "pdf_files",
         "pdf_notes",

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { daysBetween, fits, type Scholarship } from "./scholarship";
+import { daysBetween, fits, type Scholarship, lastDate } from "./scholarship";
 
 const make = (change: Partial<Scholarship>) =>
   ({ levels: ["undergraduate"], states: [], groups: [], ...change }) as unknown as Scholarship;
@@ -24,4 +24,12 @@ test("one matching group is enough, and those for everyone always stay", () => {
 
 test("days are counted between dates", () => {
   expect(daysBetween("2026-12-26", "2027-01-01")).toBe(6);
+});
+
+test("the last date is said in plain words", () => {
+  const today = "2026-12-27";
+  expect(lastDate({ closes_on: "2026-12-28", state: "open" }, today)).toBe("Last date: 28 December 2026 (tomorrow)");
+  expect(lastDate({ closes_on: "2026-12-26", state: "closed" }, today)).toBe("Closed on 26 December 2026");
+  expect(lastDate({ closes_on: null, state: "closed" }, today)).toBe("Closed for this year");
+  expect(lastDate({ closes_on: null, state: "unknown" }, today)).toBe("Last date not shown");
 });

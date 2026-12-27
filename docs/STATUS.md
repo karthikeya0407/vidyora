@@ -149,7 +149,7 @@ Last updated: 26 December 2026
 
 | Step | Status | Evidence |
 |---|---|---|
-| 7.1 Scholarships | Completed, tested | `test_scholarships.py` (2 files), `scholarship.test.ts` and 1 browser journey on desktop and phone sizes |
+| 7.1 Scholarships | Completed, tested | `test_scholarships.py` (2 files), `scholarship.test.ts` and 2 browser journeys on desktop and phone sizes |
 | 7.2 Exam calendar | Completed, tested | `test_exam_calendar.py` (2 files), `exam.test.ts` and 1 browser journey on desktop and phone sizes |
 | 7.3 College admissions | Completed, tested | `test_admissions.py` (2 files), `guide.test.ts` and 2 browser tests on desktop and phone sizes |
 | 7.4 News | Completed, tested | `test_news.py` (2 files), `news.test.ts` and 1 browser test on desktop and phone sizes |
@@ -163,7 +163,8 @@ Last updated: 26 December 2026
 - **Not known, and the page says so:** the income limits and amounts of Telangana ePASS (its rules page did not open), the amounts for Scheduled Caste post-matric students, and the income limits for beedi, mine and cine workers' children (two official documents disagree).
 - Some official rules are old: UGC 2021, AICTE Pragati and Saksham 2020. They are the ones the portal links to today.
 - **Left out:** Azim Premji Scholarship (its website refuses automated reading), Foundation for Excellence (no amount or last date shown), and on the portal: ICAR, Jammu and Kashmir, NEC, statistics and renewable energy schemes. Of the states, only Telangana's own schemes are included.
-- **Not included yet:** saving a scholarship and reminders.
+- **Saving:** a student can save scholarships, and the plan page shows their last dates. A saved scholarship for one community can show that the student belongs to it, so the page says this before anyone saves. The table is protected like other student data, is in the data download, and must never be used for anything else, including the AI.
+- **Not included yet:** reminders outside the website.
 
 ### Exam calendar
 

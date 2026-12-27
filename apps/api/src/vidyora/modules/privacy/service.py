@@ -37,11 +37,13 @@ from vidyora.modules.privacy.schemas import (
     PlanTaskRecord,
     PracticeTestRecord,
     SavedResourceRecord,
+    SavedScholarshipRecord,
     StepRecord,
     WritingRecord,
 )
 from vidyora.modules.profiles.service import get_profile
 from vidyora.modules.roadmaps.service import all_progress
+from vidyora.modules.scholarships.service import all_saved as all_saved_scholarships
 
 
 def rename(session: Session, user: User, display_name: str) -> None:
@@ -87,6 +89,10 @@ def export(session: Session, user: User) -> ExportOutput:
         saved_resources=[
             SavedResourceRecord(resource=row.resource_id, saved_at=row.saved_at)
             for row in all_saved(session, user.id)
+        ],
+        saved_scholarships=[
+            SavedScholarshipRecord(scholarship=row.scholarship_id, saved_at=row.saved_at)
+            for row in all_saved_scholarships(session, user.id)
         ],
         pdfs=[
             PdfRecord(

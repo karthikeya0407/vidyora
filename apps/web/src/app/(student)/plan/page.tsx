@@ -7,6 +7,8 @@ import { daysLeft, duration, fullDay, minutesOf, weekday, type Plan } from "@/fe
 import { PlanButtons } from "@/features/plan/plan-button";
 import { ExamDate, WhatComesFirst } from "@/features/plan/plan-settings";
 import { TaskRow } from "@/features/plan/task-row";
+import { SavedScholarships } from "@/features/scholarships/saved";
+import type { Scholarship } from "@/features/scholarships/scholarship";
 import { readPrivate } from "@/lib/backend";
 
 export const metadata: Metadata = { title: "Your plan | VIDYORA" };
@@ -22,7 +24,11 @@ export default function PlanPage() {
 const link = "font-semibold underline underline-offset-4";
 
 async function YourPlan() {
-  const plan = await readPrivate<Plan>("/plan");
+  const [plan, { scholarships }] = await Promise.all([
+    readPrivate<Plan>("/plan"),
+    readPrivate<{ scholarships: Scholarship[] }>("/scholarships"),
+  ]);
+  const saved = scholarships.filter((one) => one.saved);
   return (
     <>
       <h1 id="plan-title" tabIndex={-1} className="type-display text-3xl outline-none sm:text-4xl">
@@ -44,6 +50,7 @@ async function YourPlan() {
         </div>
       )}
       {plan.coming.length > 0 && <Coming tasks={plan.coming} />}
+      {saved.length > 0 && <SavedScholarships scholarships={saved} today={plan.today} />}
       <Week plan={plan} />
       <section aria-labelledby="change" className="panel mt-4 p-5 text-lg sm:p-6">
         <h2 id="change" className="text-xl font-semibold">

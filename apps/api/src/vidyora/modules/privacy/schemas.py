@@ -37,6 +37,11 @@ class SavedResourceRecord(BaseModel):
     saved_at: datetime
 
 
+class SavedScholarshipRecord(BaseModel):
+    scholarship: str
+    saved_at: datetime
+
+
 class PdfNoteRecord(BaseModel):
     page: int
     text: str
@@ -151,6 +156,7 @@ class ExportOutput(BaseModel):
     profile: ProfileOutput
     roadmap_progress: list[StepRecord]
     saved_resources: list[SavedResourceRecord]
+    saved_scholarships: list[SavedScholarshipRecord]
     pdfs: list[PdfRecord]
     practice_tests: list[PracticeTestRecord]
     assignments: list[WritingRecord]

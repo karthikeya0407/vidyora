@@ -9,7 +9,7 @@ import type { CareerSummary } from "@/features/careers/career";
 import { day } from "@/features/careers/sources";
 import { KINDS, readChoices, toQuery, type Kind, type LearnSearch, type Resource } from "@/features/library/resource";
 import { ResourceLink } from "@/features/library/resource-link";
-import { SaveButton } from "@/features/library/save-button";
+import { SaveButton } from "@/components/ui/save-button";
 import type { Roadmap } from "@/features/roadmap/roadmap";
 import { readPrivate } from "@/lib/backend";
 
@@ -118,7 +118,7 @@ async function Library({ searchParams }: { searchParams: Promise<LearnSearch> })
                         {resource.note && <p className="mt-1 text-evergreen/85">{resource.note}</p>}
                         <p className="mt-1 text-base text-evergreen/75">Link checked on {day(resource.checked_on)}</p>
                       </div>
-                      <SaveButton id={resource.id} title={resource.title} saved={resource.saved} />
+                      <SaveButton path={`/library/${resource.id}/saved`} title={resource.title} saved={resource.saved} />
                     </li>
                   ))}
                 </ul>

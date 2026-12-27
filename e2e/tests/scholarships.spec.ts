@@ -45,3 +45,30 @@ test("a student finds scholarships that fit, and private answers stay in the bro
   await expect(named(/Ishan Uday/)).toBeVisible();
   await expect(named(/Telangana/)).toHaveCount(0);
 });
+
+test("a saved scholarship shows its last date in the plan", async ({ page, request }) => {
+  await logInAsNewStudent(page, request);
+  await page.goto("/scholarships");
+  await expect(page.getByText(/VIDYORA then keeps its name in your account/)).toBeVisible();
+  const save = page.getByRole("button", { name: /^Save ?: / }).first();
+  const title = (await save.innerText()).replace(/^Save\s*:\s*/, "");
+  const button = page.getByRole("button", { name: title });
+  await page.route("**/api/scholarships/**", (route) => route.abort());
+  await button.click();
+  await expect(page.getByText("VIDYORA could not be reached.")).toBeVisible();
+  await expect(button).toHaveAttribute("aria-pressed", "false");
+  await page.unroute("**/api/scholarships/**");
+  await button.click();
+  await expect(button).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByText("VIDYORA could not be reached.")).toHaveCount(0);
+  await expectGoodPage(page);
+
+  await page.goto("/plan");
+  const saved = page.getByRole("region", { name: "Scholarships you saved" });
+  await expect(saved.getByText(title, { exact: true })).toBeVisible();
+  await expect(saved.getByText(/^(Last date|Closed)/)).toBeVisible();
+  await expectGoodPage(page);
+  await saved.getByRole("button", { name: /^Remove/ }).click();
+  await expect(saved).toHaveCount(0);
+  await expect(page.getByRole("heading", { level: 1 })).toBeFocused();
+});

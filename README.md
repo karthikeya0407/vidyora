@@ -15,7 +15,7 @@ VIDYORA helps students turn "I want to become a doctor" into clear steps they ca
 - **Study for free:** 65 textbooks, courses, past papers and virtual labs, matched to roadmap steps. Search, filter and save them.
 - **Practise for exams:** short tests in maths, reasoning, English and general awareness, and four full-length bank and SSC exams with separately timed parts and marks taken off for wrong answers. Every answer is explained, and weak topics are marked.
 - **What to do today:** a daily plan that fits the student’s own study time, from their roadmap, weak topics and unfinished work. They can tick tasks, add their own, move one to the next study day, take a break and count down to an exam.
-- **Find scholarships:** 25 government and foundation scholarships read on official websites, with last dates, amounts and rules. Private answers such as community or disability stay in the browser.
+- **Find scholarships:** 25 government and foundation scholarships read on official websites, with last dates, amounts and rules. Saved ones show their last dates in the study plan. Private answers such as community or disability stay in the browser.
 - **Skill Passport:** a level in maths, reasoning, English and general awareness, worked out only from practice test answers, with the tests behind it and one next step.
 - **Never miss an exam date:** 36 entrance and government exams with dates from official websites, sorted by what to do now. One click adds an exam to the study plan.
 - **Get a college seat:** 8 guides to admissions after an exam or Class 12, such as JoSAA, MCC, CLAT and Telangana’s DOST: the steps, fees, papers, and how students lose a seat. Read in official documents.
@@ -60,7 +60,7 @@ The student in these pictures is made up.
 
 ## How it protects students
 
-- **Private by design:** PostgreSQL itself shows students only their own profile, progress, saved resources, PDFs, notes and chats, even if the code forgets to check.
+- **Private by design:** PostgreSQL itself shows students only their own profile, progress, saved resources and scholarships, PDFs, notes and chats, even if the code forgets to check.
 - **Permission before AI:** nothing goes to an AI company until the student agrees. The page shows what the AI is told about them, and their name and email are never added.
 - **Limited spending:** there is a monthly limit for everyone together. Students have no daily message limit.
 - **Adults only for now:** students under 18 cannot join until parental consent has had legal review.

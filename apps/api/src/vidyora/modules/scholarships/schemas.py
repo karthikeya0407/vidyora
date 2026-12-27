@@ -42,6 +42,11 @@ class Scholarship(Facts):
 
 class ScholarshipOutput(Facts):
     state: State
+    saved: bool
+
+
+class SaveInput(BaseModel):
+    saved: bool
 
 
 class ScholarshipsOutput(BaseModel):
