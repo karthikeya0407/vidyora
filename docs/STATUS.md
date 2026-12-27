@@ -152,6 +152,7 @@ Last updated: 26 December 2026
 | 7.1 Scholarships | Completed, tested | `test_scholarships.py` (2 files), `scholarship.test.ts` and 1 browser journey on desktop and phone sizes |
 | 7.2 Exam calendar | Completed, tested | `test_exam_calendar.py` (2 files), `exam.test.ts` and 1 browser journey on desktop and phone sizes |
 | 7.3 College admissions | Completed, tested | `test_admissions.py` (2 files), `guide.test.ts` and 2 browser tests on desktop and phone sizes |
+| 7.4 News | Completed, tested | `test_news.py` (2 files), `news.test.ts` and 1 browser test on desktop and phone sizes |
 
 ### Scholarships
 
@@ -162,7 +163,7 @@ Last updated: 26 December 2026
 - **Not known, and the page says so:** the income limits and amounts of Telangana ePASS (its rules page did not open), the amounts for Scheduled Caste post-matric students, and the income limits for beedi, mine and cine workers' children (two official documents disagree).
 - Some official rules are old: UGC 2021, AICTE Pragati and Saksham 2020. They are the ones the portal links to today.
 - **Left out:** Azim Premji Scholarship (its website refuses automated reading), Foundation for Excellence (no amount or last date shown), and on the portal: ICAR, Jammu and Kashmir, NEC, statistics and renewable energy schemes. Of the states, only Telangana's own schemes are included.
-- **Not included yet:** saving a scholarship, reminders, and news.
+- **Not included yet:** saving a scholarship and reminders.
 
 ### Exam calendar
 
@@ -227,6 +228,16 @@ Before students use the real AI:
 - Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 29 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. It then asks for feedback on 8 assignment answers (`evals/feedback.py`). The automatic checks only catch clear mistakes. **Not run yet: it needs the key.**
 - Run it again after changing the AI, its rules or the career facts.
 - Have the permission text and privacy notice checked with the other legal documents.
+
+## News
+
+- A small program of its own, `worker` in `compose.yaml`, reads three official websites every three hours: the National Testing Agency's notice board, AICTE's feed and NASA's feed. It works only while Docker is running.
+- We keep only the title, date and link, for 60 days. The date of an NTA notice comes from the name of its file. A notice NTA takes down also leaves our page.
+- Left out: links to other websites, notices looking for exam staff, and NASA's picture of the day, which often belongs to a private photographer.
+- If a website is down or changes its layout, its old news stays, and after a day the page says that news may be missing. `docker compose logs worker` shows the reason.
+- "Exams for my goal" finds the names of seven exams (JEE, NEET, UGC-NET, CUET PG, CMAT, NCHM JEE, NIFTEE) in the titles. It can miss a notice that does not name its exam.
+- **Before adding a website,** read its copying rules. DD News and UPSC ask for permission first, so they are not here. Most other government websites have no feed.
+- **Not included yet:** UPSC, SSC, bank, state and scholarship news, summaries in simple words, and notifications.
 
 ## Must be done before real users
 

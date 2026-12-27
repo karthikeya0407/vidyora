@@ -13,6 +13,7 @@ from vidyora.modules.exam_calendar.router import router as exam_calendar_router
 from vidyora.modules.identity.router import router as identity_router
 from vidyora.modules.jobs.router import router as jobs_router
 from vidyora.modules.library.router import router as library_router
+from vidyora.modules.news.router import router as news_router
 from vidyora.modules.pdfs.router import router as pdfs_router
 from vidyora.modules.planner.router import router as planner_router
 from vidyora.modules.practice.router import router as practice_router
@@ -47,6 +48,7 @@ def create_app() -> FastAPI:
     app.include_router(scholarships_router)
     app.include_router(exam_calendar_router)
     app.include_router(admissions_router)
+    app.include_router(news_router)
     app.include_router(skills_router)
     app.include_router(pdfs_router)
     app.include_router(practice_router)

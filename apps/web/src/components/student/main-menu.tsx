@@ -17,6 +17,7 @@ const GROUPS = [
       ["/exams", "Exams", "M5 7h22v20H5zM5 13h22M11 4v5M21 4v5M16 16v5l3 2"],
       ["/scholarships", "Scholarships", "M3 12 16 6l13 6-13 6zM8 15v7c5 4 11 4 16 0v-7M29 12v8"],
       ["/chat", "Chat", "M5 6h22v16H15l-6 5v-5H5z"],
+      ["/news", "News", "M4 7h19v20H7a3 3 0 0 1-3-3zM23 13h5v11a3 3 0 0 1-3 3h-2M9 13h9M9 18h9M9 22h5"],
     ],
   },
   {
@@ -29,11 +30,13 @@ const GROUPS = [
   },
 ] as const;
 
-// The last two links share a row on phones.
+// On phones the last three links share a row.
+const LAST_ROW = "max-lg:col-span-2 max-lg:min-h-11 max-lg:justify-center max-lg:gap-2";
 const PHONE: Partial<Record<string, string>> = {
   "/profile": "max-lg:hidden",
-  "/skills": "max-lg:col-span-3 max-lg:min-h-11 max-lg:justify-center max-lg:gap-2",
-  "/account": "max-lg:col-span-3 max-lg:min-h-11 max-lg:justify-center max-lg:gap-2",
+  "/news": LAST_ROW,
+  "/skills": LAST_ROW,
+  "/account": LAST_ROW,
 };
 
 type Props = { className?: string; look?: "side" | "plain" };
