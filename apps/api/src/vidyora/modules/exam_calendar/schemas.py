@@ -48,8 +48,14 @@ class Exam(Facts):
     closed: bool
 
 
+class AdmissionLink(BaseModel):
+    id: str
+    title: str
+
+
 class ExamOutput(Facts):
     state: State
+    admissions: list[AdmissionLink]  # who gives seats after this exam, if we have a guide
 
 
 class CalendarOutput(BaseModel):

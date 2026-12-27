@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { SelectField } from "@/components/ui/select-field";
@@ -108,6 +108,19 @@ function Row({ exam, today, planned, ready }: RowProps) {
           </p>
         )}
         {exam.note && <p className="mt-1">{exam.note}</p>}
+        {exam.admissions.length > 0 && (
+          <p className="mt-1">
+            After the exam:{" "}
+            {exam.admissions.map(({ id, title }, index) => (
+              <Fragment key={id}>
+                {index > 0 && ", "}
+                <Link href={`/admissions/${id}`} className={link}>
+                  {title}
+                </Link>
+              </Fragment>
+            ))}
+          </p>
+        )}
         <p className="mt-1 text-base text-evergreen/75">Checked on {day(exam.checked_on)}.</p>
         <p className="mt-1 flex flex-wrap gap-x-6">
           <Official href={exam.website} title={exam.title}>

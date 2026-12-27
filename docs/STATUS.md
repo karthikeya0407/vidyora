@@ -151,6 +151,7 @@ Last updated: 26 December 2026
 |---|---|---|
 | 7.1 Scholarships | Completed, tested | `test_scholarships.py` (2 files), `scholarship.test.ts` and 1 browser journey on desktop and phone sizes |
 | 7.2 Exam calendar | Completed, tested | `test_exam_calendar.py` (2 files), `exam.test.ts` and 1 browser journey on desktop and phone sizes |
+| 7.3 College admissions | Completed, tested | `test_admissions.py` (2 files), `guide.test.ts` and 2 browser tests on desktop and phone sizes |
 
 ### Scholarships
 
@@ -172,7 +173,20 @@ Last updated: 26 December 2026
 - NTA's JEE notice calls the Session 2 application dates tentative.
 - The UPSC dates come from its yearly calendar. Its page of current exams refuses automated reading, so changes shown only there are missed.
 - **Left out:** SBI and railway exams, the Telangana teacher test, AFCAT, Agniveer and BITSAT (their websites did not open or showed no date to our reader), and the other Telangana entrance tests, state exams outside Telangana and school board exams.
-- **Not included yet:** counselling dates, college admissions and reminders.
+- **Not included yet:** reminders.
+
+### College admissions
+
+- **8 guides**, in `modules/admissions/admissions.json`: JoSAA, CSAB, MCC, AACCC, CCMT, CLAT, Delhi University and DOST (Telangana degree colleges). Each has the steps, the choices after a seat, fees, how a seat is lost, papers and links to the official documents we read on 27 December 2026.
+- Open them from the Exams page. An exam row also links to the guides for that exam. There is no new menu link, because the phone menu is full. Nothing new is stored.
+- **Dates and fees belong to the admission year in the guide.** The page calls them old dates, and a test fails if a guide has a date that was not over when we read it. New dates need a design change: show coming dates apart from old ones.
+- **CLAT comes first.** The exam was on 6 December 2026 and last year's registration closed on 27 December. We found no readable notice for this year, and the page tells students to look in their CLAT account now.
+- **Not known, and the page says so:** MCC's dates (its website refuses automated reading), Delhi University's round dates, CLAT's confirmation fee, and how Telangana gives its own medical seats.
+- The steps, reporting fees and papers for DOST are from its 2025 notice. Its dates and registration fees are from 2026.
+- **Left out:** Telangana's EAPCET, ICET and POLYCET admissions. Their websites answered "try later". Other websites give fees, but we don't use them. This is the biggest gap for Telangana students, so try again first.
+- **Read the new notices** when they come: DOST in April 2027, CCMT in May, JoSAA in late May, MCC and AACCC from July.
+- No college adviser has read these guides.
+- **Not included yet:** college lists, last ranks, reminders.
 
 ## PDF reader
 

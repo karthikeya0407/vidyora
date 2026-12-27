@@ -1,0 +1,1169 @@
+[
+  {
+    "id": "josaa",
+    "title": "IITs, NITs and IIITs",
+    "run_by": "JoSAA",
+    "full_name": "Joint Seat Allocation Authority",
+    "gives": "First-year engineering, architecture, planning and science seats at the IITs, IISc, NITs, IIEST, IIITs and some other government-funded colleges.",
+    "based_on": "JEE Advanced rank for the IITs and IISc. JEE Main rank for the other colleges. You also need 75% in Class 12 (65% for SC, ST and students with a disability), or a place in the top 20 percentile of your board.",
+    "exams": [
+      "jee-main-1",
+      "jee-main-2",
+      "jee-advanced"
+    ],
+    "careers": [
+      "software-developer",
+      "civil-engineer",
+      "mechanical-engineer",
+      "architect",
+      "data-scientist"
+    ],
+    "steps": [
+      "Register on the JoSAA website. A good rank alone does not give you a seat.",
+      "Fill in your choices of college and course, with the one you want most first.",
+      "Look at the two practice results. They show what you might get, and you can still change your order.",
+      "Lock your choices before the last day. After that nobody can change them.",
+      "When you get a seat, choose Freeze, Float or Slide, upload your documents and pay the seat fee, all in the same round.",
+      "Answer quickly if an officer asks about a document.",
+      "For the NITs, IIITs and other colleges that are not IITs or IISc, pay the part admission fee after the last round."
+    ],
+    "choices": [
+      {
+        "name": "Freeze",
+        "meaning": "You keep this seat and leave the later rounds. You can’t change this choice afterwards."
+      },
+      {
+        "name": "Float",
+        "meaning": "You keep this seat for now. If a choice higher on your list becomes free at any college, you move there and lose this seat."
+      },
+      {
+        "name": "Slide",
+        "meaning": "The same as Float, but only for courses at the same college."
+      }
+    ],
+    "fees": [
+      {
+        "what": "Seat fee",
+        "amounts": [
+          {
+            "who": "SC, ST and students with a disability",
+            "rupees": 15000
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 30000
+          }
+        ],
+        "back": "Counts towards your college fee, except ₹5,000 for JoSAA’s own costs. If you withdraw correctly and in time, ₹7,000 is kept."
+      },
+      {
+        "what": "Part admission fee, not for IITs or IISc",
+        "amounts": [
+          {
+            "who": "SC, ST and students with a disability",
+            "rupees": 20000
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 45000
+          }
+        ],
+        "back": "Counts towards your college fee. It is not given back."
+      }
+    ],
+    "lose": [
+      "You do not finish all the steps for a new seat in the same round. You are then out of JoSAA for the year.",
+      "You do not answer a question about your documents in time.",
+      "You do not pay the part admission fee for a seat outside the IITs and IISc.",
+      "You float to a better seat. The old seat is gone, and you can’t go back to it."
+    ],
+    "documents": [
+      "Class 10 mark sheet or birth certificate",
+      "Class 12 mark sheet and certificate",
+      "JEE Main or JEE Advanced admit card",
+      "Medical certificate, on JoSAA’s form",
+      "Bank passbook page or crossed cheque",
+      "Category certificate, if you use one. OBC-NCL and EWS certificates had to be new: issued on or after 1 April 2026"
+    ],
+    "year": 2026,
+    "dates": [
+      {
+        "what": "Register and fill in choices",
+        "starts_on": "2026-06-02",
+        "ends_on": "2026-06-11"
+      },
+      {
+        "what": "Round 1 seats",
+        "starts_on": "2026-06-13",
+        "ends_on": null
+      },
+      {
+        "what": "Pay and upload for round 1",
+        "starts_on": "2026-06-13",
+        "ends_on": "2026-06-26"
+      },
+      {
+        "what": "Round 2 seats",
+        "starts_on": "2026-06-30",
+        "ends_on": null
+      },
+      {
+        "what": "Round 3 seats",
+        "starts_on": "2026-07-06",
+        "ends_on": null
+      },
+      {
+        "what": "Round 4 seats",
+        "starts_on": "2026-07-10",
+        "ends_on": null
+      },
+      {
+        "what": "Last day to give up an IIT or IISc seat",
+        "starts_on": "2026-07-14",
+        "ends_on": null
+      },
+      {
+        "what": "Round 5 seats, the last round",
+        "starts_on": "2026-07-16",
+        "ends_on": null
+      },
+      {
+        "what": "Pay the part admission fee, not for IITs or IISc",
+        "starts_on": "2026-07-22",
+        "ends_on": "2026-07-24"
+      }
+    ],
+    "note": "IITs and IISc have no extra rounds. Free seats at the other colleges go to the CSAB special rounds.",
+    "unknown": [],
+    "website": "https://josaa.nic.in/",
+    "sources": [
+      {
+        "title": "JoSAA 2026 dates",
+        "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606011735423571.pdf"
+      },
+      {
+        "title": "JoSAA 2026 questions and answers",
+        "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/202606061208276078.pdf"
+      },
+      {
+        "title": "JoSAA 2026 rules",
+        "url": "https://cdnbbsr.s3waas.gov.in/s313111c20aee51aeb480ecbd988cd8cc9/uploads/2026/06/20260601632081678.pdf"
+      }
+    ],
+    "checked_on": "2026-12-27"
+  },
+  {
+    "id": "csab",
+    "title": "NIT and IIIT seats left after JoSAA",
+    "run_by": "CSAB special rounds",
+    "full_name": "Central Seat Allocation Board",
+    "gives": "Seats that are still free at the NITs, IIEST, IIITs and other government-funded colleges after JoSAA. No IIT or IISc seats.",
+    "based_on": "JEE Main rank, with the same Class 12 rule as JoSAA. You can join even if you did not register with JoSAA.",
+    "exams": [
+      "jee-main-1",
+      "jee-main-2"
+    ],
+    "careers": [
+      "software-developer",
+      "civil-engineer",
+      "mechanical-engineer",
+      "architect",
+      "data-scientist"
+    ],
+    "steps": [
+      "Look at the list of free seats on the CSAB website.",
+      "Register again. Your JoSAA registration does not count here.",
+      "Pay the special round fee and fill in your choices.",
+      "Lock your choices. If you forget, the last saved list is used.",
+      "When you get a seat, say what you want to do with it, upload your documents and pay the second fee.",
+      "Go to the college with your original documents and pay the rest of its fee."
+    ],
+    "choices": [
+      {
+        "name": "Freeze",
+        "meaning": "You keep this seat and leave the later rounds. You can’t change this choice afterwards."
+      },
+      {
+        "name": "Float",
+        "meaning": "You keep this seat for now. If a choice higher on your list becomes free at any college, you move there and lose this seat."
+      },
+      {
+        "name": "Slide",
+        "meaning": "The same as Float, but only for courses at the same college."
+      },
+      {
+        "name": "Surrender",
+        "meaning": "You give this seat back and try the next round. You may end with no seat."
+      },
+      {
+        "name": "Withdraw",
+        "meaning": "You leave the special rounds. This was possible only in the first of the two rounds."
+      }
+    ],
+    "fees": [
+      {
+        "what": "Special round fee",
+        "amounts": [
+          {
+            "who": "SC, ST and students with a disability",
+            "rupees": 19000
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 40000
+          }
+        ],
+        "back": "₹5,000 of it is never given back. The rest counts towards your college fee. Students who already paid JoSAA pay only the difference."
+      },
+      {
+        "what": "Second fee, after you get a seat",
+        "amounts": [
+          {
+            "who": "SC, ST and students with a disability",
+            "rupees": 16000
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 35000
+          }
+        ],
+        "back": "Counts towards your college fee. You don’t pay it if you already paid JoSAA’s part admission fee."
+      }
+    ],
+    "lose": [
+      "You already have a seat from JoSAA and get a new one here. The JoSAA seat is cancelled at once, so list only choices you want more.",
+      "You do not finish the online steps in the second round. Then CSAB gives no refund either.",
+      "You do not pay the second fee in time."
+    ],
+    "documents": [
+      "Class 10 certificate or birth certificate",
+      "Class 12 mark sheet and certificate",
+      "JEE Main admit card",
+      "Category certificate, if you use one"
+    ],
+    "year": 2026,
+    "dates": [
+      {
+        "what": "Register and pay",
+        "starts_on": "2026-07-28",
+        "ends_on": "2026-08-03"
+      },
+      {
+        "what": "Last day for choices",
+        "starts_on": "2026-08-05",
+        "ends_on": null
+      },
+      {
+        "what": "Round 1 seats",
+        "starts_on": "2026-08-06",
+        "ends_on": null
+      },
+      {
+        "what": "Pay and upload for round 1",
+        "starts_on": "2026-08-06",
+        "ends_on": "2026-08-10"
+      },
+      {
+        "what": "Round 2 seats, the last round",
+        "starts_on": "2026-08-12",
+        "ends_on": null
+      },
+      {
+        "what": "Pay and upload for round 2",
+        "starts_on": "2026-08-12",
+        "ends_on": "2026-08-14"
+      }
+    ],
+    "note": null,
+    "unknown": [],
+    "website": "https://csab.nic.in/",
+    "sources": [
+      {
+        "title": "CSAB special rounds 2026 rules and dates",
+        "url": "https://cdnbbsr.s3waas.gov.in/s305a70454516ecd9194c293b0e415777f/uploads/2026/06/20260717295359572.pdf"
+      }
+    ],
+    "checked_on": "2026-12-27"
+  },
+  {
+    "id": "mcc",
+    "title": "Medical, dental and nursing colleges across India",
+    "run_by": "MCC",
+    "full_name": "Medical Counselling Committee",
+    "gives": "MBBS and BDS seats: 15% of the seats in state government colleges, and all seats at AIIMS, JIPMER and deemed universities. Also seats at central universities, and BSc Nursing at central institutes.",
+    "based_on": "NEET UG rank.",
+    "exams": [
+      "neet-ug"
+    ],
+    "careers": [
+      "doctor",
+      "dentist",
+      "nurse"
+    ],
+    "steps": [
+      "Register once on the MCC website and pay the fee and the deposit. Fill in the form yourself, not through an agent.",
+      "Fill in and lock your choices of college and course.",
+      "If you get a seat, upload your documents. You do this once for all rounds.",
+      "If you are happy with the seat, choose Freeze and go to the college with your original documents.",
+      "If you want to try for a better seat, choose Float. The college checks your documents online and you don’t have to travel.",
+      "Fill in new choices for the next round. There are three rounds, and then a last round for seats that are still free."
+    ],
+    "choices": [
+      {
+        "name": "Freeze",
+        "meaning": "You want this seat. You go to the college and join."
+      },
+      {
+        "name": "Float",
+        "meaning": "You keep this seat and try for a better one in the next round. If you get one, you lose the old one."
+      },
+      {
+        "name": "Leave after round 1",
+        "meaning": "You can leave without losing your deposit."
+      },
+      {
+        "name": "Leave after round 2",
+        "meaning": "You lose your deposit. You can try round 3 only after paying the deposit again."
+      }
+    ],
+    "fees": [
+      {
+        "what": "Registration, for all seats except deemed universities",
+        "amounts": [
+          {
+            "who": "SC, ST, OBC and students with a disability",
+            "rupees": 500
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 1000
+          }
+        ],
+        "back": "Not given back."
+      },
+      {
+        "what": "Deposit, for all seats except deemed universities",
+        "amounts": [
+          {
+            "who": "SC, ST, OBC and students with a disability",
+            "rupees": 5000
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 10000
+          }
+        ],
+        "back": "Given back after all rounds, to the account it came from, if you followed the rules."
+      },
+      {
+        "what": "Registration, if you want deemed universities too",
+        "amounts": [
+          {
+            "who": "Everyone",
+            "rupees": 5000
+          }
+        ],
+        "back": "Not given back. You pay only this higher fee, not both."
+      },
+      {
+        "what": "Deposit, if you want deemed universities too",
+        "amounts": [
+          {
+            "who": "Everyone",
+            "rupees": 200000
+          }
+        ],
+        "back": "Given back after all rounds, to the account it came from, if you followed the rules."
+      }
+    ],
+    "lose": [
+      "You get a seat in round 3 and do not join. You lose your deposit and can’t join later rounds. A round 3 seat can’t be given back.",
+      "You register more than once.",
+      "Your documents do not match what you wrote in the form."
+    ],
+    "documents": [
+      "MCC allotment letter",
+      "NEET admit card",
+      "NEET result or rank letter",
+      "Class 10 certificate, and a birth certificate if your birth date is not on it",
+      "Class 12 certificate and mark sheet",
+      "Eight passport-size photos, the same as in your form",
+      "Aadhaar, PAN, driving licence or passport",
+      "Category or disability certificate, if you use one"
+    ],
+    "year": 2026,
+    "dates": [],
+    "note": "The other government seats, and private colleges, are given by each state. Register with your own state too.",
+    "unknown": [
+      "The dates. MCC’s website does not let our reader open its schedule.",
+      "How Telangana gives its own medical seats. We have not read its rules yet."
+    ],
+    "website": "https://mcc.nic.in/",
+    "sources": [
+      {
+        "title": "MCC NEET UG 2026 information book",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3e0f7a4d0ef9b84b83b693bbf3feb8e6e/uploads/2026/08/20260801170630.pdf"
+      }
+    ],
+    "checked_on": "2026-12-27"
+  },
+  {
+    "id": "aaccc",
+    "title": "Ayurveda, homoeopathy, Unani and Siddha colleges",
+    "run_by": "AACCC",
+    "full_name": "Ayush Admissions Central Counseling Committee",
+    "gives": "BAMS, BHMS, BUMS and BSMS seats: 15% of the seats in government and aided colleges, and all seats at deemed universities. Also seats at national institutes and central universities.",
+    "based_on": "NEET UG rank.",
+    "exams": [
+      "neet-ug"
+    ],
+    "careers": [
+      "doctor"
+    ],
+    "steps": [
+      "Register on the AACCC website and pay the fee and the deposit.",
+      "Fill in and lock your choices.",
+      "Look at the first result. If something is wrong, write to AACCC before the final result.",
+      "Download your allotment letter.",
+      "Go to the college with your original documents on the days for that round. If you want a better seat next time, say so there."
+    ],
+    "choices": [
+      {
+        "name": "Join",
+        "meaning": "You keep the seat."
+      },
+      {
+        "name": "Join and ask for a better seat",
+        "meaning": "You keep the seat and are tried again in the next round."
+      },
+      {
+        "name": "Leave after round 1",
+        "meaning": "You can leave without losing your deposit until the round 2 result."
+      },
+      {
+        "name": "Leave after round 2",
+        "meaning": "You lose the money you paid. The later you leave, the more counselling you are shut out of."
+      }
+    ],
+    "fees": [
+      {
+        "what": "Registration, for all seats except deemed universities",
+        "amounts": [
+          {
+            "who": "SC, ST and students with a disability",
+            "rupees": 500
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 1000
+          }
+        ],
+        "back": "Not given back."
+      },
+      {
+        "what": "Deposit, for all seats except deemed universities",
+        "amounts": [
+          {
+            "who": "Everyone",
+            "rupees": 20000
+          }
+        ],
+        "back": "Given back if you followed the rules."
+      },
+      {
+        "what": "Registration, if you want deemed universities too",
+        "amounts": [
+          {
+            "who": "Everyone",
+            "rupees": 5000
+          }
+        ],
+        "back": "Not given back. You pay only this higher fee, not both."
+      },
+      {
+        "what": "Deposit, if you want deemed universities too",
+        "amounts": [
+          {
+            "who": "Everyone",
+            "rupees": 50000
+          }
+        ],
+        "back": "Given back if you followed the rules."
+      }
+    ],
+    "lose": [
+      "You do not join a seat from round 3 or later. You lose your money, and no Ayush counselling in India will take you that year.",
+      "You get a better seat and do not join it.",
+      "A college admits you outside the AACCC website. That admission does not count."
+    ],
+    "documents": [
+      "AACCC allotment letter",
+      "NEET admit card and score card",
+      "Class 10 certificate and mark sheet",
+      "Class 12 certificate and mark sheet",
+      "Eight passport-size photos, the same as in your form",
+      "Aadhaar, PAN, driving licence, voter card or passport",
+      "Medical fitness certificate, on AACCC’s form",
+      "Transfer certificate from your last school",
+      "Category or disability certificate, if you use one"
+    ],
+    "year": 2026,
+    "dates": [
+      {
+        "what": "Register for round 1",
+        "starts_on": "2026-08-31",
+        "ends_on": "2026-09-13"
+      },
+      {
+        "what": "Round 1 seats",
+        "starts_on": "2026-09-16",
+        "ends_on": null
+      },
+      {
+        "what": "Join the college, round 1",
+        "starts_on": "2026-09-17",
+        "ends_on": "2026-09-23"
+      },
+      {
+        "what": "Register for round 2",
+        "starts_on": "2026-09-26",
+        "ends_on": "2026-09-30"
+      },
+      {
+        "what": "Round 2 seats",
+        "starts_on": "2026-10-02",
+        "ends_on": null
+      },
+      {
+        "what": "Join the college, round 2",
+        "starts_on": "2026-10-03",
+        "ends_on": "2026-10-09"
+      },
+      {
+        "what": "Register for round 3",
+        "starts_on": "2026-10-14",
+        "ends_on": "2026-10-20"
+      },
+      {
+        "what": "Round 3 seats",
+        "starts_on": "2026-10-26",
+        "ends_on": null
+      },
+      {
+        "what": "Join the college, round 3",
+        "starts_on": "2026-10-26",
+        "ends_on": "2026-10-31"
+      },
+      {
+        "what": "Register for the last seats",
+        "starts_on": "2026-11-03",
+        "ends_on": "2026-11-09"
+      },
+      {
+        "what": "Last seats, first list",
+        "starts_on": "2026-11-12",
+        "ends_on": null
+      },
+      {
+        "what": "Last seats, second list",
+        "starts_on": "2026-11-24",
+        "ends_on": null
+      }
+    ],
+    "note": "The other government seats are given by each state.",
+    "unknown": [],
+    "website": "https://aaccc.gov.in/",
+    "sources": [
+      {
+        "title": "AACCC dates 2026-27",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/10/20261026910990386.pdf"
+      },
+      {
+        "title": "AACCC information book 2026-27",
+        "url": "https://cdnbbsr.s3waas.gov.in/s3653ac11ca60b3e021a8c609c7198acfc/uploads/2026/08/20260831956724096.pdf"
+      }
+    ],
+    "checked_on": "2026-12-27"
+  },
+  {
+    "id": "ccmt",
+    "title": "Master’s degrees at NITs and IIITs",
+    "run_by": "CCMT",
+    "full_name": "Centralized Counselling for M.Tech., M.Arch. and M.Plan. Admissions",
+    "gives": "Full-time M.Tech, M.Arch and M.Plan seats with a GATE scholarship at the NITs, IIEST Shibpur and some IIITs and other government-funded institutes.",
+    "based_on": "GATE score from that year or the two years before. You also need 60% or 6.5 CGPA in your degree (55% or 6.0 for SC, ST and students with a disability).",
+    "exams": [
+      "gate"
+    ],
+    "careers": [
+      "software-developer",
+      "civil-engineer",
+      "mechanical-engineer",
+      "architect",
+      "college-lecturer",
+      "data-scientist"
+    ],
+    "steps": [
+      "Register on the CCMT website and pay the registration fee.",
+      "Fill in and lock your choices. After locking, nothing can be changed.",
+      "When you get a seat, pay the seat fee, upload your documents and choose Freeze, Float or Slide.",
+      "Answer quickly if an officer asks about a document.",
+      "After three rounds, pay the part admission fee to keep your seat.",
+      "Go to the institute with your original documents after the last extra round, and pay the rest of its fee."
+    ],
+    "choices": [
+      {
+        "name": "Freeze",
+        "meaning": "You keep this seat and leave the later rounds. You can’t change this choice afterwards."
+      },
+      {
+        "name": "Float",
+        "meaning": "You keep this seat for now. If a choice higher on your list becomes free at any college, you move there and lose this seat."
+      },
+      {
+        "name": "Slide",
+        "meaning": "The same as Float, but only for courses at the same college."
+      },
+      {
+        "name": "Surrender and try again",
+        "meaning": "You give this seat back and join the next round. You may end with no seat."
+      }
+    ],
+    "fees": [
+      {
+        "what": "Registration",
+        "amounts": [
+          {
+            "who": "SC, ST and students with a disability",
+            "rupees": 3000
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 3500
+          }
+        ],
+        "back": "Not given back. You pay it again for the special rounds and the spot round."
+      },
+      {
+        "what": "Seat fee",
+        "amounts": [
+          {
+            "who": "SC, ST and students with a disability",
+            "rupees": 10000
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 30000
+          }
+        ],
+        "back": "Counts towards your institute’s fee. If you withdraw in time, ₹2,000 is kept."
+      },
+      {
+        "what": "Part admission fee",
+        "amounts": [
+          {
+            "who": "SC, ST and students with a disability",
+            "rupees": 5000
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 10000
+          }
+        ],
+        "back": "Counts towards your institute’s fee."
+      }
+    ],
+    "lose": [
+      "You do not pay the seat fee or the part admission fee in time.",
+      "You do not answer a question about your documents in time.",
+      "You get a new seat in a special round. The old seat is cancelled at once.",
+      "You do not go to the institute on the given days. You lose the seat and the money."
+    ],
+    "documents": [
+      "Class 10 certificate, for your birth date",
+      "Photo ID",
+      "Class 12 mark sheet",
+      "Mark sheets of all semesters of your degree",
+      "Degree or provisional certificate",
+      "GATE score card",
+      "Category or disability certificate, if you use one. OBC-NCL and EWS certificates had to be issued on or after 1 April 2026",
+      "Migration, conduct and transfer certificates, when you go to the institute"
+    ],
+    "year": 2026,
+    "dates": [
+      {
+        "what": "Register",
+        "starts_on": "2026-05-15",
+        "ends_on": "2026-06-05"
+      },
+      {
+        "what": "Last day for choices",
+        "starts_on": "2026-06-08",
+        "ends_on": null
+      },
+      {
+        "what": "Round 1 seats",
+        "starts_on": "2026-06-12",
+        "ends_on": null
+      },
+      {
+        "what": "Round 2 seats",
+        "starts_on": "2026-06-22",
+        "ends_on": null
+      },
+      {
+        "what": "Round 3 seats",
+        "starts_on": "2026-06-27",
+        "ends_on": null
+      },
+      {
+        "what": "Pay the part admission fee",
+        "starts_on": "2026-07-02",
+        "ends_on": "2026-07-06"
+      },
+      {
+        "what": "Register for the special rounds",
+        "starts_on": "2026-07-14",
+        "ends_on": "2026-07-18"
+      },
+      {
+        "what": "Special round 1 seats",
+        "starts_on": "2026-07-22",
+        "ends_on": null
+      },
+      {
+        "what": "Special round 2 seats",
+        "starts_on": "2026-07-27",
+        "ends_on": null
+      },
+      {
+        "what": "Register for the spot round",
+        "starts_on": "2026-08-01",
+        "ends_on": "2026-08-04"
+      },
+      {
+        "what": "Spot round seats",
+        "starts_on": "2026-08-05",
+        "ends_on": null
+      }
+    ],
+    "note": "IITs and IISc give their own master’s seats. Look on their websites.",
+    "unknown": [],
+    "website": "https://ccmt.admissions.nic.in/",
+    "sources": [
+      {
+        "title": "CCMT 2026 questions and answers",
+        "url": "https://cdnbbsr.s3waas.gov.in/s301894d6f048493d2cacde3c579c315a3/uploads/2026/05/202605141687014767.pdf"
+      },
+      {
+        "title": "CCMT 2026 dates",
+        "url": "https://cdnbbsr.s3waas.gov.in/s301894d6f048493d2cacde3c579c315a3/uploads/2026/04/202604271140582500.pdf"
+      }
+    ],
+    "checked_on": "2026-12-27"
+  },
+  {
+    "id": "clat",
+    "title": "National Law Universities",
+    "run_by": "Consortium of NLUs",
+    "full_name": "Consortium of National Law Universities",
+    "gives": "Five-year law degrees and law master’s degrees at the National Law Universities that use CLAT.",
+    "based_on": "CLAT rank. Only students who are invited can take part.",
+    "exams": [
+      "clat-2028"
+    ],
+    "careers": [
+      "advocate"
+    ],
+    "steps": [
+      "Log in to your CLAT account and look for an invitation. Don’t wait for an email or SMS.",
+      "Put the universities in order, with the one you want most first. You need at least 15 for the first degree and 5 for the master’s.",
+      "Pay the counselling fee before the last day.",
+      "When a list comes out, choose Freeze, Float or Exit within that round.",
+      "For Freeze or Float, pay the confirmation fee in that round.",
+      "Pay the rest of the university fee by its last day."
+    ],
+    "choices": [
+      {
+        "name": "Freeze",
+        "meaning": "You keep this seat and leave the later rounds."
+      },
+      {
+        "name": "Float",
+        "meaning": "You keep this seat for now. If a university higher on your list has a place, you move there and can’t go back. Not possible in the last round."
+      },
+      {
+        "name": "Exit",
+        "meaning": "You leave. You get no seat after that, and a confirmation fee you paid is lost."
+      }
+    ],
+    "fees": [
+      {
+        "what": "Counselling fee",
+        "amounts": [
+          {
+            "who": "SC, ST, OBC, BC, EWS and students with a disability",
+            "rupees": 20000
+          },
+          {
+            "who": "General",
+            "rupees": 30000
+          }
+        ],
+        "back": "Counts towards your university fee. If you get no seat, all of it is given back. If you leave late, ₹5,000 is kept."
+      }
+    ],
+    "lose": [
+      "You choose nothing in a round when you have a seat. Your name is taken off the list.",
+      "You do not pay the confirmation fee in that round.",
+      "You do not pay the rest of the university fee in time."
+    ],
+    "documents": [
+      "CLAT admit card",
+      "Class 10 mark sheet",
+      "Class 12 mark sheet",
+      "Law degree mark sheets, for the master’s",
+      "Character certificate from your last school or college",
+      "Transfer or migration certificate",
+      "Category, disability or home-state certificate, if you use one"
+    ],
+    "year": 2026,
+    "dates": [
+      {
+        "what": "Register, pay and put universities in order",
+        "starts_on": "2025-12-17",
+        "ends_on": "2025-12-27"
+      },
+      {
+        "what": "First list",
+        "starts_on": "2026-01-07",
+        "ends_on": null
+      },
+      {
+        "what": "Pay to confirm, first list",
+        "starts_on": "2026-01-07",
+        "ends_on": "2026-01-15"
+      },
+      {
+        "what": "Second list",
+        "starts_on": "2026-01-22",
+        "ends_on": null
+      },
+      {
+        "what": "Third list",
+        "starts_on": "2026-02-05",
+        "ends_on": null
+      },
+      {
+        "what": "Pay the university fee, first three lists",
+        "starts_on": "2026-04-24",
+        "ends_on": null
+      },
+      {
+        "what": "Fourth list",
+        "starts_on": "2026-05-02",
+        "ends_on": null
+      },
+      {
+        "what": "Fifth and last list",
+        "starts_on": "2026-05-15",
+        "ends_on": null
+      },
+      {
+        "what": "Pay the university fee, last two lists",
+        "starts_on": "2026-05-30",
+        "ends_on": null
+      }
+    ],
+    "note": "This starts only days after the exam. If you took CLAT in December 2026, look in your CLAT account now.",
+    "unknown": [
+      "The dates for students who took CLAT in December 2026. We found no notice we could read.",
+      "The amount of the confirmation fee. The instructions do not give it."
+    ],
+    "website": "https://consortiumofnlus.ac.in/",
+    "sources": [
+      {
+        "title": "CLAT 2026 counselling instructions",
+        "url": "https://clat2026.consortiumofnlus.ac.in/clat-2026/notifications/CLAT-Counseling-Instructions.pdf"
+      }
+    ],
+    "checked_on": "2026-12-27"
+  },
+  {
+    "id": "delhi-university",
+    "title": "Delhi University",
+    "run_by": "CSAS",
+    "full_name": "Common Seat Allocation System",
+    "gives": "All first degrees at Delhi University and its colleges.",
+    "based_on": "CUET UG score. You must take CUET in the subjects you passed in Class 12.",
+    "exams": [
+      "cuet-ug"
+    ],
+    "careers": [
+      "ias-officer",
+      "ips-officer",
+      "bank-officer",
+      "sbi-officer",
+      "bank-clerk",
+      "ssc-officer",
+      "school-teacher",
+      "college-lecturer",
+      "data-analyst",
+      "web-developer",
+      "marketing-officer",
+      "hr-officer",
+      "relationship-manager",
+      "chartered-accountant"
+    ],
+    "steps": [
+      "Apply on Delhi University’s admission website. Taking CUET is not enough.",
+      "After the CUET results, match your Class 12 subjects with your CUET papers.",
+      "Put course and college pairs in order, with the one you want most first.",
+      "Look at the practice ranks and change your order if you want.",
+      "If you get a seat, accept it in time. The college then checks your documents.",
+      "Pay the admission fee after the college says yes.",
+      "Choose Upgrade or Freeze.",
+      "Go to the college at the end with your original documents."
+    ],
+    "choices": [
+      {
+        "name": "Upgrade",
+        "meaning": "You keep this seat and are tried for a higher choice. If you get it, the old seat is gone. If its fee is higher, pay the difference in time or you lose both."
+      },
+      {
+        "name": "Freeze",
+        "meaning": "You keep this seat for good."
+      },
+      {
+        "name": "Withdraw",
+        "meaning": "You give up the seat and get no other first-degree seat at Delhi University this year."
+      }
+    ],
+    "fees": [
+      {
+        "what": "Application",
+        "amounts": [
+          {
+            "who": "SC, ST and students with a benchmark disability",
+            "rupees": 100
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 250
+          }
+        ],
+        "back": "Not given back. Fine arts, music and physical education cost ₹400 more each. A sports or activities seat costs ₹100 more each."
+      },
+      {
+        "what": "Late entry, if you missed the first steps",
+        "amounts": [
+          {
+            "who": "Everyone",
+            "rupees": 1000
+          }
+        ],
+        "back": "Not given back."
+      },
+      {
+        "what": "Withdrawing",
+        "amounts": [
+          {
+            "who": "Everyone",
+            "rupees": 1000
+          }
+        ],
+        "back": "Not given back. The university’s refund notice says how much of the admission fee you get back."
+      }
+    ],
+    "lose": [
+      "You do nothing when you get a seat. This counts as no, and you are out of the regular rounds.",
+      "You do not answer the college’s question in time.",
+      "You do not pay the admission fee in time.",
+      "A document is not valid when the college checks the original."
+    ],
+    "documents": [
+      "Class 10 certificate with your birth date and parents’ names",
+      "Class 12 mark sheet, with the same name as in CUET",
+      "Category, disability or minority certificate, if you use one. OBC-NCL and EWS papers had to be issued after 31 March 2026",
+      "Sports or activities certificates, if you use them"
+    ],
+    "year": 2026,
+    "dates": [],
+    "note": "Other universities that use CUET have their own admission websites and steps.",
+    "unknown": [
+      "The dates of each round. They are not in the rules we read."
+    ],
+    "website": "https://admission.uod.ac.in/",
+    "sources": [
+      {
+        "title": "Delhi University seat rules 2026",
+        "url": "https://admission.uod.ac.in/userfiles/downloads/UG-CSAS_26062026.pdf"
+      },
+      {
+        "title": "Delhi University admission page",
+        "url": "https://ugadmission.uod.ac.in/"
+      }
+    ],
+    "checked_on": "2026-12-27"
+  },
+  {
+    "id": "dost",
+    "title": "Degree colleges in Telangana",
+    "run_by": "DOST",
+    "full_name": "Degree Online Services, Telangana",
+    "gives": "BA, BCom, BSc, BBA, BCA, BSW and other degree seats at colleges of Telangana’s state universities. Not engineering or medicine.",
+    "based_on": "Class 12 (Intermediate) marks and the reservation rules. There is no entrance exam.",
+    "exams": [],
+    "careers": [
+      "ias-officer",
+      "ips-officer",
+      "bank-officer",
+      "sbi-officer",
+      "bank-clerk",
+      "ssc-officer",
+      "school-teacher",
+      "college-lecturer",
+      "data-analyst",
+      "web-developer",
+      "marketing-officer",
+      "hr-officer",
+      "relationship-manager",
+      "chartered-accountant"
+    ],
+    "steps": [
+      "Register on the DOST website to get a DOST ID. You need a mobile number linked to Aadhaar, or the DOST app, or a MeeSeva centre.",
+      "Pay the registration fee. Keep your ID and PIN private until admissions end.",
+      "Fill in the form carefully. You can’t change it after you send it.",
+      "Put colleges and courses in order, with the one you want most first.",
+      "If you get a seat, report online on the DOST website and pay the fee for it.",
+      "If you want a better seat, take part in the next phase.",
+      "Go to the college on the given days with your certificates and pay its fee."
+    ],
+    "choices": [
+      {
+        "name": "Confirm the seat",
+        "meaning": "You report online and later go to the college."
+      },
+      {
+        "name": "Try for a better seat",
+        "meaning": "You pay to hold this seat and choose again in the next phase."
+      }
+    ],
+    "fees": [
+      {
+        "what": "Registration in the first phase",
+        "amounts": [
+          {
+            "who": "Everyone",
+            "rupees": 200
+          }
+        ],
+        "back": "Registering later costs more, so start in the first phase."
+      },
+      {
+        "what": "Registration in later phases",
+        "amounts": [
+          {
+            "who": "Everyone",
+            "rupees": 400
+          }
+        ],
+        "back": ""
+      },
+      {
+        "what": "Online reporting, as in 2025",
+        "amounts": [
+          {
+            "who": "ePASS students at government or university colleges",
+            "rupees": 0
+          },
+          {
+            "who": "ePASS students at private colleges",
+            "rupees": 500
+          },
+          {
+            "who": "Everyone else",
+            "rupees": 1000
+          }
+        ],
+        "back": ""
+      }
+    ],
+    "lose": [
+      "You confirm online but do not go to the college on the given days."
+    ],
+    "documents": [
+      "Aadhaar",
+      "Caste or EWS certificate number from MeeSeva, if you use one",
+      "Income certificate. The 2025 rules asked for one issued after 1 April 2024",
+      "NCC, activities, disability or armed forces certificate, if you use one"
+    ],
+    "year": 2026,
+    "dates": [
+      {
+        "what": "Phase 1 registration",
+        "starts_on": "2026-04-15",
+        "ends_on": "2026-05-07"
+      },
+      {
+        "what": "Phase 1 seats",
+        "starts_on": "2026-05-14",
+        "ends_on": null
+      },
+      {
+        "what": "Report online, phase 1",
+        "starts_on": "2026-05-15",
+        "ends_on": "2026-05-23"
+      },
+      {
+        "what": "Phase 2 registration",
+        "starts_on": "2026-05-15",
+        "ends_on": "2026-05-25"
+      },
+      {
+        "what": "Phase 2 seats",
+        "starts_on": "2026-05-30",
+        "ends_on": null
+      },
+      {
+        "what": "Phase 3 registration",
+        "starts_on": "2026-05-31",
+        "ends_on": "2026-06-21"
+      },
+      {
+        "what": "Phase 3 seats",
+        "starts_on": "2026-06-25",
+        "ends_on": null
+      },
+      {
+        "what": "Go to the college",
+        "starts_on": "2026-06-27",
+        "ends_on": "2026-07-04"
+      },
+      {
+        "what": "Special phase registration",
+        "starts_on": "2026-07-20",
+        "ends_on": "2026-07-26"
+      },
+      {
+        "what": "Special phase seats",
+        "starts_on": "2026-07-30",
+        "ends_on": null
+      }
+    ],
+    "note": "The dates and registration fees are from 2026. The steps, reporting fees and documents are from the 2025 notice, the newest one we could read.",
+    "unknown": [],
+    "website": "https://dost.cgg.gov.in/",
+    "sources": [
+      {
+        "title": "DOST 2026 dates",
+        "url": "https://dost.cgg.gov.in/allotScheduleDynamic.do"
+      },
+      {
+        "title": "DOST 2025 notice",
+        "url": "https://dost.cgg.gov.in/documents/DOST-2025-26-Press-release-Notification(English).pdf"
+      }
+    ],
+    "checked_on": "2026-12-27"
+  }
+]

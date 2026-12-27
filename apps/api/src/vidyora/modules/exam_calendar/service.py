@@ -10,7 +10,8 @@ from pathlib import Path
 
 from pydantic import TypeAdapter
 
-from vidyora.modules.exam_calendar.schemas import Exam, ExamOutput, State
+from vidyora.modules.admissions.service import all_guides
+from vidyora.modules.exam_calendar.schemas import AdmissionLink, Exam, ExamOutput, State
 
 FILE = Path(__file__).with_name("exams.json")
 
@@ -40,7 +41,15 @@ def listed(today: date) -> list[ExamOutput]:
     """What needs action first comes first."""
     order: tuple[State, ...] = ("open", "later", "closed", "waiting", "over")
     found = [
-        ExamOutput(**one.model_dump(exclude={"closed"}), state=state_of(one, today))
+        ExamOutput(
+            **one.model_dump(exclude={"closed"}),
+            state=state_of(one, today),
+            admissions=[
+                AdmissionLink(id=guide.id, title=guide.title)
+                for guide in all_guides()
+                if one.id in guide.exams
+            ],
+        )
         for one in all_exams()
     ]
 

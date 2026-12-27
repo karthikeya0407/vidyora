@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from vidyora.core.errors import add_error_handlers
 from vidyora.core.settings import get_settings
 from vidyora.core.web_security import add_web_security
+from vidyora.modules.admissions.router import router as admissions_router
 from vidyora.modules.assignments.router import router as assignments_router
 from vidyora.modules.careers.router import router as careers_router
 from vidyora.modules.chat.router import router as chat_router
@@ -45,6 +46,7 @@ def create_app() -> FastAPI:
     app.include_router(library_router)
     app.include_router(scholarships_router)
     app.include_router(exam_calendar_router)
+    app.include_router(admissions_router)
     app.include_router(skills_router)
     app.include_router(pdfs_router)
     app.include_router(practice_router)

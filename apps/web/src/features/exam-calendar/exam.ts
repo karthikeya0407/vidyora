@@ -33,6 +33,7 @@ export type Exam = {
   source: string;
   checked_on: string;
   state: "open" | "later" | "closed" | "waiting" | "over";
+  admissions: { id: string; title: string }[];
 };
 
 export type Calendar = {
