@@ -33,6 +33,8 @@ The owner wants free hosting only. Limits below were read on the companies' own 
 
 ## Settings
 
+`scripts/prepare-online-database.ps1` writes most of these into `.env.online` on the owner's computer, with new random secrets. Git ignores that file. `PUBLIC_URL`, the Brevo settings and the AI key are added later.
+
 Type these on the companies' own pages. Never put them in the code, on GitHub or in a chat.
 
 Backend (Render, Docker, folder `apps/api`, health check `/health/live`):
@@ -44,7 +46,7 @@ Backend (Render, Docker, folder `apps/api`, health check `/health/live`):
 | `POSTGRES_HOST`, `POSTGRES_DB` | from Neon, the direct address and not the "pooled" one |
 | `POSTGRES_USER` | `vidyora_app`, never Neon's main account |
 | `POSTGRES_PASSWORD` | the password chosen as `APP_DB_PASSWORD` when preparing the database |
-| `POSTGRES_SSLMODE` | `require` |
+| `POSTGRES_SSLMODE`, `PGSSLROOTCERT` | `verify-full`, `/etc/ssl/certs/ca-certificates.crt`. The backend then talks only to the real Neon |
 | `PROXY_SECRET` | a long random text, the same one on Vercel |
 | `BREVO_API_KEY`, `MAIL_FROM` | from Brevo |
 | `AI_API_KEY`, `AI_MONTHLY_LIMIT_USD` | optional. Without a key the AI is off |
@@ -56,7 +58,13 @@ Website (Vercel, folder `apps/web`): `API_INTERNAL_URL` (Render's address) and `
 
 The backend refuses to start in production if the address is not `https`, emails cannot be sent, the secret is short or the database connection is not encrypted.
 
-The database must be prepared before the first start and after every update that changes it: run `python -m vidyora.core.prepare_database` with Neon's main account. We will do this from the owner's computer, so that the main password never reaches Render.
+The database must be prepared before the first start and after every update that changes it. Run this on the owner's computer, so that Neon's main password never reaches Render:
+
+```powershell
+.\scripts\prepare-online-database.ps1
+```
+
+It asks for Neon's connection string without showing or saving it, creates the tables and the restricted account, loads the careers, jobs and study resources, and checks that the restricted account sees no student without a login. Running it again keeps the same secrets.
 
 ## Rehearsed on 28 December 2026
 
