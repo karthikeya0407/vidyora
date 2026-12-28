@@ -1,10 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
+import { TextArea } from "@/components/ui/text-area";
 import { TextField } from "@/components/ui/text-field";
 import { create } from "@/lib/api";
+import { useAutosave } from "@/lib/use-autosave";
 import { useReady } from "@/lib/use-ready";
 import {
   EMPTY,
@@ -18,9 +21,11 @@ import {
   type Section,
 } from "./resume";
 import { Sheet } from "./sheet";
-import { useAutosave } from "./use-autosave";
 
-type Words = { title: string; hint: string; one: string } & Record<keyof Entry, [label: string, hint?: string]>;
+type Words = { title: string; hint: string; one: string; find?: { name: string; href: string } } & Record<
+  keyof Entry,
+  [label: string, hint?: string]
+>;
 
 const SECTIONS: Record<Section, Words> = {
   education: {
@@ -44,6 +49,7 @@ const SECTIONS: Record<Section, Words> = {
   projects: {
     title: "Projects",
     hint: "Something you made, in class or by yourself.",
+    find: { name: "Find a project to make", href: "/practice/projects" },
     one: "project",
     what: ["Project name"],
     where: ["Where or link", "Such as your college, or a web address"],
@@ -59,7 +65,7 @@ export function Editor({ start }: { start: ResumePage }) {
   const [saved, setSaved] = useState(start.saved);
   const [clearing, setClearing] = useState<"" | "asking" | "busy">("");
   const [notCleared, setNotCleared] = useState<string | null>(null);
-  const { state, problem, changed, stop } = useAutosave();
+  const { state, problem, changed, stop } = useAutosave<Resume>("/resume");
 
   function change(part: Partial<Resume>) {
     const now = { ...resume, ...part };
@@ -133,9 +139,10 @@ export function Editor({ start }: { start: ResumePage }) {
               autoComplete="off"
               {...line("link")}
             />
-            <Area
+            <TextArea
               label="About me"
               hint="Two or three sentences: what you study, what you do well and what you want to do"
+              maxLength={LINES}
               {...lines("about")}
             />
           </Panel>
@@ -148,20 +155,23 @@ export function Editor({ start }: { start: ResumePage }) {
             />
           ))}
           <Panel title="Skills and more">
-            <Area
+            <TextArea
               label="Skills"
               hint="Put a comma between them. Write only what you can show or explain in an interview."
+              maxLength={LINES}
               {...lines("skills")}
             />
-            <Area
+            <TextArea
               label="Achievements"
               hint="Prizes, certificates, sports or service. One on each line."
+              maxLength={LINES}
               {...lines("achievements")}
             />
-            <Area
+            <TextArea
               label="Languages you know"
               hint="Such as “English, Hindi (speaking)”"
               rows={2}
+              maxLength={LINES}
               {...lines("languages")}
             />
           </Panel>
@@ -250,6 +260,14 @@ function EntryList({
   };
   return (
     <Panel title={words.title} hint={words.hint}>
+      {words.find && (
+        <Link
+          href={words.find.href}
+          className="inline-block min-h-11 text-lg font-semibold underline underline-offset-4"
+        >
+          {words.find.name}
+        </Link>
+      )}
       {entries.map((entry, index) => {
         const { set: setDetails, ...details } = field(index, "details");
         return (
@@ -267,7 +285,7 @@ function EntryList({
                 />
               );
             })}
-            <Area {...details} onChange={setDetails} />
+            <TextArea {...details} maxLength={LINES} onChange={setDetails} />
             <div className="flex flex-wrap gap-x-6">
               {index > 0 && (
                 <Small
@@ -308,42 +326,5 @@ function Small({ name, onClick, children }: { name: string; onClick: () => void;
     >
       {children}
     </button>
-  );
-}
-
-function Area({
-  label,
-  hint,
-  value,
-  onChange,
-  rows = 4,
-}: {
-  label: string;
-  hint?: string;
-  value: string;
-  onChange: (text: string) => void;
-  rows?: number;
-}) {
-  const id = useId();
-  return (
-    <div>
-      <label htmlFor={id} className="block text-lg font-semibold">
-        {label}
-      </label>
-      {hint && (
-        <p id={`${id}-hint`} className="text-evergreen/75">
-          {hint}
-        </p>
-      )}
-      <textarea
-        id={id}
-        rows={rows}
-        maxLength={LINES}
-        value={value}
-        aria-describedby={hint && `${id}-hint`}
-        onChange={(event) => onChange(event.target.value)}
-        className="mt-2 block w-full rounded-lg border-2 border-slate bg-white p-3 text-lg leading-relaxed"
-      />
-    </div>
   );
 }

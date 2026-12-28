@@ -128,6 +128,15 @@ class WritingRecord(BaseModel):
     sample_feedback: bool | None
 
 
+class ProjectRecord(BaseModel):
+    project: str
+    steps_done: list[str]
+    result: str
+    link: str
+    started_at: datetime
+    finished_at: datetime | None
+
+
 class PlanTaskRecord(BaseModel):
     day: date
     task: str
@@ -167,6 +176,7 @@ class ExportOutput(BaseModel):
     practice_tests: list[PracticeTestRecord]
     assignments: list[WritingRecord]
     study_plan: PlanRecord
+    projects: list[ProjectRecord]
     resume: Resume | None
     ai_permission: AIPermissionRecord | None
     ai_chat_settings: ChatSettingsRecord

@@ -6,10 +6,11 @@ from sqlalchemy import delete, func
 from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.orm import Session
 
+from vidyora.core.errors import AppError
 from vidyora.modules.identity.models import User
 from vidyora.modules.profiles.service import get_profile
 from vidyora.modules.resumes.models import SavedResume
-from vidyora.modules.resumes.schemas import Entry, Resume, ResumeOutput
+from vidyora.modules.resumes.schemas import ENTRY_LIMIT, Entry, Resume, ResumeOutput
 
 
 def read(session: Session, user: User) -> ResumeOutput:
@@ -55,6 +56,21 @@ def save(session: Session, user_id: UUID, resume: Resume) -> None:
         .on_conflict_do_update(index_elements=[SavedResume.user_id], set_=values)
     )
     session.commit()
+
+
+def add_project(session: Session, user: User, entry: Entry) -> None:
+    """Puts it first. Never changes a project that is already there."""
+    resume = read(session, user).resume
+    if any(one.what == entry.what for one in resume.projects):
+        raise AppError(409, "already_in_resume", "This project is already in your resume.")
+    if len(resume.projects) >= ENTRY_LIMIT:
+        raise AppError(
+            409,
+            "resume_full",
+            f"Your resume already has {ENTRY_LIMIT} projects. Remove one there first.",
+        )
+    resume.projects.insert(0, entry)
+    save(session, user.id, resume)
 
 
 def start_again(session: Session, user: User) -> ResumeOutput:

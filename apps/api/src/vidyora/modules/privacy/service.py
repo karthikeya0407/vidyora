@@ -36,12 +36,14 @@ from vidyora.modules.privacy.schemas import (
     PlanRecord,
     PlanTaskRecord,
     PracticeTestRecord,
+    ProjectRecord,
     SavedResourceRecord,
     SavedScholarshipRecord,
     StepRecord,
     WritingRecord,
 )
 from vidyora.modules.profiles.service import get_profile
+from vidyora.modules.projects.service import all_projects, all_works
 from vidyora.modules.resumes.service import read as read_resume
 from vidyora.modules.roadmaps.service import all_progress
 from vidyora.modules.scholarships.service import all_saved as all_saved_scholarships
@@ -67,6 +69,7 @@ def export(session: Session, user: User) -> ExportOutput:
     rest = session.get(PlanBreak, user.id)
     chosen = settings.read(session, user.id)
     written = read_resume(session, user)
+    known = all_projects()
     return ExportOutput(
         downloaded_at=datetime.now(UTC),
         account=AccountRecord(
@@ -156,6 +159,19 @@ def export(session: Session, user: User) -> ExportOutput:
             exam_name=study.exam_name if study else None,
             exam_day=study.exam_day if study else None,
         ),
+        projects=[
+            ProjectRecord(
+                project=known[work.project_id].title
+                if work.project_id in known
+                else work.project_id,
+                steps_done=work.steps,
+                result=work.result,
+                link=work.link,
+                started_at=work.started_at,
+                finished_at=work.finished_at,
+            )
+            for work in all_works(session, user.id)
+        ],
         resume=written.resume if written.saved else None,
         ai_permission=AIPermissionRecord(
             company=permission.company,

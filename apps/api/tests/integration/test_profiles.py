@@ -32,6 +32,7 @@ PROTECTED_TABLES = [
     "plan_breaks",
     "plan_settings",
     "resumes",
+    "project_works",
 ]
 
 

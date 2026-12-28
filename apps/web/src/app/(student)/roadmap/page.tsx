@@ -89,6 +89,9 @@ async function YourRoadmap() {
         <Link href={`/careers/${career.slug}`} className="underline underline-offset-4">
           More about this career
         </Link>
+        <Link href="/practice/projects" className="underline underline-offset-4">
+          Projects for this goal
+        </Link>
         <Link href="/careers" className="underline underline-offset-4">
           Choose another goal
         </Link>

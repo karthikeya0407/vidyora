@@ -1,0 +1,1874 @@
+[
+  {
+    "id": "personal-page",
+    "title": "A web page about your town",
+    "size": "small",
+    "hours": 5,
+    "summary": "One page that helps a visitor: what to see, where to eat and how to get there.",
+    "careers": [
+      "web-developer",
+      "software-developer",
+      "designer"
+    ],
+    "learn": [
+      "HTML and CSS",
+      "Writing for readers",
+      "Testing on a phone"
+    ],
+    "need": [
+      "A computer or a phone with a free code editor"
+    ],
+    "steps": [
+      {
+        "key": "plan",
+        "title": "Draw the page on paper",
+        "how": "Choose three things a visitor needs. Draw one box for each."
+      },
+      {
+        "key": "words",
+        "title": "Write the words first",
+        "how": "Keep each part under 60 words. Visit or ask someone, so that it is true."
+      },
+      {
+        "key": "build",
+        "title": "Build it with HTML",
+        "how": "Make headings, text and links. Leave colours for later."
+      },
+      {
+        "key": "style",
+        "title": "Add CSS",
+        "how": "Choose two colours and one font. Leave space around the text."
+      },
+      {
+        "key": "test",
+        "title": "Test it with two people",
+        "how": "Ask them to find one thing on a phone. Watch without helping, then fix what stopped them."
+      }
+    ],
+    "checks": [
+      "It can be read on a small phone without zooming",
+      "Every link works",
+      "You took or drew the pictures yourself, or you are allowed to use them"
+    ],
+    "careful": null
+  },
+  {
+    "id": "spending-program",
+    "title": "A program that counts spending",
+    "size": "medium",
+    "hours": 10,
+    "summary": "A small program that saves what you spend and tells you the total for each kind of thing.",
+    "careers": [
+      "software-developer",
+      "web-developer"
+    ],
+    "learn": [
+      "Programming",
+      "Saving data in a file",
+      "Finding mistakes"
+    ],
+    "need": [
+      "A computer",
+      "Any free programming language, such as Python"
+    ],
+    "steps": [
+      {
+        "key": "list",
+        "title": "Write what it must do",
+        "how": "Three things are enough: add an amount, show the list, show the totals."
+      },
+      {
+        "key": "add",
+        "title": "Make it add and show",
+        "how": "Keep the amounts in memory first. Try it with five amounts."
+      },
+      {
+        "key": "save",
+        "title": "Save to a file",
+        "how": "Close the program and open it again. The amounts must still be there."
+      },
+      {
+        "key": "wrong",
+        "title": "Try to break it",
+        "how": "Type letters where a number should be, and leave things empty. It should explain, not stop."
+      },
+      {
+        "key": "explain",
+        "title": "Write how to use it",
+        "how": "Half a page: how to start it, what it does and what it can’t do yet."
+      }
+    ],
+    "checks": [
+      "The totals match a sum you did by hand",
+      "Wrong input does not stop the program",
+      "Someone else can start it from your notes"
+    ],
+    "careful": null
+  },
+  {
+    "id": "open-data-question",
+    "title": "One question, answered with public data",
+    "size": "medium",
+    "hours": 10,
+    "summary": "A one-page report with one chart that answers a question about your state or district.",
+    "careers": [
+      "data-analyst",
+      "data-scientist",
+      "ias-officer"
+    ],
+    "learn": [
+      "Cleaning data",
+      "Charts",
+      "Writing what numbers mean"
+    ],
+    "need": [
+      "A free spreadsheet program",
+      "A table from an official website, such as a government open data site"
+    ],
+    "steps": [
+      {
+        "key": "question",
+        "title": "Choose one small question",
+        "how": "Such as “Did more girls finish school in my district than five years ago?”"
+      },
+      {
+        "key": "find",
+        "title": "Find an official table",
+        "how": "Write down the website, the name of the table and the day you took it."
+      },
+      {
+        "key": "clean",
+        "title": "Clean a copy",
+        "how": "Keep the original. Look for empty rows, two spellings of one place and strange numbers."
+      },
+      {
+        "key": "chart",
+        "title": "Make one chart",
+        "how": "Choose the simplest one that answers the question. Name both sides of it."
+      },
+      {
+        "key": "write",
+        "title": "Write the answer",
+        "how": "Give the answer first, then the chart, then what the data can’t tell."
+      }
+    ],
+    "checks": [
+      "The source and its date are on the page",
+      "A friend understands the chart in ten seconds",
+      "You say what you don’t know"
+    ],
+    "careful": null
+  },
+  {
+    "id": "honest-prediction",
+    "title": "A prediction you can check",
+    "size": "large",
+    "hours": 20,
+    "summary": "A simple model that predicts a number, compared with an easy guess.",
+    "careers": [
+      "data-scientist",
+      "data-analyst",
+      "software-developer"
+    ],
+    "learn": [
+      "Preparing data",
+      "Building a simple model",
+      "Testing fairly"
+    ],
+    "need": [
+      "A computer",
+      "A free tool such as Python or a spreadsheet",
+      "A public table with at least 200 rows"
+    ],
+    "steps": [
+      {
+        "key": "choose",
+        "title": "Choose what to predict",
+        "how": "Pick a number you can check later, such as the day’s highest temperature."
+      },
+      {
+        "key": "split",
+        "title": "Keep some rows aside",
+        "how": "Hide one fifth of the rows. Don’t look at them until the end."
+      },
+      {
+        "key": "guess",
+        "title": "Make an easy guess first",
+        "how": "Such as “the same as yesterday” or the average. Write down how wrong it is."
+      },
+      {
+        "key": "model",
+        "title": "Build one simple model",
+        "how": "Begin with one or two columns. Use only the rows you did not hide."
+      },
+      {
+        "key": "compare",
+        "title": "Test on the hidden rows",
+        "how": "Compare the model with the easy guess. If the guess wins, say so."
+      },
+      {
+        "key": "report",
+        "title": "Write one page",
+        "how": "The question, the data, both results and when nobody should trust the model."
+      }
+    ],
+    "checks": [
+      "The hidden rows were used only once, at the end",
+      "The easy guess is in the report",
+      "Someone else could repeat it from your notes"
+    ],
+    "careful": null
+  },
+  {
+    "id": "shop-sales-sheet",
+    "title": "A sales sheet for a small shop",
+    "size": "small",
+    "hours": 6,
+    "summary": "A spreadsheet that shows what sells, on which day, and how much money came in.",
+    "careers": [
+      "data-analyst",
+      "chartered-accountant",
+      "bank-clerk",
+      "bank-officer",
+      "sbi-officer"
+    ],
+    "learn": [
+      "Spreadsheets",
+      "Checking totals",
+      "Explaining numbers"
+    ],
+    "need": [
+      "A free spreadsheet program",
+      "A small shop or stall that agrees, or numbers you make up and call made-up"
+    ],
+    "steps": [
+      {
+        "key": "ask",
+        "title": "Ask what the owner wants to know",
+        "how": "One question is enough, such as “Which day is slowest?”"
+      },
+      {
+        "key": "record",
+        "title": "Record seven days",
+        "how": "Write the day, the item, how many and the price."
+      },
+      {
+        "key": "total",
+        "title": "Let the sheet add up",
+        "how": "Use formulas for each day and each item. Don’t type a total yourself."
+      },
+      {
+        "key": "check",
+        "title": "Check one day by hand",
+        "how": "If the two numbers differ, find out why."
+      },
+      {
+        "key": "show",
+        "title": "Show the owner",
+        "how": "Explain one useful thing in two sentences. Ask what is still missing."
+      }
+    ],
+    "checks": [
+      "Every total is a formula",
+      "One day was checked by hand",
+      "The owner’s question has an answer"
+    ],
+    "careful": "Sales are private. Ask the owner before you show the sheet to anyone or add it to your resume."
+  },
+  {
+    "id": "family-budget",
+    "title": "A budget for one month",
+    "size": "small",
+    "hours": 4,
+    "summary": "A plan for one month of spending, compared with what really happened.",
+    "careers": [
+      "bank-clerk",
+      "bank-officer",
+      "sbi-officer",
+      "relationship-manager",
+      "chartered-accountant"
+    ],
+    "learn": [
+      "Planning money",
+      "Spreadsheets",
+      "Comparing plan and result"
+    ],
+    "need": [
+      "Paper or a free spreadsheet program"
+    ],
+    "steps": [
+      {
+        "key": "kinds",
+        "title": "Choose the kinds of spending",
+        "how": "Such as food, travel, phone and study. Six are enough."
+      },
+      {
+        "key": "plan",
+        "title": "Write the plan",
+        "how": "Give each kind an amount before the month begins."
+      },
+      {
+        "key": "record",
+        "title": "Write down each day’s spending",
+        "how": "Two minutes every evening. Use your own money, or made-up numbers."
+      },
+      {
+        "key": "compare",
+        "title": "Compare at the end",
+        "how": "Where was the difference biggest? Was the plan wrong, or the month unusual?"
+      },
+      {
+        "key": "next",
+        "title": "Plan the next month",
+        "how": "Change two amounts and write why."
+      }
+    ],
+    "checks": [
+      "Every day has a line, even if it is zero",
+      "The differences add up correctly",
+      "The new plan has reasons"
+    ],
+    "careful": "Family money is private. Use made-up numbers in anything you show to others."
+  },
+  {
+    "id": "savings-compare",
+    "title": "Compare savings accounts",
+    "size": "medium",
+    "hours": 6,
+    "summary": "A clear table of the rules of basic savings accounts at three banks.",
+    "careers": [
+      "bank-officer",
+      "sbi-officer",
+      "bank-clerk",
+      "relationship-manager"
+    ],
+    "learn": [
+      "Reading official rules",
+      "Comparing fairly",
+      "Plain writing"
+    ],
+    "need": [
+      "The official websites of three banks"
+    ],
+    "steps": [
+      {
+        "key": "points",
+        "title": "Choose five points",
+        "how": "Such as the least money you must keep, card charges and free withdrawals."
+      },
+      {
+        "key": "read",
+        "title": "Read the official pages",
+        "how": "Copy the numbers with the web address and the date."
+      },
+      {
+        "key": "table",
+        "title": "Make one table",
+        "how": "The same points in the same order for each bank. Write “not found” if you can’t find one."
+      },
+      {
+        "key": "explain",
+        "title": "Explain the difficult words",
+        "how": "Write each one so that a 12-year-old understands."
+      },
+      {
+        "key": "try",
+        "title": "Let someone use it",
+        "how": "Can they find the account with no charge for a small balance?"
+      }
+    ],
+    "checks": [
+      "Every number has an official source and a date",
+      "No bank is called the best",
+      "Difficult words are explained"
+    ],
+    "careful": "This is practice in reading rules. Don’t tell people where to keep their money, and never collect anyone’s account details."
+  },
+  {
+    "id": "shop-promotion",
+    "title": "Help a small business get noticed",
+    "size": "medium",
+    "hours": 10,
+    "summary": "A one-month plan with three posters or posts for a real or made-up small business.",
+    "careers": [
+      "marketing-officer",
+      "designer",
+      "relationship-manager",
+      "hotel-manager"
+    ],
+    "learn": [
+      "Understanding customers",
+      "Writing short messages",
+      "Measuring results"
+    ],
+    "need": [
+      "A phone or paper",
+      "A small business that agrees, or one you make up"
+    ],
+    "steps": [
+      {
+        "key": "talk",
+        "title": "Learn about the customers",
+        "how": "Ask the owner who buys, when and why. Then ask three customers the same."
+      },
+      {
+        "key": "message",
+        "title": "Write one main message",
+        "how": "One sentence: who it is for and why it helps them."
+      },
+      {
+        "key": "make",
+        "title": "Make three posters or posts",
+        "how": "The same message in three ways. Only say what is true."
+      },
+      {
+        "key": "measure",
+        "title": "Choose one thing to count",
+        "how": "Such as people who asked about the offer. Count it before you begin."
+      },
+      {
+        "key": "review",
+        "title": "Look at the result",
+        "how": "What changed, and what else could be the reason?"
+      }
+    ],
+    "checks": [
+      "Everything you claim is true",
+      "You counted before and after",
+      "The owner agreed before anything was shown"
+    ],
+    "careful": "Don’t post for a business, or show its customers, without permission."
+  },
+  {
+    "id": "fair-hiring-kit",
+    "title": "Choose a club leader fairly",
+    "size": "medium",
+    "hours": 7,
+    "summary": "A small kit for choosing someone: a role note, five questions and a score sheet.",
+    "careers": [
+      "hr-officer",
+      "hotel-manager"
+    ],
+    "learn": [
+      "Writing a role note",
+      "Fair interviews",
+      "Keeping things private"
+    ],
+    "need": [
+      "Paper or a free document program",
+      "Two friends for practice"
+    ],
+    "steps": [
+      {
+        "key": "role",
+        "title": "Write the role on half a page",
+        "how": "What the person will do each week, and what they must already be able to do."
+      },
+      {
+        "key": "questions",
+        "title": "Write five questions",
+        "how": "Each one should ask about something they did, not about family, religion or marriage."
+      },
+      {
+        "key": "score",
+        "title": "Make a score sheet",
+        "how": "Write what a weak, a good and a strong answer sounds like."
+      },
+      {
+        "key": "practice",
+        "title": "Try it with two friends",
+        "how": "Ask both the same questions in the same order."
+      },
+      {
+        "key": "improve",
+        "title": "Fix one unfair thing",
+        "how": "Which question helped one person for a reason that has nothing to do with the role?"
+      }
+    ],
+    "checks": [
+      "Every question fits the role",
+      "Both people got the same questions",
+      "You destroyed the practice scores afterwards"
+    ],
+    "careful": null
+  },
+  {
+    "id": "good-survey",
+    "title": "Ask 30 people one good question",
+    "size": "medium",
+    "hours": 8,
+    "summary": "A short survey with results that you explain honestly.",
+    "careers": [
+      "marketing-officer",
+      "hr-officer",
+      "data-analyst",
+      "college-lecturer"
+    ],
+    "learn": [
+      "Writing fair questions",
+      "Counting answers",
+      "Knowing the limits of a survey"
+    ],
+    "need": [
+      "Paper or a free form"
+    ],
+    "steps": [
+      {
+        "key": "aim",
+        "title": "Write what you want to find out",
+        "how": "One sentence. If you can’t write it, the survey is too big."
+      },
+      {
+        "key": "write",
+        "title": "Write five short questions",
+        "how": "Don’t push people towards an answer. Leave a place for “I don’t know”."
+      },
+      {
+        "key": "test",
+        "title": "Test it with three people",
+        "how": "Ask them what each question means. Change the ones they read differently."
+      },
+      {
+        "key": "ask",
+        "title": "Ask 30 people",
+        "how": "Say what it is for, and that they can say no."
+      },
+      {
+        "key": "results",
+        "title": "Show the results",
+        "how": "Give numbers, not only percentages. Say who you did not ask."
+      }
+    ],
+    "checks": [
+      "Nobody’s name is in your notes",
+      "You changed a question after the test",
+      "You don’t say it is true for everyone"
+    ],
+    "careful": "Ask before you write down anything about people, and leave out their names and phone numbers."
+  },
+  {
+    "id": "clear-notice",
+    "title": "Make a confusing notice clear",
+    "size": "small",
+    "hours": 3,
+    "summary": "A real notice, drawn again so that people understand it in ten seconds.",
+    "careers": [
+      "designer",
+      "marketing-officer",
+      "ssc-clerk"
+    ],
+    "learn": [
+      "Layout",
+      "Plain words",
+      "Testing a design"
+    ],
+    "need": [
+      "Paper, or any free design tool"
+    ],
+    "steps": [
+      {
+        "key": "find",
+        "title": "Find a confusing notice",
+        "how": "At college, a bus stop or an office. Copy its words."
+      },
+      {
+        "key": "order",
+        "title": "Put the facts in order",
+        "how": "What, when, where, who. Cross out what nobody needs."
+      },
+      {
+        "key": "draw",
+        "title": "Draw three small versions",
+        "how": "Change the size and place of things. Choose the clearest."
+      },
+      {
+        "key": "make",
+        "title": "Make the good one",
+        "how": "Two sizes of text and one colour are enough."
+      },
+      {
+        "key": "test",
+        "title": "Test both notices",
+        "how": "Show each to a different person for ten seconds. Ask what they remember."
+      }
+    ],
+    "checks": [
+      "The most important fact is also the biggest",
+      "It can be read from two metres away",
+      "The new one did better in your test"
+    ],
+    "careful": "Don’t hang up your version in place of an official notice."
+  },
+  {
+    "id": "measured-room",
+    "title": "Measure a room and draw it",
+    "size": "medium",
+    "hours": 6,
+    "summary": "A neat drawing of one room to scale, with doors, windows and furniture.",
+    "careers": [
+      "architect",
+      "civil-engineer",
+      "designer"
+    ],
+    "learn": [
+      "Measuring",
+      "Drawing to scale",
+      "Checking your work"
+    ],
+    "need": [
+      "A measuring tape",
+      "Squared paper, a pencil and a ruler"
+    ],
+    "steps": [
+      {
+        "key": "sketch",
+        "title": "Make a quick sketch",
+        "how": "Walk around the room and draw its shape. It need not be neat."
+      },
+      {
+        "key": "measure",
+        "title": "Measure everything twice",
+        "how": "Walls, doors, windows and how far they are from the corners."
+      },
+      {
+        "key": "scale",
+        "title": "Choose a scale",
+        "how": "Such as 2 centimetres on paper for each metre."
+      },
+      {
+        "key": "draw",
+        "title": "Draw the plan",
+        "how": "Walls first, then openings, then furniture."
+      },
+      {
+        "key": "change",
+        "title": "Suggest one improvement",
+        "how": "Move something so that there is more light or space. Draw it and explain why."
+      }
+    ],
+    "checks": [
+      "Opposite walls agree with your measurements",
+      "The scale is written on the drawing",
+      "Someone can find the bed or table from it"
+    ],
+    "careful": null
+  },
+  {
+    "id": "light-and-air-home",
+    "title": "A model of a small home",
+    "size": "large",
+    "hours": 18,
+    "summary": "A card model of a two-room home that gets light and moving air.",
+    "careers": [
+      "architect",
+      "civil-engineer"
+    ],
+    "learn": [
+      "Planning space",
+      "Making models",
+      "Explaining design choices"
+    ],
+    "need": [
+      "Old card, glue, a ruler and scissors",
+      "A lamp or the sun"
+    ],
+    "steps": [
+      {
+        "key": "people",
+        "title": "Decide who lives there",
+        "how": "Write what three people do from morning to night, and where."
+      },
+      {
+        "key": "plan",
+        "title": "Draw two different plans",
+        "how": "Put the rooms, doors and windows in different places. Choose one and say why."
+      },
+      {
+        "key": "model",
+        "title": "Build the model without a roof",
+        "how": "One centimetre for each 25 centimetres is a good size."
+      },
+      {
+        "key": "sun",
+        "title": "Test the light",
+        "how": "Move a lamp like the sun. Take a photo for morning, noon and evening."
+      },
+      {
+        "key": "improve",
+        "title": "Change one window or wall",
+        "how": "Test again and compare the photos."
+      },
+      {
+        "key": "present",
+        "title": "Explain it in one page",
+        "how": "The people, the plan, the test and what you changed."
+      }
+    ],
+    "checks": [
+      "All parts use the same scale",
+      "You have photos from before and after the change",
+      "Every room has a door people can use"
+    ],
+    "careful": "Cut on a safe surface, away from your fingers. This is a model, not a plan for a real building."
+  },
+  {
+    "id": "one-good-lesson",
+    "title": "Teach one small lesson",
+    "size": "small",
+    "hours": 4,
+    "summary": "A 20-minute lesson on one idea, taught to a real learner and improved.",
+    "careers": [
+      "school-teacher",
+      "college-lecturer"
+    ],
+    "learn": [
+      "Planning a lesson",
+      "Explaining",
+      "Finding out what was learned"
+    ],
+    "need": [
+      "Paper",
+      "One to five learners who want to help"
+    ],
+    "steps": [
+      {
+        "key": "idea",
+        "title": "Choose one small idea",
+        "how": "Such as “why we add fractions with the same bottom number”."
+      },
+      {
+        "key": "before",
+        "title": "Write two questions to ask first",
+        "how": "They show what the learner knows already."
+      },
+      {
+        "key": "plan",
+        "title": "Plan 20 minutes",
+        "how": "Five to show, ten for the learner to try, five to look back."
+      },
+      {
+        "key": "teach",
+        "title": "Teach it",
+        "how": "Let the learner do more of the talking than you."
+      },
+      {
+        "key": "after",
+        "title": "Ask the two questions again",
+        "how": "What changed? Write what you would do differently."
+      }
+    ],
+    "checks": [
+      "The learner solved something alone",
+      "You have answers from before and after",
+      "You wrote one thing to change"
+    ],
+    "careful": "If you teach children, ask their parents and stay where other adults can see you."
+  },
+  {
+    "id": "reading-group",
+    "title": "Four weeks of reading together",
+    "size": "large",
+    "hours": 16,
+    "summary": "A small reading group for children, with a simple record of how it went.",
+    "careers": [
+      "school-teacher",
+      "college-lecturer"
+    ],
+    "learn": [
+      "Working with children",
+      "Planning over weeks",
+      "Keeping a record"
+    ],
+    "need": [
+      "Books from a school or library",
+      "A teacher or parent who helps"
+    ],
+    "steps": [
+      {
+        "key": "permission",
+        "title": "Get permission",
+        "how": "Speak with a teacher or parents. Agree on the place, the days and which adult is there."
+      },
+      {
+        "key": "books",
+        "title": "Choose easy books",
+        "how": "Children should know most of the words. Take more than you need."
+      },
+      {
+        "key": "first",
+        "title": "Hold the first meeting",
+        "how": "Read aloud, talk about the pictures and let each child choose."
+      },
+      {
+        "key": "weeks",
+        "title": "Meet each week",
+        "how": "Write who came by a number, not a name, and one thing that worked."
+      },
+      {
+        "key": "end",
+        "title": "Ask the children",
+        "how": "What did they like? What was boring? Listen without defending yourself."
+      },
+      {
+        "key": "report",
+        "title": "Write one page",
+        "how": "How many meetings, how many children, what you learned."
+      }
+    ],
+    "checks": [
+      "An adult agreed and was there",
+      "The record has no names",
+      "You changed something after a week that went badly"
+    ],
+    "careful": "Never be alone with a child. Don’t take or share photos of children."
+  },
+  {
+    "id": "paper-bridge",
+    "title": "A bridge made of paper",
+    "size": "small",
+    "hours": 3,
+    "summary": "A paper bridge that is tested until it falls, then built again to hold more.",
+    "careers": [
+      "civil-engineer",
+      "mechanical-engineer",
+      "architect"
+    ],
+    "learn": [
+      "Building and testing",
+      "Changing one thing at a time",
+      "Recording results"
+    ],
+    "need": [
+      "Ten sheets of paper, tape and coins",
+      "Two piles of books"
+    ],
+    "steps": [
+      {
+        "key": "gap",
+        "title": "Set up the gap",
+        "how": "Put the books 25 centimetres apart. Use the same gap every time."
+      },
+      {
+        "key": "first",
+        "title": "Test one flat sheet",
+        "how": "Add coins to the middle until it falls. Write the number."
+      },
+      {
+        "key": "fold",
+        "title": "Try three shapes",
+        "how": "Fold, roll or bend a sheet. Change only the shape."
+      },
+      {
+        "key": "best",
+        "title": "Build your best one",
+        "how": "Use at most two sheets. Guess the number before you test."
+      },
+      {
+        "key": "explain",
+        "title": "Explain the result",
+        "how": "Draw where it bent. Which shape was strongest, and why do you think so?"
+      }
+    ],
+    "checks": [
+      "Each shape was tested three times",
+      "Only one thing changed at a time",
+      "Your drawing shows where it failed"
+    ],
+    "careful": null
+  },
+  {
+    "id": "bicycle-service",
+    "title": "Study and service a bicycle",
+    "size": "small",
+    "hours": 4,
+    "summary": "A cleaned and checked bicycle, with a drawing of how its parts work together.",
+    "careers": [
+      "mechanical-engineer",
+      "motor-mechanic",
+      "navy-agniveer"
+    ],
+    "learn": [
+      "How parts work together",
+      "Using simple tools",
+      "Making a checklist"
+    ],
+    "need": [
+      "A bicycle you may use",
+      "A cloth, a pump and chain oil"
+    ],
+    "steps": [
+      {
+        "key": "look",
+        "title": "Draw the moving parts",
+        "how": "Pedals, chain, wheels and brakes. Use arrows for what moves what."
+      },
+      {
+        "key": "list",
+        "title": "Make a checklist",
+        "how": "Tyres, brakes, chain, seat, bell and loose bolts."
+      },
+      {
+        "key": "clean",
+        "title": "Clean and oil it",
+        "how": "Wipe the chain first. Use a little oil and wipe off the rest."
+      },
+      {
+        "key": "fix",
+        "title": "Fix one small thing",
+        "how": "Such as air in the tyres. Ask a mechanic about anything you are not sure of."
+      },
+      {
+        "key": "write",
+        "title": "Write what you found",
+        "how": "Before, after and what needs a mechanic."
+      }
+    ],
+    "checks": [
+      "Both brakes stop the wheels",
+      "Your checklist works for another bicycle",
+      "The drawing shows how the pedal turns the wheel"
+    ],
+    "careful": "Keep fingers and clothes away from the turning chain. After any work on the brakes, let a mechanic check them before someone rides."
+  },
+  {
+    "id": "hand-lift",
+    "title": "A small machine that lifts",
+    "size": "large",
+    "hours": 14,
+    "summary": "A hand-turned lift made of card, thread and scrap that raises a small weight.",
+    "careers": [
+      "mechanical-engineer",
+      "motor-mechanic",
+      "civil-engineer"
+    ],
+    "learn": [
+      "Simple machines",
+      "Building from a drawing",
+      "Improving a design"
+    ],
+    "need": [
+      "Card, thread, a pencil or stick, and tape",
+      "A small weight such as a full matchbox"
+    ],
+    "steps": [
+      {
+        "key": "aim",
+        "title": "Write the aim",
+        "how": "Lift how much, how high and in how many turns."
+      },
+      {
+        "key": "draw",
+        "title": "Draw it from two sides",
+        "how": "Mark the size of each part."
+      },
+      {
+        "key": "build",
+        "title": "Build the frame and the handle",
+        "how": "Make it stand by itself before you add the thread."
+      },
+      {
+        "key": "test",
+        "title": "Test with a small weight",
+        "how": "Count the turns. Look for what bends or slips."
+      },
+      {
+        "key": "improve",
+        "title": "Improve one part",
+        "how": "Such as a thicker roller. Test again and compare."
+      },
+      {
+        "key": "explain",
+        "title": "Explain what the machine does",
+        "how": "When was it easier to turn, and what did that cost you?"
+      }
+    ],
+    "checks": [
+      "It lifts the weight five times without breaking",
+      "You have numbers from before and after",
+      "Someone could build it from your drawing"
+    ],
+    "careful": "Lift only small things, and never anything above a person."
+  },
+  {
+    "id": "battery-torch",
+    "title": "A torch with your own switch",
+    "size": "small",
+    "hours": 3,
+    "summary": "A working battery light with a switch you made, and a drawing of the circuit.",
+    "careers": [
+      "electrician",
+      "railway-staff",
+      "air-force-agniveer",
+      "navy-agniveer"
+    ],
+    "learn": [
+      "Circuits",
+      "Drawing a circuit",
+      "Finding faults"
+    ],
+    "need": [
+      "Two AA batteries, a small torch bulb for them and thin wire",
+      "Card, foil and tape"
+    ],
+    "steps": [
+      {
+        "key": "draw",
+        "title": "Draw the circuit",
+        "how": "Battery, bulb, switch and wire, in one closed loop."
+      },
+      {
+        "key": "light",
+        "title": "Make the bulb light",
+        "how": "If it stays dark, check each joint, one at a time."
+      },
+      {
+        "key": "switch",
+        "title": "Make a switch from card and foil",
+        "how": "It should stay on or off by itself."
+      },
+      {
+        "key": "case",
+        "title": "Put it in a case",
+        "how": "Nothing should move when you shake it."
+      },
+      {
+        "key": "faults",
+        "title": "Make a fault list",
+        "how": "Break it in three ways on purpose. Write what you see and how to find it."
+      }
+    ],
+    "checks": [
+      "The drawing matches the torch",
+      "The switch works ten times in a row",
+      "The two ends of the battery never touch directly"
+    ],
+    "careful": "Use only small batteries. Never use a wall socket, a charger or a mains wire. If a battery gets hot, take the wires off."
+  },
+  {
+    "id": "energy-check",
+    "title": "Find out what uses power at home",
+    "size": "medium",
+    "hours": 6,
+    "summary": "A one-page report that shows what uses the most electricity at home and what to try.",
+    "careers": [
+      "electrician",
+      "civil-engineer",
+      "mechanical-engineer"
+    ],
+    "learn": [
+      "Reading labels and meters",
+      "Simple sums",
+      "Giving useful advice"
+    ],
+    "need": [
+      "Paper",
+      "The electricity meter and the labels on things at home"
+    ],
+    "steps": [
+      {
+        "key": "list",
+        "title": "List ten things that use power",
+        "how": "Write the number of watts from each label."
+      },
+      {
+        "key": "hours",
+        "title": "Guess the hours each day",
+        "how": "Ask the people who use them."
+      },
+      {
+        "key": "sum",
+        "title": "Work out the units",
+        "how": "Watts times hours, divided by 1,000, gives the units for one day."
+      },
+      {
+        "key": "meter",
+        "title": "Compare with the meter",
+        "how": "Read it at the same time on two days. How far away was your answer?"
+      },
+      {
+        "key": "advice",
+        "title": "Suggest three changes",
+        "how": "Choose what saves most and is easy to do."
+      }
+    ],
+    "checks": [
+      "The sums are shown",
+      "You compared with the real meter",
+      "The advice comes from your numbers"
+    ],
+    "careful": "Only read. Don’t open the meter, a socket or any machine, and don’t touch bare wires."
+  },
+  {
+    "id": "health-poster",
+    "title": "A health poster people can trust",
+    "size": "small",
+    "hours": 4,
+    "summary": "A poster about one healthy habit, with every fact from an official source.",
+    "careers": [
+      "doctor",
+      "nurse",
+      "pharmacist",
+      "dentist",
+      "physiotherapist",
+      "veterinarian"
+    ],
+    "learn": [
+      "Finding trusted facts",
+      "Plain words",
+      "Explaining health"
+    ],
+    "need": [
+      "Paper or a free design tool",
+      "An official health website"
+    ],
+    "steps": [
+      {
+        "key": "habit",
+        "title": "Choose one habit",
+        "how": "Such as washing hands, brushing teeth, or keeping pets’ water clean."
+      },
+      {
+        "key": "facts",
+        "title": "Find three facts",
+        "how": "Use a health ministry, the World Health Organization or a government hospital. Write down where."
+      },
+      {
+        "key": "words",
+        "title": "Write 40 words",
+        "how": "Say what to do and how. Don’t frighten people."
+      },
+      {
+        "key": "draw",
+        "title": "Draw the steps",
+        "how": "The pictures should work for someone who can’t read."
+      },
+      {
+        "key": "test",
+        "title": "Test it",
+        "how": "Ask someone to show you the habit using only the poster."
+      }
+    ],
+    "checks": [
+      "Every fact has an official source",
+      "It promises no cure",
+      "Someone could follow it without your help"
+    ],
+    "careful": "Share only general habits. Don’t tell anyone what illness they have or what medicine to take."
+  },
+  {
+    "id": "medicine-label",
+    "title": "How to read a medicine label",
+    "size": "medium",
+    "hours": 6,
+    "summary": "A one-page guide that shows where to find the important things on a medicine pack.",
+    "careers": [
+      "pharmacist",
+      "nurse",
+      "doctor",
+      "dentist"
+    ],
+    "learn": [
+      "Reading carefully",
+      "Explaining",
+      "Checking with an expert"
+    ],
+    "need": [
+      "Two empty medicine packs",
+      "A pharmacist, nurse or teacher who can check your page"
+    ],
+    "steps": [
+      {
+        "key": "look",
+        "title": "Study two empty packs",
+        "how": "Find the name, the strength, the last date for use and how to store it."
+      },
+      {
+        "key": "draw",
+        "title": "Draw a made-up pack",
+        "how": "Use an invented name, so that nobody thinks it is advice."
+      },
+      {
+        "key": "explain",
+        "title": "Explain each part",
+        "how": "One short sentence for each."
+      },
+      {
+        "key": "questions",
+        "title": "Add questions for a pharmacist",
+        "how": "Such as “Can I take this with my other medicines?”"
+      },
+      {
+        "key": "check",
+        "title": "Ask an expert to check it",
+        "how": "Fix what they find and write who checked it, by their job, not their name."
+      }
+    ],
+    "checks": [
+      "The pack in the drawing is made up",
+      "An expert checked the page",
+      "It tells people to ask a doctor or pharmacist"
+    ],
+    "careful": "Never tell anyone to start, stop or change a medicine. Don’t open or taste medicines."
+  },
+  {
+    "id": "animal-diary",
+    "title": "Watch animals for two weeks",
+    "size": "medium",
+    "hours": 7,
+    "summary": "A diary of one animal or a group, with what you noticed and what you still wonder.",
+    "careers": [
+      "veterinarian"
+    ],
+    "learn": [
+      "Observing carefully",
+      "Keeping records",
+      "Asking good questions"
+    ],
+    "need": [
+      "A notebook",
+      "A pet, farm animals or birds you can watch"
+    ],
+    "steps": [
+      {
+        "key": "choose",
+        "title": "Choose the animal and two times",
+        "how": "Watch for ten minutes, at the same times each day."
+      },
+      {
+        "key": "table",
+        "title": "Make a table",
+        "how": "Eating, resting, moving and sounds. Leave space for anything unusual."
+      },
+      {
+        "key": "watch",
+        "title": "Watch for 14 days",
+        "how": "Write what you see, not what you think it feels."
+      },
+      {
+        "key": "patterns",
+        "title": "Look for patterns",
+        "how": "What changed with the time or the weather?"
+      },
+      {
+        "key": "ask",
+        "title": "Write three questions for a vet",
+        "how": "Ask them if you can, and add the answers."
+      }
+    ],
+    "checks": [
+      "No day was filled in from memory later",
+      "What you saw is apart from what you think",
+      "You did not disturb the animal"
+    ],
+    "careful": "Don’t touch or corner animals you don’t know. If one bites or scratches you, wash it and see a doctor the same day. Tell the owner or a vet about a sick animal."
+  },
+  {
+    "id": "fitness-log",
+    "title": "Four weeks of fitness, written down",
+    "size": "small",
+    "hours": 12,
+    "summary": "A simple plan with a record that shows what changed in four weeks.",
+    "careers": [
+      "soldier",
+      "navy-agniveer",
+      "air-force-agniveer",
+      "telangana-police-constable",
+      "central-police-constable",
+      "physiotherapist"
+    ],
+    "learn": [
+      "Discipline",
+      "Measuring yourself fairly",
+      "Planning rest"
+    ],
+    "need": [
+      "Shoes and a safe place to run or walk",
+      "A clock"
+    ],
+    "steps": [
+      {
+        "key": "start",
+        "title": "Measure where you are",
+        "how": "Such as how far you walk or run in 12 minutes. Stop if you feel unwell."
+      },
+      {
+        "key": "plan",
+        "title": "Plan three days a week",
+        "how": "Begin with less than you can do. Put a rest day between them."
+      },
+      {
+        "key": "record",
+        "title": "Write every session",
+        "how": "What you did and how it felt, also on bad days."
+      },
+      {
+        "key": "again",
+        "title": "Measure again after four weeks",
+        "how": "The same place and the same time of day."
+      },
+      {
+        "key": "learn",
+        "title": "Write what you learned",
+        "how": "What helped you continue? What would you change?"
+      }
+    ],
+    "checks": [
+      "Missed days are in the record too",
+      "Both measurements were done the same way",
+      "The plan has rest days"
+    ],
+    "careful": "If you have a health problem, ask a doctor first. Stop at once if your chest hurts, you feel dizzy or you can’t breathe well."
+  },
+  {
+    "id": "exact-recipe",
+    "title": "A recipe anyone can repeat",
+    "size": "small",
+    "hours": 4,
+    "summary": "One family dish, written so exactly that a stranger gets the same result.",
+    "careers": [
+      "cook",
+      "hotel-manager"
+    ],
+    "learn": [
+      "Measuring",
+      "Writing instructions",
+      "Working out cost"
+    ],
+    "need": [
+      "A kitchen you may use",
+      "Spoons, cups or a scale"
+    ],
+    "steps": [
+      {
+        "key": "cook",
+        "title": "Cook it once and measure",
+        "how": "Write every amount and time, also the ones you usually guess."
+      },
+      {
+        "key": "write",
+        "title": "Write the recipe",
+        "how": "Things you need first, then short steps in order."
+      },
+      {
+        "key": "cost",
+        "title": "Work out the cost of one plate",
+        "how": "Add the price of what you used and divide by the plates."
+      },
+      {
+        "key": "test",
+        "title": "Let someone else cook it",
+        "how": "Watch without speaking. Write where they stopped."
+      },
+      {
+        "key": "fix",
+        "title": "Fix the recipe",
+        "how": "Then work out the amounts for ten plates."
+      }
+    ],
+    "checks": [
+      "Someone else cooked it without your help",
+      "The cost of one plate is shown",
+      "It says what could cause an allergy, such as milk or nuts"
+    ],
+    "careful": "Be careful with fire, knives and hot oil. Ask people about allergies before they eat."
+  },
+  {
+    "id": "small-event",
+    "title": "Plan an event for 20 people",
+    "size": "medium",
+    "hours": 9,
+    "summary": "A complete plan for a small event: the money, the food, the times and who does what.",
+    "careers": [
+      "hotel-manager",
+      "cook",
+      "hr-officer"
+    ],
+    "learn": [
+      "Planning",
+      "Keeping to a budget",
+      "Working with others"
+    ],
+    "need": [
+      "Paper or a free spreadsheet program"
+    ],
+    "steps": [
+      {
+        "key": "aim",
+        "title": "Write what and for whom",
+        "how": "A real event or a made-up one. Write the largest amount you may spend."
+      },
+      {
+        "key": "budget",
+        "title": "Make the budget",
+        "how": "Ask real prices for food, place and travel. Keep a tenth for surprises."
+      },
+      {
+        "key": "times",
+        "title": "Plan the day in half hours",
+        "how": "From arriving to cleaning up."
+      },
+      {
+        "key": "people",
+        "title": "Give each job one name",
+        "how": "Two people for one job often means nobody does it."
+      },
+      {
+        "key": "trouble",
+        "title": "Plan for three problems",
+        "how": "Such as rain, no power or ten more guests."
+      },
+      {
+        "key": "review",
+        "title": "Look back",
+        "how": "If it was real, compare the plan with the day. If not, let someone search for gaps."
+      }
+    ],
+    "checks": [
+      "The sums are right",
+      "Every job has a person",
+      "There is food for people who can’t eat everything"
+    ],
+    "careful": null
+  },
+  {
+    "id": "right-in-plain-words",
+    "title": "Explain one right in plain words",
+    "size": "medium",
+    "hours": 6,
+    "summary": "A one-page guide to one right or law, written for someone who never studied law.",
+    "careers": [
+      "advocate",
+      "ias-officer",
+      "ips-officer",
+      "ssc-officer"
+    ],
+    "learn": [
+      "Reading a law",
+      "Plain writing",
+      "Naming sources"
+    ],
+    "need": [
+      "An official website with the text of laws"
+    ],
+    "steps": [
+      {
+        "key": "choose",
+        "title": "Choose one small part",
+        "how": "Such as one section about buying goods, or about asking for public information."
+      },
+      {
+        "key": "read",
+        "title": "Read the official words",
+        "how": "Write the name of the law, the section and the date you read it."
+      },
+      {
+        "key": "words",
+        "title": "List the difficult words",
+        "how": "Find out what each one means in that law."
+      },
+      {
+        "key": "write",
+        "title": "Write it for a friend",
+        "how": "Who has the right, when, and what they can do first."
+      },
+      {
+        "key": "check",
+        "title": "Compare it again",
+        "how": "Did you promise more than the law says? Ask a teacher or lawyer if you can."
+      }
+    ],
+    "checks": [
+      "The law and section are named",
+      "Someone without law studies understands it",
+      "It says that it is not legal advice"
+    ],
+    "careful": "This is practice, not legal advice. Don’t use it to advise someone who has a real problem."
+  },
+  {
+    "id": "both-sides",
+    "title": "Argue both sides",
+    "size": "small",
+    "hours": 4,
+    "summary": "Two short arguments for opposite answers to one question, equally strong.",
+    "careers": [
+      "advocate",
+      "ias-officer",
+      "ips-officer",
+      "college-lecturer"
+    ],
+    "learn": [
+      "Building an argument",
+      "Being fair",
+      "Speaking"
+    ],
+    "need": [
+      "Paper",
+      "Someone who will listen"
+    ],
+    "steps": [
+      {
+        "key": "question",
+        "title": "Choose a question with two good sides",
+        "how": "Such as “Should phones be allowed in class?”"
+      },
+      {
+        "key": "for",
+        "title": "Write three reasons for it",
+        "how": "Give a fact or an example for each, and where it comes from."
+      },
+      {
+        "key": "against",
+        "title": "Write three reasons against it",
+        "how": "Work as hard as before, also if you don’t agree."
+      },
+      {
+        "key": "speak",
+        "title": "Speak for two minutes on each side",
+        "how": "Let someone guess which side is yours."
+      },
+      {
+        "key": "decide",
+        "title": "Write your own answer",
+        "how": "Name the strongest reason against you, and answer it."
+      }
+    ],
+    "checks": [
+      "The listener could not easily guess your side",
+      "Each reason has a fact or an example",
+      "You answered the best argument against you"
+    ],
+    "careful": null
+  },
+  {
+    "id": "local-problem",
+    "title": "A report on a local problem",
+    "size": "medium",
+    "hours": 9,
+    "summary": "A two-page report on one problem near you, with facts and a letter to the right office.",
+    "careers": [
+      "ias-officer",
+      "ips-officer",
+      "ssc-officer",
+      "ssc-clerk",
+      "telangana-police-constable",
+      "civil-engineer"
+    ],
+    "learn": [
+      "Collecting facts",
+      "Writing reports",
+      "Writing to an office"
+    ],
+    "need": [
+      "A notebook",
+      "A safe place to watch from"
+    ],
+    "steps": [
+      {
+        "key": "choose",
+        "title": "Choose one small problem",
+        "how": "Such as a broken street light or water standing on a road."
+      },
+      {
+        "key": "facts",
+        "title": "Collect facts for a week",
+        "how": "When, where, how often and how many people it touches."
+      },
+      {
+        "key": "office",
+        "title": "Find the right office",
+        "how": "Look at the official website of your town or district."
+      },
+      {
+        "key": "report",
+        "title": "Write the report",
+        "how": "The problem, the facts, two possible answers and what each needs."
+      },
+      {
+        "key": "letter",
+        "title": "Write a polite letter",
+        "how": "Half a page with one clear request. You decide whether to send it."
+      }
+    ],
+    "checks": [
+      "Facts and opinions are apart",
+      "The report names no private person",
+      "The letter asks for one thing"
+    ],
+    "careful": "Stay in public places and don’t argue with anyone. Ask before you write down anything about people, and leave out their names and phone numbers."
+  },
+  {
+    "id": "tidy-records",
+    "title": "Put messy records in order",
+    "size": "small",
+    "hours": 4,
+    "summary": "A set of papers or files that anyone can search in one minute, with a short guide.",
+    "careers": [
+      "ssc-clerk",
+      "bank-clerk",
+      "railway-staff",
+      "ssc-officer"
+    ],
+    "learn": [
+      "Sorting",
+      "Naming files",
+      "Careful work"
+    ],
+    "need": [
+      "Your own papers or files, or those of a club that agrees"
+    ],
+    "steps": [
+      {
+        "key": "count",
+        "title": "Count what there is",
+        "how": "Make a list before you move anything."
+      },
+      {
+        "key": "groups",
+        "title": "Choose at most six groups",
+        "how": "Such as study, health, bank and home."
+      },
+      {
+        "key": "names",
+        "title": "Use one way of naming",
+        "how": "The year first, then what it is, such as “2026 fee receipt”."
+      },
+      {
+        "key": "sort",
+        "title": "Sort everything",
+        "how": "Put what you are not sure about in one place and decide at the end."
+      },
+      {
+        "key": "test",
+        "title": "Test it",
+        "how": "Ask someone to find three papers. Time them, then fix what was slow."
+      }
+    ],
+    "checks": [
+      "Each paper is found within a minute",
+      "Nothing on your first list is missing",
+      "The guide fits on half a page"
+    ],
+    "careful": "Keep identity papers and bank papers private. Don’t take photos of them for this project."
+  },
+  {
+    "id": "road-safety-count",
+    "title": "Count safety on one road",
+    "size": "medium",
+    "hours": 6,
+    "summary": "A short report that counts one safe habit on a road, such as wearing a helmet.",
+    "careers": [
+      "ips-officer",
+      "telangana-police-constable",
+      "central-police-constable",
+      "railway-staff"
+    ],
+    "learn": [
+      "Observing",
+      "Counting fairly",
+      "Reporting"
+    ],
+    "need": [
+      "A notebook",
+      "A safe place away from the traffic"
+    ],
+    "steps": [
+      {
+        "key": "choose",
+        "title": "Choose one habit and one place",
+        "how": "Stand well away from the road, with someone else."
+      },
+      {
+        "key": "sheet",
+        "title": "Make a count sheet",
+        "how": "Yes, no and not sure. Try it for five minutes."
+      },
+      {
+        "key": "count",
+        "title": "Count for 20 minutes, three times",
+        "how": "On different days or at different hours."
+      },
+      {
+        "key": "work",
+        "title": "Work out the share",
+        "how": "How many of every 100? How different were the three counts?"
+      },
+      {
+        "key": "suggest",
+        "title": "Suggest one thing",
+        "how": "Something small that could help, and how you would know that it did."
+      }
+    ],
+    "checks": [
+      "All three counts are shown",
+      "“Not sure” is in the report",
+      "The suggestion fits what you counted"
+    ],
+    "careful": "Never stand on the road, and don’t stop or question anyone. Don’t write number plates or take photos of people."
+  },
+  {
+    "id": "emergency-plan",
+    "title": "An emergency plan for your home",
+    "size": "small",
+    "hours": 3,
+    "summary": "A one-page plan that everyone at home knows and has practised once.",
+    "careers": [
+      "soldier",
+      "navy-agniveer",
+      "air-force-agniveer",
+      "central-police-constable",
+      "railway-staff",
+      "nurse"
+    ],
+    "learn": [
+      "Thinking ahead",
+      "Clear instructions",
+      "Leading a small group"
+    ],
+    "need": [
+      "Paper",
+      "The people you live with"
+    ],
+    "steps": [
+      {
+        "key": "risks",
+        "title": "Choose two likely dangers",
+        "how": "Such as fire, flood or a long power cut."
+      },
+      {
+        "key": "official",
+        "title": "Read the official advice",
+        "how": "Look at a government disaster website. Write down the source."
+      },
+      {
+        "key": "plan",
+        "title": "Write the plan",
+        "how": "How to get out, where to meet and whom to call."
+      },
+      {
+        "key": "bag",
+        "title": "List what to keep ready",
+        "how": "Such as water, a torch, medicines and copies of papers."
+      },
+      {
+        "key": "practise",
+        "title": "Practise once",
+        "how": "Time it. Fix what went wrong."
+      }
+    ],
+    "checks": [
+      "Everyone knows the meeting place",
+      "The emergency number comes from an official source",
+      "You practised it once"
+    ],
+    "careful": "Practise by walking calmly. Don’t light a fire or switch off anything dangerous."
+  },
+  {
+    "id": "weather-log",
+    "title": "Two weeks of weather",
+    "size": "small",
+    "hours": 5,
+    "summary": "A weather record that shows how often the official forecast was right.",
+    "careers": [
+      "pilot",
+      "navy-agniveer",
+      "air-force-agniveer",
+      "data-analyst"
+    ],
+    "learn": [
+      "Observing",
+      "Keeping records",
+      "Comparing with a forecast"
+    ],
+    "need": [
+      "A notebook",
+      "The official weather website"
+    ],
+    "steps": [
+      {
+        "key": "table",
+        "title": "Make a table",
+        "how": "The forecast, what you saw, and whether they agree."
+      },
+      {
+        "key": "rule",
+        "title": "Decide what “right” means",
+        "how": "Such as within two degrees. Decide before you begin."
+      },
+      {
+        "key": "record",
+        "title": "Fill it in for 14 days",
+        "how": "Take the forecast in the morning and look at the same hours."
+      },
+      {
+        "key": "count",
+        "title": "Count",
+        "how": "How often was it right about rain, and about heat?"
+      },
+      {
+        "key": "write",
+        "title": "Write half a page",
+        "how": "What surprised you? When would a pilot need a better answer?"
+      }
+    ],
+    "checks": [
+      "The rule was fixed before the first day",
+      "Missing days are shown as missing",
+      "The forecast is from an official source"
+    ],
+    "careful": "Don’t go outside to watch a storm or lightning."
+  },
+  {
+    "id": "paper-plane-test",
+    "title": "A fair test with paper planes",
+    "size": "small",
+    "hours": 3,
+    "summary": "A small experiment that shows which change makes a paper plane fly farther.",
+    "careers": [
+      "pilot",
+      "mechanical-engineer",
+      "air-force-agniveer"
+    ],
+    "learn": [
+      "Fair tests",
+      "Measuring",
+      "Explaining a result"
+    ],
+    "need": [
+      "Paper, a tape measure and a paper clip",
+      "A room or yard without wind"
+    ],
+    "steps": [
+      {
+        "key": "base",
+        "title": "Make one plane",
+        "how": "Throw it five times and measure. This is what you compare with."
+      },
+      {
+        "key": "guess",
+        "title": "Choose one change",
+        "how": "Such as a clip on the nose. Write what you expect."
+      },
+      {
+        "key": "test",
+        "title": "Throw it five times again",
+        "how": "The same person, the same place and the same strength."
+      },
+      {
+        "key": "more",
+        "title": "Test a second change",
+        "how": "Take the first one away before you begin."
+      },
+      {
+        "key": "explain",
+        "title": "Explain what happened",
+        "how": "Show all the throws. Was your guess right?"
+      }
+    ],
+    "checks": [
+      "Only one thing changed each time",
+      "All throws are shown, also the bad ones",
+      "You compared the averages"
+    ],
+    "careful": "Don’t throw towards people’s faces."
+  }
+]

@@ -196,7 +196,20 @@ Last updated: 26 December 2026
 | Step | Status | Evidence |
 |---|---|---|
 | 8.1 Resume builder | Completed, tested | `test_resumes.py`, `resume.test.ts` and 1 browser journey on desktop and phone sizes (`resume.spec.ts`). A one-page and a four-page PDF were made and looked at |
-| 8.2 Portfolio, projects, parent and mentor page, community | Not started | |
+| 8.2 Projects | Completed, tested | `test_projects.py` (2 files), `project.test.ts` and 1 browser journey on desktop and phone sizes (`projects.spec.ts`) |
+| 8.3 Portfolio, parent and mentor page, community | Not started | |
+
+### Projects
+
+- **34 projects**, in `modules/projects/projects.json`: 16 small, 14 medium and 4 large. Every one of the 39 careers has at least two. We wrote them ourselves, and the hours are our guess.
+- They need nothing that costs much. Where something could go wrong, the page starts with "Be careful": electricity, tools, fire, medicine, traffic, animals, children, and other people's private details.
+- **A teacher or an expert has not read them yet.** The health, electrical and children's projects should be read first.
+- Open them from the Practice page, the roadmap and the resume. There is no new menu link, because the phone menu is full. Projects for the student's goal come first.
+- Ticks and words save by themselves in the `project_works` table, protected like other student data, in the data download, and removable. No files are uploaded.
+- **Students mark a project as finished themselves**, and the page says that VIDYORA has not checked it. It must have a few words about what they made.
+- "Add to my resume" copies those words once. It never writes over a project that is already there, so later changes must be made in both places.
+- The plan suggested storing projects as assignments. They are apart, because a project has steps and an assignment has one text.
+- **Not included yet:** feedback from the AI, projects in the daily plan and in the Skill Passport.
 
 ### Resume builder
 

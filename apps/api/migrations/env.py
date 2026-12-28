@@ -15,6 +15,7 @@ from vidyora.modules.pdfs import models as pdfs_models  # noqa: F401
 from vidyora.modules.planner import models as planner_models  # noqa: F401
 from vidyora.modules.practice import models as practice_models  # noqa: F401
 from vidyora.modules.profiles import models as profile_models  # noqa: F401
+from vidyora.modules.projects import models as project_models  # noqa: F401
 from vidyora.modules.resumes import models as resume_models  # noqa: F401
 from vidyora.modules.roadmaps import models as roadmap_models  # noqa: F401
 

@@ -1,16 +1,15 @@
 import { useEffect, useRef, useState } from "react";
-import { put } from "@/lib/api";
-import type { Resume } from "./resume";
+import { put } from "./api";
 
 const PAUSE = 1000; // milliseconds without typing before we save
 const SMALL = 60_000; // bytes a browser agrees to finish sending after the page is closed
 
-/** Saves by itself while the student writes, and at once when they leave. */
-export function useAutosave() {
+/** Saves by itself while the student writes, and at once when they leave. The path must not change. */
+export function useAutosave<T extends object>(path: string) {
   const [state, setState] = useState<"" | "Saving" | "Saved" | "Not saved">("");
   const [problem, setProblem] = useState<string | null>(null);
-  const waiting = useRef<Resume | null>(null);
-  const newest = useRef<Resume | null>(null);
+  const waiting = useRef<T | null>(null);
+  const newest = useRef<T | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
   // Saves happen one after another, so the newest words are always the ones that stay.
   const saving = useRef<Promise<unknown>>(Promise.resolve());
@@ -22,7 +21,7 @@ export function useAutosave() {
     if (!now) return;
     saving.current = saving.current.then(async () => {
       const evenIfClosed = new Blob([JSON.stringify(now)]).size < SMALL;
-      const result = await put("/resume", now, { evenIfClosed });
+      const result = await put(path, now, { evenIfClosed });
       if (newest.current !== now) return;
       setState(result.ok ? "Saved" : "Not saved");
       setProblem(result.ok ? null : result.message);
@@ -49,8 +48,8 @@ export function useAutosave() {
   return {
     state,
     problem,
-    changed(resume: Resume) {
-      waiting.current = newest.current = resume;
+    changed(now: T) {
+      waiting.current = newest.current = now;
       setState("Saving");
       clearTimeout(timer.current);
       timer.current = setTimeout(() => saveNow.current(), PAUSE);

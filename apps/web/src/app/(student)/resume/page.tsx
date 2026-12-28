@@ -25,6 +25,7 @@ export default function Page() {
 
 async function Written() {
   const start = await readPrivate<ResumePage>("/resume");
-  // Until something is saved, a change in the profile gives a new start.
-  return <Editor key={start.saved ? "saved" : JSON.stringify(start.resume)} start={start} />;
+  // Next.js can show an earlier copy of this page again. A finished project or a new profile answer
+  // may have changed the resume since, and typing on the old copy would write over it.
+  return <Editor key={JSON.stringify(start)} start={start} />;
 }

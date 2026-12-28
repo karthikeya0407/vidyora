@@ -52,6 +52,17 @@ async function Practice() {
           See the assignments
         </Link>
       </section>
+      <section aria-labelledby="projects" className="panel mt-4 p-5 text-lg sm:p-6">
+        <h2 id="projects" className="text-xl font-semibold">
+          Projects
+        </h2>
+        <p className="mt-1 mb-5 max-w-prose text-evergreen/85">
+          Make something real for your goal, one step at a time, and add it to your resume.
+        </p>
+        <Link href="/practice/projects" className={buttonStyle()}>
+          See the projects
+        </Link>
+      </section>
       <h2 className="mt-10 text-2xl font-semibold">Short tests</h2>
       <div className="mt-4 grid gap-4 lg:grid-cols-2">
         {subjects.map((subject) => (
