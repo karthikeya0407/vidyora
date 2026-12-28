@@ -40,7 +40,7 @@ def _get(project_id: str) -> Project:
     return all_projects()[project_id]
 
 
-def _done(project: Project, keys: Sequence[str]) -> list[str]:
+def steps_done(project: Project, keys: Sequence[str]) -> list[str]:
     """In the order of the project, without steps we have since removed."""
     return [step.key for step in project.steps if step.key in keys]
 
@@ -63,7 +63,7 @@ def listed(session: Session, user_id: UUID) -> ProjectsOutput:
                 summary=one.summary,
                 for_goal=career in one.careers,
                 steps=len(one.steps),
-                steps_done=len(_done(one, work.steps)) if work else None,
+                steps_done=len(steps_done(one, work.steps)) if work else None,
                 finished_at=work.finished_at if work else None,
             )
         )
@@ -80,7 +80,7 @@ def read(session: Session, user: User, project_id: str) -> ProjectOutput:
     return ProjectOutput(
         project=project,
         work=WorkOutput(
-            steps=_done(project, work.steps),
+            steps=steps_done(project, work.steps),
             result=work.result,
             link=work.link,
             started_at=work.started_at,
@@ -97,9 +97,10 @@ def save(session: Session, user_id: UUID, project_id: str, data: WorkInput) -> N
     if data.finished and not data.result:
         raise AppError(422, "no_result", "Write what you made before you finish the project.")
     values = {
-        "steps": _done(project, data.steps),
+        "steps": steps_done(project, data.steps),
         "result": data.result,
         "link": data.link,
+        "changed_at": func.now(),
         "finished_at": func.now() if data.finished else None,
     }
     # Correcting a finished project keeps the day it was finished.

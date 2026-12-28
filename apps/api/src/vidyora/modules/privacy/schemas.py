@@ -134,6 +134,7 @@ class ProjectRecord(BaseModel):
     result: str
     link: str
     started_at: datetime
+    last_changed_at: datetime
     finished_at: datetime | None
 
 

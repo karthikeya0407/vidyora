@@ -364,7 +364,7 @@ def _make(session: Session, user_id: UUID, today: date, about: About) -> PlanDay
         [idea for idea in ideas.study if idea.ref not in taken],
         ideas.exam if not lighter and ideas.exam and ideas.exam.ref not in taken else None,
         practised_last_time=any(
-            not task.ref.startswith(("resource:", "pdf:", "own:"))
+            not task.ref.startswith(("resource:", "pdf:", "project:", "own:"))
             for tasks in of_day[:1]
             for task in tasks
         ),

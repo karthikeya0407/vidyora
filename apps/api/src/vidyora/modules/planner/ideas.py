@@ -13,16 +13,18 @@ from vidyora.modules.library.schemas import ResourceOutput, Wanted
 from vidyora.modules.library.service import find
 from vidyora.modules.pdfs.service import all_pdfs
 from vidyora.modules.planner.models import PlanTask
-from vidyora.modules.planner.rules import LONGEST, Idea
+from vidyora.modules.planner.rules import LONGEST, SHORTEST, Idea
 from vidyora.modules.practice import service as practice
 from vidyora.modules.practice.exams import EXAMS
 from vidyora.modules.practice.models import PracticeTest
+from vidyora.modules.projects.service import all_projects, all_works, steps_done
 from vidyora.modules.roadmaps.schemas import RoadmapOutput
 
 A_WEEK = timedelta(days=6)
 STILL_FRESH = timedelta(days=14)
 MOST_WEAK_TOPICS = 2
 TESTS_BEFORE_AN_EXAM = 3
+BETWEEN_PROJECT_DAYS = timedelta(days=2)
 
 # The written tasks that each exam asks for. The sources are named in tasks.json.
 WRITING_IN = {
@@ -91,7 +93,47 @@ def find_ideas(
         ideas.study.sort(key=lambda idea: not idea.title.startswith(READING))
     elif exam_is_near and first is None:
         ideas.study.sort(key=lambda idea: not idea.title.startswith(WHAT_TO_DO["practice"]))
+    if not exam_is_near:
+        _add_project(ideas, session, user_id, today, past, 1 if first == "reading" else 0)
     return ideas
+
+
+def _add_project(
+    ideas: Ideas,
+    session: Session,
+    user_id: UUID,
+    today: date,
+    past: Sequence[PlanTask],
+    place: int,
+) -> None:
+    """One project at a time, at most every third day. A forgotten one is not brought up again."""
+    lately = today - BETWEEN_PROJECT_DAYS
+    if any(task.ref.startswith("project:") and task.day >= lately for task in past):
+        return
+    recently = datetime.now(UTC) - STILL_FRESH
+    open_works = [
+        work
+        for work in all_works(session, user_id)
+        if work.finished_at is None
+        and work.changed_at > recently
+        and work.project_id in all_projects()
+    ]
+    if not open_works:
+        return
+    work = max(open_works, key=lambda one: one.changed_at)
+    project = all_projects()[work.project_id]
+    done = steps_done(project, work.steps)
+    step = next((step.title for step in project.steps if step.key not in done), None)
+    ideas.study.insert(
+        place,
+        Idea(
+            f"project:{project.id}",
+            f"Your project: {project.title}",
+            f"Next step: {step}." if step else "Every step is done. Write what you made.",
+            f"/practice/projects/{project.id}",
+            LONGEST if step else SHORTEST,
+        ),
+    )
 
 
 def _add_writing(

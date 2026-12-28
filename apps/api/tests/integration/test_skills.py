@@ -50,6 +50,7 @@ def test_a_new_student_has_no_levels(
     assert len(found["skills"]) == 4
     assert all(one["level"] is None and one["still_needed"] == 20 for one in found["skills"])
     assert (found["writing"], found["careers"], found["told_us"]) == ([], [], [])
+    assert found["projects"] == []
     assert new_client().get("/skills").status_code == 401
 
 
@@ -126,3 +127,15 @@ def test_writing_steps_and_own_words_are_kept_apart(
 
     assert asha.post(f"/assignments/writings/{piece}/delete").status_code == 204
     assert passport(asha)["writing"] == []
+
+
+def test_only_finished_projects_are_shown(asha: TestClient, make_member: MakeMember) -> None:
+    work = {"result": "Made it", "finished": True}
+    asha.put("/projects/paper-bridge/work", json=work)
+    asha.put("/projects/weather-log/work", json=work)
+    asha.put("/projects/battery-torch/work", json={"steps": ["draw"]})
+    newest, older = passport(asha)["projects"]
+    assert (newest["id"], older["id"]) == ("weather-log", "paper-bridge")
+    assert older["title"] == "A bridge made of paper"
+    assert "Recording results" in older["practised"]
+    assert passport(make_member("ravi@example.com"))["projects"] == []

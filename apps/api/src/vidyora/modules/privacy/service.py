@@ -168,6 +168,7 @@ def export(session: Session, user: User) -> ExportOutput:
                 result=work.result,
                 link=work.link,
                 started_at=work.started_at,
+                last_changed_at=work.changed_at,
                 finished_at=work.finished_at,
             )
             for work in all_works(session, user.id)

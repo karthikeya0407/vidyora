@@ -144,7 +144,7 @@ Last updated: 26 December 2026
 - Writing gets no level. The passport lists what was handed in. Judging it needs the real AI or a teacher.
 - Finished roadmap steps are shown as marked by the student and not checked. Skills typed into the profile are shown as the student's own words, without proof.
 - Nothing new is stored. The page is worked out each time it opens, so deleting a piece of writing also removes it here. The plan suggested two tables, `skill_evidence` and `skill_states`; they would only repeat what is already saved.
-- **Not included yet:** sharing or printing the passport, projects and certificates as proof.
+- **Not included yet:** sharing or printing the passport, and certificates as proof.
 
 ## Phase 7: Opportunities
 
@@ -196,7 +196,7 @@ Last updated: 26 December 2026
 | Step | Status | Evidence |
 |---|---|---|
 | 8.1 Resume builder | Completed, tested | `test_resumes.py`, `resume.test.ts` and 1 browser journey on desktop and phone sizes (`resume.spec.ts`). A one-page and a four-page PDF were made and looked at |
-| 8.2 Projects | Completed, tested | `test_projects.py` (2 files), `project.test.ts` and 1 browser journey on desktop and phone sizes (`projects.spec.ts`) |
+| 8.2 Projects | Completed, tested | `test_projects.py` (2 files), `test_planner.py`, `test_skills.py`, `project.test.ts` and 2 browser journeys on desktop and phone sizes (`projects.spec.ts`) |
 | 8.3 Portfolio, parent and mentor page, community | Not started | |
 
 ### Projects
@@ -209,7 +209,10 @@ Last updated: 26 December 2026
 - **Students mark a project as finished themselves**, and the page says that VIDYORA has not checked it. It must have a few words about what they made.
 - "Add to my resume" copies those words once. It never writes over a project that is already there, so later changes must be made in both places.
 - The plan suggested storing projects as assignments. They are apart, because a project has steps and an assignment has one text.
-- **Not included yet:** feedback from the AI, projects in the daily plan and in the Skill Passport.
+- **In the daily plan:** a started project appears with its next step, at most every third day, one project at a time. It uses study time, so practice keeps its share. It waits during the last 30 days before the student's exam, and stops after two weeks without any change to the project.
+- Ticking a project in the plan means "I worked on it today". It does not tick a step or finish the project.
+- **In the Skill Passport:** finished projects are listed with what they practise. They give no level, because nobody has checked them.
+- **Not included yet:** feedback from the AI.
 
 ### Resume builder
 

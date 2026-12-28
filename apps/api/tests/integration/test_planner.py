@@ -8,7 +8,7 @@ from uuid import UUID
 import pytest
 from fastapi import FastAPI
 from fastapi.testclient import TestClient
-from sqlalchemy import Engine
+from sqlalchemy import Engine, text
 from sqlalchemy.orm import Session
 
 from vidyora.modules.careers.load import load_careers
@@ -364,3 +364,40 @@ def test_the_download_has_the_exam_and_own_tasks(asha: TestClient) -> None:
     saved = asha.get("/privacy/export").json()["study_plan"]
     assert (saved["exam_name"], saved["exam_day"]) == ("Bank exam", "2027-01-17")
     assert "Homework" in [task["task"] for task in saved["tasks"]]
+
+
+def project_tasks(result: Any) -> list[Any]:
+    return [task for task in result["tasks"] if task["title"].startswith("Your project")]
+
+
+def test_a_started_project_takes_its_turn(asha: TestClient) -> None:
+    path = "/projects/shop-sales-sheet/work"
+    asha.put(path, json={"steps": ["ask"]})
+    monday = plan(asha)
+    (task,) = project_tasks(monday)
+    assert task["title"] == "Your project: A sales sheet for a small shop"
+    assert task["detail"] == "Next step: Record seven days."
+    assert task["link"] == "/practice/projects/shop-sales-sheet"
+    assert total(monday) <= 60
+    # It uses study time, so practice for the exam is still there.
+    others = [one for one in monday["tasks"] if one != task]
+    assert any(one["link"].startswith("/practice") for one in others)
+
+    assert not project_tasks(plan(asha, MONDAY + timedelta(days=1)))
+    assert not project_tasks(plan(asha, MONDAY + timedelta(days=2)))
+    assert project_tasks(plan(asha, MONDAY + timedelta(days=3)))
+
+    asha.put(path, json={"result": "Made it", "finished": True})
+    assert not project_tasks(plan(asha, MONDAY + timedelta(days=7)))
+
+
+def test_a_project_waits_for_an_exam_and_is_forgotten_after_two_weeks(
+    asha: TestClient, engine: Engine
+) -> None:
+    asha.put("/projects/paper-bridge/work", json={"steps": ["gap"]})
+    set_exam(asha, MONDAY + timedelta(days=10))
+    assert not project_tasks(plan(asha))
+    assert asha.post("/plan/exam/remove").status_code == 204
+    with engine.begin() as connection:
+        connection.execute(text("UPDATE project_works SET changed_at = now() - interval '15 days'"))
+    assert not project_tasks(plan(asha, MONDAY + timedelta(days=1)))

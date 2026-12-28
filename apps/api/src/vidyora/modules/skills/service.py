@@ -15,6 +15,7 @@ from vidyora.modules.practice.exams import EXAMS
 from vidyora.modules.practice.models import PracticeTest
 from vidyora.modules.practice.schemas import SubjectOutput
 from vidyora.modules.profiles.service import get_profile
+from vidyora.modules.projects.service import all_projects, all_works
 from vidyora.modules.roadmaps.service import all_progress, get_roadmap
 from vidyora.modules.skills.rules import ENOUGH_ANSWERS, level_of
 from vidyora.modules.skills.schemas import (
@@ -22,6 +23,7 @@ from vidyora.modules.skills.schemas import (
     NextOutput,
     PassportOutput,
     PieceOutput,
+    ProjectDone,
     ResultOutput,
     SkillOutput,
     StepDone,
@@ -38,6 +40,7 @@ def get_passport(session: Session, user_id: UUID) -> PassportOutput:
         enough_answers=ENOUGH_ANSWERS,
         skills=_skills(session, user_id, slug),
         writing=_writing(session, user_id, slug),
+        projects=_projects(session, user_id),
         careers=_careers(session, user_id),
         told_us=get_profile(session, user_id).skills.skills,
     )
@@ -123,6 +126,21 @@ def _writing(session: Session, user_id: UUID, slug: str | None) -> list[WritingO
                 WritingOutput(id=kind.id, name=kind.name, for_goal=for_goal, pieces=pieces)
             )
     return sorted(found, key=lambda one: not one.for_goal)
+
+
+def _projects(session: Session, user_id: UUID) -> list[ProjectDone]:
+    known = all_projects()
+    found = [
+        ProjectDone(
+            id=work.project_id,
+            title=known[work.project_id].title,
+            practised=known[work.project_id].learn,
+            finished_at=work.finished_at,
+        )
+        for work in all_works(session, user_id)
+        if work.finished_at and work.project_id in known
+    ]
+    return sorted(found, key=lambda one: one.finished_at, reverse=True)
 
 
 def _careers(session: Session, user_id: UUID) -> list[CareerSteps]:

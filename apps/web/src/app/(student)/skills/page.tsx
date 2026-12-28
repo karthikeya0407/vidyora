@@ -28,7 +28,7 @@ export default function SkillsPage() {
 }
 
 async function Skills() {
-  const { enough_answers, skills, writing, careers, told_us } = await readPrivate<Passport>("/skills");
+  const { enough_answers, skills, writing, projects, careers, told_us } = await readPrivate<Passport>("/skills");
   return (
     <div className="mt-6 space-y-4 text-lg">
       <Part id="tests" title="Proved by tests">
@@ -90,6 +90,34 @@ async function Skills() {
         )}
         <Link href="/practice/assignments" className={`mt-2 ${link}`}>
           See the assignments
+        </Link>
+      </Part>
+
+      <Part id="projects" title="Projects you finished">
+        <p className="mt-1 max-w-prose text-evergreen/85">
+          You marked these as finished yourself. VIDYORA has not checked them, so they give no level.
+        </p>
+        {projects.length > 0 ? (
+          <Rows>
+            {projects.map(({ id, title, practised, finished_at }) => (
+              <li key={id} className={row}>
+                <div>
+                  <h3 className="font-semibold">
+                    <Link href={`/practice/projects/${id}`} className={link}>
+                      {title}
+                    </Link>
+                  </h3>
+                  <p className="text-evergreen/75">{day(finished_at)}</p>
+                </div>
+                <p className="lg:py-2">Practised: {practised.join(", ")}</p>
+              </li>
+            ))}
+          </Rows>
+        ) : (
+          <p className="mt-3">No finished projects yet.</p>
+        )}
+        <Link href="/practice/projects" className={`mt-2 ${link}`}>
+          See the projects
         </Link>
       </Part>
 

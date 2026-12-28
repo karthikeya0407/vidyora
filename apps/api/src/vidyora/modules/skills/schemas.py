@@ -55,6 +55,13 @@ class WritingOutput(BaseModel):
     pieces: list[PieceOutput]
 
 
+class ProjectDone(BaseModel):
+    id: str
+    title: str
+    practised: list[str]
+    finished_at: datetime
+
+
 class StepDone(BaseModel):
     heading: str
     done_at: datetime
@@ -70,5 +77,6 @@ class PassportOutput(BaseModel):
     enough_answers: int
     skills: list[SkillOutput]
     writing: list[WritingOutput]
+    projects: list[ProjectDone]  # the newest comes first
     careers: list[CareerSteps]
     told_us: list[Skill]

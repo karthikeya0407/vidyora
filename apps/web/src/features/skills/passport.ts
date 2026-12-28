@@ -34,6 +34,7 @@ export type Passport = {
     for_goal: boolean;
     pieces: { id: string; title: string; handed_in_at: string; words: number; asked_words: [number, number] }[];
   }[];
+  projects: { id: string; title: string; practised: string[]; finished_at: string }[];
   careers: { slug: string; title: string; steps: { heading: string; done_at: string }[] }[];
   told_us: Profile["skills"]["skills"];
 };
