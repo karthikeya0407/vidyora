@@ -1,5 +1,9 @@
 """Starting point of the backend."""
 
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+from threading import Thread
+
 from fastapi import FastAPI
 
 from vidyora.core.errors import add_error_handlers
@@ -14,6 +18,7 @@ from vidyora.modules.identity.router import router as identity_router
 from vidyora.modules.jobs.router import router as jobs_router
 from vidyora.modules.library.router import router as library_router
 from vidyora.modules.news.router import router as news_router
+from vidyora.modules.news.worker import main as read_news
 from vidyora.modules.pdfs.router import router as pdfs_router
 from vidyora.modules.planner.router import router as planner_router
 from vidyora.modules.practice.router import router as practice_router
@@ -27,6 +32,13 @@ from vidyora.modules.skills.router import router as skills_router
 from vidyora.modules.system.router import router as system_router
 
 
+@asynccontextmanager
+async def _with_news(_app: FastAPI) -> AsyncIterator[None]:
+    # Ends by itself when the backend stops.
+    Thread(target=read_news, daemon=True, name="news").start()
+    yield
+
+
 def create_app() -> FastAPI:
     # The interactive API page is useful while building, but stays off in production.
     settings = get_settings()
@@ -37,6 +49,7 @@ def create_app() -> FastAPI:
         docs_url="/docs" if show_docs else None,
         redoc_url=None,
         openapi_url="/openapi.json" if show_docs else None,
+        lifespan=_with_news if settings.news_in_backend else None,
     )
     add_error_handlers(app)
     add_web_security(app, settings)

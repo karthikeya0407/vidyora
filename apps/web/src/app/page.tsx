@@ -4,6 +4,7 @@ import { ParticleScene } from "@/features/home/particle-scene";
 const MENU = [
   { href: "/register", label: "Create your account" },
   { href: "/login", label: "Log in" },
+  { href: "/privacy", label: "Privacy" },
   { href: "/status", label: "System status" },
 ] as const;
 

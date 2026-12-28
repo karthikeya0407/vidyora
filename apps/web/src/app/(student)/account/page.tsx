@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { buttonStyle } from "@/components/ui/button";
 import { DeleteAccount } from "@/features/accounts/delete-account";
@@ -43,7 +44,10 @@ async function Account() {
           Download your data
         </h2>
         <p className="mt-2 mb-5 text-lg text-evergreen/85">
-          One file with everything we store about you. Keep it somewhere private.
+          One file with everything we store about you. Keep it somewhere private.{" "}
+          <Link href="/privacy" className="font-semibold underline underline-offset-4">
+            How we protect your privacy
+          </Link>
         </p>
         <a href="/api/privacy/export" className={buttonStyle("quiet")}>
           Download my data

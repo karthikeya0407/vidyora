@@ -78,6 +78,13 @@ export function RegisterForm() {
           required
           error={failure?.code === "weak_password" ? failure.message : help("password")}
         />
+        <p className="text-evergreen/85">
+          Read{" "}
+          <Link href="/privacy" className="font-semibold underline underline-offset-4">
+            what we keep and who receives it
+          </Link>
+          .
+        </p>
         <Notice>{failure && failure.code !== "weak_password" ? failure.message : null}</Notice>
       </PrivateForm>
       <p>

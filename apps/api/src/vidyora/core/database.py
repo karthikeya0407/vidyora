@@ -33,7 +33,8 @@ def get_engine() -> Engine:
         get_settings().database_url,
         pool_pre_ping=True,  # replaces connections that died, e.g. after a database restart
         pool_timeout=3,
-        connect_args={"connect_timeout": 3},
+        # A free database sleeps when nobody uses it, and needs a moment to wake up.
+        connect_args={"connect_timeout": 10 if get_settings().environment == "production" else 3},
     )
 
 

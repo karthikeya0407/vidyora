@@ -21,10 +21,13 @@ CMD ["uvicorn", "vidyora.main:app", "--host", "0.0.0.0", "--port", "8100", "--re
 
 # Production: only what is needed to run.
 FROM base AS production
-RUN uv sync --locked --no-dev --no-install-project
+# Compiled once here, so a small server starts much faster.
+RUN uv sync --locked --no-dev --no-install-project --compile-bytecode
 ENV PYTHONPATH=/app/src
 COPY src ./src
 COPY migrations ./migrations
 COPY alembic.ini ./
+RUN python -m compileall -q src
 USER vidyora
-CMD ["uvicorn", "vidyora.main:app", "--host", "0.0.0.0", "--port", "8100"]
+# Hosts choose the port and say so in PORT. Visitors' addresses are kept out of the log.
+CMD ["sh", "-c", "exec uvicorn vidyora.main:app --host 0.0.0.0 --port ${PORT:-8100} --no-access-log"]

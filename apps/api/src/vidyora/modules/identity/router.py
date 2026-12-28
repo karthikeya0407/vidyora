@@ -9,6 +9,7 @@ from vidyora.core.database import get_engine
 from vidyora.core.errors import AppError
 from vidyora.core.mail import Mail, Mailer, get_mailer
 from vidyora.core.settings import Settings
+from vidyora.core.web_security import VisitorAddress
 from vidyora.modules.identity import service
 from vidyora.modules.identity.dependencies import (
     AppSettings,
@@ -19,6 +20,11 @@ from vidyora.modules.identity.dependencies import (
     cookie_name,
 )
 from vidyora.modules.identity.models import User
+from vidyora.modules.identity.rate_limits import (
+    ACCOUNT_EMAILS_FROM_ADDRESS,
+    PASSWORD_TRIES_FROM_ADDRESS,
+    allow_address,
+)
 from vidyora.modules.identity.schemas import (
     Accepted,
     CurrentUserOutput,
@@ -31,6 +37,21 @@ from vidyora.modules.identity.schemas import (
 
 router = APIRouter(prefix="/auth", tags=["accounts"])
 AppMailer = Annotated[Mailer, Depends(get_mailer)]
+
+
+TOO_MANY_FROM_ADDRESS = AppError(
+    429, "too_many_tries", "Too many tries from your internet connection. Try again in an hour."
+)
+
+
+def limit_passwords(session: DatabaseSession, address: VisitorAddress) -> None:
+    if not allow_address(session, PASSWORD_TRIES_FROM_ADDRESS, address):
+        raise TOO_MANY_FROM_ADDRESS
+
+
+def limit_emails(session: DatabaseSession, address: VisitorAddress) -> None:
+    if not allow_address(session, ACCOUNT_EMAILS_FROM_ADDRESS, address):
+        raise TOO_MANY_FROM_ADDRESS
 
 
 def _set_cookie(response: Response, settings: Settings, token: str) -> None:
@@ -51,7 +72,7 @@ def _describe(user: User) -> CurrentUserOutput:
     )
 
 
-@router.post("/register", status_code=202)
+@router.post("/register", status_code=202, dependencies=[Depends(limit_emails)])
 def register(
     data: RegisterInput,
     session: DatabaseSession,
@@ -65,7 +86,7 @@ def register(
     return Accepted()
 
 
-@router.post("/verify-email")
+@router.post("/verify-email", dependencies=[Depends(limit_passwords)])
 def verify_email(
     data: VerifyEmailInput, response: Response, session: DatabaseSession, settings: AppSettings
 ) -> CurrentUserOutput:
@@ -74,7 +95,7 @@ def verify_email(
     return _describe(user)
 
 
-@router.post("/login")
+@router.post("/login", dependencies=[Depends(limit_passwords)])
 def login(
     data: LoginInput,
     response: Response,
@@ -120,7 +141,7 @@ def logout_everywhere(
     clear_session_cookie(response, settings)
 
 
-@router.post("/forgot-password", status_code=202)
+@router.post("/forgot-password", status_code=202, dependencies=[Depends(limit_emails)])
 def forgot_password(
     data: ForgotPasswordInput,
     settings: AppSettings,
@@ -132,7 +153,7 @@ def forgot_password(
     return Accepted()
 
 
-@router.post("/reset-password", status_code=204)
+@router.post("/reset-password", status_code=204, dependencies=[Depends(limit_passwords)])
 def reset_password(
     data: ResetPasswordInput,
     session: DatabaseSession,

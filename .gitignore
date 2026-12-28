@@ -32,5 +32,9 @@ test-results/
 /apps/api/evals/reports/
 *.log
 /storage/
+
+# Copies of the database with private data
+/backups/
+*.dump
 .DS_Store
 Thumbs.db

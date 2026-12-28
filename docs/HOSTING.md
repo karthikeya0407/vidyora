@@ -1,0 +1,65 @@
+# Putting VIDYORA online for free
+
+The owner wants free hosting only. Limits below were read on the companies' own pages on 28 December 2026, unless a line says otherwise. Free plans change, so check them again before signing up. **Nothing is online yet, and no account has been created.**
+
+## Recommended: three free services
+
+| Part | Company | Free limit that matters |
+|---|---|---|
+| Website | [Vercel Hobby](https://vercel.com/docs/plans/hobby) | 100 GB of traffic a month. [Personal or non-commercial use only](https://vercel.com/legal/terms) |
+| Backend | [Render free](https://render.com/docs/free), Singapore | 512 MB of memory, a tenth of a processor. **Sleeps after 15 minutes without visitors** |
+| Database | [Neon free](https://neon.com/pricing), Singapore | 1 GB of space, no card needed. Also sleeps, but wakes quickly |
+| Emails | [Brevo free](https://www.brevo.com/features/email-api/) | 300 emails a day, no card needed (from search results, not read on the page) |
+
+- The address would be free too, such as `something.vercel.app`. An own name such as `vidyora.in` costs money each year.
+- The AI is separate: it still uses the owner's Claude credit, up to `AI_MONTHLY_LIMIT_USD`.
+
+## What free hosting means for students
+
+- **The first visitor after a quiet time waits about a minute or longer.** In our rehearsal the backend alone needed 34 seconds, and Render needs time as well.
+- It suits a small group trying VIDYORA, not a whole college at once. 12 logins in the same second took 4 to 10 seconds.
+- PDFs must be small: 4 MB each and 20 MB for each student. About 40 students with full space would fill the database.
+- If VIDYORA earns money, or shows ads, Vercel's free plan no longer fits.
+- No company promises that a free service stays online.
+
+## Not chosen
+
+- **Oracle Always Free:** a whole server that never sleeps, with [2 processors and 12 GB](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm). But idle servers can be taken back, free servers are reported to be often sold out, and we would have to look after the server ourselves. Best second choice.
+- **Render's free database:** deleted after 30 days.
+- **Supabase free:** pauses after a week without use, and has half the space of Neon.
+- **Resend for emails:** needs an own domain name.
+- **Fly.io:** the free credit without a card lasts 7 days.
+- **Koyeb:** its page could not be read.
+
+## Settings
+
+Type these on the companies' own pages. Never put them in the code, on GitHub or in a chat.
+
+Backend (Render, Docker, folder `apps/api`, health check `/health/live`):
+
+| Setting | Value |
+|---|---|
+| `ENVIRONMENT` | `production` |
+| `PUBLIC_URL` | the website's address, starting with `https://` |
+| `POSTGRES_HOST`, `POSTGRES_DB` | from Neon, the direct address and not the "pooled" one |
+| `POSTGRES_USER` | `vidyora_app`, never Neon's main account |
+| `POSTGRES_PASSWORD` | the password chosen as `APP_DB_PASSWORD` when preparing the database |
+| `POSTGRES_SSLMODE` | `require` |
+| `PROXY_SECRET` | a long random text, the same one on Vercel |
+| `BREVO_API_KEY`, `MAIL_FROM` | from Brevo |
+| `AI_API_KEY`, `AI_MONTHLY_LIMIT_USD` | optional. Without a key the AI is off |
+| `PDF_LARGEST_MB`, `PDF_SPACE_MB` | `4`, `20` |
+| `NEWS_IN_BACKEND` | `true` |
+| `LIGHT_PASSWORDS` | `true` |
+
+Website (Vercel, folder `apps/web`): `API_INTERNAL_URL` (Render's address) and `PROXY_SECRET`.
+
+The backend refuses to start in production if the address is not `https`, emails cannot be sent, the secret is short or the database connection is not encrypted.
+
+The database must be prepared before the first start and after every update that changes it: run `python -m vidyora.core.prepare_database` with Neon's main account. We will do this from the owner's computer, so that the main password never reaches Render.
+
+## Rehearsed on 28 December 2026
+
+On the owner's computer, with 512 MB of memory, a tenth of a processor, an encrypted database and a main account without full powers: preparing the database, registering, logging in, opening pages, adding a PDF, refusing one that is too large, reading the news and refusing visitors who go around the website.
+
+**Only the real services can show:** whether Vercel passes on chat answers piece by piece, uploads of up to 4 MB and chat photos, how long waking really takes, and whether emails reach the inbox. Brevo needs a sender address that it has checked. We could not confirm how well this works without an own domain name.

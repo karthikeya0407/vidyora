@@ -298,15 +298,21 @@ Before students use the real AI:
 
 ## Must be done before real users
 
-- **Limit by network address.** Password tries are limited per email. Limiting by network address needs the hosting setup, because locally everyone appears to be one visitor.
-- Terms of use and a privacy notice, written with legal advice, and agreement to them at registration.
+- **Choose the hosting and put VIDYORA there.** Free options, limits and settings: [HOSTING.md](HOSTING.md). The project is ready for them, and nothing is online yet.
+- Terms of use, written with legal advice, and agreement to them at registration.
+- **The privacy page** (`/privacy`) says what the program really does today. It still needs a lawyer's check, the hosting and email companies' names, an address for questions and the owner's legal name. Change it whenever we store, send or delete something new.
 - Changing the email address of an account. Today a person must create a new account.
-- Backups must also forget deleted people within a stated time. There are no backups yet.
+- Automatic backups of the online database. `scripts/backup.ps1` saves the database on this computer, restores it into a test database to prove that it works, and removes its own copies older than 30 days, but only when someone runs it. The copies are not encrypted, so keep the computer safe.
 - A virus scan for uploaded PDFs.
 - File storage that receives PDFs piece by piece. Four uploads of 19 MB at once used about 720 MB of the backend's 1 GB on 26 December 2026, so many at once could still stop it.
 - A way to report and remove PDFs that break copyright.
 - A real email service. Emails go only to the local test mailbox today.
 - Someone could lock a known email out of login for 15 minutes by guessing wrongly on purpose. Resetting the password lifts it.
+
+Done for the launch:
+
+- Tries are also limited by internet connection: 100 password tries in 15 minutes and 60 registrations or reset emails in an hour (`rate_limits.py`). It works only behind our own website, because `PROXY_SECRET` proves that the address is true. A whole college can share one connection, so watch whether these are high enough.
+- With `PROXY_SECRET` set, the backend refuses everyone who does not come through the website.
 
 ## Home page
 

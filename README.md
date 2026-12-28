@@ -85,7 +85,7 @@ The student in these pictures is made up.
 
 ## What comes next
 
-Reminders. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md).
+Reminders. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md) and [how it can go online for free](docs/HOSTING.md).
 
 ## Run it yourself
 

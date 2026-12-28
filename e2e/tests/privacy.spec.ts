@@ -2,6 +2,13 @@ import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
 import { expectGoodPage, field, logInAsNewStudent, PASSWORD } from "./helpers";
 
+test("anyone can read the privacy page before registering", async ({ page }) => {
+  await page.goto("/register");
+  await page.getByRole("link", { name: "what we keep and who receives it" }).click();
+  await expect(page.getByRole("heading", { level: 1, name: "Your privacy" })).toBeVisible();
+  await expectGoodPage(page);
+});
+
 test("a student corrects their name, downloads their data and deletes the account", async ({ page, request }) => {
   const email = await logInAsNewStudent(page, request);
   await page.goto("/account");

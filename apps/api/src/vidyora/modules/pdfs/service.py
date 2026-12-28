@@ -8,19 +8,22 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from vidyora.core.errors import AppError
+from vidyora.core.settings import get_settings
 from vidyora.modules.identity.rate_limits import PDF_UPLOADS, allow
 from vidyora.modules.pdfs.models import Pdf, PdfFile, PdfNote
 from vidyora.modules.pdfs.schemas import NoteInput, PlaceInput, Shelf
 
 MB = 1024 * 1024
-LARGEST_FILE = 20 * MB
-SPACE = 100 * MB
+LARGEST_FILE = get_settings().pdf_largest_mb * MB
+SPACE = get_settings().pdf_space_mb * MB
 MOST_NOTES = 1000
 
 # Saving or reading a file briefly needs several times its size in memory. Others wait their turn.
 few_at_once = BoundedSemaphore(2)
 
-TOO_LARGE = AppError(413, "too_large", "This PDF is larger than 20 MB. Choose a smaller one.")
+TOO_LARGE = AppError(
+    413, "too_large", f"This PDF is larger than {LARGEST_FILE // MB} MB. Choose a smaller one."
+)
 NOT_FOUND = AppError(404, "pdf_not_found", "This PDF is not in your list.")
 NOTE_NOT_FOUND = AppError(404, "note_not_found", "This note no longer exists.")
 
@@ -58,7 +61,9 @@ def add(session: Session, user_id: UUID, file_name: str, content: bytes) -> Pdf:
     )
     if (used or 0) + len(content) > SPACE:
         raise AppError(
-            409, "no_space", "Your 100 MB of space is full. Delete a PDF you no longer need."
+            409,
+            "no_space",
+            f"Your {SPACE // MB} MB of space is full. Delete a PDF you no longer need.",
         )
     pdf = Pdf(user_id=user_id, title=title_from(file_name), size=len(content))
     session.add(pdf)

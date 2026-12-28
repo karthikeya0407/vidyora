@@ -60,8 +60,10 @@ def test_api_docs_are_off_in_production(monkeypatch: pytest.MonkeyPatch) -> None
         postgres_db="d",
         public_url="https://vidyora.example",
         smtp_username="mailer",
+        proxy_secret="s" * 32,
+        postgres_sslmode="require",
     )
     monkeypatch.setattr("vidyora.main.get_settings", lambda: production)
-    client = TestClient(create_app())
+    client = TestClient(create_app(), headers={"x-vidyora-proxy": "s" * 32})
     assert client.get("/docs").status_code == 404
     assert client.get("/openapi.json").status_code == 404

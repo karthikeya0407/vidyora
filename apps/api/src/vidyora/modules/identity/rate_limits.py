@@ -2,6 +2,7 @@
 
 from dataclasses import dataclass
 from datetime import timedelta
+from ipaddress import IPv6Address, ip_address
 
 from sqlalchemy import case, delete, func
 from sqlalchemy.dialects.postgresql import insert
@@ -23,6 +24,9 @@ class Limit:
 
 PASSWORD_TRIES = Limit("password", 10, timedelta(minutes=15))
 ACCOUNT_EMAILS = Limit("email", 3, timedelta(hours=1))
+# A whole college can share one internet address, so these are much higher.
+PASSWORD_TRIES_FROM_ADDRESS = Limit("password-address", 100, timedelta(minutes=15))
+ACCOUNT_EMAILS_FROM_ADDRESS = Limit("email-address", 60, timedelta(hours=1))
 PDF_UPLOADS = Limit("pdf", 50, timedelta(days=1))
 
 
@@ -50,3 +54,14 @@ def allow(session: Session, limit: Limit, subject: str) -> bool:
 
 def clear(session: Session, limit: Limit, subject: str) -> None:
     session.execute(delete(RateLimit).where(RateLimit.key_hash == limit.key(subject)))
+
+
+def allow_address(session: Session, limit: Limit, address: str | None) -> bool:
+    """Counts tries from one internet connection. Without an address there is nothing to count."""
+    try:
+        visitor = ip_address(address or "")
+    except ValueError:
+        return True
+    # One home gets a whole block of the newer addresses, so the block counts as one.
+    known = visitor.exploded[:19] if isinstance(visitor, IPv6Address) else str(visitor)
+    return allow(session, limit, known)

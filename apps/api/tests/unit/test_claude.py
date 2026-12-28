@@ -182,6 +182,8 @@ def test_practice_answers_never_reach_production(
             "postgres_db": "d",
             "public_url": "https://vidyora.example",
             "smtp_username": "u",
+            "proxy_secret": "s" * 32,
+            "postgres_sslmode": "require",
             "ai_api_key": key,
         }
     )

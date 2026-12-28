@@ -27,11 +27,17 @@ def ensure_app_role(engine: Engine, password: str) -> None:
         found = raw.execute("SELECT 1 FROM pg_roles WHERE rolname = %s", [APP_ROLE]).fetchone()
         if not found:
             raw.execute(sql.SQL("CREATE ROLE {}").format(role))
-        raw.execute(
-            sql.SQL(
-                "ALTER ROLE {} LOGIN NOSUPERUSER NOCREATEDB NOCREATEROLE NOBYPASSRLS PASSWORD {}"
-            ).format(role, sql.Literal(password))
-        )
+        raw.execute(sql.SQL("ALTER ROLE {} LOGIN PASSWORD {}").format(role, sql.Literal(password)))
+        # A new account has none of these powers. Hosted databases do not let us switch them off
+        # by name, so we check instead, and stop if someone has given it more.
+        powers = raw.execute(
+            "SELECT rolsuper OR rolcreatedb OR rolcreaterole OR rolreplication OR rolbypassrls"
+            " OR EXISTS (SELECT 1 FROM pg_auth_members WHERE member = pg_roles.oid)"
+            " FROM pg_roles WHERE rolname = %s",
+            [APP_ROLE],
+        ).fetchone()
+        if powers is None or powers[0]:
+            raise SystemExit(f"The database account {APP_ROLE} has too many powers.")
 
 
 def main() -> None:
