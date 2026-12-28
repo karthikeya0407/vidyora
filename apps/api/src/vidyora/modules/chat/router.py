@@ -2,7 +2,7 @@
 
 from uuid import UUID
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Response
 from fastapi.responses import StreamingResponse
 
 from vidyora.modules.ai.gateway import ActiveAI
@@ -42,6 +42,11 @@ def allow_pdf_pages(user: CurrentUser, session: DatabaseSession) -> None:
     service.allow_pdf_pages(session, user.id)
 
 
+@router.post("/allow-photos", status_code=204)
+def allow_photos(user: CurrentUser, session: DatabaseSession) -> None:
+    service.allow_photos(session, user.id)
+
+
 @router.put("/settings", status_code=204)
 def change_settings(data: SettingsInput, user: CurrentUser, session: DatabaseSession) -> None:
     service.change_settings(session, user.id, data)
@@ -67,6 +72,15 @@ def stop_answer(data: StopInput, user: CurrentUser) -> None:
 @router.put("/turns/{turn_id}/rating", status_code=204)
 def rate(turn_id: UUID, data: RatingInput, user: CurrentUser, session: DatabaseSession) -> None:
     service.rate(session, user.id, turn_id, data.helpful)
+
+
+@router.get("/turns/{turn_id}/photos/{number}")
+def read_photo(turn_id: UUID, number: int, user: CurrentUser, session: DatabaseSession) -> Response:
+    return Response(
+        service.get_photo(session, user.id, turn_id, number),
+        media_type="image/jpeg",
+        headers={"Content-Security-Policy": "sandbox", "X-Content-Type-Options": "nosniff"},
+    )
 
 
 @router.post("/{chat_id}/again")

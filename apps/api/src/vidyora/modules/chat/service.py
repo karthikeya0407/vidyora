@@ -31,7 +31,6 @@ from vidyora.modules.chat.schemas import (
     ChatSummary,
     MessageInput,
     PagesOutput,
-    PdfPagesInput,
     SettingsInput,
     TurnOutput,
     Way,
@@ -50,6 +49,10 @@ NOT_AGREED = AppError(403, "ai_not_agreed", "Turn on the AI before you ask.")
 PAGES_NOT_AGREED = AppError(
     403, "pdf_pages_not_agreed", "Agree to show PDF pages to the AI before you send them."
 )
+PHOTOS_NOT_AGREED = AppError(
+    403, "photos_not_agreed", "Agree to show photos to the AI before you send them."
+)
+NO_PHOTO = AppError(404, "photo_not_found", "This photo no longer exists.")
 ANSWER_CHANGED = AppError(
     409, "answer_changed", "This chat has changed. Open it again to see the newest messages."
 )
@@ -82,8 +85,9 @@ class Prepared:
     turns: list[Turn]
     fact_ids: list[str]
     budget: SetAside | None
-    # New pages to save with this question.
-    pdf: PdfPagesInput | None = None
+    # New pictures to save with this question, and the PDF if they are its pages.
+    new_pictures: tuple[Picture, ...] = ()
+    pdf_id: UUID | None = None
     # The answer to replace, when the student asks for another one.
     again: UUID | None = None
 
@@ -104,9 +108,9 @@ def _find(session: Session, user_id: UUID, chat_id: UUID, lock: bool = False) ->
 
 
 def _pages_of(turn: ChatTurn) -> PagesOutput | None:
-    if not turn.pages:
+    pdf = turn.pages[0].pdf if turn.pages else None
+    if pdf is None:
         return None
-    pdf = turn.pages[0].pdf
     return PagesOutput(pdf_id=pdf.id, title=pdf.title, pages=[one.page for one in turn.pages])
 
 
@@ -125,6 +129,7 @@ def get_home(session: Session, user_id: UUID, ai: AI) -> ChatHome:
         company=COMPANY,
         agreed=permission is not None,
         agreed_to_pdf_pages=bool(permission and permission.pdf_pages_agreed_at),
+        agreed_to_photos=bool(permission and permission.photos_agreed_at),
         about_you=[
             *prompt.about(get_profile(session, user_id), get_roadmap(session, user_id)),
             *settings.about(session, user_id, chosen),
@@ -158,6 +163,7 @@ def get_chat(session: Session, user_id: UUID, chat_id: UUID) -> ChatOutput:
                 helpful=turn.helpful,
                 facts=[facts[name] for name in turn.facts if name in facts],
                 pdf=_pages_of(turn),
+                photos=[one.page for one in turn.pages if one.pdf_id is None],
             )
             for turn in chat.turns
         ],
@@ -175,7 +181,12 @@ def turn_on(session: Session, user_id: UUID) -> None:
         .values(user_id=user_id, company=COMPANY)
         .on_conflict_do_update(
             index_elements=[AIPermission.user_id],
-            set_={"company": COMPANY, "agreed_at": func.now(), "pdf_pages_agreed_at": None},
+            set_={
+                "company": COMPANY,
+                "agreed_at": func.now(),
+                "pdf_pages_agreed_at": None,
+                "photos_agreed_at": None,
+            },
             where=AIPermission.company != COMPANY,
         )
     )
@@ -188,6 +199,28 @@ def allow_pdf_pages(session: Session, user_id: UUID) -> None:
         raise NOT_AGREED
     permission.pdf_pages_agreed_at = permission.pdf_pages_agreed_at or func.now()
     session.commit()
+
+
+def allow_photos(session: Session, user_id: UUID) -> None:
+    permission = find_permission(session, user_id, lock=True)
+    if permission is None:
+        raise NOT_AGREED
+    permission.photos_agreed_at = permission.photos_agreed_at or func.now()
+    session.commit()
+
+
+def get_photo(session: Session, user_id: UUID, turn_id: UUID, number: int) -> bytes:
+    photo = session.scalar(
+        select(ChatPage.picture).where(
+            ChatPage.turn_id == turn_id,
+            ChatPage.page == number,
+            ChatPage.user_id == user_id,
+            ChatPage.pdf_id.is_(None),
+        )
+    )
+    if photo is None:
+        raise NO_PHOTO
+    return photo
 
 
 def turn_off(session: Session, user_id: UUID) -> None:
@@ -242,7 +275,7 @@ def _pictures(session: Session, turn: ChatTurn) -> tuple[Picture, ...]:
         .options(undefer(ChatPage.picture))
         .order_by(ChatPage.page)
     )
-    return tuple(Picture(f"Page {one.page}", one.picture) for one in pages)
+    return tuple(Picture("Page" if one.pdf_id else "Photo", one.page, one.picture) for one in pages)
 
 
 def _remembered(
@@ -264,8 +297,9 @@ def _remembered(
             if room_for_pages >= 0:
                 pictures = _pictures(session, turn)
             else:
+                kind = "pages" if turn.pages[0].pdf_id else "photos"
                 numbers = ", ".join(str(one.page) for one in turn.pages)
-                question += f"\n\n(I showed you pages here that you no longer see: {numbers}.)"
+                question += f"\n\n(I showed you {kind} here that you no longer see: {numbers}.)"
         pairs.append(Earlier(question, turn.answer, pictures))
     return pairs[::-1]
 
@@ -273,17 +307,28 @@ def _remembered(
 def prepare(session: Session, user_id: UUID, ai: AI, data: MessageInput) -> Prepared:
     turns = _find(session, user_id, data.chat_id).turns if data.chat_id else []
     new = (
-        tuple(Picture(f"Page {one.page}", one.picture) for one in data.pdf.pages)
-        if data.pdf
-        else ()
+        tuple(Picture("Page", one.page, one.picture) for one in data.pdf.pages) if data.pdf else ()
     )
     if data.pdf:
         permission = find_permission(session, user_id)
         if permission and permission.pdf_pages_agreed_at is None:
             raise PAGES_NOT_AGREED
         pdfs.get(session, user_id, data.pdf.pdf_id)  # it must be their own
+    if data.photos:
+        permission = find_permission(session, user_id)
+        if permission and permission.photos_agreed_at is None:
+            raise PHOTOS_NOT_AGREED
+        new = tuple(Picture("Photo", number, one) for number, one in enumerate(data.photos, 1))
     return _prepare(
-        session, user_id, ai, data.chat_id, turns, data.text, data.way, pictures=new, pdf=data.pdf
+        session,
+        user_id,
+        ai,
+        data.chat_id,
+        turns,
+        data.text,
+        data.way,
+        pictures=new,
+        pdf_id=data.pdf.pdf_id if data.pdf else None,
     )
 
 
@@ -322,7 +367,7 @@ def _prepare(
     way: Way | None,
     again: UUID | None = None,
     pictures: tuple[Picture, ...] = (),
-    pdf: PdfPagesInput | None = None,
+    pdf_id: UUID | None = None,
 ) -> Prepared:
     """Checks everything that could stop an answer, so problems appear before the first word."""
     if not ai.available:
@@ -337,8 +382,8 @@ def _prepare(
         profile.place.country_code,
         [question, *(one.question for one in reversed(earlier))],
     )
-    with_pages = bool(pictures) or any(one.pictures for one in earlier)
-    instructions = prompt.instructions(known, titles, with_pages)
+    every_picture = [*pictures, *(picture for one in earlier for picture in one.pictures)]
+    instructions = prompt.instructions(known, titles, every_picture)
     lines = [
         *prompt.about(profile, roadmap),
         *settings.about(session, user_id, settings.read(session, user_id)),
@@ -349,7 +394,17 @@ def _prepare(
     budget = gateway.set_aside(session, ai, instructions, turns)
     fact_ids = [f"{career.slug}/{fact.key}" for career in known for fact in career.facts]
     return Prepared(
-        user_id, chat_id, question, way, instructions, turns, fact_ids, budget, pdf, again
+        user_id,
+        chat_id,
+        question,
+        way,
+        instructions,
+        turns,
+        fact_ids,
+        budget,
+        pictures,
+        pdf_id,
+        again,
     )
 
 
@@ -410,15 +465,15 @@ def _save(
         turn = _find_turn(session, job.user_id, job.again)
     else:
         turn = ChatTurn(chat_id=chat.id, user_id=job.user_id, question=job.question)
-        if job.pdf and _still_there(session, job.pdf.pdf_id):
+        if job.pdf_id is None or _still_there(session, job.pdf_id):
             turn.pages = [
                 ChatPage(
-                    page=one.page,
+                    page=one.number,
                     user_id=job.user_id,
-                    pdf_id=job.pdf.pdf_id,
-                    picture=one.picture,
+                    pdf_id=job.pdf_id,
+                    picture=one.jpeg,
                 )
-                for one in job.pdf.pages
+                for one in job.new_pictures
             ]
         session.add(turn)
     turn.answer = answer.strip()

@@ -88,6 +88,8 @@ async function YourChats({ searchParams }: { searchParams: Search }) {
           }
           practice={home.practice}
           lastWay={home.settings.way}
+          company={home.company}
+          agreedToPhotos={home.agreed_to_photos}
         />
       </div>
     </div>
@@ -120,7 +122,8 @@ function BeforeYouStart({ home }: { home: ChatHome }) {
                   the details below.
                 </li>
                 <li>
-                  Pages of your own PDFs are only sent if you choose them. We ask you separately before the first time.
+                  Photos, and pages of your own PDFs, are only sent if you choose them. We ask you separately before the
+                  first time.
                 </li>
                 <li>Later, in Settings, you can let it use your practice results. That is off until you turn it on.</li>
                 <li>We never add your name, email, age, city or school from your account.</li>

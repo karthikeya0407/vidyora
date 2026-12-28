@@ -716,3 +716,69 @@ def test_wrong_pages_are_refused(
     ravi.post("/chats/allow-pdf-pages")
     assert show(ravi, pdf_id, [1])[1]["code"] == "pdf_not_found"
     assert model.seen == []
+
+
+def send_photos(
+    client: TestClient, photos: list[object], chat_id: str | None = None, **more: Any
+) -> tuple[int, Any]:
+    body = {"text": "Help me", "chat_id": chat_id, "photos": photos} | more
+    response = client.post("/chats/messages", json=body)
+    if response.status_code != 200:
+        return response.status_code, response.json()
+    return 200, json.loads(response.text.splitlines()[-1])
+
+
+PHOTO = b64encode(picture(9)).decode()
+
+
+def test_photos_need_their_own_permission(asha: TestClient, model: PretendModel) -> None:
+    asha.post("/chats/allow-pdf-pages")
+    assert not home(asha)["agreed_to_photos"]
+    status, problem = send_photos(asha, [PHOTO])
+    assert (status, problem["code"]) == (403, "photos_not_agreed")
+    asha.post("/chats/allow-photos")
+    assert home(asha)["agreed_to_photos"]
+    assert send_photos(asha, [PHOTO])[0] == 200
+    asha.post("/chats/turn-off")
+    assert asha.post("/chats/allow-photos").json()["code"] == "ai_not_agreed"
+    asha.post("/chats/turn-on")
+    assert not home(asha)["agreed_to_photos"]
+
+
+def test_photos_are_sent_remembered_and_shown_only_to_their_owner(
+    asha: TestClient, model: PretendModel, make_member: MakeMember, engine: Engine
+) -> None:
+    asha.post("/chats/allow-photos")
+    chat_id = ask(asha)[1]
+    assert "Photos from the student" not in model.seen[-1][0]
+    send_photos(asha, [PHOTO, PHOTO], chat_id)
+    assert seen_pages(model) == [[], [], ["Photo 1", "Photo 2"]]
+    assert "Photos from the student" in model.seen[-1][0]
+    assert "own PDF" not in model.seen[-1][0]
+    send_photos(asha, [PHOTO] * 4, chat_id)
+    assert seen_pages(model)[2] == [] and len(seen_pages(model)[-1]) == 4
+    assert "photos here that you no longer see: 1, 2" in model.seen[-1][1][2].text
+
+    turn = read(asha, chat_id)["turns"][1]
+    assert (turn["photos"], turn["pdf"]) == ([1, 2], None)
+    photo = asha.get(f"/chats/turns/{turn['id']}/photos/2")
+    assert photo.content == picture(9)
+    assert photo.headers["content-type"] == "image/jpeg"
+    assert photo.headers["cache-control"] == "no-store"
+    ravi = make_member("ravi@example.com")
+    assert ravi.get(f"/chats/turns/{turn['id']}/photos/2").status_code == 404
+    assert asha.get(f"/chats/turns/{turn['id']}/photos/3").status_code == 404
+    data = asha.get("/privacy/export").json()
+    assert [one["photos_shown"] for one in data["ai_chats"][0]["questions"]] == [0, 2, 4]
+    asha.post(f"/chats/{chat_id}/delete")
+    assert count_pages(engine) == 0
+
+
+def test_wrong_photos_are_refused(asha: TestClient, model: PretendModel) -> None:
+    asha.post("/chats/allow-photos")
+    asha.post("/chats/allow-pdf-pages")
+    for wrong in ([PHOTO] * 6, ["%%%"], [b64encode(b"<svg>").decode()], [5]):
+        assert send_photos(asha, wrong)[0] == 422
+    pdf = {"pdf_id": add_pdf(asha), "pages": [{"page": 1, "picture": PHOTO}]}
+    assert send_photos(asha, [PHOTO], pdf=pdf)[0] == 422
+    assert model.seen == []

@@ -2,7 +2,7 @@
 
 from base64 import b64decode
 from datetime import datetime
-from typing import Annotated, Literal
+from typing import Annotated, Literal, Self
 from uuid import UUID
 
 from pydantic import (
@@ -12,6 +12,7 @@ from pydantic import (
     ConfigDict,
     Field,
     StringConstraints,
+    model_validator,
 )
 
 from vidyora.modules.careers.schemas import FactOutput
@@ -96,6 +97,13 @@ class MessageInput(BaseModel):
         ),
     ]
     pdf: PdfPagesInput | None = None
+    photos: Annotated[list[Jpeg], Field(max_length=MOST_PAGES)] = []
+
+    @model_validator(mode="after")
+    def one_kind_of_picture(self) -> Self:
+        if self.pdf and self.photos:
+            raise ValueError("Send pages or photos, not both")
+        return self
 
 
 class AgainInput(BaseModel):
@@ -130,6 +138,7 @@ class ChatHome(BaseModel):
     company: str
     agreed: bool
     agreed_to_pdf_pages: bool
+    agreed_to_photos: bool
     # Exactly what the AI is told about the student, so they can see it before asking.
     about_you: list[AboutLine]
     settings: SettingsOutput
@@ -156,6 +165,7 @@ class TurnOutput(BaseModel):
     helpful: bool | None
     facts: list[ChatFact]
     pdf: PagesOutput | None
+    photos: list[int]  # their numbers, to ask for them one by one
 
 
 class ChatOutput(BaseModel):

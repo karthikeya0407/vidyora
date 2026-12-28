@@ -158,6 +158,7 @@ def export(session: Session, user: User) -> ExportOutput:
             company=permission.company,
             agreed_at=permission.agreed_at,
             pdf_pages_agreed_at=permission.pdf_pages_agreed_at,
+            photos_agreed_at=permission.photos_agreed_at,
         )
         if permission
         else None,
@@ -174,8 +175,9 @@ def export(session: Session, user: User) -> ExportOutput:
                     ChatTurnRecord(
                         asked_at=turn.created_at,
                         question=turn.question,
-                        pdf_shown=turn.pages[0].pdf.title if turn.pages else None,
-                        pdf_pages_shown=[one.page for one in turn.pages],
+                        pdf_shown=next((one.pdf.title for one in turn.pages if one.pdf), None),
+                        pdf_pages_shown=[one.page for one in turn.pages if one.pdf],
+                        photos_shown=sum(one.pdf is None for one in turn.pages),
                         answer=turn.answer,
                         practice_answer=turn.practice,
                         stopped=turn.stopped,

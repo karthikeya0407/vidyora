@@ -91,7 +91,7 @@ def test_pictures_come_before_the_question_and_are_paid_for() -> None:
         sent.append(request.content)
         return stream()
 
-    pictures = tuple(Picture(f"Page {page}", b"\xff\xd8\xff") for page in (5, 6))
+    pictures = tuple(Picture("Page", page, b"\xff\xd8\xff") for page in (5, 6))
     turn = Turn("user", "Explain this", pictures)
     list(claude(handler).write("Rules", [turn]))
     content = json.loads(sent[0])["messages"][0]["content"]

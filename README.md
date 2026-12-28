@@ -22,6 +22,7 @@ VIDYORA helps students turn "I want to become a doctor" into clear steps they ca
 - **Read the news:** notices from the National Testing Agency, AICTE and NASA, collected every three hours. Each title opens the original.
 - **Learn your way in the chat:** students choose how it explains, tell it what to remember, and decide whether it may use their practice results. Answers are samples until you add an AI key.
 - **Ask about your own PDF:** students choose up to 5 pages of a PDF they are reading, see exactly what will be sent, and ask questions about them. It works with scanned pages and diagrams too.
+- **Ask about a photo:** students photograph a question or their own working and ask about it. Hidden details, such as where it was taken, are removed first.
 - **Practise writing:** 12 tasks such as essays, emails and reports, as bank and civil services exams ask for. Drafts save as you type, and a checklist helps students check their own work. Feedback shows a marked sample until you add an AI key.
 - **Read your own PDFs:** add books and class notes, write notes on any page, and carry on where you stopped.
 - **Chat with an AI mentor:** ask about any school or college subject, your study plan or your roadmap. It remembers the chat and shows maths, tables and code. *Sample answers for now.*
@@ -81,7 +82,7 @@ The student in these pictures is made up.
 
 ## What comes next
 
-Testing the AI adviser with real answers, then questions about PDFs and photos, and videos. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md).
+Videos and a resume builder. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md).
 
 ## Run it yourself
 
@@ -108,7 +109,7 @@ Then open http://localhost:3100. Confirmation emails arrive in the test mailbox 
 | `.\scripts\check.ps1 -Browser` | The same, plus complete journeys in Microsoft Edge |
 | `.\scripts\add-ai-key.ps1` | Asks for your AI key without showing it, and saves it in your private `.env` file |
 | `.\scripts\ratings.ps1` | Counts how many real answers students found helpful. No names, questions or answers |
-| `.\scripts\try-ai.ps1` | Asks the real AI 34 test questions and for feedback on 8 answers, and writes two reports. Needs an AI key and costs about 40 cents |
+| `.\scripts\try-ai.ps1` | Asks the real AI 37 test questions and for feedback on 8 answers, and writes two reports. Needs an AI key and costs about 40 cents |
 | `.\scripts\stop.ps1` | Stops the database and backend. Your data is kept |
 
 ### Addresses

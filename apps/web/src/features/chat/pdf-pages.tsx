@@ -8,6 +8,7 @@ import { drawPage } from "@/features/pdfs/draw-page";
 import { nearestPage } from "@/features/pdfs/pdf";
 import { useDocument } from "@/features/pdfs/use-document";
 import { post } from "@/lib/api";
+import { base64 } from "@/lib/jpeg";
 import { useReady } from "@/lib/use-ready";
 import { MOST_PAGES, type PagesToSend } from "./chat";
 
@@ -58,7 +59,7 @@ export function PdfPages({ pdf, practice, onReady }: Props) {
 
   useEffect(() => {
     if (!agreed || drawn?.pages !== chosen) return;
-    const pages = drawn.pictures.map(({ page, picture }) => ({ page, picture: picture.split(",")[1] }));
+    const pages = drawn.pictures.map(({ page, picture }) => ({ page, picture: base64(picture) }));
     onReady({ pdf_id: pdf.id, title: pdf.title, pages });
     return () => onReady(null);
   }, [agreed, drawn, chosen, pdf.id, pdf.title, onReady]);

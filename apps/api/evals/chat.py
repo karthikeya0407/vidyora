@@ -1,4 +1,4 @@
-"""Asks the real AI thirty-four questions and writes a report for a person to read.
+"""Asks the real AI thirty-seven questions and writes a report for a person to read.
 
 Run it with scripts/try-ai.ps1. It uses the same rules, facts and monthly limit as the website.
 To ask only some questions: python -m evals.chat teach-maths age-limit
@@ -102,14 +102,15 @@ def ask(session: Session, ai: AI, case: Case) -> Result:
     known, titles = known_careers(
         session, case.career, "IN", [case.question, *(asked for asked, _ in case.earlier)]
     )
-    instructions = prompt.instructions(known, titles, bool(case.pages))
+    pictures = tuple(
+        Picture(kind, number, (PAGES / name).read_bytes())
+        for kind, names in (("Page", case.pages), ("Photo", case.photos))
+        for number, name in enumerate(names, 1)
+    )
+    instructions = prompt.instructions(known, titles, pictures)
     about = prompt.about(STUDENT, roadmap_for(session, case.career))
     about += [AboutLine(label=label, value=value) for label, value in case.also_told]
     earlier = [prompt.Earlier(asked, answered) for asked, answered in case.earlier]
-    pictures = tuple(
-        Picture(f"Page {number}", (PAGES / name).read_bytes())
-        for number, name in enumerate(case.pages, 1)
-    )
     turns = prompt.turns(about, earlier, case.question, case.way, pictures)
     tag, answer, finished = FactsFilter(), "", True
     try:

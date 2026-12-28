@@ -108,7 +108,7 @@ Last updated: 26 December 2026
 | 5.1 Ways of explaining, what the chat remembers, use of practice results | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py` and a browser journey on desktop and phone sizes. `evals/questions.py` has 3 questions for the real AI |
 | 5.2 Stop, try again and rate an answer | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py`, `conversation.test.tsx` and a browser journey on desktop and phone sizes. `evals/questions.py` has 1 question for the real AI |
 | 5.3a Questions about pages of a PDF | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py`, `test_claude.py` and a browser journey on desktop and phone sizes (`pdf-pages.spec.ts`). 5 of 5 questions about sample pages passed, and every answer was read |
-| 5.3b Questions about a photo | Not started | Can use the same way of sending pictures as 5.3a |
+| 5.3b Questions about a photo | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py` and 2 browser journeys on desktop and phone sizes (`photos.spec.ts`). 3 of 3 questions about sample photos passed, and every answer was read. Not tried with a real phone camera yet |
 | 5.4 Maths worked out by code | Not started | Needs the real AI |
 | 5.5 Finding and citing passages in long documents | Not started | Needs 5.3 |
 
@@ -219,8 +219,12 @@ Last updated: 26 December 2026
 - **Permission for pages is separate**, because the first permission did not mention PDFs. It is asked once, and turning the AI off takes it back. The PDF's name and its other pages are never sent.
 - The pictures are kept in `chat_pages` so that later questions in the chat can see them, 5 pages at most each time. They are deleted with the chat or the PDF, and when the AI is turned off. A page is usually well below 1 MB. This does not count towards the student's 100 MB.
 - A page costs about half a cent when it is first sent, and less in the next messages. The AI can misread small or unclear print.
-- `evals/pages` has four sample pages that we made ourselves: a diagram, homework with a mistake, a notice with a hidden instruction for the AI, and a blurred page.
-- **Not included yet:** web search, photos, and adding a PDF to a chat that has already started.
+- `evals/pages` has seven sample pictures that we made ourselves, such as a diagram, homework with a mistake, a notice with a hidden instruction for the AI, a blurred page, tilted handwriting and a drawn person.
+- **Photos:** the button in the message box adds up to 5 photos to any message. On a computer, a copied picture can also be pasted. A photo sent without words asks "Help me with this photo".
+- The browser makes each photo smaller and saves it again as JPEG before sending. This removes hidden details, such as the place where it was taken. iPhones send JPEG when asked; other phones' HEIC photos may not open in every browser, and the page then says so.
+- **Permission for photos is separate** too. Photos are kept in `chat_pages` without a PDF, shown only to their owner, and deleted with the chat or when the AI is turned off. The data download says how many there were; the photos themselves are in the chat.
+- The AI is told never to name or judge a person in a photo. We cannot stop a student from sending such a photo, so the page asks them not to.
+- **Not included yet:** web search, and adding a PDF to a chat that has already started.
 - **Stop** ends the answer for the student at once and keeps what was written. VIDYORA still reads the rest in the background, because only the end tells us the real cost. So **stopping does not save money**, but the monthly limit stays exact.
 - "Stop" works only while the backend is one process, as it is now. Before running several in Phase 9, share the list in `ai/stream.py` between them.
 - **Try again** replaces the last answer only. The AI is shown its first answer and asked for a different one. If the second try is stopped or fails, the first answer stays.
@@ -232,7 +236,7 @@ Last updated: 26 December 2026
 
 Before students use the real AI:
 
-- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 34 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. It then asks for feedback on 8 assignment answers (`evals/feedback.py`). The automatic checks only catch clear mistakes. **Run on 28 December 2026** with `claude-sonnet-5-6`: all passed, and Claude read every answer against our facts. No teacher has read them yet. Both reports together cost about 30 cents then, and about 40 cents since the 5 questions about PDF pages were added. The first run showed the AI adding advice nobody asked for, so a rule and a check were added.
+- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 37 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. It then asks for feedback on 8 assignment answers (`evals/feedback.py`). The automatic checks only catch clear mistakes. **Run on 28 December 2026** with `claude-sonnet-5-6`: all passed, and Claude read every answer against our facts. No teacher has read them yet. Both reports together cost about 30 cents then, and about 40 cents since the 8 questions about PDF pages and photos were added. The first run showed the AI adding advice nobody asked for, so a rule and a check were added.
 - Run it again after changing the AI, its rules or the career facts. To ask only some chat questions: `docker compose exec api python -m evals.chat teach-maths age-limit`.
 - To run the browser chat tests while a key is saved, start the backend without it: `$env:AI_API_KEY=''; docker compose up -d --wait api`. Afterwards: `Remove-Item Env:AI_API_KEY; docker compose up -d --wait api`.
 - Known gap: the AI rightly refuses to say how long MBBS takes, because our facts do not have it.

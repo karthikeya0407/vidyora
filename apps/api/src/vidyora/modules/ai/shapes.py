@@ -7,8 +7,14 @@ from typing import Literal, Protocol
 
 @dataclass(frozen=True)
 class Picture:
-    name: str  # what the AI should call it, such as "Page 5"
+    kind: Literal["Page", "Photo"]
+    number: int
     jpeg: bytes
+
+    @property
+    def name(self) -> str:
+        """What the AI should call it, such as "Page 5"."""
+        return f"{self.kind} {self.number}"
 
 
 @dataclass(frozen=True)

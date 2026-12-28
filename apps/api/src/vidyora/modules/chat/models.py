@@ -25,8 +25,9 @@ class AIPermission(Base):
     # Permission is for one company. If VIDYORA changes company, we must ask again.
     company: Mapped[str] = mapped_column(String(60))
     agreed_at: Mapped[datetime] = mapped_column(Moment, server_default=func.now())
-    # Showing pages of a PDF came later, so students agree to it separately.
+    # Showing pages of a PDF, and then photos, came later. Students agree to each separately.
     pdf_pages_agreed_at: Mapped[datetime | None] = mapped_column(Moment)
+    photos_agreed_at: Mapped[datetime | None] = mapped_column(Moment)
 
 
 class ChatSettings(Base):
@@ -88,7 +89,10 @@ class ChatTurn(Base):
 
 
 class ChatPage(Base):
-    """A picture of one PDF page that came with a question. It goes when the chat or PDF does."""
+    """A picture that came with a question: a page of a PDF, or a photo if there is no PDF.
+
+    It goes when the chat or the PDF does.
+    """
 
     __tablename__ = "chat_pages"
     __table_args__ = (Index("ix_chat_pages_pdf_id", "pdf_id"),)
@@ -96,10 +100,10 @@ class ChatPage(Base):
     turn_id: Mapped[UUID] = mapped_column(
         ForeignKey("chat_turns.id", ondelete="CASCADE"), primary_key=True
     )
-    page: Mapped[int] = mapped_column(Integer, primary_key=True)
+    page: Mapped[int] = mapped_column(Integer, primary_key=True)  # photos count from 1
     user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
-    pdf_id: Mapped[UUID] = mapped_column(ForeignKey("pdfs.id", ondelete="CASCADE"))
+    pdf_id: Mapped[UUID | None] = mapped_column(ForeignKey("pdfs.id", ondelete="CASCADE"))
     # Large, so it is only read when the AI needs it.
     picture: Mapped[bytes] = mapped_column(deferred=True)
 
-    pdf: Mapped[Pdf] = relationship(lazy="joined")
+    pdf: Mapped[Pdf | None] = relationship(lazy="joined")
