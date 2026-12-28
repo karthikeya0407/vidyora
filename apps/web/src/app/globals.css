@@ -330,7 +330,8 @@ body {
     top: 50%;
     margin: 0;
     translate: 0 -54%;
-    font-size: clamp(4.6rem, 8vw, 10rem);
+    /* Smaller in a short window, so the headline never covers the text below it. */
+    font-size: clamp(4.6rem, min(8vw, max(5.5rem, 38svh - 9.6rem)), 10rem);
   }
 
   .home-start {

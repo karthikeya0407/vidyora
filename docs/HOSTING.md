@@ -42,7 +42,7 @@ Backend (Render, Docker, folder `apps/api`, health check `/health/live`):
 | Setting | Value |
 |---|---|
 | `ENVIRONMENT` | `production` |
-| `PUBLIC_URL` | the website's address, starting with `https://` |
+| `PUBLIC_URL` | the website's address, now `https://vidyora-five.vercel.app` |
 | `POSTGRES_HOST`, `POSTGRES_DB` | from Neon, the direct address and not the "pooled" one |
 | `POSTGRES_USER` | `vidyora_app`, never Neon's main account |
 | `POSTGRES_PASSWORD` | the password chosen as `APP_DB_PASSWORD` when preparing the database |

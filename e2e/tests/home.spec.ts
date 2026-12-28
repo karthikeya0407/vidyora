@@ -52,6 +52,19 @@ test("nothing is covered on the narrowest phones", async ({ page }) => {
   }
 });
 
+test("the headline never covers the text below it on a computer", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  for (const [width, height] of [[1024, 600], [1366, 640], [1536, 639], [1536, 730], [1920, 950], [2560, 1300]]) {
+    await page.setViewportSize({ width: width!, height: height! });
+    const title = (await page.locator(".home-title").boundingBox())!;
+    const start = (await page.locator(".home-start").boundingBox())!;
+    const login = (await page.locator(".home-login").boundingBox())!;
+    expect(title.y + title.height, `${width}x${height}`).toBeLessThanOrEqual(start.y);
+    expect(title.y, `${width}x${height}`).toBeGreaterThanOrEqual(login.y + login.height);
+  }
+});
+
 test("a quick swipe changes the shape and a slow drag only turns it", async ({ page }) => {
   await page.goto("/");
   await expect(page.getByRole("button", { name: "Pause motion" })).toBeVisible();

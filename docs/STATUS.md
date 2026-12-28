@@ -298,7 +298,7 @@ Before students use the real AI:
 
 ## Must be done before real users
 
-- **Choose the hosting and put VIDYORA there.** Free options, limits and settings: [HOSTING.md](HOSTING.md). The project is ready for them, and nothing is online yet.
+- **Choose the hosting and put VIDYORA there.** Free options, limits and settings: [HOSTING.md](HOSTING.md). The website's pages are online at https://vidyora-five.vercel.app since 28 December 2026 (Vercel project `vidyora`, folder `apps/web`), and the online database is ready. **Registration, login and every student page do not work there yet**: the backend (Render) and emails (Brevo) are still missing. Each push to `main` updates the website by itself.
 - Terms of use, written with legal advice, and agreement to them at registration.
 - **The privacy page** (`/privacy`) says what the program really does today. It still needs a lawyer's check, the hosting and email companies' names, an address for questions and the owner's legal name. Change it whenever we store, send or delete something new.
 - Changing the email address of an account. Today a person must create a new account.
