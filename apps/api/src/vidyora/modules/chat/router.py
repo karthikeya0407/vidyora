@@ -37,6 +37,11 @@ def turn_off(user: CurrentUser, session: DatabaseSession) -> None:
     service.turn_off(session, user.id)
 
 
+@router.post("/allow-pdf-pages", status_code=204)
+def allow_pdf_pages(user: CurrentUser, session: DatabaseSession) -> None:
+    service.allow_pdf_pages(session, user.id)
+
+
 @router.put("/settings", status_code=204)
 def change_settings(data: SettingsInput, user: CurrentUser, session: DatabaseSession) -> None:
     service.change_settings(session, user.id, data)

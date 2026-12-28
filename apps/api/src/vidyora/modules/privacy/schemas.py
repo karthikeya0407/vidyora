@@ -62,6 +62,7 @@ class PdfRecord(BaseModel):
 class AIPermissionRecord(BaseModel):
     company: str
     agreed_at: datetime
+    pdf_pages_agreed_at: datetime | None
 
 
 class ChatSettingsRecord(BaseModel):
@@ -73,6 +74,8 @@ class ChatSettingsRecord(BaseModel):
 class ChatTurnRecord(BaseModel):
     asked_at: datetime
     question: str
+    pdf_shown: str | None
+    pdf_pages_shown: list[int]
     answer: str
     practice_answer: bool
     stopped: bool

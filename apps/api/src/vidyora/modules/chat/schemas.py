@@ -1,12 +1,21 @@
 """Shapes of the chat page."""
 
+from base64 import b64decode
 from datetime import datetime
 from typing import Annotated, Literal
 from uuid import UUID
 
-from pydantic import AfterValidator, BaseModel, ConfigDict, Field, StringConstraints
+from pydantic import (
+    AfterValidator,
+    BaseModel,
+    BeforeValidator,
+    ConfigDict,
+    Field,
+    StringConstraints,
+)
 
 from vidyora.modules.careers.schemas import FactOutput
+from vidyora.modules.pdfs.schemas import PageNumber
 
 Way = Literal["simple", "detailed", "steps", "examples", "exam", "notes", "check"]
 Note = Annotated[
@@ -15,6 +24,26 @@ Note = Annotated[
         strip_whitespace=True, min_length=2, max_length=200, pattern=r"^[^\x00-\x1f\x7f]*$"
     ),
 ]
+
+
+MOST_PAGES = 5
+LARGEST_PICTURE = 2 * 1024 * 1024
+
+
+def _jpeg(text: object) -> bytes:
+    """It arrives as text (base64), which is a third longer than the picture itself."""
+    if not isinstance(text, str) or len(text) > LARGEST_PICTURE * 4 // 3 + 4:
+        raise ValueError("This picture is too large")
+    try:
+        picture = b64decode(text, validate=True)
+    except ValueError:
+        picture = b""
+    if not picture.startswith(b"\xff\xd8\xff"):
+        raise ValueError("This is not a JPEG picture")
+    return picture
+
+
+Jpeg = Annotated[bytes, BeforeValidator(_jpeg)]
 
 
 def _unique(notes: list[str]) -> list[str]:
@@ -34,6 +63,26 @@ class SettingsOutput(BaseModel):
     notes: list[str]
 
 
+class PageInput(BaseModel):
+    page: PageNumber
+    picture: Jpeg
+
+
+def _in_order(pages: list[PageInput]) -> list[PageInput]:
+    if len({one.page for one in pages}) < len(pages):
+        raise ValueError("The same page was added twice")
+    return sorted(pages, key=lambda one: one.page)
+
+
+class PdfPagesInput(BaseModel):
+    """Pictures of the pages, drawn by the student's browser. The PDF itself is never sent."""
+
+    pdf_id: UUID
+    pages: Annotated[
+        list[PageInput], Field(min_length=1, max_length=MOST_PAGES), AfterValidator(_in_order)
+    ]
+
+
 class MessageInput(BaseModel):
     chat_id: UUID | None = None  # empty for a new chat
     way: Way | None = None  # empty if the AI chooses how to explain
@@ -46,6 +95,7 @@ class MessageInput(BaseModel):
             pattern=r"^[^\x00-\x08\x0b-\x1f\x7f]*$",
         ),
     ]
+    pdf: PdfPagesInput | None = None
 
 
 class AgainInput(BaseModel):
@@ -79,6 +129,7 @@ class ChatHome(BaseModel):
     practice: bool
     company: str
     agreed: bool
+    agreed_to_pdf_pages: bool
     # Exactly what the AI is told about the student, so they can see it before asking.
     about_you: list[AboutLine]
     settings: SettingsOutput
@@ -87,6 +138,12 @@ class ChatHome(BaseModel):
 
 class ChatFact(FactOutput):
     career: str
+
+
+class PagesOutput(BaseModel):
+    pdf_id: UUID
+    title: str
+    pages: list[int]
 
 
 class TurnOutput(BaseModel):
@@ -98,6 +155,7 @@ class TurnOutput(BaseModel):
     stopped: bool
     helpful: bool | None
     facts: list[ChatFact]
+    pdf: PagesOutput | None
 
 
 class ChatOutput(BaseModel):

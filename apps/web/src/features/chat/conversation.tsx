@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
   useDeferredValue,
@@ -16,9 +17,10 @@ import { post } from "@/lib/api";
 import { SourceLink } from "@/features/careers/sources";
 import { useReady } from "@/lib/use-ready";
 import { AnswerText } from "./answer-text";
-import { WAYS, type ChatTurn, type Way } from "./chat";
+import { WAYS, type ChatTurn, type PagesToSend, type ShownPages, type Way } from "./chat";
 import { CopyButton } from "./copy-button";
 import { Icon } from "./icon";
+import { PdfPages, type PdfToAsk } from "./pdf-pages";
 import { RateAnswer } from "./rate-answer";
 import { sendMessage } from "./send-message";
 
@@ -32,6 +34,8 @@ type Props = {
   practice: boolean;
   /** The way of explaining chosen last. */
   lastWay?: Way | null;
+  /** A PDF that this new chat is about. */
+  pdf?: PdfToAsk | null;
 };
 
 /** A message on its way. It stays on the page until the saved copy has arrived. */
@@ -43,9 +47,10 @@ type Pending = {
   savedIn: string | null;
   /** The answer that this one replaces. */
   again?: string;
+  pdf: ShownPages | null;
 };
 
-export function Conversation({ chatId, turns, start, ideas, practice, lastWay = null }: Props) {
+export function Conversation({ chatId, turns, start, ideas, practice, lastWay = null, pdf = null }: Props) {
   const id = useId();
   const router = useRouter();
   const ready = useReady();
@@ -54,6 +59,7 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
   const [pending, setPending] = useState<Pending | null>(null);
   const [problem, setProblem] = useState<string | null>(null);
   const [place, setPlace] = useState({ chatId, start });
+  const [pages, setPages] = useState<PagesToSend | null>(null);
   const [stopping, setStopping] = useState(false);
   const answerId = useRef<string | null>(null);
   const wantsToStop = useRef(false);
@@ -96,6 +102,7 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
   const shown = pending && !arrived ? pending : null;
   const saved = shown?.again ? turns.filter(({ id }) => id !== shown.again) : turns;
   const busy = shown !== null;
+  const waitingForPages = pdf !== null && pages === null;
   const empty = turns.length === 0 && !busy;
   const writing = useDeferredValue(shown?.answer ?? "");
 
@@ -126,7 +133,7 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
 
   async function ask(message: string, again?: string) {
     const question = message.trim();
-    if (busy || question.length < 2) return;
+    if (busy || waitingForPages || question.length < 2) return;
     const controller = new AbortController();
     reading.current = controller;
     setProblem(null);
@@ -134,12 +141,12 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
     answerId.current = null;
     wantsToStop.current = false;
     if (!again) setText("");
-    setPending({ question, answer: "", before: turns, savedIn: null, again });
+    setPending({ question, answer: "", before: turns, savedIn: null, again, pdf: pages && numbersOnly(pages) });
     following.current = true;
     // The pressed button changes, so the keyboard needs a new place.
     focusBox();
     const result = await sendMessage(
-      { chat_id: chatId, text: question, way, again },
+      { chat_id: chatId, text: question, way, again, pdf: pages },
       (piece) => {
         if (controller.signal.aborted) return;
         setPending((now) => now && { ...now, answer: now.answer + piece });
@@ -206,7 +213,7 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
           <ol aria-label="Messages" className="space-y-10 empty:hidden">
             {saved.map((turn) => (
               <li key={turn.id}>
-                <Question>{turn.question}</Question>
+                <Question pdf={turn.pdf}>{turn.question}</Question>
                 <Answer
                   practice={turn.practice}
                   facts={turn.facts}
@@ -233,7 +240,7 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
             ))}
             {shown && (
               <li>
-                <Question>{shown.question}</Question>
+                <Question pdf={shown.again ? turns.at(-1)?.pdf : shown.pdf}>{shown.question}</Question>
                 {writing ? (
                   <Answer practice={practice} writing>
                     {writing}
@@ -251,6 +258,11 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
       </p>
 
       <div className="mx-auto w-full max-w-3xl shrink-0 px-4 pb-3 sm:px-6">
+        {pdf && (
+          <div hidden={!empty}>
+            <PdfPages key={pdf.id} pdf={pdf} practice={practice} onReady={setPages} />
+          </div>
+        )}
         <Notice>{problem}</Notice>
         <form
           onSubmit={submit}
@@ -266,14 +278,14 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
             value={text}
             onChange={(event) => setText(event.target.value)}
             onKeyDown={pressKey}
-            placeholder="Ask anything about your studies"
+            placeholder={pdf && empty ? "Ask about these pages" : "Ask anything about your studies"}
             maxLength={LONGEST}
             rows={1}
             className="field-sizing-content max-h-52 min-h-12 min-w-0 flex-1 resize-none rounded-2xl px-3 py-2.5 text-lg outline-none! placeholder:text-evergreen/70"
           />
           <button
             type={busy ? "button" : "submit"}
-            disabled={busy ? stopping : text.trim().length < 2}
+            disabled={busy ? stopping : waitingForPages || text.trim().length < 2}
             // The second click of a double click on Send must not stop the answer.
             onClick={(event) => busy && event.detail < 2 && stop()}
             // Nor may it mark the text on the page.
@@ -321,7 +333,8 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
               key={idea}
               type="button"
               onClick={() => void ask(idea)}
-              className="min-h-11 rounded-2xl border-2 border-evergreen/25 px-4 py-1.5 text-left text-lg hover:border-ocean hover:bg-mist"
+              disabled={waitingForPages}
+              className="min-h-11 rounded-2xl border-2 border-evergreen/25 px-4 py-1.5 text-left text-lg enabled:hover:border-ocean enabled:hover:bg-mist disabled:opacity-60"
             >
               {idea}
             </button>
@@ -332,12 +345,28 @@ export function Conversation({ chatId, turns, start, ideas, practice, lastWay = 
   );
 }
 
-function Question({ children }: { children: string }) {
+const numbersOnly = ({ pdf_id, title, pages }: PagesToSend): ShownPages => ({
+  pdf_id,
+  title,
+  pages: pages.map(({ page }) => page),
+});
+
+function Question({ children, pdf }: { children: string; pdf?: ShownPages | null }) {
   return (
-    <h2 className="ml-auto w-fit max-w-[85%] rounded-2xl bg-mist px-5 py-3 text-lg break-words whitespace-pre-line">
-      <span className="sr-only">You asked: </span>
-      {children}
-    </h2>
+    <>
+      <h2 className="ml-auto w-fit max-w-[85%] rounded-2xl bg-mist px-5 py-3 text-lg break-words whitespace-pre-line">
+        <span className="sr-only">You asked: </span>
+        {children}
+      </h2>
+      {pdf && (
+        <p className="mt-2 ml-auto w-fit max-w-[85%] break-words">
+          With {pdf.pages.length === 1 ? "page" : "pages"} {pdf.pages.join(", ")} of{" "}
+          <Link href={`/learn/pdfs/${pdf.pdf_id}`} className="underline underline-offset-4">
+            {pdf.title}
+          </Link>
+        </p>
+      )}
+    </>
   );
 }
 

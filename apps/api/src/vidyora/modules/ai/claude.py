@@ -1,11 +1,12 @@
 """Talks to Claude. To change to another AI company, replace this file."""
 
+from base64 import b64encode
 from collections.abc import Iterator, Sequence
 from typing import Any
 
 import anthropic
 import httpx2
-from anthropic.types.beta import BetaMessage, BetaMessageParam
+from anthropic.types.beta import BetaContentBlockParam, BetaMessage, BetaMessageParam
 
 from vidyora.modules.ai.shapes import ModelFailed, Reply, Turn
 
@@ -19,6 +20,9 @@ OUTPUT_PRICE = 10_000
 STORE_PRICE = 2_500
 REMEMBERED_PRICE = 100
 
+# Claude makes larger pictures smaller first, so none can cost more tokens than this:
+# https://platform.claude.com/docs/en/build-with-claude/vision
+LARGEST_PICTURE = 4_784
 LONGEST_ANSWER = 8_000  # tokens, including the AI's thinking
 TRIES = 2
 SILENCE = 60.0  # seconds without any news before we give up
@@ -35,12 +39,14 @@ class Claude:
 
     def most_it_can_cost(self, instructions: str, turns: list[Turn]) -> int:
         # A token is never shorter than one byte.
-        most_input = len((instructions + "".join(turn.text for turn in turns)).encode()) + 1_000
+        pictures = [picture for turn in turns for picture in turn.pictures]
+        words = [instructions, *(turn.text for turn in turns), *(one.name for one in pictures)]
+        most_input = len("".join(words).encode()) + len(pictures) * LARGEST_PICTURE + 1_000
         return TRIES * (most_input * STORE_PRICE + LONGEST_ANSWER * OUTPUT_PRICE)
 
     def write(self, instructions: str, turns: list[Turn]) -> Iterator[str | Reply]:
         messages: list[BetaMessageParam] = [
-            {"role": "user", "content": turn.text}
+            {"role": "user", "content": _content(turn)}
             if turn.role == "user"
             else {"role": "assistant", "content": turn.text}
             for turn in turns
@@ -70,6 +76,26 @@ class Claude:
         except (anthropic.APIError, httpx2.HTTPError) as error:
             raise ModelFailed(type(error).__name__, may_have_cost=True) from None
         yield _reply(message)
+
+
+def _content(turn: Turn) -> str | list[BetaContentBlockParam]:
+    """Pictures come before the words, because Claude reads them better that way."""
+    if not turn.pictures:
+        return turn.text
+    content: list[BetaContentBlockParam] = []
+    for picture in turn.pictures:
+        content += [
+            {"type": "text", "text": f"{picture.name}:"},
+            {
+                "type": "image",
+                "source": {
+                    "type": "base64",
+                    "media_type": "image/jpeg",
+                    "data": b64encode(picture.jpeg).decode(),
+                },
+            },
+        ]
+    return [*content, {"type": "text", "text": turn.text}]
 
 
 def _reply(message: BetaMessage) -> Reply:

@@ -28,7 +28,7 @@ export function DeletePdf({ id }: { id: string }) {
     });
   return (
     <div className="w-full max-w-xl space-y-4 rounded-2xl border-2 border-dashed border-evergreen/75 p-5">
-      <p className="text-lg">Delete this PDF and its notes? They cannot be brought back.</p>
+      <p className="text-lg">Delete this PDF, its notes and its pages in your chats? They cannot be brought back.</p>
       <div className="flex flex-wrap gap-4">
         <Button onClick={remove} disabled={busy} autoFocus>
           {busy ? "Deleting" : "Delete"}

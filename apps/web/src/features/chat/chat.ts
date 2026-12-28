@@ -9,7 +9,15 @@ export type ChatTurn = {
   stopped: boolean;
   helpful: boolean | null;
   facts: (Fact & { career: string })[];
+  /** Pages of a PDF that came with the question. */
+  pdf: ShownPages | null;
 };
+export type ShownPages = { pdf_id: string; title: string; pages: number[] };
+
+/** Must match MOST_PAGES in the same file. */
+export const MOST_PAGES = 5;
+/** Pictures of pages, ready to be sent. The title stays here. */
+export type PagesToSend = { pdf_id: string; title: string; pages: { page: number; picture: string }[] };
 
 /** Must match ChatOutput in apps/api/src/vidyora/modules/chat/schemas.py */
 export type Chat = { id: string; title: string; turns: ChatTurn[] };
@@ -33,10 +41,17 @@ export type ChatHome = {
   practice: boolean;
   company: string;
   agreed: boolean;
+  agreed_to_pdf_pages: boolean;
   about_you: { label: string; value: string }[];
   settings: { way: Way | null; share_results: boolean; notes: string[] };
   chats: { id: string; title: string; updated_at: string }[];
 };
+
+export const PAGE_IDEAS = [
+  "Explain this in simple words",
+  "Make short revision notes from this",
+  "Ask me five questions about this",
+];
 
 export const IDEAS = [
   "Teach me quadratic equations step by step",

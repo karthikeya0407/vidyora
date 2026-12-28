@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { PageBackdrop } from "@/components/student/page-backdrop";
 import { StudentFrame } from "@/components/student/student-frame";
-import { IDEAS, type Chat, type ChatHome } from "@/features/chat/chat";
+import { IDEAS, PAGE_IDEAS, type Chat, type ChatHome } from "@/features/chat/chat";
 import { ChatList, ChatSide } from "@/features/chat/chat-list";
 import { ChatSettings } from "@/features/chat/chat-settings";
 import { Conversation } from "@/features/chat/conversation";
@@ -12,12 +12,13 @@ import { Help } from "@/features/chat/help";
 import { Panel } from "@/features/chat/panel";
 import { TurnOff, TurnOn } from "@/features/chat/permission-buttons";
 import { countryName } from "@/features/onboarding/countries";
+import { nearestPage, type Pdf } from "@/features/pdfs/pdf";
 import type { Roadmap } from "@/features/roadmap/roadmap";
 import { readPrivate } from "@/lib/backend";
 
 export const metadata: Metadata = { title: "Chat | VIDYORA" };
 
-type Search = Promise<{ id?: string | string[]; step?: string | string[] }>;
+type Search = Promise<Partial<Record<"id" | "step" | "pdf" | "page", string | string[]>>>;
 
 export default function ChatPage({ searchParams }: { searchParams: Search }) {
   return (
@@ -28,11 +29,12 @@ export default function ChatPage({ searchParams }: { searchParams: Search }) {
 }
 
 async function YourChats({ searchParams }: { searchParams: Search }) {
-  const { id, step } = await searchParams;
-  const [home, roadmap, chat] = await Promise.all([
+  const { id, step, pdf: pdfId, page } = await searchParams;
+  const [home, roadmap, chat, pdf] = await Promise.all([
     readPrivate<ChatHome>("/chats"),
     readPrivate<Roadmap>("/roadmap"),
     typeof id === "string" ? readPrivate<Chat>(`/chats/${encodeURIComponent(id)}`) : null,
+    typeof pdfId === "string" && !id ? readPrivate<Pdf>(`/pdfs/${encodeURIComponent(pdfId)}`) : null,
   ]);
   if (!home.available || !home.agreed) return <BeforeYouStart home={home} />;
 
@@ -66,11 +68,24 @@ async function YourChats({ searchParams }: { searchParams: Search }) {
           chatId={chat?.id ?? null}
           turns={chat?.turns ?? []}
           start={asked ? `Explain this step to me in simple words: ${asked.heading}` : ""}
-          ideas={[
-            IDEAS[0],
-            next ? "Explain my next step in simple words" : "Help me choose between two careers",
-            ...IDEAS.slice(1),
-          ]}
+          ideas={
+            pdf
+              ? PAGE_IDEAS
+              : [
+                  IDEAS[0],
+                  next ? "Explain my next step in simple words" : "Help me choose between two careers",
+                  ...IDEAS.slice(1),
+                ]
+          }
+          pdf={
+            pdf && {
+              id: pdf.id,
+              title: pdf.title,
+              page: nearestPage(String(page), pdf.pages ?? 1) ?? pdf.page,
+              company: home.company,
+              agreed: home.agreed_to_pdf_pages,
+            }
+          }
           practice={home.practice}
           lastWay={home.settings.way}
         />
@@ -103,6 +118,9 @@ function BeforeYouStart({ home }: { home: ChatHome }) {
                 <li>
                   If you ask for feedback on an assignment, your answer and the task go to {home.company} too, without
                   the details below.
+                </li>
+                <li>
+                  Pages of your own PDFs are only sent if you choose them. We ask you separately before the first time.
                 </li>
                 <li>Later, in Settings, you can let it use your practice results. That is off until you turn it on.</li>
                 <li>We never add your name, email, age, city or school from your account.</li>

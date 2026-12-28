@@ -44,3 +44,37 @@ export async function expectGoodPage(page: Page) {
   expect(violations.map((problem) => `${problem.id}: ${problem.nodes[0].target}`)).toEqual([]);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
 }
+
+/** A small real PDF with one line of text on each page. */
+export function makePdf(lines: string[], padding = 0) {
+  const kids = lines.map((_, index) => `${4 + index * 2} 0 R`).join(" ");
+  const objects = [
+    "<< /Type /Catalog /Pages 2 0 R >>",
+    `<< /Type /Pages /Kids [${kids}] /Count ${lines.length} >>`,
+    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
+    ...lines.flatMap((line, index) => {
+      const drawing = `BT /F1 24 Tf 60 700 Td (${line}) Tj ET`;
+      return [
+        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + index * 2} 0 R >>`,
+        `<< /Length ${drawing.length} >>\nstream\n${drawing}\nendstream`,
+      ];
+    }),
+    `<< /Length ${padding} >>\nstream\n${"x".repeat(padding)}\nendstream`,
+  ];
+  let text = "%PDF-1.7\n";
+  const starts = objects.map((object, index) => {
+    const start = text.length;
+    text += `${index + 1} 0 obj\n${object}\nendobj\n`;
+    return start;
+  });
+  const table = starts.map((start) => `${String(start).padStart(10, "0")} 00000 n \n`).join("");
+  const size = objects.length + 1;
+  text += `xref\n0 ${size}\n0000000000 65535 f \n${table}trailer\n<< /Size ${size} /Root 1 0 R >>\nstartxref\n${text.length}\n%%EOF`;
+  return Buffer.from(text, "latin1");
+}
+
+export async function choosePdf(page: Page, name: string, buffer: Buffer) {
+  // A person can only choose a file once this button works.
+  await expect(page.getByRole("button", { name: "Add a PDF" })).toBeEnabled();
+  await page.locator("input[type=file]").setInputFiles({ name, mimeType: "application/pdf", buffer });
+}

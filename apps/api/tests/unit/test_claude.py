@@ -10,7 +10,7 @@ import pytest
 from vidyora.core.settings import Settings
 from vidyora.modules.ai import gateway
 from vidyora.modules.ai.claude import MODEL, TRIES, Claude
-from vidyora.modules.ai.shapes import ModelFailed, Reply, Turn
+from vidyora.modules.ai.shapes import ModelFailed, Picture, Reply, Turn
 
 Handler = Callable[[httpx2.Request], httpx2.Response]
 USAGE = {"input_tokens": 1000, "output_tokens": 200}
@@ -82,6 +82,29 @@ def test_the_request_and_the_reply() -> None:
     assert text == "Hello"
     # 1,000 x $2 and 200 x $10 for each million tokens is $0.004.
     assert reply == Reply("finished", 4_000_000, 1000, 200)
+
+
+def test_pictures_come_before_the_question_and_are_paid_for() -> None:
+    sent: list[bytes] = []
+
+    def handler(request: httpx2.Request) -> httpx2.Response:
+        sent.append(request.content)
+        return stream()
+
+    pictures = tuple(Picture(f"Page {page}", b"\xff\xd8\xff") for page in (5, 6))
+    turn = Turn("user", "Explain this", pictures)
+    list(claude(handler).write("Rules", [turn]))
+    content = json.loads(sent[0])["messages"][0]["content"]
+    assert [part.get("text") for part in content] == [
+        "Page 5:", None, "Page 6:", None, "Explain this",
+    ]  # fmt: skip
+    assert content[1]["source"] == {"type": "base64", "media_type": "image/jpeg", "data": "/9j/"}
+    model = claude(handler)
+    extra = model.most_it_can_cost("", [turn]) - model.most_it_can_cost(
+        "", [Turn("user", "Explain this")]
+    )
+    # Two pictures of at most 4,784 tokens each, stored, in two tries.
+    assert extra >= 2 * 2 * 4_784 * 2_500
 
 
 def test_the_cost_counts_remembered_text_and_every_attempt() -> None:

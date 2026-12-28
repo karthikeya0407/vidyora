@@ -6,11 +6,12 @@ Row-level security (see the migrations) means PostgreSQL only shows a student th
 from datetime import datetime
 from uuid import UUID, uuid7
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Index, String, Text, false, func
+from sqlalchemy import Boolean, DateTime, ForeignKey, Index, Integer, String, Text, false, func
 from sqlalchemy.dialects.postgresql import ARRAY
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from vidyora.core.database import Base
+from vidyora.modules.pdfs.models import Pdf
 
 Moment = DateTime(timezone=True)
 
@@ -24,6 +25,8 @@ class AIPermission(Base):
     # Permission is for one company. If VIDYORA changes company, we must ask again.
     company: Mapped[str] = mapped_column(String(60))
     agreed_at: Mapped[datetime] = mapped_column(Moment, server_default=func.now())
+    # Showing pages of a PDF came later, so students agree to it separately.
+    pdf_pages_agreed_at: Mapped[datetime | None] = mapped_column(Moment)
 
 
 class ChatSettings(Base):
@@ -78,3 +81,25 @@ class ChatTurn(Base):
     # The student's own rating, if they gave one.
     helpful: Mapped[bool | None] = mapped_column(Boolean)
     created_at: Mapped[datetime] = mapped_column(Moment, server_default=func.now())
+
+    pages: Mapped[list[ChatPage]] = relationship(
+        order_by=lambda: ChatPage.page, lazy="selectin", passive_deletes=True
+    )
+
+
+class ChatPage(Base):
+    """A picture of one PDF page that came with a question. It goes when the chat or PDF does."""
+
+    __tablename__ = "chat_pages"
+    __table_args__ = (Index("ix_chat_pages_pdf_id", "pdf_id"),)
+
+    turn_id: Mapped[UUID] = mapped_column(
+        ForeignKey("chat_turns.id", ondelete="CASCADE"), primary_key=True
+    )
+    page: Mapped[int] = mapped_column(Integer, primary_key=True)
+    user_id: Mapped[UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    pdf_id: Mapped[UUID] = mapped_column(ForeignKey("pdfs.id", ondelete="CASCADE"))
+    # Large, so it is only read when the AI needs it.
+    picture: Mapped[bytes] = mapped_column(deferred=True)
+
+    pdf: Mapped[Pdf] = relationship(lazy="joined")

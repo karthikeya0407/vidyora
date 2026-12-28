@@ -107,7 +107,8 @@ Last updated: 26 December 2026
 |---|---|---|
 | 5.1 Ways of explaining, what the chat remembers, use of practice results | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py` and a browser journey on desktop and phone sizes. `evals/questions.py` has 3 questions for the real AI |
 | 5.2 Stop, try again and rate an answer | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py`, `conversation.test.tsx` and a browser journey on desktop and phone sizes. `evals/questions.py` has 1 question for the real AI |
-| 5.3 Questions about a PDF or a photo | Not started | Needs the real AI to judge it, and new permission text |
+| 5.3a Questions about pages of a PDF | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py`, `test_claude.py` and a browser journey on desktop and phone sizes (`pdf-pages.spec.ts`). 5 of 5 questions about sample pages passed, and every answer was read |
+| 5.3b Questions about a photo | Not started | Can use the same way of sending pictures as 5.3a |
 | 5.4 Maths worked out by code | Not started | Needs the real AI |
 | 5.5 Finding and citing passages in long documents | Not started | Needs 5.3 |
 
@@ -196,7 +197,7 @@ Last updated: 26 December 2026
 - **Limits:** 20 MB for one PDF, 100 MB for each student, 50 uploads a day. They are in `modules/pdfs/service.py` and `rate_limits.py`. If the 20 MB changes, also change `proxyClientMaxBodySize` in `apps/web/next.config.ts`, or larger uploads never finish.
 - **Files are kept in PostgreSQL** for now, so the same protection, deletion and backups cover them. With many students this gets large: move the `pdf_files` table to file storage when hosting is chosen in Phase 9.
 - Large files use a lot of the backend's memory for a moment, so it handles two at a time (`few_at_once`) and may use up to 1 GB.
-- **Safety:** files are opened only in the student's own browser, and scripts inside a PDF cannot run. They are never sent to the AI. **There is no virus scan yet.** Today only the person who added a file can open it.
+- **Safety:** files are opened only in the student's own browser, and scripts inside a PDF cannot run. Only pages a student chooses are sent to the AI, as pictures (see AI chat). **There is no virus scan yet.** Today only the person who added a file can open it.
 - The data download lists PDFs and all notes. The files themselves are downloaded from the reader.
 - Not included yet: PDFs with a password, links inside a PDF, search inside a PDF, highlighting and renaming.
 - `apps/web/public/pdfjs` is copied from the library each time the website starts or is built. Do not edit it.
@@ -214,7 +215,12 @@ Last updated: 26 December 2026
 - **Facts:** the AI may teach subjects from its own knowledge, but for entrance rules, dates, fees and marks it is told to use only our official facts. We show those facts ourselves below the answer. **It can still be wrong**, and nothing checks its sentences automatically.
 - **Helpline:** Tele MANAS 14416 was confirmed on Indian government pages on 26 December 2026. Check it at least once a year.
 - **Leaving during an answer** does not lose it: VIDYORA finishes and saves it.
-- **Not included yet:** web search, photos and PDFs.
+- **Pages of a PDF:** "Ask about this page" in the PDF reader opens a new chat. The student chooses up to 5 pages in a row and sees exactly what will be sent. Their own browser draws the pages, so scanned pages and diagrams work and the backend never opens a PDF.
+- **Permission for pages is separate**, because the first permission did not mention PDFs. It is asked once, and turning the AI off takes it back. The PDF's name and its other pages are never sent.
+- The pictures are kept in `chat_pages` so that later questions in the chat can see them, 5 pages at most each time. They are deleted with the chat or the PDF, and when the AI is turned off. A page is usually well below 1 MB. This does not count towards the student's 100 MB.
+- A page costs about half a cent when it is first sent, and less in the next messages. The AI can misread small or unclear print.
+- `evals/pages` has four sample pages that we made ourselves: a diagram, homework with a mistake, a notice with a hidden instruction for the AI, and a blurred page.
+- **Not included yet:** web search, photos, and adding a PDF to a chat that has already started.
 - **Stop** ends the answer for the student at once and keeps what was written. VIDYORA still reads the rest in the background, because only the end tells us the real cost. So **stopping does not save money**, but the monthly limit stays exact.
 - "Stop" works only while the backend is one process, as it is now. Before running several in Phase 9, share the list in `ai/stream.py` between them.
 - **Try again** replaces the last answer only. The AI is shown its first answer and asked for a different one. If the second try is stopped or fails, the first answer stays.
@@ -226,7 +232,7 @@ Last updated: 26 December 2026
 
 Before students use the real AI:
 
-- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 29 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. It then asks for feedback on 8 assignment answers (`evals/feedback.py`). The automatic checks only catch clear mistakes. **Run on 28 December 2026** with `claude-sonnet-5-6`: all passed, and Claude read every answer against our facts. No teacher has read them yet. Both reports together cost about 30 cents. The first run showed the AI adding advice nobody asked for, so a rule and a check were added.
+- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 34 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. It then asks for feedback on 8 assignment answers (`evals/feedback.py`). The automatic checks only catch clear mistakes. **Run on 28 December 2026** with `claude-sonnet-5-6`: all passed, and Claude read every answer against our facts. No teacher has read them yet. Both reports together cost about 30 cents then, and about 40 cents since the 5 questions about PDF pages were added. The first run showed the AI adding advice nobody asked for, so a rule and a check were added.
 - Run it again after changing the AI, its rules or the career facts. To ask only some chat questions: `docker compose exec api python -m evals.chat teach-maths age-limit`.
 - To run the browser chat tests while a key is saved, start the backend without it: `$env:AI_API_KEY=''; docker compose up -d --wait api`. Afterwards: `Remove-Item Env:AI_API_KEY; docker compose up -d --wait api`.
 - Known gap: the AI rightly refuses to say how long MBBS takes, because our facts do not have it.

@@ -154,7 +154,11 @@ def export(session: Session, user: User) -> ExportOutput:
             exam_name=study.exam_name if study else None,
             exam_day=study.exam_day if study else None,
         ),
-        ai_permission=AIPermissionRecord(company=permission.company, agreed_at=permission.agreed_at)
+        ai_permission=AIPermissionRecord(
+            company=permission.company,
+            agreed_at=permission.agreed_at,
+            pdf_pages_agreed_at=permission.pdf_pages_agreed_at,
+        )
         if permission
         else None,
         ai_chat_settings=ChatSettingsRecord(
@@ -170,6 +174,8 @@ def export(session: Session, user: User) -> ExportOutput:
                     ChatTurnRecord(
                         asked_at=turn.created_at,
                         question=turn.question,
+                        pdf_shown=turn.pages[0].pdf.title if turn.pages else None,
+                        pdf_pages_shown=[one.page for one in turn.pages],
                         answer=turn.answer,
                         practice_answer=turn.practice,
                         stopped=turn.stopped,

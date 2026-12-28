@@ -2,6 +2,7 @@
 
 import json
 import re
+from base64 import b64encode
 from collections.abc import Callable, Iterator
 from dataclasses import dataclass, field
 from time import monotonic, sleep
@@ -358,7 +359,8 @@ def test_the_download_has_permission_and_chats(asha: TestClient, model: PretendM
 def test_students_never_see_or_change_each_others_chats(
     asha: TestClient, model: PretendModel, make_member: MakeMember, app_engine: Engine
 ) -> None:
-    _, chat_id = ask(asha)
+    asha.post("/chats/allow-pdf-pages")
+    chat_id = show(asha, add_pdf(asha), [1])[1]["chat_id"]
     ravi = make_member("ravi@example.com")
     ravi.post("/chats/turn-on")
     assert ravi.get(f"/chats/{chat_id}").status_code == 404
@@ -371,7 +373,7 @@ def test_students_never_see_or_change_each_others_chats(
     for user_id, visible in [("", 0), (ids["ravi"], 0), (ids["asha"], 1)]:
         with app_engine.begin() as connection:
             connection.execute(text("SELECT set_config('app.user_id', :id, true)"), {"id": user_id})
-            for table in ["chats", "chat_turns", "ai_permissions"]:
+            for table in ["chats", "chat_turns", "chat_pages", "ai_permissions"]:
                 count = connection.execute(text(f"SELECT count(*) FROM {table}")).scalar()
                 assert count == visible, table
 
@@ -586,3 +588,131 @@ def test_an_answer_can_be_rated_only_by_its_student(
     for helpful in (True, False, None):
         assert asha.put(path, json={"helpful": helpful}).status_code == 204
         assert read(asha, chat_id)["turns"][0]["helpful"] is helpful
+
+
+def add_pdf(client: TestClient) -> str:
+    response = client.post("/pdfs", content=b"%PDF-1.7", headers={"x-file-name": "Zebra.pdf"})
+    return str(response.json()["id"])
+
+
+def picture(page: int) -> bytes:
+    return b"\xff\xd8\xff" + bytes([page])
+
+
+def show(
+    client: TestClient, pdf_id: str, pages: list[int], chat_id: str | None = None
+) -> tuple[int, Any]:
+    """Asks about pages of a PDF. Returns the status, then the last event or the problem."""
+    pictures = [{"page": page, "picture": b64encode(picture(page)).decode()} for page in pages]
+    body = {"text": "Explain", "chat_id": chat_id, "pdf": {"pdf_id": pdf_id, "pages": pictures}}
+    response = client.post("/chats/messages", json=body)
+    if response.status_code != 200:
+        return response.status_code, response.json()
+    return 200, json.loads(response.text.splitlines()[-1])
+
+
+def seen_pages(model: PretendModel) -> list[list[str]]:
+    return [[one.name for one in turn.pictures] for turn in model.seen[-1][1]]
+
+
+def test_pages_need_their_own_permission(asha: TestClient, model: PretendModel) -> None:
+    pdf_id = add_pdf(asha)
+    assert not home(asha)["agreed_to_pdf_pages"]
+    status, problem = show(asha, pdf_id, [1])
+    assert (status, problem["code"]) == (403, "pdf_pages_not_agreed")
+    asha.post("/chats/allow-pdf-pages")
+    assert home(asha)["agreed_to_pdf_pages"]
+    assert show(asha, pdf_id, [1])[0] == 200
+    # Turning the AI off takes this permission back too.
+    asha.post("/chats/turn-off")
+    assert asha.post("/chats/allow-pdf-pages").json()["code"] == "ai_not_agreed"
+    asha.post("/chats/turn-on")
+    assert not home(asha)["agreed_to_pdf_pages"]
+    assert len(model.seen) == 1
+
+
+def test_only_the_chosen_pages_are_sent_and_the_chat_remembers_them(
+    asha: TestClient, model: PretendModel
+) -> None:
+    pdf_id = add_pdf(asha)
+    asha.post("/chats/allow-pdf-pages")
+    ask(asha)
+    assert "own PDF" not in model.seen[-1][0]
+    chat_id = show(asha, pdf_id, [6, 5])[1]["chat_id"]
+    instructions, turns = model.seen[-1]
+    assert "own PDF" in instructions
+    assert [one.jpeg for one in turns[0].pictures] == [picture(5), picture(6)]
+    assert "Zebra" not in instructions + turns[0].text  # the name may be private
+    assert read(asha, chat_id)["turns"][0]["pdf"] == {
+        "pdf_id": pdf_id, "title": "Zebra", "pages": [5, 6],
+    }  # fmt: skip
+    ask(asha, "And then?", chat_id)
+    assert seen_pages(model) == [["Page 5", "Page 6"], [], []]
+    assert "own PDF" in model.seen[-1][0]
+    # At most five pages at once, so the oldest ones make room.
+    show(asha, pdf_id, [1, 2, 3, 4], chat_id)
+    assert seen_pages(model)[0] == [] and len(seen_pages(model)[-1]) == 4
+    assert "no longer see: 5, 6" in model.seen[-1][1][0].text
+    data = asha.get("/privacy/export").json()
+    questions = [one for chat in data["ai_chats"] for one in chat["questions"]]
+    assert [one["pdf_pages_shown"] for one in questions] == [[], [5, 6], [], [1, 2, 3, 4]]
+    assert questions[1]["pdf_shown"] == "Zebra"
+    assert data["ai_permission"]["pdf_pages_agreed_at"]
+
+
+def test_a_second_try_sees_the_pages_again(asha: TestClient, model: PretendModel) -> None:
+    pdf_id = add_pdf(asha)
+    asha.post("/chats/allow-pdf-pages")
+    use(asha, AI(model=None, practice=True, monthly_limit=0))
+    chat_id = show(asha, pdf_id, [2])[1]["chat_id"]
+    use(asha, AI(model=model, practice=False, monthly_limit=100_000))
+    for expected in ([["Page 2"]], [["Page 2"], [], []]):
+        turn = read(asha, chat_id)["turns"][0]
+        asha.post(f"/chats/{chat_id}/again", json={"turn_id": turn["id"]})
+        assert seen_pages(model) == expected
+        assert read(asha, chat_id)["turns"][0]["pdf"]["pages"] == [2]
+
+
+def count_pages(engine: Engine) -> Any:
+    with engine.connect() as connection:
+        return connection.execute(text("SELECT count(*) FROM chat_pages")).scalar()
+
+
+def test_pictures_go_when_the_pdf_or_the_chat_goes(
+    asha: TestClient, model: PretendModel, engine: Engine
+) -> None:
+    asha.post("/chats/allow-pdf-pages")
+    pdf_id = add_pdf(asha)
+    chat_id = show(asha, pdf_id, [1, 2])[1]["chat_id"]
+    assert count_pages(engine) == 2
+    asha.post(f"/pdfs/{pdf_id}/delete")
+    assert count_pages(engine) == 0
+    turn = read(asha, chat_id)["turns"][0]
+    assert turn["pdf"] is None and turn["answer"] == "An entrance exam."
+    pdf_id = add_pdf(asha)
+    show(asha, pdf_id, [1], chat_id)
+    asha.post(f"/chats/{chat_id}/delete")
+    assert count_pages(engine) == 0
+    # A PDF deleted while the AI writes does not lose the answer.
+    model.during = lambda: asha.post(f"/pdfs/{pdf_id}/delete")
+    status, done = show(asha, pdf_id, [1])
+    assert (status, done["type"], count_pages(engine)) == (200, "done", 0)
+
+
+def test_wrong_pages_are_refused(
+    asha: TestClient, model: PretendModel, make_member: MakeMember
+) -> None:
+    pdf_id = add_pdf(asha)
+    asha.post("/chats/allow-pdf-pages")
+    for pages in ([], [1, 1], [0], [1, 2, 3, 4, 5, 6]):
+        assert show(asha, pdf_id, pages)[0] == 422, pages
+    too_large = b64encode(b"\xff\xd8\xff" + bytes(2 * 1024 * 1024)).decode()
+    for wrong in ("%%%", b64encode(b"%PDF-1.7").decode(), too_large, 5, "é"):
+        page = {"page": 1, "picture": wrong}
+        body = {"text": "Explain", "pdf": {"pdf_id": pdf_id, "pages": [page]}}
+        assert asha.post("/chats/messages", json=body).status_code == 422
+    ravi = make_member("ravi@example.com")
+    ravi.post("/chats/turn-on")
+    ravi.post("/chats/allow-pdf-pages")
+    assert show(ravi, pdf_id, [1])[1]["code"] == "pdf_not_found"
+    assert model.seen == []

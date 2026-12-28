@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { post } from "@/lib/api";
 
-function useSwitch(path: string) {
+function useSwitch(path: string, then?: string) {
   const router = useRouter();
   const [busy, startSaving] = useTransition();
   const [problem, setProblem] = useState<string | null>(null);
@@ -15,7 +15,7 @@ function useSwitch(path: string) {
       setProblem(null);
       const result = await post(path);
       if (result.ok) {
-        router.replace("/chat");
+        if (then) router.replace(then);
         router.refresh();
       } else setProblem(result.message);
     });
@@ -36,7 +36,7 @@ export function TurnOn() {
 
 export function TurnOff() {
   const [sure, setSure] = useState(false);
-  const { busy, problem, press } = useSwitch("/chats/turn-off");
+  const { busy, problem, press } = useSwitch("/chats/turn-off", "/chat");
   if (!sure) {
     return (
       <Button look="quiet" onClick={() => setSure(true)}>

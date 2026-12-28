@@ -1,40 +1,7 @@
 import { expect, test, type Page } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { expectGoodPage, field, logInAsNewStudent } from "./helpers";
+import { choosePdf, expectGoodPage, field, logInAsNewStudent, makePdf } from "./helpers";
 
-/** A small real PDF with one line of text on each page. */
-function makePdf(lines: string[], padding = 0) {
-  const kids = lines.map((_, index) => `${4 + index * 2} 0 R`).join(" ");
-  const objects = [
-    "<< /Type /Catalog /Pages 2 0 R >>",
-    `<< /Type /Pages /Kids [${kids}] /Count ${lines.length} >>`,
-    "<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>",
-    ...lines.flatMap((line, index) => {
-      const drawing = `BT /F1 24 Tf 60 700 Td (${line}) Tj ET`;
-      return [
-        `<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R >> >> /Contents ${5 + index * 2} 0 R >>`,
-        `<< /Length ${drawing.length} >>\nstream\n${drawing}\nendstream`,
-      ];
-    }),
-    `<< /Length ${padding} >>\nstream\n${"x".repeat(padding)}\nendstream`,
-  ];
-  let text = "%PDF-1.7\n";
-  const starts = objects.map((object, index) => {
-    const start = text.length;
-    text += `${index + 1} 0 obj\n${object}\nendobj\n`;
-    return start;
-  });
-  const table = starts.map((start) => `${String(start).padStart(10, "0")} 00000 n \n`).join("");
-  const size = objects.length + 1;
-  text += `xref\n0 ${size}\n0000000000 65535 f \n${table}trailer\n<< /Size ${size} /Root 1 0 R >>\nstartxref\n${text.length}\n%%EOF`;
-  return Buffer.from(text, "latin1");
-}
-
-async function choose(page: Page, name: string, buffer: Buffer) {
-  // A person can only choose a file once this button works.
-  await expect(page.getByRole("button", { name: "Add a PDF" })).toBeEnabled();
-  await page.locator("input[type=file]").setInputFiles({ name, mimeType: "application/pdf", buffer });
-}
 const sheet = (page: Page) => page.locator("[data-page]").filter({ visible: true });
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
 
@@ -46,7 +13,7 @@ test("a student reads a PDF, writes notes and carries on where they stopped", as
   await expectGoodPage(page);
 
   const pdf = makePdf(["The cell", "The nucleus", "The membrane"]);
-  await choose(page, "Biology notes.pdf", pdf);
+  await choosePdf(page, "Biology notes.pdf", pdf);
   await expect(page.getByRole("heading", { level: 1, name: "Biology notes" })).toBeVisible();
   await expect(sheet(page)).toContainText("The cell");
   // The page is really drawn, not just its hidden words.
@@ -101,16 +68,16 @@ test("wrong, damaged and very large files are explained", async ({ page, request
   test.slow();
   await logInAsNewStudent(page, request);
   await page.goto("/learn/pdfs");
-  await choose(page, "photo.pdf", Buffer.from("not a pdf"));
+  await choosePdf(page, "photo.pdf", Buffer.from("not a pdf"));
   await expect(page.getByText("This file is not a PDF.")).toBeVisible();
-  await choose(page, "huge.pdf", Buffer.alloc(20 * 1024 * 1024 + 1));
+  await choosePdf(page, "huge.pdf", Buffer.alloc(20 * 1024 * 1024 + 1));
   await expect(page.getByText("This PDF is larger than 20 MB.")).toBeVisible();
   await expectGoodPage(page);
-  await choose(page, "damaged.pdf", Buffer.from("%PDF-1.7\nrubbish"));
+  await choosePdf(page, "damaged.pdf", Buffer.from("%PDF-1.7\nrubbish"));
   await expect(page.getByText("This PDF is damaged and can’t be opened.")).toBeVisible();
 
   await page.goto("/learn/pdfs");
-  await choose(page, "large.pdf", makePdf(["A large book"], 19 * 1024 * 1024));
+  await choosePdf(page, "large.pdf", makePdf(["A large book"], 19 * 1024 * 1024));
   // Handing over a file this large can take the test browser several seconds.
   await expect(sheet(page)).toContainText("A large book", { timeout: 30_000 });
 });

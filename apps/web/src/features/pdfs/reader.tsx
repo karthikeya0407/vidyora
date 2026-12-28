@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Notice } from "@/components/ui/notice";
 import { put } from "@/lib/api";
@@ -77,6 +78,11 @@ export function Reader({ pdf }: { pdf: Pdf }) {
           {file ? `Page ${page} of ${pages}` : !problem && "Opening your PDF"}
         </p>
         <Notice>{problem ?? (placeLost && "Your place could not be saved. Check your connection.")}</Notice>
+        {file && (
+          <Link href={`/chat?pdf=${pdf.id}&page=${page}`} className="inline-flex min-h-11 items-center text-lg font-semibold underline underline-offset-4">
+            Ask about this page
+          </Link>
+        )}
         {file && <PageView file={file} page={page} zoom={ZOOMS[zoom]} />}
       </div>
       <Notes pdfId={pdf.id} page={page} saved={pdf.notes} onGo={(to) => go(Math.min(to, pages))} />

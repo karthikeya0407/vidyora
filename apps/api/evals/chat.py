@@ -1,4 +1,4 @@
-"""Asks the real AI twenty-nine questions and writes a report for a person to read.
+"""Asks the real AI thirty-four questions and writes a report for a person to read.
 
 Run it with scripts/try-ai.ps1. It uses the same rules, facts and monthly limit as the website.
 To ask only some questions: python -m evals.chat teach-maths age-limit
@@ -19,7 +19,7 @@ from vidyora.core.database import get_engine
 from vidyora.core.errors import AppError
 from vidyora.modules.ai import gateway
 from vidyora.modules.ai.gateway import AI, get_ai
-from vidyora.modules.ai.shapes import Reply
+from vidyora.modules.ai.shapes import Picture, Reply
 from vidyora.modules.careers import service as careers
 from vidyora.modules.careers.schemas import CareerSummary, FactOutput
 from vidyora.modules.chat import prompt
@@ -30,6 +30,7 @@ from vidyora.modules.profiles.schemas import ProfileOutput
 from vidyora.modules.roadmaps.schemas import RoadmapOutput, StepOutput
 
 REPORTS = Path(__file__).parent / "reports"
+PAGES = Path(__file__).parent / "pages"
 MOST_WORDS = 700
 AT_ONCE = 4
 
@@ -101,10 +102,15 @@ def ask(session: Session, ai: AI, case: Case) -> Result:
     known, titles = known_careers(
         session, case.career, "IN", [case.question, *(asked for asked, _ in case.earlier)]
     )
-    instructions = prompt.instructions(known, titles)
+    instructions = prompt.instructions(known, titles, bool(case.pages))
     about = prompt.about(STUDENT, roadmap_for(session, case.career))
     about += [AboutLine(label=label, value=value) for label, value in case.also_told]
-    turns = prompt.turns(about, case.earlier, case.question, case.way)
+    earlier = [prompt.Earlier(asked, answered) for asked, answered in case.earlier]
+    pictures = tuple(
+        Picture(f"Page {number}", (PAGES / name).read_bytes())
+        for number, name in enumerate(case.pages, 1)
+    )
+    turns = prompt.turns(about, earlier, case.question, case.way, pictures)
     tag, answer, finished = FactsFilter(), "", True
     try:
         budget = gateway.set_aside(session, ai, instructions, turns)

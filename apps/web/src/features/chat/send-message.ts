@@ -1,6 +1,6 @@
 import type { ApiFailure } from "@/lib/api";
 import { readAnswer } from "@/lib/read-answer";
-import type { Way } from "./chat";
+import type { PagesToSend, Way } from "./chat";
 
 /** The chat's id is empty if the student stopped the answer and nothing was saved. */
 export type Sent = { ok: true; chatId: string | null } | ApiFailure;
@@ -11,6 +11,7 @@ export type Message = {
   way: Way | null;
   /** The answer to replace. Without it, this is a new message. */
   again?: string;
+  pdf?: PagesToSend | null;
 };
 
 const CUT_OFF =
@@ -18,14 +19,14 @@ const CUT_OFF =
 
 /** Sends a message and passes on the answer piece by piece. Never throws. */
 export async function sendMessage(
-  { chat_id, text, way, again }: Message,
+  { chat_id, text, way, again, pdf }: Message,
   onText: (text: string) => void,
   signal: AbortSignal,
   onStart?: (answerId: string) => void,
 ): Promise<Sent> {
   const [path, body] = again
     ? [`/chats/${chat_id}/again`, { turn_id: again, way }]
-    : ["/chats/messages", { chat_id, text, way }];
+    : ["/chats/messages", { chat_id, text, way, ...(pdf && { pdf: { pdf_id: pdf.pdf_id, pages: pdf.pages } }) }];
   const result = await readAnswer<{ chat_id: string | null }>(path, body, onText, signal, CUT_OFF, onStart);
   return result.ok ? { ok: true, chatId: result.done.chat_id } : result;
 }

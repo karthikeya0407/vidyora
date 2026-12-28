@@ -6,9 +6,16 @@ from typing import Literal, Protocol
 
 
 @dataclass(frozen=True)
+class Picture:
+    name: str  # what the AI should call it, such as "Page 5"
+    jpeg: bytes
+
+
+@dataclass(frozen=True)
 class Turn:
     role: Literal["user", "assistant"]
     text: str
+    pictures: tuple[Picture, ...] = ()  # only a student can show pictures
 
 
 @dataclass(frozen=True)

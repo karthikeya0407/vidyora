@@ -8,31 +8,36 @@ from uuid import UUID
 
 from sqlalchemy import delete, func, select
 from sqlalchemy.dialects.postgresql import insert
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session, selectinload, undefer
 
 from vidyora.core.errors import AppError
 from vidyora.modules.ai import gateway
 from vidyora.modules.ai.gateway import AI, COMPANY, SetAside
-from vidyora.modules.ai.shapes import Reply, Turn
+from vidyora.modules.ai.shapes import Picture, Reply, Turn
 from vidyora.modules.ai.stream import Listener
 from vidyora.modules.careers import service as careers
 from vidyora.modules.careers.models import Career, CareerFact
 from vidyora.modules.careers.schemas import FactOutput
 from vidyora.modules.chat import prompt, settings
 from vidyora.modules.chat.facts_tag import FactsFilter
-from vidyora.modules.chat.models import AIPermission, Chat, ChatSettings, ChatTurn
-from vidyora.modules.chat.prompt import KnownCareer
+from vidyora.modules.chat.models import AIPermission, Chat, ChatPage, ChatSettings, ChatTurn
+from vidyora.modules.chat.prompt import Earlier, KnownCareer
 from vidyora.modules.chat.schemas import (
+    MOST_PAGES,
     AgainInput,
     ChatFact,
     ChatHome,
     ChatOutput,
     ChatSummary,
     MessageInput,
+    PagesOutput,
+    PdfPagesInput,
     SettingsInput,
     TurnOutput,
     Way,
 )
+from vidyora.modules.pdfs import service as pdfs
+from vidyora.modules.pdfs.models import Pdf
 from vidyora.modules.profiles.service import get_profile
 from vidyora.modules.roadmaps.service import get_roadmap, steps_for
 
@@ -42,6 +47,9 @@ MOST_REMEMBERED = 30_000
 MOST_CAREERS = 4
 
 NOT_AGREED = AppError(403, "ai_not_agreed", "Turn on the AI before you ask.")
+PAGES_NOT_AGREED = AppError(
+    403, "pdf_pages_not_agreed", "Agree to show PDF pages to the AI before you send them."
+)
 ANSWER_CHANGED = AppError(
     409, "answer_changed", "This chat has changed. Open it again to see the newest messages."
 )
@@ -74,6 +82,8 @@ class Prepared:
     turns: list[Turn]
     fact_ids: list[str]
     budget: SetAside | None
+    # New pages to save with this question.
+    pdf: PdfPagesInput | None = None
     # The answer to replace, when the student asks for another one.
     again: UUID | None = None
 
@@ -93,6 +103,13 @@ def _find(session: Session, user_id: UUID, chat_id: UUID, lock: bool = False) ->
     return chat
 
 
+def _pages_of(turn: ChatTurn) -> PagesOutput | None:
+    if not turn.pages:
+        return None
+    pdf = turn.pages[0].pdf
+    return PagesOutput(pdf_id=pdf.id, title=pdf.title, pages=[one.page for one in turn.pages])
+
+
 def get_home(session: Session, user_id: UUID, ai: AI) -> ChatHome:
     chats = session.scalars(
         select(Chat)
@@ -101,11 +118,13 @@ def get_home(session: Session, user_id: UUID, ai: AI) -> ChatHome:
         .limit(CHATS_SHOWN)
     )
     chosen = settings.read(session, user_id)
+    permission = find_permission(session, user_id)
     return ChatHome(
         available=ai.available,
         practice=ai.practice,
         company=COMPANY,
-        agreed=find_permission(session, user_id) is not None,
+        agreed=permission is not None,
+        agreed_to_pdf_pages=bool(permission and permission.pdf_pages_agreed_at),
         about_you=[
             *prompt.about(get_profile(session, user_id), get_roadmap(session, user_id)),
             *settings.about(session, user_id, chosen),
@@ -138,6 +157,7 @@ def get_chat(session: Session, user_id: UUID, chat_id: UUID) -> ChatOutput:
                 stopped=turn.stopped,
                 helpful=turn.helpful,
                 facts=[facts[name] for name in turn.facts if name in facts],
+                pdf=_pages_of(turn),
             )
             for turn in chat.turns
         ],
@@ -155,10 +175,18 @@ def turn_on(session: Session, user_id: UUID) -> None:
         .values(user_id=user_id, company=COMPANY)
         .on_conflict_do_update(
             index_elements=[AIPermission.user_id],
-            set_={"company": COMPANY, "agreed_at": func.now()},
+            set_={"company": COMPANY, "agreed_at": func.now(), "pdf_pages_agreed_at": None},
             where=AIPermission.company != COMPANY,
         )
     )
+    session.commit()
+
+
+def allow_pdf_pages(session: Session, user_id: UUID) -> None:
+    permission = find_permission(session, user_id, lock=True)
+    if permission is None:
+        raise NOT_AGREED
+    permission.pdf_pages_agreed_at = permission.pdf_pages_agreed_at or func.now()
     session.commit()
 
 
@@ -207,9 +235,21 @@ def known_careers(
     return known, [career.title for career in every]
 
 
-def _remembered(turns: Sequence[ChatTurn], practice: bool) -> list[tuple[str, str]]:
+def _pictures(session: Session, turn: ChatTurn) -> tuple[Picture, ...]:
+    pages = session.scalars(
+        select(ChatPage)
+        .where(ChatPage.turn_id == turn.id, ChatPage.user_id == turn.user_id)
+        .options(undefer(ChatPage.picture))
+        .order_by(ChatPage.page)
+    )
+    return tuple(Picture(f"Page {one.page}", one.picture) for one in pages)
+
+
+def _remembered(
+    session: Session, turns: Sequence[ChatTurn], practice: bool, room_for_pages: int
+) -> list[Earlier]:
     """The latest part of the chat that fits. The real AI never sees practice answers."""
-    pairs: list[tuple[str, str]] = []
+    pairs: list[Earlier] = []
     room = MOST_REMEMBERED
     for turn in reversed(turns):
         if turn.practice and not practice:
@@ -217,13 +257,34 @@ def _remembered(turns: Sequence[ChatTurn], practice: bool) -> list[tuple[str, st
         room -= len(turn.question) + len(turn.answer)
         if room < 0 and pairs:  # the latest answer is always remembered
             break
-        pairs.append((turn.question, turn.answer))
+        question = turn.question
+        pictures: tuple[Picture, ...] = ()
+        if turn.pages:
+            room_for_pages -= len(turn.pages)
+            if room_for_pages >= 0:
+                pictures = _pictures(session, turn)
+            else:
+                numbers = ", ".join(str(one.page) for one in turn.pages)
+                question += f"\n\n(I showed you pages here that you no longer see: {numbers}.)"
+        pairs.append(Earlier(question, turn.answer, pictures))
     return pairs[::-1]
 
 
 def prepare(session: Session, user_id: UUID, ai: AI, data: MessageInput) -> Prepared:
     turns = _find(session, user_id, data.chat_id).turns if data.chat_id else []
-    return _prepare(session, user_id, ai, data.chat_id, turns, data.text, data.way)
+    new = (
+        tuple(Picture(f"Page {one.page}", one.picture) for one in data.pdf.pages)
+        if data.pdf
+        else ()
+    )
+    if data.pdf:
+        permission = find_permission(session, user_id)
+        if permission and permission.pdf_pages_agreed_at is None:
+            raise PAGES_NOT_AGREED
+        pdfs.get(session, user_id, data.pdf.pdf_id)  # it must be their own
+    return _prepare(
+        session, user_id, ai, data.chat_id, turns, data.text, data.way, pictures=new, pdf=data.pdf
+    )
 
 
 def prepare_again(
@@ -237,7 +298,18 @@ def prepare_again(
     # The AI sees its first answer, so that the new one is different. It never sees a sample.
     question = last.question if last.practice else prompt.AGAIN
     earlier = turns[:-1] if last.practice else turns
-    return _prepare(session, user_id, ai, chat_id, earlier, question, data.way, again=last.id)
+    pictures = _pictures(session, last) if last.practice else ()
+    return _prepare(
+        session,
+        user_id,
+        ai,
+        chat_id,
+        earlier,
+        question,
+        data.way,
+        again=last.id,
+        pictures=pictures,
+    )
 
 
 def _prepare(
@@ -249,31 +321,36 @@ def _prepare(
     question: str,
     way: Way | None,
     again: UUID | None = None,
+    pictures: tuple[Picture, ...] = (),
+    pdf: PdfPagesInput | None = None,
 ) -> Prepared:
     """Checks everything that could stop an answer, so problems appear before the first word."""
     if not ai.available:
         raise gateway.UNAVAILABLE
     if find_permission(session, user_id) is None:
         raise NOT_AGREED
-    earlier = _remembered(before, ai.practice)
+    earlier = _remembered(session, before, ai.practice, MOST_PAGES - len(pictures))
     profile, roadmap = get_profile(session, user_id), get_roadmap(session, user_id)
     known, titles = known_careers(
         session,
         roadmap.career.slug if roadmap.career else None,
         profile.place.country_code,
-        [question, *(asked for asked, _ in reversed(earlier))],
+        [question, *(one.question for one in reversed(earlier))],
     )
-    instructions = prompt.instructions(known, titles)
+    with_pages = bool(pictures) or any(one.pictures for one in earlier)
+    instructions = prompt.instructions(known, titles, with_pages)
     lines = [
         *prompt.about(profile, roadmap),
         *settings.about(session, user_id, settings.read(session, user_id)),
     ]
-    turns = prompt.turns(lines, earlier, question, way)
+    turns = prompt.turns(lines, earlier, question, way, pictures)
 
     # There is no limit per student. The monthly budget is what stops the costs.
     budget = gateway.set_aside(session, ai, instructions, turns)
     fact_ids = [f"{career.slug}/{fact.key}" for career in known for fact in career.facts]
-    return Prepared(user_id, chat_id, question, way, instructions, turns, fact_ids, budget, again)
+    return Prepared(
+        user_id, chat_id, question, way, instructions, turns, fact_ids, budget, pdf, again
+    )
 
 
 def write_answer(session: Session, ai: AI, job: Prepared, listener: Listener) -> dict[str, Any]:
@@ -333,6 +410,16 @@ def _save(
         turn = _find_turn(session, job.user_id, job.again)
     else:
         turn = ChatTurn(chat_id=chat.id, user_id=job.user_id, question=job.question)
+        if job.pdf and _still_there(session, job.pdf.pdf_id):
+            turn.pages = [
+                ChatPage(
+                    page=one.page,
+                    user_id=job.user_id,
+                    pdf_id=job.pdf.pdf_id,
+                    picture=one.picture,
+                )
+                for one in job.pdf.pages
+            ]
         session.add(turn)
     turn.answer = answer.strip()
     turn.facts = [name for name in job.fact_ids if name in named]
@@ -342,6 +429,12 @@ def _save(
     turn.helpful = None
     session.commit()
     return chat_id
+
+
+def _still_there(session: Session, pdf_id: UUID) -> bool:
+    """Keeps the PDF from being deleted until the answer is saved."""
+    query = select(Pdf.id).where(Pdf.id == pdf_id).with_for_update(read=True)
+    return session.scalar(query) is not None
 
 
 def _find_turn(session: Session, user_id: UUID, turn_id: UUID) -> ChatTurn:
