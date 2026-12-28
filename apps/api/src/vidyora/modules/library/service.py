@@ -11,6 +11,8 @@ from vidyora.core.errors import AppError
 from vidyora.modules.library.models import Resource, SavedResource
 from vidyora.modules.library.schemas import ResourceOutput, Wanted
 
+NOT_FOUND = AppError(404, "resource_not_found", "This resource is no longer in the library.")
+
 
 def find(session: Session, user_id: UUID, wanted: Wanted) -> list[ResourceOutput]:
     """Every word must appear in the title, publisher, description or subjects."""
@@ -37,9 +39,17 @@ def find(session: Session, user_id: UUID, wanted: Wanted) -> list[ResourceOutput
     ]
 
 
+def get(session: Session, user_id: UUID, resource_id: str) -> ResourceOutput:
+    resource = session.get(Resource, resource_id)
+    if resource is None:
+        raise NOT_FOUND
+    saved = session.get(SavedResource, (user_id, resource_id)) is not None
+    return ResourceOutput.model_validate(resource).model_copy(update={"saved": saved})
+
+
 def save(session: Session, user_id: UUID, resource_id: str, saved: bool) -> None:
     if session.get(Resource, resource_id) is None:
-        raise AppError(404, "resource_not_found", "This resource is no longer in the library.")
+        raise NOT_FOUND
     row = {"user_id": user_id, "resource_id": resource_id}
     if saved:
         session.execute(insert(SavedResource).values(**row).on_conflict_do_nothing())

@@ -1,5 +1,5 @@
 import { expect, test } from "vitest";
-import { readChoices, toQuery } from "./resource";
+import { playerOf, readChoices, toQuery } from "./resource";
 
 const careers = ["doctor", "cook"];
 
@@ -19,4 +19,15 @@ test("anything we don't offer in the address is ignored", () => {
 test("only what was chosen is sent to the backend", () => {
   const choices = readChoices({ q: "  mock & test ", kind: "practice", career: "doctor", saved: "yes" }, careers, null);
   expect(toQuery(choices)).toBe("q=mock+%26+test&kind=practice&career=doctor&saved=true");
+});
+
+test("only addresses of YouTube videos and lists get a player", () => {
+  expect(playerOf("https://www.youtube.com/watch?v=rfscVS0vtbw")).toBe(
+    "https://www.youtube-nocookie.com/embed/rfscVS0vtbw?autoplay=1&rel=0",
+  );
+  expect(playerOf("https://www.youtube.com/playlist?list=PL8dPuuaLjXtPH")).toBe(
+    "https://www.youtube-nocookie.com/embed/videoseries?list=PL8dPuuaLjXtPH&autoplay=1&rel=0",
+  );
+  expect(playerOf("https://example.com/watch?v=rfscVS0vtbw")).toBeNull();
+  expect(playerOf("https://www.youtube.com/watch?v=rfscVS0vtbw&x=1")).toBeNull();
 });

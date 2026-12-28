@@ -20,7 +20,7 @@ export default function LearnPage({ searchParams }: { searchParams: Promise<Lear
     <>
       <h1 className="type-display text-3xl sm:text-4xl">Learn</h1>
       <p className="mt-4 max-w-prose text-lg text-evergreen/85">
-        Free books, courses and practice papers for each career. The links open on the publishers’ own websites.
+        Free books, courses, videos and practice papers for each career. Videos play here. Everything else opens on the publisher’s own website.
       </p>
       <p className="mt-6">
         <Link href="/learn/pdfs" className={buttonStyle("quiet")}>
@@ -116,7 +116,7 @@ async function Library({ searchParams }: { searchParams: Promise<LearnSearch> })
                       <div>
                         <p>{resource.about}</p>
                         {resource.note && <p className="mt-1 text-evergreen/85">{resource.note}</p>}
-                        <p className="mt-1 text-base text-evergreen/75">Link checked on {day(resource.checked_on)}</p>
+                        <p className="mt-1 text-base text-evergreen/75">{resource.kind === "video" ? "Video" : "Link"} checked on {day(resource.checked_on)}</p>
                       </div>
                       <SaveButton path={`/library/${resource.id}/saved`} title={resource.title} saved={resource.saved} />
                     </li>

@@ -1,6 +1,7 @@
 export const KINDS = {
   textbook: "Textbooks",
   course: "Courses",
+  video: "Videos",
   practice: "Practice and past papers",
   syllabus: "Exam syllabuses",
   lab: "Virtual labs",
@@ -23,6 +24,17 @@ export type Resource = {
   steps: string[];
   saved: boolean;
 };
+
+/**
+ * The address of YouTube's player with fewer cookies. Null for an address we don't know, so nothing
+ * else can ever be shown in its place. "rel=0" keeps later suggestions on the same channel.
+ */
+export function playerOf(url: string) {
+  const [, video, list] =
+    url.match(/^https:\/\/www\.youtube\.com\/(?:watch\?v=([\w-]{11})|playlist\?list=([\w-]{12,50}))$/) ?? [];
+  if (!video && !list) return null;
+  return `https://www.youtube-nocookie.com/embed/${video ? `${video}?` : `videoseries?list=${list}&`}autoplay=1&rel=0`;
+}
 
 type Typed = string | string[] | undefined;
 export type LearnSearch = { q?: Typed; kind?: Typed; career?: Typed; saved?: Typed };

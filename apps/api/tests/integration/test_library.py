@@ -1,6 +1,7 @@
 """Study resources: they fit real steps, can be found, and saved ones stay private."""
 
 import json
+import re
 from collections.abc import Callable
 from typing import Any
 
@@ -60,8 +61,27 @@ def test_searching_and_filtering(asha: TestClient) -> None:
     for resource in find(asha, career="cook"):
         assert any(step.startswith("cook/") for step in resource["steps"])
     assert ids(asha, career="unknown") == []
-    for bad in [{"kind": "video"}, {"career": "a/b"}, {"q": "\x00"}, {"q": "x" * 101}]:
+    for bad in [{"kind": "film"}, {"career": "a/b"}, {"q": "\x00"}, {"q": "x" * 101}]:
         assert asha.get("/library", params=bad).status_code == 422
+
+
+def test_every_career_has_a_video_that_the_website_can_play(asha: TestClient) -> None:
+    for career in asha.get("/careers").json():
+        assert find(asha, career=career["slug"], kind="video"), career["slug"]
+    for video in find(asha, kind="video"):
+        assert re.fullmatch(
+            r"https://www\.youtube\.com/(watch\?v=[\w-]{11}|playlist\?list=PL[\w-]{10,40})",
+            video["url"],
+        ), video["id"]
+
+
+def test_one_resource_can_be_opened(asha: TestClient, new_client: Callable[[], TestClient]) -> None:
+    save(asha, "video-python")
+    video = asha.get("/library/video-python").json()
+    assert (video["kind"], video["saved"]) == ("video", True)
+    assert asha.get("/library/video-excel").json()["saved"] is False
+    assert asha.get("/library/unknown").status_code == 404
+    assert new_client().get("/library/video-python").status_code == 401
 
 
 def test_saving_and_removing(asha: TestClient) -> None:

@@ -16,7 +16,7 @@ class Resource(Base):
     __tablename__ = "resources"
     __table_args__ = (
         CheckConstraint(
-            "kind IN ('textbook', 'course', 'practice', 'syllabus', 'lab', 'guide')",
+            "kind IN ('textbook', 'course', 'practice', 'syllabus', 'lab', 'guide', 'video')",
             name="kind_known",
         ),
         CheckConstraint("url LIKE 'https://%'", name="url_secure"),

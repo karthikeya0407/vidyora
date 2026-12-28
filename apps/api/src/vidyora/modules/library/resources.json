@@ -1279,5 +1279,785 @@
     "steps": [
       "relationship-manager/nism"
     ]
+  },
+  {
+    "id": "video-biology",
+    "title": "Biology for Class 12",
+    "publisher": "Khan Academy India",
+    "url": "https://www.youtube.com/playlist?list=PL2ub1_oKCn7oqg7M8lXGzxVOKQra4gjmJ",
+    "kind": "video",
+    "about": "Short lessons on Class 12 topics such as inheritance and reproduction in plants.",
+    "subjects": [
+      "Biology"
+    ],
+    "note": "It covers some chapters, not the whole book.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "doctor/subjects",
+      "dentist/subjects",
+      "veterinarian/subjects",
+      "physiotherapist/subjects",
+      "nurse/join-bsc",
+      "pharmacist/bpharm"
+    ]
+  },
+  {
+    "id": "video-anatomy",
+    "title": "The human body",
+    "publisher": "CrashCourse",
+    "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtOAKed_MxxWBNaPno5h3Zs8",
+    "kind": "video",
+    "about": "How each part of the body works, one system at a time.",
+    "subjects": [
+      "Biology",
+      "Anatomy"
+    ],
+    "note": "Made in the United States, so some examples and names differ from Indian books.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "doctor/subjects",
+      "dentist/degree",
+      "physiotherapist/degree",
+      "nurse/join-bsc",
+      "nurse/join-gnm"
+    ]
+  },
+  {
+    "id": "video-chemistry",
+    "title": "Chemistry in short lessons",
+    "publisher": "CrashCourse",
+    "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtPHzzYuWy6fYEaX9mQQ8oGr",
+    "kind": "video",
+    "about": "The main ideas of chemistry, with experiments and drawings.",
+    "subjects": [
+      "Chemistry"
+    ],
+    "note": "Made in the United States, so some examples and names differ from Indian books.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "doctor/subjects",
+      "dentist/subjects",
+      "veterinarian/subjects",
+      "pharmacist/bpharm",
+      "pharmacist/dpharm"
+    ]
+  },
+  {
+    "id": "video-physics-start",
+    "title": "Units and measurement for Class 11",
+    "publisher": "Khan Academy India",
+    "url": "https://www.youtube.com/playlist?list=PL2ub1_oKCn7omHGRZEas5dIY5j9VoXk6R",
+    "kind": "video",
+    "about": "The first steps of Class 11 physics, from the NCERT chapter.",
+    "subjects": [
+      "Physics"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "pilot/subjects",
+      "physiotherapist/subjects",
+      "air-force-agniveer/online-test",
+      "navy-agniveer/entrance-test"
+    ]
+  },
+  {
+    "id": "video-physics",
+    "title": "Physics in short lessons",
+    "publisher": "CrashCourse",
+    "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtN0ge7yDk_UA0ldZJdhwkoV",
+    "kind": "video",
+    "about": "Motion, energy, electricity and light, with drawings.",
+    "subjects": [
+      "Physics"
+    ],
+    "note": "Made in the United States, so some examples and names differ from Indian books.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "pilot/subjects",
+      "mechanical-engineer/degree",
+      "civil-engineer/degree",
+      "architect/subjects",
+      "software-developer/btech"
+    ]
+  },
+  {
+    "id": "video-class-10-science",
+    "title": "Magnets and electric current for Class 10",
+    "publisher": "Khan Academy India",
+    "url": "https://www.youtube.com/playlist?list=PL2ub1_oKCn7pI6vsXHpGXhf2A3A2yMZTu",
+    "kind": "video",
+    "about": "One chapter of Class 10 science, useful before an electrical course.",
+    "subjects": [
+      "Science",
+      "Physics"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "electrician/ready",
+      "motor-mechanic/ready"
+    ]
+  },
+  {
+    "id": "video-class-10-statistics",
+    "title": "Statistics for Class 10",
+    "publisher": "Khan Academy India",
+    "url": "https://www.youtube.com/playlist?list=PL2ub1_oKCn7qRKIOBLBG0khRs6obiQ-6R",
+    "kind": "video",
+    "about": "Mean, median and mode, from the NCERT chapter.",
+    "subjects": [
+      "Mathematics",
+      "Statistics"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "ssc-officer/tier-1",
+      "data-analyst/degree",
+      "navy-agniveer/entrance-test"
+    ]
+  },
+  {
+    "id": "video-ratios",
+    "title": "What a ratio is",
+    "publisher": "Khan Academy",
+    "url": "https://www.youtube.com/watch?v=bIKmw0aTmYc",
+    "kind": "video",
+    "about": "A first lesson on ratios, which many exams ask about.",
+    "subjects": [
+      "Mathematics"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "bank-clerk/prelims",
+      "ssc-clerk/tier-1",
+      "railway-staff/first-test",
+      "central-police-constable/exam",
+      "telangana-police-constable/first-test",
+      "soldier/exam",
+      "bank-officer/prelims",
+      "sbi-officer/prelims",
+      "ssc-officer/tier-1"
+    ]
+  },
+  {
+    "id": "video-grammar",
+    "title": "English grammar from the start",
+    "publisher": "Khan Academy",
+    "url": "https://www.youtube.com/playlist?list=PLSQl0a2vh4HAbVPn5Gbugtg1o5hfdzEH1",
+    "kind": "video",
+    "about": "Nouns, verbs and sentences, in small steps.",
+    "subjects": [
+      "English"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "bank-clerk/prelims",
+      "ssc-clerk/tier-1",
+      "railway-staff/first-test",
+      "central-police-constable/exam",
+      "telangana-police-constable/first-test",
+      "soldier/exam",
+      "bank-officer/prelims",
+      "sbi-officer/prelims",
+      "ssc-officer/tier-1",
+      "advocate/clat"
+    ]
+  },
+  {
+    "id": "video-calculus",
+    "title": "The ideas behind calculus",
+    "publisher": "3Blue1Brown",
+    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDMsr9K-rj53DwVRMYO3t5Yr",
+    "kind": "video",
+    "about": "Pictures that show what calculus means, before the formulas.",
+    "subjects": [
+      "Mathematics"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "mechanical-engineer/degree",
+      "civil-engineer/degree",
+      "software-developer/btech",
+      "data-scientist/qualifier"
+    ]
+  },
+  {
+    "id": "video-linear-algebra",
+    "title": "The ideas behind linear algebra",
+    "publisher": "3Blue1Brown",
+    "url": "https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab",
+    "kind": "video",
+    "about": "Vectors and matrices, shown as moving pictures.",
+    "subjects": [
+      "Mathematics"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "data-scientist/qualifier",
+      "software-developer/btech"
+    ]
+  },
+  {
+    "id": "video-statistics-course",
+    "title": "Statistics, a full course",
+    "publisher": "freeCodeCamp",
+    "url": "https://www.youtube.com/watch?v=xxpc-HPKN28",
+    "kind": "video",
+    "about": "A long university-level lesson on the statistics used in data work.",
+    "subjects": [
+      "Statistics",
+      "Data"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "data-scientist/qualifier",
+      "data-analyst/course"
+    ]
+  },
+  {
+    "id": "video-cs50",
+    "title": "CS50 lectures from 2024",
+    "publisher": "CS50, Harvard University",
+    "url": "https://www.youtube.com/playlist?list=PLhQjrBD2T381WAHyx1pq-sBfykqMBI7V4",
+    "kind": "video",
+    "about": "The lectures of a well-known first course in computer science.",
+    "subjects": [
+      "Computer science"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "software-developer/btech",
+      "software-developer/bca",
+      "web-developer/bca"
+    ]
+  },
+  {
+    "id": "video-python",
+    "title": "Python for beginners, a full course",
+    "publisher": "freeCodeCamp",
+    "url": "https://www.youtube.com/watch?v=rfscVS0vtbw",
+    "kind": "video",
+    "about": "Write your first programs, step by step.",
+    "subjects": [
+      "Python",
+      "Computer science"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "data-analyst/python",
+      "software-developer/bca",
+      "data-scientist/apply-iitm"
+    ]
+  },
+  {
+    "id": "video-python-mit",
+    "title": "Computer science with Python",
+    "publisher": "Massachusetts Institute of Technology (MIT)",
+    "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63WbdFxL8giv4yhgdMGaZNA",
+    "kind": "video",
+    "about": "The classroom lectures of a first programming course from 2016.",
+    "subjects": [
+      "Python",
+      "Computer science"
+    ],
+    "note": "Some tools have changed since 2016. The ideas have not.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "software-developer/btech"
+    ]
+  },
+  {
+    "id": "video-html",
+    "title": "HTML, a full course",
+    "publisher": "freeCodeCamp",
+    "url": "https://www.youtube.com/watch?v=pQN-pnXPaVg",
+    "kind": "video",
+    "about": "Build the structure of a web page.",
+    "subjects": [
+      "Web development"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "web-developer/course",
+      "web-developer/pages"
+    ]
+  },
+  {
+    "id": "video-css",
+    "title": "CSS, a full course",
+    "publisher": "freeCodeCamp",
+    "url": "https://www.youtube.com/watch?v=1Rs2ND1ryYc",
+    "kind": "video",
+    "about": "Give web pages their colours, spacing and layout.",
+    "subjects": [
+      "Web development",
+      "Design"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "web-developer/pages"
+    ]
+  },
+  {
+    "id": "video-javascript",
+    "title": "JavaScript, a full course",
+    "publisher": "freeCodeCamp",
+    "url": "https://www.youtube.com/watch?v=PkZNo7MFNFg",
+    "kind": "video",
+    "about": "Make web pages react to people.",
+    "subjects": [
+      "Web development"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "web-developer/javascript"
+    ]
+  },
+  {
+    "id": "video-git",
+    "title": "Git and GitHub, a short course",
+    "publisher": "freeCodeCamp",
+    "url": "https://www.youtube.com/watch?v=RGOj5yH7evk",
+    "kind": "video",
+    "about": "Keep your code safe and show it to others.",
+    "subjects": [
+      "Web development",
+      "Computer science"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "web-developer/work",
+      "software-developer/bca",
+      "data-analyst/project"
+    ]
+  },
+  {
+    "id": "video-excel",
+    "title": "Microsoft Excel, a full course",
+    "publisher": "freeCodeCamp",
+    "url": "https://www.youtube.com/watch?v=Vl0H-qTclOg",
+    "kind": "video",
+    "about": "Tables, formulas and charts from the beginning.",
+    "subjects": [
+      "Excel",
+      "Data"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "data-analyst/spreadsheets",
+      "data-analyst/charts"
+    ]
+  },
+  {
+    "id": "video-sql",
+    "title": "SQL databases, a full course",
+    "publisher": "freeCodeCamp",
+    "url": "https://www.youtube.com/watch?v=HXV3zeQKqGY",
+    "kind": "video",
+    "about": "Ask a database for exactly the facts you need.",
+    "subjects": [
+      "Data",
+      "Computer science"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "data-analyst/course"
+    ]
+  },
+  {
+    "id": "video-design",
+    "title": "Design a screen in Figma",
+    "publisher": "freeCodeCamp",
+    "url": "https://www.youtube.com/watch?v=c9Wg6Cb_YlU",
+    "kind": "video",
+    "about": "Plan and draw an app, from a rough sketch to a finished design.",
+    "subjects": [
+      "Design"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "designer/other-colleges",
+      "web-developer/work"
+    ]
+  },
+  {
+    "id": "video-engineering",
+    "title": "What engineers do",
+    "publisher": "CrashCourse",
+    "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtO4A_tL6DLZRotxEb114cMR",
+    "kind": "video",
+    "about": "A short look at each kind of engineering and its main ideas.",
+    "subjects": [
+      "Engineering"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "mechanical-engineer/degree",
+      "mechanical-engineer/diploma",
+      "civil-engineer/degree",
+      "civil-engineer/diploma"
+    ]
+  },
+  {
+    "id": "video-concrete",
+    "title": "Fresh concrete, one lecture",
+    "publisher": "NPTEL, IITs and IISc",
+    "url": "https://www.youtube.com/watch?v=bE9M_vTHBac",
+    "kind": "video",
+    "about": "One lecture from an IIT course on building materials.",
+    "subjects": [
+      "Civil engineering"
+    ],
+    "note": "An older recording. Check today’s building standards too.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "civil-engineer/degree",
+      "civil-engineer/diploma"
+    ]
+  },
+  {
+    "id": "video-vehicles",
+    "title": "How vehicles work",
+    "publisher": "NPTEL, IIT Madras",
+    "url": "https://www.youtube.com/playlist?list=PLyqSpQzTE6M9G2SNxKfsVEjcM9MlJau4F",
+    "kind": "video",
+    "about": "A college course on engines and the other parts of a vehicle.",
+    "subjects": [
+      "Mechanical engineering",
+      "Motor vehicles"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "mechanical-engineer/degree",
+      "motor-mechanic/next-choice"
+    ]
+  },
+  {
+    "id": "video-mmv-valves",
+    "title": "Adjust the valve clearance of an engine",
+    "publisher": "National Instructional Media Institute (NIMI)",
+    "url": "https://www.youtube.com/watch?v=hIsGmVlmWHU",
+    "kind": "video",
+    "about": "A workshop job from the ITI course, shown by a trainer.",
+    "subjects": [
+      "Motor vehicles"
+    ],
+    "note": "Do this only in a workshop with your trainer.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "motor-mechanic/course"
+    ]
+  },
+  {
+    "id": "video-mmv-start",
+    "title": "Start an engine and set its slow speed",
+    "publisher": "National Instructional Media Institute (NIMI)",
+    "url": "https://www.youtube.com/watch?v=_AA5nAof3pA",
+    "kind": "video",
+    "about": "A workshop job from the ITI course, shown by a trainer.",
+    "subjects": [
+      "Motor vehicles"
+    ],
+    "note": "Do this only in a workshop with your trainer.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "motor-mechanic/course"
+    ]
+  },
+  {
+    "id": "video-electrician",
+    "title": "Practical jobs for electricians",
+    "publisher": "National Instructional Media Institute (NIMI)",
+    "url": "https://www.youtube.com/playlist?list=PLikJAA50fmg6nqUxHB2rtLfDabXql_bXQ",
+    "kind": "video",
+    "about": "Wires, fuses, earthing and batteries, from the ITI course.",
+    "subjects": [
+      "Electrical work"
+    ],
+    "note": "Never try these at home. Mains electricity can kill.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "electrician/course"
+    ]
+  },
+  {
+    "id": "video-food-safety",
+    "title": "Five keys to safer food",
+    "publisher": "World Health Organization (WHO)",
+    "url": "https://www.youtube.com/watch?v=ONkKy68HEIM",
+    "kind": "video",
+    "about": "A short film on keeping food clean and safe.",
+    "subjects": [
+      "Cooking",
+      "Food safety"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "cook/ready",
+      "cook/course",
+      "hotel-manager/degree"
+    ]
+  },
+  {
+    "id": "video-nursing",
+    "title": "Nursing skills shown by a teacher",
+    "publisher": "Open RN, WisTech Open",
+    "url": "https://www.youtube.com/playlist?list=PLyzTdm5SU2ATCQAYUhPoQRLU5T6o16peZ",
+    "kind": "video",
+    "about": "Blood pressure, gloves, oxygen and other skills.",
+    "subjects": [
+      "Nursing"
+    ],
+    "note": "For nursing students. Made in the United States, so follow your own college’s method.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "nurse/join-bsc",
+      "nurse/join-gnm"
+    ]
+  },
+  {
+    "id": "video-pilot",
+    "title": "Ground school for pilots",
+    "publisher": "Massachusetts Institute of Technology (MIT)",
+    "url": "https://www.youtube.com/playlist?list=PLUl4u3cNGP63cUdAG3v311Vl72ozOiK25",
+    "kind": "video",
+    "about": "How planes fly, weather and finding the way, from a course in 2019.",
+    "subjects": [
+      "Aviation"
+    ],
+    "note": "The rules in it are for the United States. For India, follow the DGCA.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "pilot/training"
+    ]
+  },
+  {
+    "id": "video-constitution",
+    "title": "The Constitution and public administration",
+    "publisher": "NPTEL, IIT Madras",
+    "url": "https://www.youtube.com/playlist?list=PLyqSpQzTE6M-Zj2GBVpJ3c7cfvMTcKrPL",
+    "kind": "video",
+    "about": "A college course on how India is governed.",
+    "subjects": [
+      "Law",
+      "General studies"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "advocate/enrol",
+      "ias-officer/prelims",
+      "ias-officer/mains",
+      "ips-officer/prelims",
+      "ips-officer/mains"
+    ]
+  },
+  {
+    "id": "video-economics",
+    "title": "Economics in short lessons",
+    "publisher": "CrashCourse",
+    "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtPNZwz5_o_5uirJ8gQXnhEO",
+    "kind": "video",
+    "about": "Prices, jobs, banks and trade, with everyday examples.",
+    "subjects": [
+      "Economics"
+    ],
+    "note": "Made in the United States, so some examples and names differ from Indian books.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "ias-officer/prelims",
+      "ips-officer/prelims",
+      "bank-officer/mains",
+      "sbi-officer/mains",
+      "chartered-accountant/foundation",
+      "relationship-manager/degree"
+    ]
+  },
+  {
+    "id": "video-accounting",
+    "title": "What financial accounting is",
+    "publisher": "NPTEL, IIT Madras",
+    "url": "https://www.youtube.com/watch?v=jhtVVJxbPU0",
+    "kind": "video",
+    "about": "The first lesson of a college course on accounts.",
+    "subjects": [
+      "Accountancy"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "chartered-accountant/foundation",
+      "relationship-manager/degree"
+    ]
+  },
+  {
+    "id": "video-securities",
+    "title": "How the securities market works",
+    "publisher": "National Institute of Securities Markets (NISM)",
+    "url": "https://www.youtube.com/watch?v=taw5xqlm25U",
+    "kind": "video",
+    "about": "A talk for beginners about shares and other investments.",
+    "subjects": [
+      "Finance"
+    ],
+    "note": "This is for learning. It is not advice on where to put money.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "relationship-manager/nism"
+    ]
+  },
+  {
+    "id": "video-marketing",
+    "title": "Strategic marketing, first lecture",
+    "publisher": "NPTEL, IITs and IISc",
+    "url": "https://www.youtube.com/watch?v=lGjQkqgN95w",
+    "kind": "video",
+    "about": "The first lecture of an IIT Kanpur course.",
+    "subjects": [
+      "Marketing",
+      "Management"
+    ],
+    "note": "An older recording.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "marketing-officer/mba",
+      "marketing-officer/degree"
+    ]
+  },
+  {
+    "id": "video-hr",
+    "title": "What human resource management covers",
+    "publisher": "NPTEL, IITs and IISc",
+    "url": "https://www.youtube.com/watch?v=Fa8E3tCDIpo",
+    "kind": "video",
+    "about": "The first lecture of an IIT Kharagpur course.",
+    "subjects": [
+      "Human resources",
+      "Management"
+    ],
+    "note": "An older recording.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "hr-officer/postgraduate",
+      "hr-officer/degree"
+    ]
+  },
+  {
+    "id": "video-psychology",
+    "title": "Psychology in short lessons",
+    "publisher": "CrashCourse",
+    "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtOPRKzVLY0jJY-uHOH9KVU6",
+    "kind": "video",
+    "about": "How people learn, remember, feel and grow up.",
+    "subjects": [
+      "Psychology",
+      "Teaching"
+    ],
+    "note": "Some lessons talk about mental illness.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "school-teacher/pass-tet",
+      "hr-officer/postgraduate"
+    ]
+  },
+  {
+    "id": "video-interview",
+    "title": "How to do well in an interview",
+    "publisher": "CrashCourse",
+    "url": "https://www.youtube.com/watch?v=BssdOyLB2GU",
+    "kind": "video",
+    "about": "What to prepare and how to answer.",
+    "subjects": [
+      "Interviews",
+      "Communication"
+    ],
+    "note": "Made for company jobs. Government interviews are more formal.",
+    "checked_on": "2026-12-28",
+    "steps": [
+      "bank-officer/interview",
+      "sbi-officer/interview",
+      "hr-officer/interview",
+      "marketing-officer/interview",
+      "ias-officer/interview",
+      "ips-officer/interview",
+      "relationship-manager/apply",
+      "school-teacher/apply",
+      "web-developer/work"
+    ]
+  },
+  {
+    "id": "video-speaking",
+    "title": "How to speak with confidence",
+    "publisher": "CrashCourse",
+    "url": "https://www.youtube.com/watch?v=sjdxUiAJ0UQ",
+    "kind": "video",
+    "about": "Simple ways to be calm and clear in front of people.",
+    "subjects": [
+      "Communication"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "hotel-manager/degree",
+      "school-teacher/apply",
+      "advocate/enrol",
+      "relationship-manager/apply"
+    ]
+  },
+  {
+    "id": "video-study-skills",
+    "title": "How to study well",
+    "publisher": "CrashCourse",
+    "url": "https://www.youtube.com/playlist?list=PL8dPuuaLjXtNcAJRf3bE1IJU6nMfHj86W",
+    "kind": "video",
+    "about": "Notes, memory, planning and staying calm before a test.",
+    "subjects": [
+      "Study skills"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "college-lecturer/net",
+      "chartered-accountant/foundation",
+      "advocate/clat",
+      "ssc-officer/tier-1"
+    ]
+  },
+  {
+    "id": "video-brain",
+    "title": "How your brain gets better with practice",
+    "publisher": "Khan Academy",
+    "url": "https://www.youtube.com/watch?v=rf8FX2sI3gU",
+    "kind": "video",
+    "about": "Why hard work changes what you can do.",
+    "subjects": [
+      "Study skills",
+      "Teaching"
+    ],
+    "note": null,
+    "checked_on": "2026-12-28",
+    "steps": [
+      "school-teacher/pass-tet",
+      "soldier/ready"
+    ]
   }
 ]

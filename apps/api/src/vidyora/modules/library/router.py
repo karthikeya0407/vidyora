@@ -18,6 +18,11 @@ def find(
     return service.find(session, user.id, wanted)
 
 
+@router.get("/{resource_id}")
+def get(resource_id: str, user: CurrentUser, session: DatabaseSession) -> ResourceOutput:
+    return service.get(session, user.id, resource_id)
+
+
 @router.put("/{resource_id}/saved", status_code=204)
 def save(resource_id: str, data: SaveInput, user: CurrentUser, session: DatabaseSession) -> None:
     service.save(session, user.id, resource_id, data.saved)

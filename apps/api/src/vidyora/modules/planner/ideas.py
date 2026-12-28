@@ -34,7 +34,7 @@ WRITING_IN = {
     "ips-officer": ("essay", "precis", "reading"),
 }
 KINDS_FOR = {
-    "videos": ("course",),
+    "videos": ("video", "course"),
     "reading": ("textbook", "guide"),
     "practice": ("practice",),
     "projects": ("lab",),
@@ -46,6 +46,7 @@ WHAT_TO_DO = {
     "syllabus": "Read the syllabus",
     "lab": "Try an experiment",
     "guide": "Read",
+    "video": "Watch",
 }
 
 READING = (WHAT_TO_DO["textbook"], "Read on")
@@ -286,6 +287,7 @@ def _add_study(
         if order.keys() & set(resource.steps)
         # Once is enough for a syllabus.
         and not (resource.kind == "syllabus" and f"resource:{resource.id}" in done)
+        and not _is_short_video(resource)
     ]
     useful.sort(key=lambda one: (place(one), one.kind != "syllabus", one.kind not in liked))
     ideas.study += [
@@ -293,7 +295,7 @@ def _add_study(
             f"resource:{one.id}",
             f"{WHAT_TO_DO[one.kind]}: {one.title}",
             f"For your roadmap step “{steps[place(one)].heading}”. From {one.publisher}.",
-            one.url,
+            f"/learn/videos/{one.id}" if one.kind == "video" else one.url,
             15 if one.kind == "syllabus" else LONGEST,
         )
         for one in useful
@@ -310,6 +312,15 @@ def _add_study(
                     "/roadmap",
                 ),
             )
+
+
+def _is_short_video(resource: ResourceOutput) -> bool:
+    """One lesson would leave study time empty. A list of videos or a full course fills it."""
+    return (
+        resource.kind == "video"
+        and "list=" not in resource.url
+        and "course" not in resource.title.lower()
+    )
 
 
 def _add_pdf(ideas: Ideas, session: Session, user_id: UUID) -> None:

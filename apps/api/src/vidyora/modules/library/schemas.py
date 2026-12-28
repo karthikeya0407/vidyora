@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, StringConstraints
 
-Kind = Literal["textbook", "course", "practice", "syllabus", "lab", "guide"]
+Kind = Literal["textbook", "course", "practice", "syllabus", "lab", "guide", "video"]
 Slug = Annotated[str, StringConstraints(pattern=r"^[a-z0-9-]{1,60}$")]
 
 

@@ -401,3 +401,19 @@ def test_a_project_waits_for_an_exam_and_is_forgotten_after_two_weeks(
     with engine.begin() as connection:
         connection.execute(text("UPDATE project_works SET changed_at = now() - interval '15 days'"))
     assert not project_tasks(plan(asha, MONDAY + timedelta(days=1)))
+
+
+def test_a_student_who_likes_videos_gets_them_and_they_play_here(asha: TestClient) -> None:
+    asha.post("/careers/data-analyst/goal")
+    asha.put("/profile/learning", json={"language": "English", "learning_styles": ["videos"]})
+    videos = [task for task in plan(asha)["tasks"] if task["title"].startswith("Watch: ")]
+    assert videos
+    assert all(task["link"].startswith("/learn/videos/video-") for task in videos)
+
+
+def test_short_videos_do_not_make_the_day_shorter(asha: TestClient) -> None:
+    for number in range(5):
+        today = plan(asha, MONDAY + timedelta(days=number))
+        assert "Watch: What a ratio is" not in titles(today)
+        finish_all(asha)
+    assert total(plan(asha, MONDAY)) == 60

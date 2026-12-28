@@ -63,11 +63,11 @@ Last updated: 26 December 2026
 | Step | Status | Evidence |
 |---|---|---|
 | 3.1 Resource library matched to roadmap steps: search, filters, saving | Completed, tested | `test_library.py`, `resource.test.ts` and 2 browser journeys on desktop and phone sizes |
-| 3.2 Videos | Not started | Needs a free YouTube key from Google |
+| 3.2 Videos | Completed, tested | 42 chosen videos and lists, no YouTube key needed. `test_library.py`, `test_planner.py`, `resource.test.ts` and 1 browser journey on desktop and phone sizes (`videos.spec.ts`) |
 | 3.3 PDF reading, notes, progress and uploads | Completed, tested | `test_pdfs.py`, `pdf.test.ts` and 2 browser journeys on desktop and phone sizes |
 
-- 65 free resources, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
-- Every link was opened on 26 December 2026. We checked what each page offers, **not every lesson or book inside it**. Nothing reminds us to check the links again yet.
+- 65 free resources and 42 videos, in `apps/api/src/vidyora/modules/library/resources.json`. After editing it, run `scripts/start.ps1` to load the changes. It refuses to load if a resource names a roadmap step that does not exist.
+- Every link of the 65 was opened on 26 December 2026. For the videos, see "Videos" below. We checked what each page offers, **not every lesson or book inside it**. Nothing reminds us to check the links again yet.
 - We only link to resources. Nothing is copied, so each publisher's own licence applies on its own site. We do not show licence names yet.
 - Every career has at least one resource. Steps such as registering or a medical test have none, because there is nothing to study.
 - Syllabuses and brochures for one year say so in a note, and must be replaced when the next one comes out.
@@ -132,7 +132,7 @@ Last updated: 26 December 2026
 - **Own tasks:** today's plan makes room for them. If they are longer than the study time, the day is longer too. Unfinished ones move to the next study day until they are finished or removed. At most 30 can wait at once.
 - **Exam date:** the student types it, and VIDYORA does not check it. In the last 30 days practice gets two thirds of the time instead of half. The day before is a third shorter, and nothing new is planned on the exam day. Only one exam can be saved.
 - **What comes first** changes how the time is shared, never the total. It counts more than the exam date.
-- **Not included yet:** reminders (they need a real email service), several exams and videos.
+- **Not included yet:** reminders (they need a real email service), several exams.
 - **Nobody has used these plans for real study yet**, so the lengths and the order are our own judgement. Ask a teacher and a few students.
 
 ### Skill Passport
@@ -223,6 +223,17 @@ Last updated: 26 December 2026
 - One column of plain text, because some employers read resumes with a program. We did not test it with any such program.
 - On phones the menu has no space for it, so the Skills page opens it.
 - **Not included yet:** more designs, several resumes, a Word file, cover letters and help from the AI with wording. **Nobody who hires people has looked at it yet.**
+
+## Videos
+
+- **42 videos and video lists**, in the study library (`modules/library/resources.json`, kind "video"). Every one of the 39 careers has at least one. So search, saving and the roadmap include them. The daily plan uses only the lists and full courses, because one short lesson would leave study time empty.
+- **We choose them ourselves, so no YouTube key is needed** and students cannot search all of YouTube here. A key would only add searching. That is safer for students under 18.
+- With YouTube's public oEmbed address we checked that each one exists, may be shown on other websites, and comes from the publisher's own channel. **We did not watch them, and no teacher has reviewed them.** The page says that a teacher has not.
+- **Nothing is asked from YouTube until the student presses play.** The player uses `youtube-nocookie.com`. After that, YouTube learns the student's internet address and may show ads. We cannot stop the ads. Mention this in the privacy page before launch.
+- Leaving the page stops the video.
+- Most are in English. Some are from the United States, and the page says so. A video can disappear at any time, so check the list again every few months, together with the library links.
+- The browser tests use a stand-in for the player. We looked at the real player with two videos, in Edge only. **Try it on a real phone:** the test browser's imitation of a sharp phone screen draws the video too small, although the player gets the full width.
+- **Not included yet:** videos in Indian languages, the length of each video, and remembering what a student has watched.
 
 ## PDF reader
 
