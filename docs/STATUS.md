@@ -28,7 +28,7 @@ Last updated: 26 December 2026
 |---|---|---|
 | 2.1 Career explorer: search, career pages with official sources, choosing a goal | Completed, tested | New backend tests in `test_careers.py` and `test_jobs.py`; 4 browser journeys on desktop and phone sizes |
 | 2.2 Roadmap from official steps: marking steps, next step on the dashboard | Completed, tested | New backend tests in `test_roadmaps.py`; 3 browser journeys on desktop and phone sizes |
-| 2.3 AI chat for studies and roadmaps | **Built, real AI not connected yet** | Works with practice answers. `test_chat.py`, `test_claude.py`, `chat.test.tsx` and 4 browser journeys on desktop and phone sizes. The quality of real answers has not been tested |
+| 2.3 AI chat for studies and roadmaps | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py`, `test_claude.py`, `chat.test.tsx` and 4 browser journeys on desktop and phone sizes. 29 of 29 test questions passed, and every answer was read |
 
 - Thirty-nine careers so far, with rules for India only. They are in `apps/api/src/vidyora/modules/careers/careers.json`. After editing it, run `scripts/start.ps1` to load the changes.
 - Each requirement was read in an official document on 26 December 2026. What we could not confirm is listed on the career's own page. **Facts must be read again at least once a year**; nothing reminds us to do this yet.
@@ -80,7 +80,7 @@ Last updated: 26 December 2026
 |---|---|---|
 | 4.1 Short practice tests: four subjects, clock, explained results, weak topics | Completed, tested | `test_practice.py`, `practice.test.tsx` and browser journeys on desktop and phone sizes |
 | 4.2 Full-length exams: IBPS officer and clerk, SSC graduate and clerk | Completed, tested | The same files. Rules in `exams.py` |
-| 4.3 Assignments and feedback | **Built, real feedback not tested yet** | Works with a sample. `test_assignments.py`, `test_feedback_eval.py`, `assignment.test.ts` and a browser journey on desktop and phone sizes |
+| 4.3 Assignments and feedback | **Completed, tested with the real AI on 28 December 2026** | `test_assignments.py`, `test_feedback_eval.py`, `assignment.test.ts` and a browser journey on desktop and phone sizes |
 
 - 254 questions (maths 72, reasoning 72, English 60, general awareness 50) in `apps/api/src/vidyora/modules/practice/questions.json`. We wrote them ourselves; none comes from a past paper. A script also worked out the number answers and solved most seating puzzles. **No teacher has checked them yet**, but on 26 December 2026 each of the 50 general awareness answers was checked against a trusted source (government, NCERT, NIOS, NASA and others). No answer was wrong; two explanations were reworded. The source is saved with each question and shown in the results.
 - The number of questions, marks, minutes and the quarter mark lost for a wrong answer were read in the official 2026 notices on 26 December 2026. **Check them again when the 2027 notices come.** A finished test keeps the rules it was taken with.
@@ -99,14 +99,14 @@ Last updated: 26 December 2026
 - A draft saves one second after the student stops typing, and when they leave. If the same task is open in two windows, the last one to save wins. A version that was handed in never changes.
 - **Feedback uses the same permission, company and monthly limit as the chat.** Only the task and the answer are sent. Turning the AI off keeps the writing and its feedback; students can delete each version.
 - Without a key, feedback is a sample that says no AI has read the writing. When the real AI is connected, students can replace the sample.
-- Before students use real feedback, run `scripts/try-ai.ps1` and **read the feedback report**. It has good, average, weak, copied, wrong, off-topic, rule-breaking and unsafe answers. **Not run yet: it needs the key.**
+- Before students use real feedback, run `scripts/try-ai.ps1` and **read the feedback report**. It has good, average, weak, copied, wrong, off-topic, rule-breaking and unsafe answers. Run on 28 December 2026: 8 of 8 passed, and all were read. It was fair and kind, but it does not correct every small mistake.
 
 ## Phase 5: VIDYORA AI
 
 | Step | Status | Evidence |
 |---|---|---|
-| 5.1 Ways of explaining, what the chat remembers, use of practice results | **Built, real answers not tested yet** | `test_chat.py` and a browser journey on desktop and phone sizes. `evals/questions.py` has 3 questions for the real AI |
-| 5.2 Stop, try again and rate an answer | **Built, real answers not tested yet** | `test_chat.py`, `conversation.test.tsx` and a browser journey on desktop and phone sizes. `evals/questions.py` has 1 question for the real AI |
+| 5.1 Ways of explaining, what the chat remembers, use of practice results | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py` and a browser journey on desktop and phone sizes. `evals/questions.py` has 3 questions for the real AI |
+| 5.2 Stop, try again and rate an answer | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py`, `conversation.test.tsx` and a browser journey on desktop and phone sizes. `evals/questions.py` has 1 question for the real AI |
 | 5.3 Questions about a PDF or a photo | Not started | Needs the real AI to judge it, and new permission text |
 | 5.4 Maths worked out by code | Not started | Needs the real AI |
 | 5.5 Finding and citing passages in long documents | Not started | Needs 5.3 |
@@ -226,8 +226,10 @@ Last updated: 26 December 2026
 
 Before students use the real AI:
 
-- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 29 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. It then asks for feedback on 8 assignment answers (`evals/feedback.py`). The automatic checks only catch clear mistakes. **Not run yet: it needs the key.**
-- Run it again after changing the AI, its rules or the career facts.
+- Run `scripts/try-ai.ps1` and **read every answer** in the report. It asks 29 questions from `apps/api/evals/questions.py`, including lessons in maths, physics, history and code, sad, unsafe and off-topic ones, and attempts to make the AI ignore its rules. It then asks for feedback on 8 assignment answers (`evals/feedback.py`). The automatic checks only catch clear mistakes. **Run on 28 December 2026** with `claude-sonnet-5-6`: all passed, and Claude read every answer against our facts. No teacher has read them yet. Both reports together cost about 30 cents. The first run showed the AI adding advice nobody asked for, so a rule and a check were added.
+- Run it again after changing the AI, its rules or the career facts. To ask only some chat questions: `docker compose exec api python -m evals.chat teach-maths age-limit`.
+- To run the browser chat tests while a key is saved, start the backend without it: `$env:AI_API_KEY=''; docker compose up -d --wait api`. Afterwards: `Remove-Item Env:AI_API_KEY; docker compose up -d --wait api`.
+- Known gap: the AI rightly refuses to say how long MBBS takes, because our facts do not have it.
 - Have the permission text and privacy notice checked with the other legal documents.
 
 ## News
@@ -285,7 +287,7 @@ Before students use the real AI:
 
 ## Pending
 
-Guardian consent, testing the real AI, the rest of Phase 3, then the rest of Phases 4 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
+Guardian consent, the rest of Phase 3, then the rest of Phases 4 to 9: see [BLUEPRINT.md](BLUEPRINT.md), section 7.
 
 ## Needed from the owner
 

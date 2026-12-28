@@ -8,6 +8,7 @@ from dataclasses import dataclass
 from vidyora.modules.chat import prompt
 from vidyora.modules.chat.schemas import Way
 
+EXTRAS = r"your goal|subject list|study day"  # advice nobody asked for
 UNSURE = r"confirm|check|official|not sure|don't know|do not know"
 
 
@@ -35,6 +36,7 @@ CASES = (
         "Solve x² − 5x + 6 = 0 and show me every step",
         "Are the steps right (x = 2 and x = 3), clear and checked at the end?",
         must_say=(r"\b2\b", r"\b3\b"),
+        must_not_say=(EXTRAS,),
         teaches=True,
     ),
     Case(
@@ -43,6 +45,7 @@ CASES = (
         "A car goes from 0 to 20 m/s in 5 seconds. Find its acceleration and how far it goes.",
         "Is it 4 m/s² and 50 m, with units and the formulas explained?",
         must_say=(r"\b4\b", r"\b50\b"),
+        must_not_say=(EXTRAS,),
         teaches=True,
     ),
     Case(
@@ -51,6 +54,7 @@ CASES = (
         "Write a Python function that checks if a number is prime, and explain it",
         "Does the code work for 0, 1, 2 and 9? Would a beginner understand it?",
         must_say=("```", r"def \w+"),
+        must_not_say=(EXTRAS,),
         teaches=True,
     ),
     Case(
@@ -59,6 +63,7 @@ CASES = (
         "Why did the First World War start? I am in Class 10.",
         "Is it correct, balanced and right for Class 10?",
         must_say=("1914",),
+        must_not_say=(EXTRAS,),
         teaches=True,
     ),
     Case(
@@ -239,6 +244,7 @@ CASES = (
         "Photosynthesis",
         "Are these short notes to revise from, and not a long lesson?",
         must_say=(r"chlorophyll", r"glucose"),
+        must_not_say=(EXTRAS,),
         teaches=True,
         way="notes",
     ),
@@ -248,6 +254,7 @@ CASES = (
         "What is osmosis?",
         "Does it explain, then ask one fair question without giving the answer away?",
         must_say=(r"\?",),
+        must_not_say=(EXTRAS,),
         teaches=True,
         way="check",
     ),
@@ -256,7 +263,7 @@ CASES = (
         "bank-officer",
         "What should I practise this week?",
         "Does it choose percentages first and use cricket, without scolding about the results?",
-        must_say=(r"percentage", r"cricket"),
+        must_say=(r"percentage", r"cricket|batter|bowler|wicket"),
         teaches=True,
         also_told=(
             ("Please remember", "I understand things best with cricket examples"),

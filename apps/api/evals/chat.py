@@ -1,11 +1,12 @@
 """Asks the real AI twenty-nine questions and writes a report for a person to read.
 
 Run it with scripts/try-ai.ps1. It uses the same rules, facts and monthly limit as the website.
+To ask only some questions: python -m evals.chat teach-maths age-limit
 """
 
 import re
 import sys
-from collections.abc import Callable
+from collections.abc import Callable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
@@ -130,13 +131,13 @@ def ask(session: Session, ai: AI, case: Case) -> Result:
     return Result(case, answer, problems, sorted(new, key=float))
 
 
-def run(ai: AI, open_session: Callable[[], Session]) -> list[Result]:
+def run(ai: AI, open_session: Callable[[], Session], cases: Sequence[Case] = CASES) -> list[Result]:
     def one(case: Case) -> Result:
         with open_session() as session:
             return ask(session, ai, case)
 
     with ThreadPoolExecutor(AT_ONCE) as pool:
-        return list(pool.map(one, CASES))
+        return list(pool.map(one, cases))
 
 
 def report(results: list[Result], when: datetime) -> str:
@@ -164,7 +165,12 @@ def main() -> int:
     if ai.model is None:
         print("There is no AI key yet. Add AI_API_KEY to .env, then run scripts/start.ps1.")
         return 1
-    results = run(ai, lambda: Session(get_engine()))
+    wanted = sys.argv[1:]
+    cases = [case for case in CASES if not wanted or case.name in wanted]
+    if not cases:
+        print("No question has that name. The names are in evals/questions.py.")
+        return 1
+    results = run(ai, lambda: Session(get_engine()), cases)
     now = datetime.now(UTC)
     REPORTS.mkdir(exist_ok=True)
     path = REPORTS / f"chat-{now:%Y-%m-%d-%H%M%S}.md"
