@@ -191,6 +191,23 @@ Last updated: 26 December 2026
 - No college adviser has read these guides.
 - **Not included yet:** college lists, last ranks, reminders.
 
+## Phase 8: Advanced
+
+| Step | Status | Evidence |
+|---|---|---|
+| 8.1 Resume builder | Completed, tested | `test_resumes.py`, `resume.test.ts` and 1 browser journey on desktop and phone sizes (`resume.spec.ts`). A one-page and a four-page PDF were made and looked at |
+| 8.2 Portfolio, projects, parent and mentor page, community | Not started | |
+
+### Resume builder
+
+- **No AI is used and nothing is made up.** Until something is saved, the page starts with the name, email, town, course, language and skills the student already gave. Skills marked "beginner" are left out.
+- It saves by itself, in the `resumes` table: one for each student, protected like other student data, in the data download, and deleted with the account or with "Delete and start again".
+- **It can hold a phone number**, only if the student types one. The page asks students to leave out date of birth, photo, religion, caste and identity numbers. Nothing stops them from typing these. The AI never receives the resume.
+- **The PDF is made by the student's own browser**, in its print window, where they choose "Save as PDF". So the words stay real text, every script works and we need no extra software. Tested with Edge only: Safari, Firefox and real phones were not tried. Older browsers may give later pages a smaller top margin.
+- One column of plain text, because some employers read resumes with a program. We did not test it with any such program.
+- On phones the menu has no space for it, so the Skills page opens it.
+- **Not included yet:** more designs, several resumes, a Word file, cover letters and help from the AI with wording. **Nobody who hires people has looked at it yet.**
+
 ## PDF reader
 
 - Students read PDFs they upload themselves. Library PDFs still open on the publisher's site, because we may not copy them.

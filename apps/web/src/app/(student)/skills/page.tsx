@@ -17,6 +17,9 @@ export default function SkillsPage() {
       <p className="mt-4 max-w-prose text-lg text-evergreen/85">
         What you can do, with the proof behind it. Only you can see this. It is not a certificate.
       </p>
+      <Link href="/resume" className={`mt-2 text-lg ${link}`}>
+        Make your resume
+      </Link>
       <Suspense fallback={<p className="mt-10 text-lg text-evergreen/75">Opening your passport</p>}>
         <Skills />
       </Suspense>

@@ -6,6 +6,7 @@ from pydantic import BaseModel
 
 from vidyora.modules.identity.schemas import Name, TypedPassword
 from vidyora.modules.profiles.schemas import ProfileOutput
+from vidyora.modules.resumes.schemas import Resume
 from vidyora.modules.roadmaps.schemas import StepStatus
 
 
@@ -166,6 +167,7 @@ class ExportOutput(BaseModel):
     practice_tests: list[PracticeTestRecord]
     assignments: list[WritingRecord]
     study_plan: PlanRecord
+    resume: Resume | None
     ai_permission: AIPermissionRecord | None
     ai_chat_settings: ChatSettingsRecord
     ai_chats: list[ChatRecord]

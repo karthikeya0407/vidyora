@@ -24,6 +24,9 @@ test("a student writes, comes back, hands in, sees a sample and improves the tex
   await expect(page.getByRole("checkbox", { name: /subject line/ })).toBeChecked();
 
   // Words typed just before leaving are kept too.
+  await box.fill(`${ANSWER} Thanks.`);
+  await page.reload();
+  await expect(box).toHaveValue(`${ANSWER} Thanks.`);
   await box.fill(`${ANSWER} Thank you.`);
   await page.getByRole("link", { name: "All assignments" }).click();
   await expect(page.getByText("Started", { exact: true })).toBeVisible();

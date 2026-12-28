@@ -476,3 +476,86 @@ body {
     display: contents;
   }
 }
+
+/* The finished resume. Sizes are in em, so the paper version only changes the first one. */
+@page resume {
+  size: A4;
+  /* The sheet has its own margins. Without any here, browsers don't print the web address. */
+  margin: 0;
+}
+
+.resume-sheet {
+  padding: clamp(1.25rem, 5vw, 2.75rem);
+  border: 1px solid color-mix(in srgb, var(--color-slate) 30%, white);
+  background: #fff;
+  font-size: 1rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.resume-name {
+  color: var(--color-ocean);
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.resume-headline {
+  margin-top: 0.2em;
+  font-size: 1.15em;
+}
+
+.resume-contact {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1em 1.5em;
+  margin-top: 0.5em;
+}
+
+.resume-part {
+  margin-top: 1.25em;
+
+  h4 {
+    margin-bottom: 0.4em;
+    border-bottom: 1.5px solid var(--color-ocean);
+    color: var(--color-ocean);
+    font-size: 1.1em;
+    font-weight: 700;
+    break-after: avoid;
+  }
+}
+
+.resume-entry {
+  break-inside: avoid;
+
+  & + & {
+    margin-top: 0.8em;
+  }
+
+  h5 {
+    font-weight: 700;
+  }
+}
+
+.resume-entry-top {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0 1.5em;
+}
+
+.resume-points {
+  padding-left: 1.2em;
+  list-style: disc;
+}
+
+@media print {
+  .resume-sheet {
+    page: resume;
+    padding: 14mm 16mm;
+    border: 0;
+    /* Every page of a long resume gets the same margins. */
+    box-decoration-break: clone;
+    font-size: 10.5pt;
+  }
+}

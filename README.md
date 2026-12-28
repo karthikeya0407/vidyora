@@ -16,6 +16,7 @@ VIDYORA helps students turn "I want to become a doctor" into clear steps they ca
 - **Practise for exams:** short tests in maths, reasoning, English and general awareness, and four full-length bank and SSC exams with separately timed parts and marks taken off for wrong answers. Every answer is explained, and weak topics are marked.
 - **What to do today:** a daily plan that fits the student’s own study time, from their roadmap, weak topics and unfinished work. They can tick tasks, add their own, move one to the next study day, take a break and count down to an exam.
 - **Find scholarships:** 25 government and foundation scholarships read on official websites, with last dates, amounts and rules. Saved ones show their last dates in the study plan. Private answers such as community or disability stay in the browser.
+- **Resume:** students write a resume with a live preview, started from what they already told us, and save it as a PDF. No AI is used.
 - **Skill Passport:** a level in maths, reasoning, English and general awareness, worked out only from practice test answers, with the tests behind it and one next step.
 - **Never miss an exam date:** 36 entrance and government exams with dates from official websites, sorted by what to do now. One click adds an exam to the study plan.
 - **Get a college seat:** 8 guides to admissions after an exam or Class 12, such as JoSAA, MCC, CLAT and Telangana’s DOST: the steps, fees, papers, and how students lose a seat. Read in official documents.
@@ -82,7 +83,7 @@ The student in these pictures is made up.
 
 ## What comes next
 
-Videos and a resume builder. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md).
+Videos, projects and reminders. See [what works today](docs/STATUS.md) and [the full plan](docs/BLUEPRINT.md).
 
 ## Run it yourself
 

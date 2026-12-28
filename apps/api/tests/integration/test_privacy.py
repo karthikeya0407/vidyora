@@ -90,6 +90,7 @@ def test_no_table_about_people_is_forgotten() -> None:
         "plan_tasks",
         "plan_breaks",
         "plan_settings",
+        "resumes",
     }
     only_temporary_secrets = {"email_tokens"}
     assert about_people == in_the_download | only_temporary_secrets

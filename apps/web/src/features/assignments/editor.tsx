@@ -56,8 +56,12 @@ export function Editor({ task, draft }: { task: Task; draft: Draft }) {
     const flush = () => {
       if (timer.current !== undefined) saveNow.current();
     };
+    // On a refresh, "pagehide" comes after the browser asked for the page again, so the new page would
+    // show the older words. Phones often skip "beforeunload", so both are needed.
+    window.addEventListener("beforeunload", flush);
     window.addEventListener("pagehide", flush);
     return () => {
+      window.removeEventListener("beforeunload", flush);
       window.removeEventListener("pagehide", flush);
       flush();
     };

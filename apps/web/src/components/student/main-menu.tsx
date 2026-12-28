@@ -24,6 +24,7 @@ const GROUPS = [
     name: "About you",
     pages: [
       ["/skills", "Skills", "M16 4l10 4v8c0 6-4 10-10 12C10 26 6 22 6 16V8zM11 16l4 4 6-7"],
+      ["/resume", "Resume", "M8 4h11l6 6v18H8zM19 4v6h6M12 16h9M12 21h9"],
       ["/profile", "Profile", "M16 16a5.500 5.500 0 1 0 0-11 5.500 5.500 0 0 0 0 11zM5 28c1-6 5-8 11-8s10 2 11 8"],
       ["/account", "Account", "M7 14h18v13H7zM11 14V10a5 5 0 0 1 10 0v4M16 19v3"],
     ],
@@ -34,6 +35,7 @@ const GROUPS = [
 const LAST_ROW = "max-lg:col-span-2 max-lg:min-h-11 max-lg:justify-center max-lg:gap-2";
 const PHONE: Partial<Record<string, string>> = {
   "/profile": "max-lg:hidden",
+  "/resume": "max-lg:hidden",
   "/news": LAST_ROW,
   "/skills": LAST_ROW,
   "/account": LAST_ROW,
@@ -43,7 +45,8 @@ type Props = { className?: string; look?: "side" | "plain" };
 
 /**
  * "side" is the list beside the pages, which becomes a small grid on phones. There the circle with
- * the student's letter opens the profile, so the grid leaves it out.
+ * the student's letter opens the profile, and the Skills page opens the resume, so the grid leaves
+ * them out.
  */
 export function MainMenu(props: Props) {
   // The address is not known yet while a page such as /careers/[slug] is prepared in advance.
@@ -63,7 +66,7 @@ function Links({ className = "", look = "plain", here }: Props & { here: string 
   return (
     <nav aria-label="Main" className={side ? `grid grid-cols-6 gap-1 lg:block ${className}` : className}>
       {GROUPS.map(({ name, pages }) => (
-        <div key={name} className={side ? "contents lg:mb-4 lg:block" : "contents"}>
+        <div key={name} className={side ? "contents lg:mb-2 lg:block" : "contents"}>
           {side && <p className="mb-1 px-3 text-evergreen/75 max-lg:hidden">{name}</p>}
           {pages.map(([href, page, shape]) => (
             <Link
@@ -72,7 +75,7 @@ function Links({ className = "", look = "plain", here }: Props & { here: string 
               aria-current={here === href || here.startsWith(`${href}/`) ? "page" : undefined}
               className={`flex items-center rounded-lg -outline-offset-3 hover:bg-mist aria-[current]:font-semibold ${
                 side
-                  ? "gap-1 py-2 text-sm aria-[current]:bg-mist aria-[current]:text-ocean lg:min-h-10 lg:flex-row lg:gap-3 lg:px-3 lg:text-lg"
+                  ? "gap-1 py-2 text-sm aria-[current]:bg-mist aria-[current]:text-ocean lg:min-h-10 lg:flex-row lg:gap-3 lg:px-3 lg:py-1.5 lg:text-lg"
                   : "min-h-11 gap-2 px-3 aria-[current]:bg-mist aria-[current]:text-ocean"
               } ${side ? (PHONE[href] ?? "flex-col max-lg:col-span-2") : ""}`}
             >
