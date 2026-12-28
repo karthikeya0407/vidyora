@@ -23,6 +23,7 @@ class JobSummary(_FromDatabase):
     title: str
     field: str
     education: Education | None
+    known_as: str | None = None  # another name for the job, when that is what was searched for
 
 
 class JobOutput(JobSummary):
@@ -41,3 +42,5 @@ class JobResults(BaseModel):
     pages: int
     jobs: list[JobSummary]
     fields: list[FieldOutput]  # every field, with how many jobs it has in all
+    corrected: str | None = None  # the search used instead, after fixing a typing mistake
+    elsewhere: int = 0  # with nothing found, how many jobs other fields and levels have

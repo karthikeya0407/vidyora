@@ -47,6 +47,20 @@ def test_every_job_is_listed_once(asha: TestClient) -> None:
     assert find(asha, page=first["pages"] + 1)["jobs"] == []
 
 
+def test_a_typing_mistake_and_strict_choices_still_lead_to_the_job(asha: TestClient) -> None:
+    found = find(asha, q="ai enginner")
+    assert found["corrected"] == "ai engineer"
+    assert found["jobs"][0]["known_as"] == "AI Engineer"
+    # The list says this job needs more than a bachelor's degree.
+    strict = find(asha, q="ai enginner", field="Computers and mathematics", education=4)
+    assert (strict["total"], strict["corrected"]) == (0, "ai engineer")
+    assert strict["elsewhere"] == found["total"]
+    # Words that only the careers checked for India know are not mistakes.
+    assert find(asha, q="ips officer")["corrected"] is None
+    assert find(asha, q="qqqqzzzz")["corrected"] is None
+    assert find(asha, q="surgeon")["corrected"] is None
+
+
 def test_searching(asha: TestClient) -> None:
     def titles(**wanted: str | int) -> list[str]:
         return [job["title"] for job in find(asha, **wanted)["jobs"]]

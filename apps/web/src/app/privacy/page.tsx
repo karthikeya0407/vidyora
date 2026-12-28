@@ -29,7 +29,7 @@ export default function PrivacyPage() {
         websites.
       </p>
       <p className="mt-4 rounded-lg bg-mist px-5 py-4">
-        VIDYORA is not open to the public yet. A lawyer still has to check this page. Written on 28 December 2026.
+        VIDYORA is online for testing and not open to the public yet. A lawyer still has to check this page. Written on 28 December 2026.
       </p>
 
       <Part title="What we keep">
@@ -60,8 +60,12 @@ export default function PrivacyPage() {
             show ads. YouTube’s own privacy rules apply.
           </li>
           <li>
-            <strong>The companies that run our website and send our emails.</strong> We have not chosen them yet. Their
-            names will be here before VIDYORA opens.
+            <strong>Vercel, Render and Neon</strong>, the companies that run VIDYORA for us. Vercel runs the website,
+            Render the program behind it, and Neon the database. The program and the database are in Singapore.
+          </li>
+          <li>
+            <strong>Brevo</strong>, the company that sends our emails. It receives your email address and the text of
+            each email.
           </li>
         </List>
         <p>Links to other websites open those websites, which have their own rules.</p>

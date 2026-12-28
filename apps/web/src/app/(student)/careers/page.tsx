@@ -37,11 +37,17 @@ async function Results({ searchParams }: { searchParams: Promise<CareerSearch> }
   const { q, field, education, page } = choices;
   // The checked careers are not sorted into the other list's fields and levels, so those choices leave them out.
   const onlyJobs = Boolean(field || education);
-  const [careers, jobs] = await Promise.all([
+  const [typed, jobs] = await Promise.all([
     onlyJobs ? [] : readPrivate<CareerSummary[]>(`/careers?${new URLSearchParams({ q })}`),
     readPrivate<JobResults>(`/jobs?${toQuery(choices)}`),
   ]);
   const query = toQuery(choices);
+  // The backend fixes small typing mistakes, so the checked careers are searched again with the same fix.
+  const searched = jobs.corrected ?? q;
+  const careers =
+    jobs.corrected && !onlyJobs && typed.length === 0
+      ? await readPrivate<CareerSummary[]>(`/careers?${new URLSearchParams({ q: searched })}`)
+      : typed;
   const nothing = careers.length === 0 && jobs.total === 0;
   return (
     <>
@@ -78,9 +84,22 @@ async function Results({ searchParams }: { searchParams: Promise<CareerSearch> }
         {onlyJobs
           ? `${count(jobs.total, "job", "jobs")} found`
           : `${count(careers.length, "career", "careers")} checked for India and ${count(jobs.total, "other job", "other jobs")}`}
-        {q && ` for “${q}”`}
+        {q && ` for “${searched}”`}
+        {jobs.corrected && `. You typed “${q}”.`}
       </p>
-      {nothing && (
+      {nothing && jobs.elsewhere > 0 && (
+        <p className="mt-2 max-w-prose text-lg">
+          Nothing matches the field and education you chose.{" "}
+          <Link
+            href={`/careers?${new URLSearchParams({ q: searched })}`}
+            className="font-semibold underline underline-offset-4"
+          >
+            Search every field and education
+          </Link>
+          .
+        </p>
+      )}
+      {nothing && jobs.elsewhere === 0 && (
         <p className="mt-2 max-w-prose text-lg">
           We don’t have this career yet. Try a simpler word,{" "}
           <Link href="/onboarding/goal" className="font-semibold underline underline-offset-4">
@@ -105,7 +124,7 @@ async function Results({ searchParams }: { searchParams: Promise<CareerSearch> }
       )}
       {careers.length > 0 && <Checked careers={careers} />}
       {!query && <Fields fields={jobs.fields} />}
-      {query && jobs.total > 0 && <Jobs results={jobs} choices={choices} page={page} />}
+      {query && jobs.total > 0 && <Jobs results={jobs} choices={{ ...choices, q: searched }} page={page} />}
       <OnetCredit />
     </>
   );
@@ -200,18 +219,21 @@ function Jobs({ results: { jobs, pages }, choices, page }: { results: JobResults
         there.
       </p>
       <ul className="panel mt-4 divide-y divide-evergreen/10 overflow-clip">
-        {jobs.map(({ slug, title, field, education }) => (
+        {jobs.map(({ slug, title, field, education, known_as }) => (
           <li
             key={slug}
             className="relative grid grid-cols-[auto_1fr] items-center gap-x-4 px-5 py-3 hover:bg-mist/60 sm:px-6 md:grid-cols-[auto_1fr_auto]"
           >
             <Portrait field={field} />
-            <Link
-              href={`/jobs/${slug}`}
-              className="text-lg font-semibold after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-bright"
-            >
-              {title}
-            </Link>
+            <div>
+              <Link
+                href={`/jobs/${slug}`}
+                className="text-lg font-semibold after:absolute after:inset-0 focus-visible:outline-none focus-visible:after:outline-3 focus-visible:after:-outline-offset-3 focus-visible:after:outline-bright"
+              >
+                {title}
+              </Link>
+              {known_as && <p className="text-evergreen/85">Also called {known_as}</p>}
+            </div>
             {education && <span className="text-evergreen/75 max-md:col-start-2">{EDUCATION[education].short}</span>}
           </li>
         ))}

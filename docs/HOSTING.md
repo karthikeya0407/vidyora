@@ -1,8 +1,22 @@
 # Putting VIDYORA online for free
 
-The owner wants free hosting only. Limits below were read on the companies' own pages on 28 December 2026, unless a line says otherwise. Free plans change, so check them again before signing up. **Nothing is online yet, and no account has been created.**
+The owner wants free hosting only. Limits below were read on the companies' own pages on 28 December 2026, unless a line says otherwise. Free plans change, so check them again before signing up. **VIDYORA is online for testing since that day.**
 
-## Recommended: three free services
+## What is online
+
+- Website: Vercel project `vidyora`, folder `apps/web`, region Singapore, https://vidyora-five.vercel.app
+- Backend: Render service `vidyora-api`, Docker, folder `apps/api`, free plan, Singapore, https://vidyora-api-a4x5.onrender.com. It answers only the website.
+- Database: Neon, Singapore.
+- Emails: Brevo, sent from VIDYORA's own Gmail address.
+- After changing a setting on Vercel, redeploy the website. It reads `API_INTERNAL_URL` only while it is built.
+
+Dates and settings to remember:
+
+- **Vercel asks for an authenticator app by 20 January 2027.**
+- **The Brevo key `vidyora-render` ends on 28 December 2027, or after 90 days without use.** Then emails stop until a new key is saved on Render as `BREVO_API_KEY`.
+- In Brevo, keep the blocking of unknown IP addresses **off** for API keys. Free Render has no fixed address, so emails would stop.
+
+## The free services
 
 | Part | Company | Free limit that matters |
 |---|---|---|
@@ -70,4 +84,6 @@ It asks for Neon's connection string without showing or saving it, creates the t
 
 On the owner's computer, with 512 MB of memory, a tenth of a processor, an encrypted database and a main account without full powers: preparing the database, registering, logging in, opening pages, adding a PDF, refusing one that is too large, reading the news and refusing visitors who go around the website.
 
-**Only the real services can show:** whether Vercel passes on chat answers piece by piece, uploads of up to 4 MB and chat photos, how long waking really takes, and whether emails reach the inbox. Brevo needs a sender address that it has checked. We could not confirm how well this works without an own domain name.
+**Seen on the real services on 28 December 2026:** the website reaches the backend and the database, and the owner registered, confirmed the email and logged in.
+
+**Not tried there yet:** whether Vercel passes on chat answers piece by piece, uploads of up to 4 MB and chat photos, how long waking really takes, and whether emails also reach the inbox of other email services. The first one reached a Gmail inbox.

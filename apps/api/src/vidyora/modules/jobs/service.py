@@ -2,18 +2,46 @@
 
 import re
 
-from sqlalchemy import ColumnElement, and_, case, func, select, true
+from sqlalchemy import ColumnElement, and_, any_, case, func, select, true
 from sqlalchemy.dialects.postgresql import array
 from sqlalchemy.orm import Session
 
 from vidyora.core.errors import AppError
+from vidyora.modules.careers.models import Career
 from vidyora.modules.jobs.models import Job
 from vidyora.modules.jobs.schemas import FieldOutput, JobResults, JobSearch, JobSummary
+from vidyora.modules.jobs.spelling import correct, words_in
 
 PAGE = 60
 
 
 def search(session: Session, wanted: JobSearch) -> JobResults:
+    """Finds jobs. With nothing found, looks past the choices and then past typing mistakes."""
+    results = _find(session, wanted)
+    if results.total or not wanted.q.strip():
+        return results
+    if wanted.field or wanted.education:
+        anywhere = JobSearch(q=wanted.q)
+        results.elsewhere = _find(session, anywhere).total
+        if results.elsewhere:
+            return results
+    fixed = correct(wanted.q, _known_words(session))
+    if fixed is None:
+        return results
+    results = search(session, wanted.model_copy(update={"q": fixed}))
+    results.corrected = fixed
+    return results
+
+
+def _known_words(session: Session) -> set[str]:
+    names: list[str] = []
+    for table in (Job, Career):
+        for title, others in session.execute(select(table.title, table.other_names)):
+            names += [title, *others]
+    return words_in(names)
+
+
+def _find(session: Session, wanted: JobSearch) -> JobResults:
     """Every word must start a word in the same name, so "ias" does not find "liaison"."""
     words = [rf"\m{re.escape(word)}" for word in wanted.q.split()]
     rules: list[ColumnElement[bool]] = []
@@ -34,11 +62,17 @@ def search(session: Session, wanted: JobSearch) -> JobResults:
         rules.append(Job.education == wanted.education)
 
     total = session.scalar(select(func.count()).select_from(Job).where(*rules)) or 0
-    # First titles that begin with the search, then other titles, then other names for a job.
+    # First titles that begin with the search, then jobs also called exactly that, then other
+    # titles, then other names for a job.
+    phrase = " ".join(wanted.q.split())
+    called = func.lower(phrase) == any_(
+        func.string_to_array(func.lower(func.array_to_string(Job.other_names, "\n")), "\n")
+    )
     closest = case(
-        (Job.title.istartswith(" ".join(wanted.q.split()), autoescape=True), 0),
-        (and_(true(), *in_title), 1),
-        else_=2,
+        (Job.title.istartswith(phrase, autoescape=True), 0),
+        (called, 1),
+        (and_(true(), *in_title), 2),
+        else_=3,
     )
     jobs = session.scalars(
         select(Job)
@@ -53,9 +87,16 @@ def search(session: Session, wanted: JobSearch) -> JobResults:
     return JobResults(
         total=total,
         pages=-(-total // PAGE),
-        jobs=[JobSummary.model_validate(job) for job in jobs],
+        jobs=[_summary(job, phrase) for job in jobs],
         fields=[FieldOutput(name=name, jobs=count) for name, count in fields],
     )
+
+
+def _summary(job: Job, phrase: str) -> JobSummary:
+    summary = JobSummary.model_validate(job)
+    names = (name for name in job.other_names if name.lower() == phrase.lower())
+    summary.known_as = next(names, None)
+    return summary
 
 
 def get(session: Session, slug: str) -> Job:

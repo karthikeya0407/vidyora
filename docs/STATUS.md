@@ -26,7 +26,7 @@ Last updated: 26 December 2026
 
 | Step | Status | Evidence |
 |---|---|---|
-| 2.1 Career explorer: search, career pages with official sources, choosing a goal | Completed, tested | New backend tests in `test_careers.py` and `test_jobs.py`; 4 browser journeys on desktop and phone sizes |
+| 2.1 Career explorer: search, career pages with official sources, choosing a goal | Completed, tested | New backend tests in `test_careers.py`, `test_jobs.py` and `test_spelling.py`; 5 browser journeys on desktop and phone sizes |
 | 2.2 Roadmap from official steps: marking steps, next step on the dashboard | Completed, tested | New backend tests in `test_roadmaps.py`; 3 browser journeys on desktop and phone sizes |
 | 2.3 AI chat for studies and roadmaps | **Completed, tested with the real AI on 28 December 2026** | `test_chat.py`, `test_claude.py`, `chat.test.tsx` and 4 browser journeys on desktop and phone sizes. 29 of 29 test questions passed, and every answer was read |
 
@@ -39,6 +39,7 @@ Last updated: 26 December 2026
 - **Inner pages:** a menu on the left (a small grid on phones), white panels and rows, after the dashboard design the user chose on Dribbble. The frame is `components/student/student-frame.tsx`.
 - **Department pictures:** drawn by our own code in `components/student/portrait.tsx`, so there are no photos to license. A new field in `careers.json` or `jobs.json` needs a picture there, and a test fails if it is missing.
 - **Every other job:** 925 jobs from the O*NET 31.1 Database, in `modules/jobs/jobs.json`, with their own table and pages (`/jobs/...`). They are American information, are labelled "Not checked for India yet" and have no roadmap. `scripts/build-jobs.py` makes the file again when a new version comes out.
+- **Typing mistakes in a search:** when nothing is found, words of four letters or more that no career or job uses are replaced by the closest known word (`modules/jobs/spelling.py`), and the page says so. When only the chosen field or education hides the jobs, the page offers to search without them.
 - The O*NET licence (CC BY 4.0) requires the credit at the bottom of those pages. **Never remove it.** We left out 14 jobs that already have a checked career, and the "All Other" groups, which are not jobs. We show at most 8 tasks for each job and shortened one title.
 - India's own list, the National Classification of Occupations 2015, has about 3,600 jobs, but its website does not allow copying without permission from the Directorate General of Employment. Some Indian jobs are therefore missing.
 - The IAS and IPS pages use the 2026 notice. **Check both again when the 2027 notice comes out on 13 January 2027.** They do not give the exact medical and physical limits, because we have not read the exam rules that contain them.
@@ -298,15 +299,15 @@ Before students use the real AI:
 
 ## Must be done before real users
 
-- **Choose the hosting and put VIDYORA there.** Free options, limits and settings: [HOSTING.md](HOSTING.md). The website's pages are online at https://vidyora-five.vercel.app since 28 December 2026 (Vercel project `vidyora`, folder `apps/web`), and the online database is ready. **Registration, login and every student page do not work there yet**: the backend (Render) and emails (Brevo) are still missing. Each push to `main` updates the website by itself.
+- **Hosting: online for testing since 28 December 2026** at https://vidyora-five.vercel.app, on four free services: Vercel, Render, Neon and Brevo. The owner registered there, confirmed the email and logged in. Settings, limits and dates to remember: [HOSTING.md](HOSTING.md). Each push to `main` updates the website by itself, and Render too when `apps/api` changes. **The AI is off online**, because no AI key is saved on Render. Do not share the address with students before the points below are done.
 - Terms of use, written with legal advice, and agreement to them at registration.
-- **The privacy page** (`/privacy`) says what the program really does today. It still needs a lawyer's check, the hosting and email companies' names, an address for questions and the owner's legal name. Change it whenever we store, send or delete something new.
+- **The privacy page** (`/privacy`) says what the program really does today. It still needs a lawyer's check, an address for questions and the owner's legal name. Change it whenever we store, send or delete something new.
 - Changing the email address of an account. Today a person must create a new account.
 - Automatic backups of the online database. `scripts/backup.ps1` saves the database on this computer, restores it into a test database to prove that it works, and removes its own copies older than 30 days, but only when someone runs it. The copies are not encrypted, so keep the computer safe.
 - A virus scan for uploaded PDFs.
 - File storage that receives PDFs piece by piece. Four uploads of 19 MB at once used about 720 MB of the backend's 1 GB on 26 December 2026, so many at once could still stop it.
 - A way to report and remove PDFs that break copyright.
-- A real email service. Emails go only to the local test mailbox today.
+- Emails come from a Gmail address through Brevo. The first one reached a Gmail inbox, but Brevo warns that such emails may land in Spam. An own domain name would solve this, but costs money each year.
 - Someone could lock a known email out of login for 15 minutes by guessing wrongly on purpose. Resetting the password lifts it.
 
 Done for the launch:

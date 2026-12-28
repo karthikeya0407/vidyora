@@ -70,6 +70,15 @@ test("a student browses every job by field and education, and chooses one", asyn
   await expect(page.getByRole("heading", { name: "We don’t have this page" })).toBeVisible();
 });
 
+test("a misspelled search with strict choices still finds the job", async ({ page, request }) => {
+  await logInAsNewStudent(page, request);
+  await page.goto("/careers?q=ai+enginner&field=Computers+and+mathematics&education=4");
+  await expect(page.getByText("0 jobs found for “ai engineer”. You typed “ai enginner”.")).toBeVisible();
+  await page.getByRole("link", { name: "Search every field and education" }).click();
+  await expect(page.getByText("Also called AI Engineer")).toBeVisible();
+  await expectGoodPage(page);
+});
+
 test("careers need a login", async ({ page }) => {
   await page.goto("/careers/doctor");
   await expect(page).toHaveURL(/\/login$/);

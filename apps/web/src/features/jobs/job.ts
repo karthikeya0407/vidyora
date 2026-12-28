@@ -1,9 +1,22 @@
-export type JobSummary = { slug: string; title: string; field: string; education: Education | null };
+export type JobSummary = {
+  slug: string;
+  title: string;
+  field: string;
+  education: Education | null;
+  known_as: string | null;
+};
 export type Education = 2 | 3 | 4 | 5;
 
 /** Must match JobOutput and JobResults in apps/api/src/vidyora/modules/jobs/schemas.py */
 export type Job = JobSummary & { code: string; summary: string; tasks: string[] };
-export type JobResults = { total: number; pages: number; jobs: JobSummary[]; fields: { name: string; jobs: number }[] };
+export type JobResults = {
+  total: number;
+  pages: number;
+  jobs: JobSummary[];
+  fields: { name: string; jobs: number }[];
+  corrected: string | null;
+  elsewhere: number;
+};
 
 /** Our short words for O*NET's job zones: https://www.onetonline.org/help/online/zones */
 export const EDUCATION: Record<Education, { short: string; long: string }> = {
