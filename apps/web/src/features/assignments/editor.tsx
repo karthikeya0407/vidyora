@@ -1,14 +1,13 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useEffect, useId, useRef, useState } from "react";
+import { useId, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
-import { create, put } from "@/lib/api";
+import { create } from "@/lib/api";
+import { useAutosave } from "@/lib/use-autosave";
 import { useReady } from "@/lib/use-ready";
 import { countWords, lengthAdvice, type Draft, type Task, type Written } from "./assignment";
-
-const PAUSE = 1000; // milliseconds without typing before we save
 
 /** Saves by itself while the student writes. Give it a new key when the saved draft changes elsewhere. */
 export function Editor({ task, draft }: { task: Task; draft: Draft }) {
@@ -16,71 +15,32 @@ export function Editor({ task, draft }: { task: Task; draft: Draft }) {
   const router = useRouter();
   const [text, setText] = useState(draft.text);
   const [checks, setChecks] = useState(draft.checks);
-  const [state, setState] = useState<"" | "Saving" | "Saved" | "Not saved">("");
   const ready = useReady();
   const [handingIn, setHandingIn] = useState(false);
-  const [problem, setProblem] = useState<string | null>(null);
+  const [notHandedIn, setNotHandedIn] = useState<string | null>(null);
   const latest = useRef<Written>({ text: draft.text, checks: draft.checks });
-  const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
-  // Saves happen one after another, so the newest words are always the ones that stay.
-  const saving = useRef<Promise<unknown>>(Promise.resolve());
   const count = countWords(text);
   const path = `/assignments/tasks/${task.id}`;
-
-  function save() {
-    clearTimeout(timer.current);
-    timer.current = undefined;
-    const now = latest.current;
-    saving.current = saving.current.then(async () => {
-      const result = await put(`${path}/draft`, now, { evenIfClosed: true });
-      if (latest.current !== now) return;
-      setState(result.ok ? "Saved" : "Not saved");
-      setProblem(result.ok ? null : result.message);
-    });
-  }
+  const { state, problem, changed, stop } = useAutosave<Written>(`${path}/draft`, change);
 
   function change(part: Partial<Written>) {
     latest.current = { ...latest.current, ...part };
     setText(latest.current.text);
     setChecks(latest.current.checks);
-    setState("Saving");
-    clearTimeout(timer.current);
-    timer.current = setTimeout(save, PAUSE);
+    changed(latest.current);
   }
 
-  const saveNow = useRef(save);
-  useEffect(() => {
-    saveNow.current = save;
-  });
-  useEffect(() => {
-    const flush = () => {
-      if (timer.current !== undefined) saveNow.current();
-    };
-    // On a refresh, "pagehide" comes after the browser asked for the page again, so the new page would
-    // show the older words. Phones often skip "beforeunload", so both are needed.
-    window.addEventListener("beforeunload", flush);
-    window.addEventListener("pagehide", flush);
-    return () => {
-      window.removeEventListener("beforeunload", flush);
-      window.removeEventListener("pagehide", flush);
-      flush();
-    };
-  }, []);
-
   async function handIn() {
-    clearTimeout(timer.current);
-    timer.current = undefined;
-    setProblem(null);
+    setNotHandedIn(null);
     setHandingIn(true);
-    await saving.current;
+    await stop();
     const result = await create<{ id: string }>(`${path}/hand-in`, latest.current);
     setHandingIn(false);
-    if (!result.ok) return setProblem(result.message);
+    if (!result.ok) return setNotHandedIn(result.message);
     // Next.js can keep this page hidden and show it again, so it must be empty for the next try.
     latest.current = { text: "", checks: [] };
     setText("");
     setChecks([]);
-    setState("");
     router.push(`/practice/assignments/writings/${result.made.id}`);
   }
 
@@ -140,7 +100,7 @@ export function Editor({ task, draft }: { task: Task; draft: Draft }) {
       </fieldset>
 
       <div className="mt-6 space-y-4">
-        <Notice>{problem}</Notice>
+        <Notice>{notHandedIn ?? problem}</Notice>
         <Button onClick={() => void handIn()} disabled={handingIn || !ready || count === 0}>
           {handingIn ? "Handing in" : "Hand in"}
         </Button>

@@ -43,7 +43,7 @@ def _known_words(session: Session) -> set[str]:
 
 def _find(session: Session, wanted: JobSearch) -> JobResults:
     """Every word must start a word in the same name, so "ias" does not find "liaison"."""
-    words = [rf"\m{re.escape(word)}" for word in wanted.q.split()]
+    words = [_starts_a_word(word) for word in wanted.q.split()]
     rules: list[ColumnElement[bool]] = []
     in_title = [Job.title.regexp_match(word, "i") for word in words]
     if words:
@@ -90,6 +90,12 @@ def _find(session: Session, wanted: JobSearch) -> JobResults:
         jobs=[_summary(job, phrase) for job in jobs],
         fields=[FieldOutput(name=name, jobs=count) for name, count in fields],
     )
+
+
+def _starts_a_word(word: str) -> str:
+    # One or two letters must be the whole word, so "ai" does not find "airline".
+    whole = len(word) <= 2 and word.isalnum()
+    return rf"\m{re.escape(word)}" + (r"\M" if whole else "")
 
 
 def _summary(job: Job, phrase: str) -> JobSummary:

@@ -20,7 +20,10 @@ export function Workspace({ page: { project, work: saved, in_resume } }: { page:
   const router = useRouter();
   const ready = useReady();
   const path = `/projects/${project.id}`;
-  const { state, problem, changed, stop } = useAutosave<Work & { finished: boolean }>(`${path}/work`);
+  const { state, problem, changed, stop } = useAutosave<Work & { finished: boolean }>(
+    `${path}/work`,
+    ({ steps, result, link }) => change({ steps, result, link }),
+  );
   const [work, setWork] = useState<Work>(
     saved ? { steps: saved.steps, result: saved.result, link: saved.link } : NOTHING,
   );

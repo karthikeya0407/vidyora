@@ -23,10 +23,12 @@ test("a student writes, comes back, hands in, sees a sample and improves the tex
   await expect(box).toHaveValue(ANSWER);
   await expect(page.getByRole("checkbox", { name: /subject line/ })).toBeChecked();
 
-  // Words typed just before leaving are kept too.
+  // Words typed just before leaving are kept too, even when saving them on the way out fails.
+  await page.route("**/draft", (route) => route.abort());
   await box.fill(`${ANSWER} Thanks.`);
   await page.reload();
   await expect(box).toHaveValue(`${ANSWER} Thanks.`);
+  await page.unroute("**/draft");
   await box.fill(`${ANSWER} Thank you.`);
   await page.getByRole("link", { name: "All assignments" }).click();
   await expect(page.getByText("Started", { exact: true })).toBeVisible();

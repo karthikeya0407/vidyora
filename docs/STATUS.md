@@ -39,6 +39,7 @@ Last updated: 26 December 2026
 - **Inner pages:** a menu on the left (a small grid on phones), white panels and rows, after the dashboard design the user chose on Dribbble. The frame is `components/student/student-frame.tsx`.
 - **Department pictures:** drawn by our own code in `components/student/portrait.tsx`, so there are no photos to license. A new field in `careers.json` or `jobs.json` needs a picture there, and a test fails if it is missing.
 - **Every other job:** 925 jobs from the O*NET 31.1 Database, in `modules/jobs/jobs.json`, with their own table and pages (`/jobs/...`). They are American information, are labelled "Not checked for India yet" and have no roadmap. `scripts/build-jobs.py` makes the file again when a new version comes out.
+- **Short words in a search** (one or two letters) must be whole words, so "ai" does not find "airline".
 - **Typing mistakes in a search:** when nothing is found, words of four letters or more that no career or job uses are replaced by the closest known word (`modules/jobs/spelling.py`), and the page says so. When only the chosen field or education hides the jobs, the page offers to search without them.
 - The O*NET licence (CC BY 4.0) requires the credit at the bottom of those pages. **Never remove it.** We left out 14 jobs that already have a checked career, and the "All Other" groups, which are not jobs. We show at most 8 tasks for each job and shortened one title.
 - India's own list, the National Classification of Occupations 2015, has about 3,600 jobs, but its website does not allow copying without permission from the Directorate General of Employment. Some Indian jobs are therefore missing.
@@ -296,6 +297,11 @@ Before students use the real AI:
 - "Exams for my goal" finds the names of seven exams (JEE, NEET, UGC-NET, CUET PG, CMAT, NCHM JEE, NIFTEE) in the titles. It can miss a notice that does not name its exam.
 - **Before adding a website,** read its copying rules. DD News and UPSC ask for permission first, so they are not here. Most other government websites have no feed.
 - **Not included yet:** UPSC, SSC, bank, state and scholarship news, summaries in simple words, and notifications.
+
+## Saving while a student writes
+
+- Assignments, projects and the resume save by themselves through `apps/web/src/lib/use-autosave.ts`, one second after the last key and when the page is left.
+- A quick refresh could be faster than that last save and show older words. So the browser holds the newest words in this tab for up to a minute, and the page puts them back (`lib/unsaved.ts`). Logging in clears them.
 
 ## Must be done before real users
 

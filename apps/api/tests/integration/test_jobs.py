@@ -51,6 +51,7 @@ def test_a_typing_mistake_and_strict_choices_still_lead_to_the_job(asha: TestCli
     found = find(asha, q="ai enginner")
     assert found["corrected"] == "ai engineer"
     assert found["jobs"][0]["known_as"] == "AI Engineer"
+    assert not any("Airline" in job["title"] for job in found["jobs"])
     # The list says this job needs more than a bachelor's degree.
     strict = find(asha, q="ai enginner", field="Computers and mathematics", education=4)
     assert (strict["total"], strict["corrected"]) == (0, "ai engineer")

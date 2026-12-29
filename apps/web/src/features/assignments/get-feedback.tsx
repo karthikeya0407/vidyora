@@ -6,12 +6,14 @@ import { Button } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { AnswerText } from "@/features/chat/answer-text";
 import { readAnswer } from "@/lib/read-answer";
+import { useReady } from "@/lib/use-ready";
 
 const CUT_OFF =
   "The connection stopped during the feedback. VIDYORA may still finish it, so open this page again in a minute.";
 
 export function GetFeedback({ writing, name }: { writing: string; name: string }) {
   const router = useRouter();
+  const ready = useReady();
   const [text, setText] = useState("");
   const [busy, setBusy] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
@@ -52,7 +54,11 @@ export function GetFeedback({ writing, name }: { writing: string; name: string }
 
   return (
     <div className="mt-4 space-y-4">
-      {!busy && <Button onClick={() => void ask()}>{name}</Button>}
+      {!busy && (
+        <Button onClick={() => void ask()} disabled={!ready}>
+          {name}
+        </Button>
+      )}
       <p role="status" className="font-semibold empty:hidden">
         {busy && "Getting your feedback"}
       </p>

@@ -10,6 +10,11 @@ The owner wants free hosting only. Limits below were read on the companies' own 
 - Emails: Brevo, sent from VIDYORA's own Gmail address.
 - After changing a setting on Vercel, redeploy the website. It reads `API_INTERNAL_URL` only while it is built.
 
+Seen on the live services:
+
+- **The backend can take much longer to wake than Render says.** On 29 December 2026 it was asleep and needed at least 13 minutes (10:13 to 10:26). VIDYORA's own start took seconds, and Render's status page named no problem for that day. Later that day it woke in 39 seconds. Until it wakes, visitors may see "VIDYORA could not be reached".
+- **AICTE's website refuses Render** (error 403), so its news is missing online. It works from the owner's computer. We do not go around the block.
+
 Dates and settings to remember:
 
 - **Vercel asks for an authenticator app by 20 January 2027.**
@@ -86,4 +91,4 @@ On the owner's computer, with 512 MB of memory, a tenth of a processor, an encry
 
 **Seen on the real services on 28 December 2026:** the website reaches the backend and the database, and the owner registered, confirmed the email and logged in.
 
-**Not tried there yet:** whether Vercel passes on chat answers piece by piece, uploads of up to 4 MB and chat photos, how long waking really takes, and whether emails also reach the inbox of other email services. The first one reached a Gmail inbox.
+**Not tried there yet:** whether Vercel passes on chat answers piece by piece, uploads of up to 4 MB and chat photos, and whether emails also reach the inbox of other email services. The first one reached a Gmail inbox.

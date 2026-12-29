@@ -5,12 +5,16 @@ import { Notice } from "@/components/ui/notice";
 import { PrivateForm } from "@/components/ui/private-form";
 import { TextField } from "@/components/ui/text-field";
 import { openFresh } from "@/lib/open-fresh";
+import { forget } from "@/lib/unsaved";
 import { AccountPage } from "./account-page";
 import { TestMailbox } from "./test-mailbox";
 import { useForm } from "./use-form";
 
 export function LoginForm() {
-  const { busy, failure, submit } = useForm("/auth/login", () => openFresh("/dashboard"));
+  const { busy, failure, submit } = useForm("/auth/login", () => {
+    forget();
+    openFresh("/dashboard");
+  });
 
   return (
     <AccountPage title="Log in">

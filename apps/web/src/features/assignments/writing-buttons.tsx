@@ -6,12 +6,15 @@ import { useState, useTransition } from "react";
 import { Button, buttonStyle } from "@/components/ui/button";
 import { Notice } from "@/components/ui/notice";
 import { post, put } from "@/lib/api";
+import { useReady } from "@/lib/use-ready";
 
 type Props = { id: string; task: string; text: string; hasDraft: boolean };
 
 export function WritingButtons({ id, task, text, hasDraft }: Props) {
   const router = useRouter();
-  const [busy, begin] = useTransition();
+  const ready = useReady();
+  const [working, begin] = useTransition();
+  const busy = working || !ready;
   const [sure, setSure] = useState(false);
   const [problem, setProblem] = useState<string | null>(null);
   const page = `/practice/assignments/${task}`;
@@ -51,7 +54,7 @@ export function WritingButtons({ id, task, text, hasDraft }: Props) {
             </Button>
           </>
         ) : (
-          <Button look="quiet" onClick={() => setSure(true)}>
+          <Button look="quiet" onClick={() => setSure(true)} disabled={busy}>
             Delete this version
           </Button>
         )}

@@ -65,7 +65,7 @@ export function Editor({ start }: { start: ResumePage }) {
   const [saved, setSaved] = useState(start.saved);
   const [clearing, setClearing] = useState<"" | "asking" | "busy">("");
   const [notCleared, setNotCleared] = useState<string | null>(null);
-  const { state, problem, changed, stop } = useAutosave<Resume>("/resume");
+  const { state, problem, changed, stop } = useAutosave<Resume>("/resume", change);
 
   function change(part: Partial<Resume>) {
     const now = { ...resume, ...part };
