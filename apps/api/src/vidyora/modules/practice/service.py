@@ -13,6 +13,7 @@ from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session
 
 from vidyora.core.errors import AppError
+from vidyora.modules.identity.rate_limits import TESTS, allow
 from vidyora.modules.practice.exams import EXAMS, PENALTY
 from vidyora.modules.practice.models import PracticeTest
 from vidyora.modules.practice.questions import Question, questions, subject_of, subjects
@@ -87,6 +88,13 @@ def start(session: Session, user_id: UUID, wanted: StartInput) -> UUID:
     exam = EXAMS.get(wanted.subject)
     if subject is None and exam is None:
         raise AppError(404, "subject_not_found", "We don’t have this subject.")
+    # Looked at before the lock, because counting saves the session and would open the lock again.
+    if not session.scalar(
+        select(PracticeTest.id).where(
+            PracticeTest.user_id == user_id, PracticeTest.finished_at.is_(None)
+        )
+    ) and not allow(session, TESTS, str(user_id)):
+        raise AppError(429, "too_many_tests", "You’ve started 100 tests today. Try again tomorrow.")
     # Two quick presses wait for each other here, and then both get the same test.
     session.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(str(user_id), 11))))
     tests = all_tests(session, user_id)

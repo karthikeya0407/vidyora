@@ -16,9 +16,15 @@ import { nearestPage, type Pdf } from "@/features/pdfs/pdf";
 import type { Roadmap } from "@/features/roadmap/roadmap";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "Chat | VIDYORA" };
-
 type Search = Promise<Partial<Record<"id" | "step" | "pdf" | "page", string | string[]>>>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+const readChat = (id: string) => readPrivate<Chat>(`/chats/${encodeURIComponent(id)}`);
+
+export async function generateMetadata({ searchParams }: { searchParams: Search }): Promise<Metadata> {
+  const { id } = await searchParams;
+  return { title: `${typeof id === "string" ? (await readChat(id)).title : "Chat"} | VIDYORA` };
+}
 
 export default function ChatPage({ searchParams }: { searchParams: Search }) {
   return (
@@ -33,7 +39,7 @@ async function YourChats({ searchParams }: { searchParams: Search }) {
   const [home, roadmap, chat, pdf] = await Promise.all([
     readPrivate<ChatHome>("/chats"),
     readPrivate<Roadmap>("/roadmap"),
-    typeof id === "string" ? readPrivate<Chat>(`/chats/${encodeURIComponent(id)}`) : null,
+    typeof id === "string" ? readChat(id) : null,
     typeof pdfId === "string" && !id ? readPrivate<Pdf>(`/pdfs/${encodeURIComponent(pdfId)}`) : null,
   ]);
   if (!home.available || !home.agreed) return <BeforeYouStart home={home} />;

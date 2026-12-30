@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectGoodPage, logInAsNewStudent } from "./helpers";
+import { expectGoodPage, logInAsNewStudent, openFromMenu } from "./helpers";
 
 const headers = { origin: "http://localhost:3100" };
 const button = (page: Page, name: string) => page.getByRole("button", { name, exact: true });
@@ -8,7 +8,7 @@ const question = (page: Page, number: number) => page.getByRole("group").nth(num
 test("a student takes a timed test, leaves, comes back and learns from the results", async ({ page, request }) => {
   await logInAsNewStudent(page, request);
   await page.goto("/dashboard");
-  await page.getByRole("link", { name: "Practice", exact: true }).click();
+  await openFromMenu(page, "Practice");
   await expect(page.getByRole("heading", { level: 1, name: "Practice" })).toBeVisible();
   await expectGoodPage(page);
   await button(page, "Maths: Start, 10 minutes").click();

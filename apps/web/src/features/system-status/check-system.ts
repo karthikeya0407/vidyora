@@ -8,15 +8,19 @@ export type SystemState = {
 
 export const CHECKING: SystemState = { backend: "checking", database: "checking", help: null };
 
+// Only while building VIDYORA. A visitor cannot start anything.
+const ON_THIS_COMPUTER =
+  process.env.NODE_ENV === "development" ? " On this computer, start Docker Desktop and run scripts\\start.ps1." : "";
+
 const BACKEND_DOWN: SystemState = {
   backend: "down",
   database: "unknown",
-  help: "The backend is not answering. Start Docker Desktop, then run scripts\\start.ps1.",
+  help: `The backend is not answering. After a quiet time it can need a minute or more to wake up. This page keeps checking.${ON_THIS_COMPUTER}`,
 };
 
 const DATABASE_HELP: Record<string, string> = {
-  unavailable: "The database has stopped. Run scripts\\start.ps1 to start it again.",
-  needs_migration: "The database needs its latest structure. Run scripts\\start.ps1 to update it.",
+  unavailable: `The database has stopped. Please come back a little later.${ON_THIS_COMPUTER}`,
+  needs_migration: `The database needs its latest structure. Please come back a little later.${ON_THIS_COMPUTER}`,
 };
 
 /** Asks the backend for its health and turns the answer into something we can show. */

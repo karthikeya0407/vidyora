@@ -1,11 +1,11 @@
 import { expect, test } from "@playwright/test";
-import { expectGoodPage, field, logInAsNewStudent } from "./helpers";
+import { expectGoodPage, field, logInAsNewStudent, openFromMenu } from "./helpers";
 
 // The words on real websites change every day, so this only checks what is always true.
 test("a student reads news from official websites", async ({ page, request }) => {
   await logInAsNewStudent(page, request);
   await page.goto("/dashboard");
-  await page.getByRole("link", { name: "News", exact: true }).click();
+  await openFromMenu(page, "News");
   await expect(page.getByRole("heading", { level: 1, name: "News" })).toBeVisible();
   const websites = page.getByRole("region", { name: "Where the news comes from" });
   await expect(websites.getByRole("listitem")).toHaveCount(3);

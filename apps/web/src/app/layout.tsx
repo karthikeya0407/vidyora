@@ -9,6 +9,8 @@ const mono = IBM_Plex_Mono({ subsets: ["latin"], weight: "400", variable: "--fon
 export const metadata: Metadata = {
   title: "VIDYORA: Learn. Build. Evolve.",
   description: "Every student has a dream. Every dream deserves a roadmap.",
+  // WAITING FOR ARTWORK: an empty icon, so browsers stop asking for one that does not exist.
+  icons: { icon: "data:," },
 };
 
 export const viewport: Viewport = { themeColor: "#ffffff" };

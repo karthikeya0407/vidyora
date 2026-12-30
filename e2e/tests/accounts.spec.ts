@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectGoodPage, field, newEmail, openEmailedLink, PASSWORD } from "./helpers";
+import { expectGoodPage, field, newEmail, openEmailedLink, openFromMenu, PASSWORD } from "./helpers";
 
 async function fillRegistration(page: Page, email: string, birthDate = "2000-01-15") {
   await page.goto("/register");
@@ -38,7 +38,7 @@ test("a student registers, confirms, logs out, resets the password and logs in",
   await page.getByRole("button", { name: "Confirm email" }).click();
   await expect(page.getByRole("heading", { name: "Welcome, Asha" })).toBeVisible();
 
-  await page.getByRole("link", { name: "Account" }).click();
+  await openFromMenu(page, "Account");
   await expect(page.getByText(email)).toBeVisible();
   await page.getByRole("button", { name: "Log out", exact: true }).click();
   await expect(page.getByRole("heading", { name: "Log in" })).toBeVisible();

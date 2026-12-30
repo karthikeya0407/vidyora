@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectGoodPage, field, logInAsNewStudent } from "./helpers";
+import { expectGoodPage, field, logInAsNewStudent, openFromMenu } from "./helpers";
 
 const headers = { origin: "http://localhost:3100" };
 
@@ -7,7 +7,7 @@ test("a student sees the exams for their goal and adds one to the plan", async (
   await logInAsNewStudent(page, request);
   await page.request.post("/api/careers/ias-officer/goal", { headers });
   await page.goto("/dashboard");
-  await page.getByRole("link", { name: "Exams", exact: true }).click();
+  await openFromMenu(page, "Exams");
   await expect(page.getByRole("heading", { level: 1, name: "Exam calendar" })).toBeVisible();
   await expect(field(page, "Which exams?")).toHaveValue("goal");
   const named = (name: string | RegExp) => page.getByRole("heading", { level: 3, name });

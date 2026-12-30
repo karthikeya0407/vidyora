@@ -8,9 +8,16 @@ import { playerOf, type Resource } from "@/features/library/resource";
 import { VideoPlayer } from "@/features/library/video-player";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "Video | VIDYORA" };
-
 type Params = Promise<{ id: string }>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+async function readVideo(params: Params) {
+  return readPrivate<Resource>(`/library/${encodeURIComponent((await params).id)}`);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  return { title: `${(await readVideo(params)).title} | VIDYORA` };
+}
 
 export default function Page({ params }: { params: Params }) {
   return (
@@ -26,8 +33,7 @@ export default function Page({ params }: { params: Params }) {
 }
 
 async function Video({ params }: { params: Params }) {
-  const { id } = await params;
-  const video = await readPrivate<Resource>(`/library/${encodeURIComponent(id)}`);
+  const video = await readVideo(params);
   const src = playerOf(video.url);
   if (!src) notFound();
   return (

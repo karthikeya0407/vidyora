@@ -7,9 +7,16 @@ import { PastWritings } from "@/features/assignments/past-writings";
 import { TaskText } from "@/features/assignments/task-text";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "Assignment | VIDYORA" };
-
 type Params = Promise<{ task: string }>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+async function readTask(params: Params) {
+  return readPrivate<TaskPage>(`/assignments/tasks/${encodeURIComponent((await params).task)}`);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  return { title: `${(await readTask(params)).task.title} | VIDYORA` };
+}
 
 export default function AssignmentPage({ params }: { params: Params }) {
   return (
@@ -25,8 +32,7 @@ export default function AssignmentPage({ params }: { params: Params }) {
 }
 
 async function Assignment({ params }: { params: Params }) {
-  const { task: id } = await params;
-  const { task, draft, past } = await readPrivate<TaskPage>(`/assignments/tasks/${encodeURIComponent(id)}`);
+  const { task, draft, past } = await readTask(params);
   return (
     <>
       <h1 className="type-display mt-6 text-3xl sm:text-4xl">{task.title}</h1>

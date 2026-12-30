@@ -263,7 +263,7 @@ function EntryList({
       {words.find && (
         <Link
           href={words.find.href}
-          className="inline-block min-h-11 text-lg font-semibold underline underline-offset-4"
+          className="block min-h-11 w-fit text-lg font-semibold underline underline-offset-4"
         >
           {words.find.name}
         </Link>

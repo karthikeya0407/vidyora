@@ -7,12 +7,14 @@ from threading import Thread
 from fastapi import FastAPI
 
 from vidyora.core.errors import add_error_handlers
+from vidyora.core.request_size import MB, RequestSize
 from vidyora.core.settings import get_settings
 from vidyora.core.web_security import add_web_security
 from vidyora.modules.admissions.router import router as admissions_router
 from vidyora.modules.assignments.router import router as assignments_router
 from vidyora.modules.careers.router import router as careers_router
 from vidyora.modules.chat.router import router as chat_router
+from vidyora.modules.chat.schemas import LARGEST_MESSAGE
 from vidyora.modules.exam_calendar.router import router as exam_calendar_router
 from vidyora.modules.identity.router import router as identity_router
 from vidyora.modules.jobs.router import router as jobs_router
@@ -53,6 +55,11 @@ def create_app() -> FastAPI:
     )
     add_error_handlers(app)
     add_web_security(app, settings)
+    # Added last, so it comes first. These two read their request only after checking the login.
+    app.add_middleware(
+        RequestSize,
+        larger={"/pdfs": settings.pdf_largest_mb * MB, "/chats/messages": LARGEST_MESSAGE},
+    )
     app.include_router(system_router)
     app.include_router(identity_router)
     app.include_router(profiles_router)

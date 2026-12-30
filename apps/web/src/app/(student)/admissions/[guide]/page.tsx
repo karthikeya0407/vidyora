@@ -6,9 +6,18 @@ import { rupees, type Admissions } from "@/features/admissions/guide";
 import { day } from "@/features/careers/sources";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "College admission guide | VIDYORA" };
-
 type Params = Promise<{ guide: string }>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+async function readGuide(params: Params) {
+  const { guide: id } = await params;
+  const { guides } = await readPrivate<Admissions>("/admissions");
+  return guides.find((one) => one.id === id) ?? notFound();
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  return { title: `${(await readGuide(params)).title} | VIDYORA` };
+}
 
 const link = "inline-block min-h-11 py-2 font-semibold underline underline-offset-4";
 const list = "list-disc space-y-2 pl-6 text-lg marker:text-bright";
@@ -27,10 +36,7 @@ export default function GuidePage({ params }: { params: Params }) {
 }
 
 async function Details({ params }: { params: Params }) {
-  const { guide: id } = await params;
-  const { guides } = await readPrivate<Admissions>("/admissions");
-  const guide = guides.find((one) => one.id === id);
-  if (!guide) notFound();
+  const guide = await readGuide(params);
   return (
     <>
       <h1 className="type-display mt-6 text-3xl sm:text-4xl">{guide.title}</h1>

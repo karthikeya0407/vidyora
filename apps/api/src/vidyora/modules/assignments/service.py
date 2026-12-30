@@ -32,6 +32,7 @@ from vidyora.modules.assignments.schemas import (
 )
 from vidyora.modules.assignments.tasks import Kind, Task, kinds, tasks
 from vidyora.modules.chat.service import NOT_AGREED, find_permission
+from vidyora.modules.identity.rate_limits import WRITINGS, allow
 
 MOST_SHOWN = 20
 
@@ -85,6 +86,8 @@ def save_draft(session: Session, user_id: UUID, task_id: str, data: DraftInput) 
 def hand_in(session: Session, user_id: UUID, task_id: str, data: DraftInput) -> UUID:
     if not data.text.strip():
         raise EMPTY
+    if not allow(session, WRITINGS, str(user_id)):
+        raise AppError(429, "too_many_writings", "You’ve handed in 40 today. Try again tomorrow.")
     _save(session, user_id, task_id, data)
     writing = session.scalars(
         select(Writing)

@@ -10,9 +10,18 @@ import { countryName } from "@/features/onboarding/countries";
 import type { Profile } from "@/features/onboarding/profile";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "Career | VIDYORA" };
-
 type Params = Promise<{ slug: string }>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+async function readCareer(params: Params) {
+  const { slug } = await params;
+  if (!/^[a-z-]{1,60}$/.test(slug)) notFound();
+  return readPrivate<Career>(`/careers/${slug}`);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  return { title: `${(await readCareer(params)).title} | VIDYORA` };
+}
 
 export default function CareerPage({ params }: { params: Params }) {
   return (
@@ -28,12 +37,8 @@ export default function CareerPage({ params }: { params: Params }) {
 }
 
 async function Details({ params }: { params: Params }) {
-  const { slug } = await params;
-  if (!/^[a-z-]{1,60}$/.test(slug)) notFound();
-  const [career, profile] = await Promise.all([
-    readPrivate<Career>(`/careers/${slug}`),
-    readPrivate<Profile>("/profile"),
-  ]);
+  const [career, profile] = await Promise.all([readCareer(params), readPrivate<Profile>("/profile")]);
+  const { slug } = career;
   const home = profile.place.country_code;
   const countries = Map.groupBy(career.facts, (fact) => fact.country_code);
   return (

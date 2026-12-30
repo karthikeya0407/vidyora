@@ -1,7 +1,7 @@
 import type { ApiFailure } from "./api";
 
 const failure = (code: string, message: string): ApiFailure => ({ ok: false, code, message, fields: [] });
-const NO_CONNECTION = failure("no_connection", "VIDYORA could not be reached. Check your connection and try again.");
+const NO_CONNECTION = failure("no_connection", "VIDYORA could not be reached. Check your connection, or try again in a minute.");
 
 /** Asks for an answer that arrives while it is being written, and passes it on piece by piece. Never throws. */
 export async function readAnswer<Done = unknown>(

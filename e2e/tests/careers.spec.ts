@@ -1,10 +1,10 @@
 import { expect, test } from "@playwright/test";
-import { expectGoodPage, field, logInAsNewStudent } from "./helpers";
+import { expectGoodPage, field, logInAsNewStudent, openFromMenu } from "./helpers";
 
 test("a student searches, reads a career with its sources and makes it their goal", async ({ page, request }) => {
   await logInAsNewStudent(page, request);
   await page.goto("/dashboard");
-  await page.getByRole("link", { name: "Careers", exact: true }).click();
+  await openFromMenu(page, "Careers");
   await expect(page.getByRole("heading", { level: 1, name: "Explore careers" })).toBeVisible();
   await expectGoodPage(page);
 

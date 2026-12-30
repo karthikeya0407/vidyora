@@ -2,7 +2,8 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Suspense } from "react";
+import { Suspense, useId, useState } from "react";
+import { useReady } from "@/lib/use-ready";
 
 const GROUPS = [
   {
@@ -31,23 +32,9 @@ const GROUPS = [
   },
 ] as const;
 
-// On phones the last three links share a row.
-const LAST_ROW = "max-lg:col-span-2 max-lg:min-h-11 max-lg:justify-center max-lg:gap-2";
-const PHONE: Partial<Record<string, string>> = {
-  "/profile": "max-lg:hidden",
-  "/resume": "max-lg:hidden",
-  "/news": LAST_ROW,
-  "/skills": LAST_ROW,
-  "/account": LAST_ROW,
-};
-
 type Props = { className?: string; look?: "side" | "plain" };
 
-/**
- * "side" is the list beside the pages, which becomes a small grid on phones. There the circle with
- * the student's letter opens the profile, and the Skills page opens the resume, so the grid leaves
- * them out.
- */
+/** "side" is the list beside the pages. On phones a button opens it, so each page starts at the top. */
 export function MainMenu(props: Props) {
   // The address is not known yet while a page such as /careers/[slug] is prepared in advance.
   return (
@@ -63,39 +50,66 @@ function LinksHere(props: Props) {
 
 function Links({ className = "", look = "plain", here }: Props & { here: string }) {
   const side = look === "side";
+  const [open, setOpen] = useState(false);
+  const ready = useReady();
+  const id = useId();
   return (
-    <nav aria-label="Main" className={side ? `grid grid-cols-6 gap-1 lg:block ${className}` : className}>
-      {GROUPS.map(({ name, pages }) => (
-        <div key={name} className={side ? "contents lg:mb-2 lg:block" : "contents"}>
-          {side && <p className="mb-1 px-3 text-evergreen/75 max-lg:hidden">{name}</p>}
-          {pages.map(([href, page, shape]) => (
-            <Link
-              key={href}
-              href={href}
-              aria-current={here === href || here.startsWith(`${href}/`) ? "page" : undefined}
-              className={`flex items-center rounded-lg -outline-offset-3 hover:bg-mist aria-[current]:font-semibold ${
-                side
-                  ? "gap-1 py-2 text-sm aria-[current]:bg-mist aria-[current]:text-ocean lg:min-h-10 lg:flex-row lg:gap-3 lg:px-3 lg:py-1.5 lg:text-lg"
-                  : "min-h-11 gap-2 px-3 aria-[current]:bg-mist aria-[current]:text-ocean"
-              } ${side ? (PHONE[href] ?? "flex-col max-lg:col-span-2") : ""}`}
-            >
-              <svg
-                viewBox="0 0 32 32"
-                aria-hidden="true"
-                className="size-6 shrink-0"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2.200"
-                strokeLinecap="round"
-                strokeLinejoin="round"
+    <>
+      {side && (
+        <button
+          type="button"
+          disabled={!ready}
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen(!open)}
+          className="absolute top-3 right-18 flex min-h-11 items-center gap-2 rounded-full border-2 border-evergreen/50 px-4 text-lg font-semibold hover:border-evergreen lg:hidden"
+        >
+          <Shape path={open ? "M8 8l16 16M24 8 8 24" : "M5 9h22M5 16h22M5 23h22"} />
+          Menu
+        </button>
+      )}
+      <nav
+        id={id}
+        aria-label="Main"
+        onClick={() => setOpen(false)}
+        className={side ? `grid grid-cols-2 gap-1 lg:block ${open ? "" : "max-lg:hidden"} ${className}` : className}
+      >
+        {GROUPS.map(({ name, pages }) => (
+          <div key={name} className={side ? "contents lg:mb-2 lg:block" : "contents"}>
+            {side && <p className="mb-1 px-3 text-evergreen/75 max-lg:hidden">{name}</p>}
+            {pages.map(([href, page, shape]) => (
+              <Link
+                key={href}
+                href={href}
+                aria-current={here === href || here.startsWith(`${href}/`) ? "page" : undefined}
+                className={`flex min-h-11 items-center rounded-lg px-3 -outline-offset-3 hover:bg-mist aria-[current]:bg-mist aria-[current]:font-semibold aria-[current]:text-ocean ${
+                  side ? "gap-3 text-lg lg:min-h-10 lg:py-1.5" : "gap-2"
+                }`}
               >
-                <path d={shape} />
-              </svg>
-              {page}
-            </Link>
-          ))}
-        </div>
-      ))}
-    </nav>
+                <Shape path={shape} />
+                {page}
+              </Link>
+            ))}
+          </div>
+        ))}
+      </nav>
+    </>
+  );
+}
+
+function Shape({ path }: { path: string }) {
+  return (
+    <svg
+      viewBox="0 0 32 32"
+      aria-hidden="true"
+      className="size-6 shrink-0"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.200"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    >
+      <path d={path} />
+    </svg>
   );
 }

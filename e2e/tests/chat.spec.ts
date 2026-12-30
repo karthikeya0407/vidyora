@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectGoodPage, field, logInAsNewStudent } from "./helpers";
+import { expectGoodPage, field, logInAsNewStudent, openFromMenu } from "./helpers";
 
 const headers = { origin: "http://localhost:3100" };
 const send = (page: Page) => page.getByRole("button", { name: "Send", exact: true });
@@ -115,7 +115,7 @@ test("one menu link opens the chat, and the chat list can be searched and folded
   await page.request.post("/api/chats/turn-on", { headers });
   await page.goto("/careers");
   await expect(page.getByRole("button", { name: /AI chat/ })).toHaveCount(0);
-  await page.getByRole("link", { name: "Chat", exact: true }).filter({ visible: true }).click();
+  await openFromMenu(page, "Chat");
   await expect(page.getByRole("heading", { name: "What do you want to learn?" })).toBeVisible();
   await page.getByRole("button", { name: "Make a weekly plan" }).click();
   await expect(copies(page)).toHaveCount(1);

@@ -390,6 +390,9 @@ def _prepare(
     ]
     turns = prompt.turns(lines, earlier, question, way, pictures)
 
+    if pictures and again is None:
+        pdfs.check_space(session, user_id, sum(len(one.jpeg) for one in pictures))
+
     # There is no limit per student. The monthly budget is what stops the costs.
     budget = gateway.set_aside(session, ai, instructions, turns)
     fact_ids = [f"{career.slug}/{fact.key}" for career in known for fact in career.facts]

@@ -7,9 +7,18 @@ import { sum, type PracticeHome } from "@/features/practice/practice";
 import { StartButtons } from "@/features/practice/start-buttons";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "Practice exam | VIDYORA" };
-
 type Params = Promise<{ exam: string }>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+async function readExam(params: Params) {
+  const { exam: id } = await params;
+  const { exams, open } = await readPrivate<PracticeHome>("/practice");
+  return { exam: exams.find((one) => one.id === id) ?? notFound(), open };
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  return { title: `${(await readExam(params)).exam.name} | VIDYORA` };
+}
 
 export default function ExamPage({ params }: { params: Params }) {
   return (
@@ -25,10 +34,7 @@ export default function ExamPage({ params }: { params: Params }) {
 }
 
 async function Exam({ params }: { params: Params }) {
-  const { exam: id } = await params;
-  const { exams, open } = await readPrivate<PracticeHome>("/practice");
-  const exam = exams.find((one) => one.id === id);
-  if (!exam) notFound();
+  const { exam, open } = await readExam(params);
   const { name, about, career, notice, url, pass_rule, parts } = exam;
   const minutes = sum(parts.map((part) => part.minutes));
   return (
@@ -102,7 +108,7 @@ async function Exam({ params }: { params: Params }) {
           </div>
         ) : (
           <>
-            <StartButtons subject={id} name={name} minutes={minutes} longer={(minutes * 4) / 3} />
+            <StartButtons subject={exam.id} name={name} minutes={minutes} longer={(minutes * 4) / 3} />
             <p className="mt-4 text-evergreen/75">
               The real exam gives extra time only to some candidates with disabilities. The notice says who can get it.
             </p>

@@ -11,9 +11,18 @@ import { AnswerText } from "@/features/chat/answer-text";
 import { Help } from "@/features/chat/help";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "Your writing | VIDYORA" };
-
 type Params = Promise<{ id: string }>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+async function readWriting(params: Params) {
+  const { id } = await params;
+  if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
+  return readPrivate<Writing>(`/assignments/writings/${id}`);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  return { title: `${(await readWriting(params)).task.title} | VIDYORA` };
+}
 
 export default function WritingPage({ params }: { params: Params }) {
   return (
@@ -30,8 +39,7 @@ export default function WritingPage({ params }: { params: Params }) {
 
 async function YourWriting({ params }: { params: Params }) {
   const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
-  const writing = await readPrivate<Writing>(`/assignments/writings/${id}`);
+  const writing = await readWriting(params);
   const { task, text, words, checks, handed_in_at, has_draft } = writing;
   const open = task.checks.filter((check) => !checks.includes(check));
   return (

@@ -9,9 +9,18 @@ import { OnetCredit } from "@/features/jobs/onet-credit";
 import type { Profile } from "@/features/onboarding/profile";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "Job | VIDYORA" };
-
 type Params = Promise<{ slug: string }>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+async function readJob(params: Params) {
+  const { slug } = await params;
+  if (!/^[a-z0-9-]{1,100}$/.test(slug)) notFound();
+  return readPrivate<Job>(`/jobs/${slug}`);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  return { title: `${(await readJob(params)).title} | VIDYORA` };
+}
 
 export default function JobPage({ params }: { params: Params }) {
   return (
@@ -27,9 +36,8 @@ export default function JobPage({ params }: { params: Params }) {
 }
 
 async function Details({ params }: { params: Params }) {
+  const [job, profile] = await Promise.all([readJob(params), readPrivate<Profile>("/profile")]);
   const { slug } = await params;
-  if (!/^[a-z0-9-]{1,100}$/.test(slug)) notFound();
-  const [job, profile] = await Promise.all([readPrivate<Job>(`/jobs/${slug}`), readPrivate<Profile>("/profile")]);
   return (
     <>
       <div className="mt-6 flex items-center gap-5">

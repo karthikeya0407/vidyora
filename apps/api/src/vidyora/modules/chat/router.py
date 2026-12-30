@@ -1,12 +1,16 @@
 """Web addresses for the chat. They only ever act on the logged-in person."""
 
+from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Response
+from fastapi import APIRouter, Depends, Request, Response
+from fastapi.exceptions import RequestValidationError
 from fastapi.responses import StreamingResponse
+from pydantic import ValidationError
 
+from vidyora.core.request_size import one_more_file
 from vidyora.modules.ai.gateway import ActiveAI
-from vidyora.modules.ai.stream import answer_in_pieces, stop
+from vidyora.modules.ai.stream import answer_in_pieces, one_more_answer, stop
 from vidyora.modules.chat import service
 from vidyora.modules.chat.schemas import (
     AgainInput,
@@ -20,6 +24,18 @@ from vidyora.modules.chat.schemas import (
 from vidyora.modules.identity.dependencies import CurrentUser, DatabaseSession
 
 router = APIRouter(prefix="/chats", tags=["chat"])
+
+
+async def read_message(request: Request, user: CurrentUser) -> MessageInput:
+    """Photos make this large, so nothing is read before we know who sends it."""
+    async with one_more_file(user.id):
+        body = await request.body()
+    try:
+        return MessageInput.model_validate_json(body)
+    except ValidationError as error:
+        # The same shape as FastAPI's own, which always begins with where the problem was.
+        problems = [one | {"loc": ("body", *one["loc"])} for one in error.errors()]
+        raise RequestValidationError(problems) from None
 
 
 @router.get("")
@@ -54,9 +70,13 @@ def change_settings(data: SettingsInput, user: CurrentUser, session: DatabaseSes
 
 @router.post("/messages")
 def send_message(
-    data: MessageInput, user: CurrentUser, session: DatabaseSession, ai: ActiveAI
+    data: Annotated[MessageInput, Depends(read_message)],
+    user: CurrentUser,
+    session: DatabaseSession,
+    ai: ActiveAI,
 ) -> StreamingResponse:
-    job = service.prepare(session, user.id, ai, data)
+    with one_more_answer(user.id):
+        job = service.prepare(session, user.id, ai, data)
     return answer_in_pieces(
         session.get_bind(),
         job.user_id,
@@ -87,7 +107,8 @@ def read_photo(turn_id: UUID, number: int, user: CurrentUser, session: DatabaseS
 def answer_again(
     chat_id: UUID, data: AgainInput, user: CurrentUser, session: DatabaseSession, ai: ActiveAI
 ) -> StreamingResponse:
-    job = service.prepare_again(session, user.id, ai, chat_id, data)
+    with one_more_answer(user.id):
+        job = service.prepare_again(session, user.id, ai, chat_id, data)
     return answer_in_pieces(
         session.get_bind(),
         job.user_id,

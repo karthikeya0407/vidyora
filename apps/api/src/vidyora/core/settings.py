@@ -32,6 +32,8 @@ class Settings(BaseSettings):
     smtp_password: SecretStr = SecretStr("")
     # Sends through Brevo's web address instead. Free hosts block the usual email ports.
     brevo_api_key: SecretStr = SecretStr("")
+    # What the email company sends in a day. Brevo's free plan sends 300.
+    emails_a_day: Annotated[int, Field(ge=10)] = 300
     mail_from: str = "VIDYORA <no-reply@vidyora.localhost>"
 
     # Without a key there are only practice answers, and in production no AI at all.
@@ -45,6 +47,9 @@ class Settings(BaseSettings):
     # Free hosting has little space, so these can be made smaller there.
     pdf_largest_mb: Annotated[int, Field(ge=1, le=20)] = 20
     pdf_space_mb: Annotated[int, Field(ge=1, le=100)] = 100
+    # No more PDFs and photos once the database is this large, so that there is always room left
+    # for everyone's written work. Neon's free plan ends at 1 GB.
+    files_until_mb: Annotated[int, Field(ge=1)] = 800
 
     # A very small server cannot do the full password protection for several people at once.
     # This uses the least that OWASP recommends (19 MB of memory, 2 rounds) instead of 64 MB and 3.

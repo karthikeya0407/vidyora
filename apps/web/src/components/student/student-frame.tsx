@@ -12,7 +12,7 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
     <div className="on-waves relative isolate min-h-dvh bg-mist p-3 lg:flex lg:gap-8 lg:p-4 print:block print:min-h-0 print:bg-white print:p-0">
       <RememberZone />
       <PageBackdrop className="print:hidden" />
-      <header className="panel p-3 print:hidden lg:sticky lg:top-4 lg:h-[calc(100dvh-2rem)] lg:w-60 lg:shrink-0 lg:overflow-y-auto lg:p-4">
+      <header className="panel relative p-3 print:hidden lg:sticky lg:top-4 lg:h-[calc(100dvh-2rem)] lg:w-60 lg:shrink-0 lg:overflow-y-auto lg:p-4">
         <Link
           href="/dashboard"
           aria-label="VIDYORA dashboard"
@@ -20,7 +20,7 @@ export function StudentFrame({ children }: { children: React.ReactNode }) {
         >
           <BrandLogo />
         </Link>
-        <MainMenu look="side" className="mt-2" />
+        <MainMenu look="side" className="mt-2 lg:mt-0" />
       </header>
       <aside aria-label="Signed in" className="absolute top-6 right-6 print:hidden lg:top-7 lg:right-8">
         <Suspense>

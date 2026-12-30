@@ -12,7 +12,16 @@ from vidyora.core.mail import Mail, Mailer
 from vidyora.modules.identity import emails
 from vidyora.modules.identity.models import AuditEvent, EmailToken, LoginSession, User
 from vidyora.modules.identity.passwords import check_strength, hash_password, verify_password
-from vidyora.modules.identity.rate_limits import ACCOUNT_EMAILS, PASSWORD_TRIES, allow, clear
+from vidyora.modules.identity.rate_limits import (
+    EVERYONE,
+    NEW_ACCOUNT_EMAILS,
+    RESET_EMAILS,
+    Limit,
+    allow_email,
+    allow_password,
+    clear_password,
+    is_used_up,
+)
 from vidyora.modules.identity.schemas import LoginInput, RegisterInput
 from vidyora.modules.identity.tokens import fingerprint, new_token
 
@@ -22,9 +31,13 @@ SESSION_IDLE_LIMIT = timedelta(days=7)
 LAST_SEEN_PRECISION = timedelta(minutes=10)
 VERIFY_LIFETIME = timedelta(hours=24)
 RESET_LIFETIME = timedelta(hours=1)
+UNCONFIRMED_LIFETIME = timedelta(days=7)
 
 WRONG_LOGIN = AppError(401, "wrong_login", "The email or password is not correct.")
 BAD_LINK = AppError(400, "bad_link", "This link has expired or was already used.")
+NO_EMAILS_LEFT = AppError(
+    503, "no_emails_left", "VIDYORA can’t send more emails today. Try again tomorrow."
+)
 TOO_MANY_TRIES = AppError(429, "too_many_tries", "Too many tries. Wait 15 minutes, then try again.")
 
 
@@ -54,6 +67,12 @@ def _create_email_token(session: Session, user_id: UUID, purpose: str, lifetime:
     return token
 
 
+def check_emails_left(session: Session, everyone: Limit) -> None:
+    """The same answer for every address, so it says nothing about who has an account."""
+    if is_used_up(session, everyone, EVERYONE):
+        raise NO_EMAILS_LEFT
+
+
 def register(session: Session, data: RegisterInput, public_url: str) -> Mail | None:
     """Creates an unconfirmed account and returns the email to send, if any."""
     today = datetime.now(UTC).date()
@@ -67,10 +86,18 @@ def register(session: Session, data: RegisterInput, public_url: str) -> Mail | N
             "details.",
         )
     check_strength(data.password, data.email)
+    check_emails_left(session, NEW_ACCOUNT_EMAILS)
     password_hash = hash_password(data.password)
-    if not allow(session, ACCOUNT_EMAILS, data.email):
+    if not allow_email(session, data.email, NEW_ACCOUNT_EMAILS):
         return None
 
+    # Somebody may have typed a stranger's address, so we do not keep it for long.
+    session.execute(
+        delete(User).where(
+            User.email_verified_at.is_(None),
+            User.created_at < func.now() - UNCONFIRMED_LIFETIME,
+        )
+    )
     # Until an address is confirmed nobody owns it, so a newer registration replaces an older one.
     new = insert(User).values(
         id=uuid7(),
@@ -86,6 +113,7 @@ def register(session: Session, data: RegisterInput, public_url: str) -> Mail | N
                 "display_name": new.excluded.display_name,
                 "password_hash": new.excluded.password_hash,
                 "adult_confirmed_at": new.excluded.adult_confirmed_at,
+                "created_at": func.now(),
             },
             where=User.email_verified_at.is_(None),
         ).returning(User.id)
@@ -98,10 +126,10 @@ def register(session: Session, data: RegisterInput, public_url: str) -> Mail | N
     token = _create_email_token(session, user_id, "verify_email", VERIFY_LIFETIME)
     _record(session, user_id, "registered")
     session.commit()
-    return emails.verify_email(data.email, data.display_name, public_url, token)
+    return emails.verify_email(data.email, public_url, token)
 
 
-def _start_session(session: Session, user: User, action: str) -> str:
+def _start_session(session: Session, user: User, action: str, address: str | None) -> str:
     token = new_token()
     now = datetime.now(UTC)
     session.execute(delete(LoginSession).where(LoginSession.expires_at < now))
@@ -110,13 +138,15 @@ def _start_session(session: Session, user: User, action: str) -> str:
             token_hash=fingerprint(token), user_id=user.id, expires_at=now + SESSION_LIFETIME
         )
     )
-    clear(session, PASSWORD_TRIES, user.email)
+    clear_password(session, user.email, address)
     _record(session, user.id, action)
     session.commit()
     return token
 
 
-def verify_email(session: Session, token: str, password: str) -> tuple[User, str]:
+def verify_email(
+    session: Session, token: str, password: str, address: str | None
+) -> tuple[User, str]:
     """Confirms the address. The password proves this is the person who registered."""
     user = session.scalars(
         select(User)
@@ -130,7 +160,7 @@ def verify_email(session: Session, token: str, password: str) -> tuple[User, str
     if user is None:
         raise BAD_LINK
     checked_hash = user.password_hash
-    if not allow(session, PASSWORD_TRIES, user.email):
+    if not allow_password(session, user.email, address):
         raise TOO_MANY_TRIES
     if not verify_password(password, checked_hash):
         raise AppError(401, "wrong_password", "That password is not correct.")
@@ -150,12 +180,14 @@ def verify_email(session: Session, token: str, password: str) -> tuple[User, str
     if used is None or confirmed is None:
         session.rollback()
         raise BAD_LINK
-    return user, _start_session(session, user, "email_verified")
+    return user, _start_session(session, user, "email_verified", address)
 
 
-def login(session: Session, data: LoginInput, public_url: str) -> tuple[User, str] | Mail | None:
+def login(
+    session: Session, data: LoginInput, public_url: str, address: str | None
+) -> tuple[User, str] | Mail | None:
     """Returns the person and their session token, or an email to send if still unconfirmed."""
-    if not allow(session, PASSWORD_TRIES, data.email):
+    if not allow_password(session, data.email, address):
         raise TOO_MANY_TRIES
     user = session.scalars(select(User).where(User.email == data.email)).one_or_none()
     if not verify_password(data.password, user.password_hash if user else None) or user is None:
@@ -164,14 +196,14 @@ def login(session: Session, data: LoginInput, public_url: str) -> tuple[User, st
             session.commit()
         raise WRONG_LOGIN
     if user.email_verified_at is None:
-        name = user.display_name
         user_id = user.id
-        if not allow(session, ACCOUNT_EMAILS, data.email):
+        check_emails_left(session, NEW_ACCOUNT_EMAILS)
+        if not allow_email(session, data.email, NEW_ACCOUNT_EMAILS):
             return None
         token = _create_email_token(session, user_id, "verify_email", VERIFY_LIFETIME)
         session.commit()
-        return emails.verify_email(data.email, name, public_url, token)
-    return user, _start_session(session, user, "logged_in")
+        return emails.verify_email(data.email, public_url, token)
+    return user, _start_session(session, user, "logged_in", address)
 
 
 def find_session_user(session: Session, token: str) -> User | None:
@@ -208,18 +240,19 @@ def logout_everywhere(session: Session, user: User) -> None:
 def send_reset_email(engine: Engine, mailer: Mailer, email: str, public_url: str) -> None:
     """Runs after the visitor has been answered, so timing gives nothing away."""
     with Session(engine) as session:
-        if not allow(session, ACCOUNT_EMAILS, email):
-            return
         user = session.scalars(select(User).where(User.email == email)).one_or_none()
-        if user is None:
+        if user is None or not allow_email(session, email, RESET_EMAILS):
             return
-        name = user.display_name
+        # Before an address is confirmed, a stranger may have chosen the name.
+        name = user.display_name if user.email_verified_at else None
         token = _create_email_token(session, user.id, "reset_password", RESET_LIFETIME)
         session.commit()
     mailer.send(emails.reset_password(email, name, public_url, token))
 
 
-def reset_password(session: Session, token: str, password: str, public_url: str) -> Mail:
+def reset_password(
+    session: Session, token: str, password: str, public_url: str, address: str | None
+) -> Mail:
     user = session.scalars(
         select(User)
         .join(EmailToken, EmailToken.user_id == User.id)
@@ -242,13 +275,14 @@ def reset_password(session: Session, token: str, password: str, public_url: str)
         raise BAD_LINK
 
     user.password_hash = password_hash
+    name = user.display_name if user.email_verified_at else None
     # Receiving the link proves the address belongs to this person.
     user.email_verified_at = user.email_verified_at or datetime.now(UTC)
     # Anyone who got in with the old password is thrown out, and other links stop working.
     session.execute(delete(LoginSession).where(LoginSession.user_id == user.id))
     session.execute(delete(EmailToken).where(EmailToken.user_id == user.id))
-    clear(session, PASSWORD_TRIES, user.email)
+    clear_password(session, user.email, address)
     _record(session, user.id, "password_reset")
-    mail = emails.password_changed(user.email, user.display_name, public_url)
+    mail = emails.password_changed(user.email, name, public_url)
     session.commit()
     return mail

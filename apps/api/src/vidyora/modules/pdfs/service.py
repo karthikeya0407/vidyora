@@ -4,12 +4,12 @@ from collections.abc import Sequence
 from threading import BoundedSemaphore
 from uuid import UUID
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, text
 from sqlalchemy.orm import Session
 
 from vidyora.core.errors import AppError
 from vidyora.core.settings import get_settings
-from vidyora.modules.identity.rate_limits import PDF_UPLOADS, allow
+from vidyora.modules.identity.rate_limits import PDF_NOTES, PDF_UPLOADS, allow
 from vidyora.modules.pdfs.models import Pdf, PdfFile, PdfNote
 from vidyora.modules.pdfs.schemas import NoteInput, PlaceInput, Shelf
 
@@ -23,6 +23,16 @@ few_at_once = BoundedSemaphore(2)
 
 TOO_LARGE = AppError(
     413, "too_large", f"This PDF is larger than {LARGEST_FILE // MB} MB. Choose a smaller one."
+)
+NO_SPACE = AppError(
+    409,
+    "no_space",
+    f"Your {SPACE // MB} MB of space is full. Delete a PDF, or a chat with photos or pages.",
+)
+VIDYORA_IS_FULL = AppError(
+    503,
+    "vidyora_is_full",
+    "VIDYORA has no room for more files right now. Everything else still works.",
 )
 NOT_FOUND = AppError(404, "pdf_not_found", "This PDF is not in your list.")
 NOTE_NOT_FOUND = AppError(404, "note_not_found", "This note no longer exists.")
@@ -40,12 +50,32 @@ def get_shelf(session: Session, user_id: UUID) -> Shelf:
     return Shelf.model_validate(
         {
             "pdfs": pdfs,
-            "used": sum(pdf.size for pdf in pdfs),
+            "used": used_space(session, user_id),
             "space": SPACE,
             "largest_file": LARGEST_FILE,
         },
         from_attributes=True,
     )
+
+
+def used_space(session: Session, user_id: UUID) -> int:
+    """PDFs and the pictures in chats share one space."""
+    pdfs = select(func.coalesce(func.sum(Pdf.size), 0)).where(Pdf.user_id == user_id)
+    # Counted by the database, so the pictures themselves are not read. The chat is built on
+    # top of this module, so its table is only named here.
+    pictures = text(
+        "SELECT coalesce(sum(octet_length(picture)), 0) FROM chat_pages WHERE user_id = :user"
+    )
+    return int(session.scalar(pdfs) or 0) + int(session.scalar(pictures, {"user": user_id}) or 0)
+
+
+def check_space(session: Session, user_id: UUID, more: int) -> None:
+    """Refuses files before the student's space, or the whole database, is full."""
+    if used_space(session, user_id) + more > SPACE:
+        raise NO_SPACE
+    size = session.scalar(select(func.pg_database_size(func.current_database())))
+    if (size or 0) + more > get_settings().files_until_mb * MB:
+        raise VIDYORA_IS_FULL
 
 
 def add(session: Session, user_id: UUID, file_name: str, content: bytes) -> Pdf:
@@ -56,15 +86,7 @@ def add(session: Session, user_id: UUID, file_name: str, content: bytes) -> Pdf:
         raise AppError(429, "too_many_uploads", "You’ve added many PDFs today. Try again tomorrow.")
     # One upload at a time for each student, so two together cannot go over the limit.
     session.execute(select(func.pg_advisory_xact_lock(func.hashtextextended(str(user_id), 9))))
-    used = session.scalar(
-        select(func.coalesce(func.sum(Pdf.size), 0)).where(Pdf.user_id == user_id)
-    )
-    if (used or 0) + len(content) > SPACE:
-        raise AppError(
-            409,
-            "no_space",
-            f"Your {SPACE // MB} MB of space is full. Delete a PDF you no longer need.",
-        )
+    check_space(session, user_id, len(content))
     pdf = Pdf(user_id=user_id, title=title_from(file_name), size=len(content))
     session.add(pdf)
     session.flush()
@@ -109,7 +131,10 @@ def add_note(session: Session, user_id: UUID, pdf_id: UUID, data: NoteInput) -> 
         raise AppError(422, "no_such_page", "This PDF has no such page.")
     if len(pdf.notes) >= MOST_NOTES:
         raise AppError(409, "too_many_notes", "This PDF has 1,000 notes, the most it can have.")
-    note = PdfNote(pdf_id=pdf.id, user_id=user_id, page=data.page, text=data.text)
+    pdf_id = pdf.id  # counting saves the session, and then the PDF would be read again
+    if not allow(session, PDF_NOTES, str(user_id)):
+        raise AppError(429, "too_many_notes", "You’ve added 300 notes today. Try again tomorrow.")
+    note = PdfNote(pdf_id=pdf_id, user_id=user_id, page=data.page, text=data.text)
     session.add(note)
     session.commit()
     return note

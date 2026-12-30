@@ -32,7 +32,7 @@ async function YourPdfs() {
       <div className="panel mt-6 p-5 sm:p-6">
         <AddPdf largestFile={largest_file} />
         <p className="mt-3 text-evergreen/75">
-          Each PDF can be up to {megabytes(largest_file)}. You’ve used {megabytes(used)} of {megabytes(space)}.
+          Each PDF can be up to {megabytes(largest_file)}. You’ve used {megabytes(used)} of {megabytes(space)}. Photos and pages in your chats count too.
         </p>
       </div>
       {pdfs.length === 0 ? (

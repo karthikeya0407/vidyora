@@ -7,7 +7,7 @@ export default function AccountDeletedPage() {
   return (
     <AccountPage
       title="Your account is deleted"
-      intro="Everything in your profile is gone. We wish you well, and you can create a new account at any time."
+      intro="Everything linked to you is gone. Locked safety copies go within 30 days. We wish you well, and you can create a new account at any time."
     />
   );
 }

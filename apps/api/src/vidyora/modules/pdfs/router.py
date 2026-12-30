@@ -6,6 +6,7 @@ from uuid import UUID
 
 from fastapi import APIRouter, Depends, Header, Request, Response
 
+from vidyora.core.request_size import one_more_file
 from vidyora.modules.identity.dependencies import CurrentUser, DatabaseSession
 from vidyora.modules.pdfs import service
 from vidyora.modules.pdfs.schemas import (
@@ -21,15 +22,16 @@ from vidyora.modules.pdfs.schemas import (
 router = APIRouter(prefix="/pdfs", tags=["pdfs"])
 
 
-async def read_upload(request: Request, _user: CurrentUser) -> bytes:
+async def read_upload(request: Request, user: CurrentUser) -> bytes:
     """Stops as soon as a file is too large, instead of first reading all of it."""
     if int(request.headers.get("content-length") or 0) > service.LARGEST_FILE:
         raise service.TOO_LARGE
     content = bytearray()
-    async for part in request.stream():
-        content += part
-        if len(content) > service.LARGEST_FILE:
-            raise service.TOO_LARGE
+    async with one_more_file(user.id):
+        async for part in request.stream():
+            content += part
+            if len(content) > service.LARGEST_FILE:
+                raise service.TOO_LARGE
     return bytes(content)
 
 

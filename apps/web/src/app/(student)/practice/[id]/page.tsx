@@ -7,9 +7,18 @@ import { toStudyAgain, type Part, type PracticeTest, type Question } from "@/fea
 import { RunningTest } from "@/features/practice/running-test";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "Practice test | VIDYORA" };
-
 type Params = Promise<{ id: string }>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+async function readTest(params: Params) {
+  const { id } = await params;
+  if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
+  return readPrivate<PracticeTest>(`/practice/tests/${id}`);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  return { title: `${(await readTest(params)).subject} | VIDYORA` };
+}
 
 export default function TestPage({ params }: { params: Params }) {
   return (
@@ -25,9 +34,7 @@ export default function TestPage({ params }: { params: Params }) {
 }
 
 async function Test({ params }: { params: Params }) {
-  const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
-  const test = await readPrivate<PracticeTest>(`/practice/tests/${id}`);
+  const test = await readTest(params);
   return (
     <>
       <h1 className="type-display mt-6 text-3xl sm:text-4xl">

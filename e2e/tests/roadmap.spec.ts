@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectGoodPage, logInAsNewStudent } from "./helpers";
+import { expectGoodPage, logInAsNewStudent, openFromMenu } from "./helpers";
 
 const headers = { origin: "http://localhost:3100" };
 const step = (page: Page, name: string) => page.getByRole("listitem").filter({ has: page.getByRole("heading", { name }) });
@@ -27,13 +27,13 @@ test("a student follows the roadmap, and the dashboard shows what comes next", a
   await expect(step(page, "Pass the Intermediate level")).toContainText("Your next step");
   await expectGoodPage(page);
 
-  await page.getByRole("link", { name: "Dashboard", exact: true }).click();
+  await openFromMenu(page, "Dashboard");
   await expect(page.getByRole("heading", { name: "Your next step" })).toBeVisible();
   await expect(page.getByText("Pass the Intermediate level").filter({ visible: true })).toBeVisible();
   await expectGoodPage(page);
 
   // Pressing "Done" again takes it back, and it stays that way after opening the page again.
-  await page.getByRole("link", { name: "Roadmap", exact: true }).click();
+  await openFromMenu(page, "Roadmap");
   await step(page, "Register for the Foundation level").getByRole("button", { name: "Done" }).click();
   await expect(page.getByText("0 of 4 steps done")).toBeVisible();
   await page.reload();
@@ -61,6 +61,7 @@ test("the menu fits small phones", async ({ page, request }) => {
   for (const width of [320, 360]) {
     await page.setViewportSize({ width, height: 640 });
     await page.goto("/roadmap");
+    await page.getByRole("button", { name: "Menu" }).click();
     await expect(page.getByRole("link", { name: "Account" })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth)).toBe(true);
   }

@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectGoodPage, field, logInAsNewStudent } from "./helpers";
+import { expectGoodPage, field, logInAsNewStudent, openFromMenu } from "./helpers";
 
 const headers = { origin: "http://localhost:3100" };
 const save = (page: Page, title: string) => page.getByRole("button", { name: `: ${title}` });
@@ -8,7 +8,7 @@ test("a student finds resources for the goal, saves one and finds it again", asy
   await logInAsNewStudent(page, request);
   await page.request.post("/api/careers/doctor/goal", { headers });
   await page.goto("/dashboard");
-  await page.getByRole("link", { name: "Learn", exact: true }).click();
+  await openFromMenu(page, "Learn");
   await expect(page.getByRole("heading", { level: 1, name: "Learn" })).toBeVisible();
   await expect(page.getByText(/^\d+ resources for Doctor$/)).toBeVisible();
   await expect(page.getByRole("link", { name: /SATHEE preparation for NEET/ })).toHaveAttribute("href", /^https:\/\/sathee\.iitk\.ac\.in\//);

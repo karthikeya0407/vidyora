@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { expectGoodPage, field, logInAsNewStudent } from "./helpers";
+import { expectGoodPage, field, logInAsNewStudent, openFromMenu } from "./helpers";
 
 const headers = { origin: "http://localhost:3100" };
 
@@ -11,7 +11,7 @@ test("a student finds scholarships that fit, and private answers stay in the bro
     data: { education_level: "undergraduate", education_detail: null, stream: null, subjects: [] },
   });
   await page.goto("/dashboard");
-  await page.getByRole("link", { name: "Scholarships", exact: true }).click();
+  await openFromMenu(page, "Scholarships");
   await expect(page.getByRole("heading", { level: 1, name: "Scholarships" })).toBeVisible();
   await expect(field(page, "What are you studying?")).toHaveValue("undergraduate");
   await expect(field(page, "Your state")).toHaveValue("Telangana");

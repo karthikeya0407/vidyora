@@ -6,7 +6,7 @@ from fastapi import APIRouter
 from fastapi.responses import StreamingResponse
 
 from vidyora.modules.ai.gateway import ActiveAI
-from vidyora.modules.ai.stream import answer_in_pieces
+from vidyora.modules.ai.stream import answer_in_pieces, one_more_answer
 from vidyora.modules.assignments import service
 from vidyora.modules.assignments.schemas import (
     AssignmentsHome,
@@ -54,7 +54,8 @@ def give_feedback(
     writing_id: UUID, user: CurrentUser, session: DatabaseSession, ai: ActiveAI
 ) -> StreamingResponse:
     user_id = user.id
-    job = service.prepare_feedback(session, user_id, writing_id, ai)
+    with one_more_answer(user_id):
+        job = service.prepare_feedback(session, user_id, writing_id, ai)
     return answer_in_pieces(
         session.get_bind(),
         user_id,

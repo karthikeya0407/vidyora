@@ -2,6 +2,26 @@ import type { NextConfig } from "next";
 
 const apiUrl = process.env.API_INTERNAL_URL ?? "http://127.0.0.1:8100";
 
+const isDevelopment = process.env.NODE_ENV === "development";
+
+// What a page may load. If someone ever got a script onto a page, it could not fetch more from
+// another website or send anything there. Next.js needs its own inline scripts, and the PDF reader
+// needs WebAssembly.
+const contentRules = [
+  "default-src 'self'",
+  `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${isDevelopment ? " 'unsafe-eval'" : ""}`,
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob:",
+  "font-src 'self' data: blob:",
+  `connect-src 'self'${isDevelopment ? " ws:" : ""}`,
+  "worker-src 'self' blob:",
+  "frame-src https://www.youtube-nocookie.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+].join("; ");
+
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
@@ -22,6 +42,7 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
+          { key: "Content-Security-Policy", value: contentRules },
           { key: "X-Content-Type-Options", value: "nosniff" },
           { key: "X-Frame-Options", value: "DENY" },
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

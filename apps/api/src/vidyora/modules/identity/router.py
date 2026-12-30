@@ -22,7 +22,9 @@ from vidyora.modules.identity.dependencies import (
 from vidyora.modules.identity.models import User
 from vidyora.modules.identity.rate_limits import (
     ACCOUNT_EMAILS_FROM_ADDRESS,
+    ACCOUNT_EMAILS_FROM_ADDRESS_A_DAY,
     PASSWORD_TRIES_FROM_ADDRESS,
+    RESET_EMAILS,
     allow_address,
 )
 from vidyora.modules.identity.schemas import (
@@ -43,6 +45,10 @@ TOO_MANY_FROM_ADDRESS = AppError(
     429, "too_many_tries", "Too many tries from your internet connection. Try again in an hour."
 )
 
+TOO_MANY_TODAY = AppError(
+    429, "too_many_tries", "Too many tries from your internet connection. Try again tomorrow."
+)
+
 
 def limit_passwords(session: DatabaseSession, address: VisitorAddress) -> None:
     if not allow_address(session, PASSWORD_TRIES_FROM_ADDRESS, address):
@@ -52,6 +58,8 @@ def limit_passwords(session: DatabaseSession, address: VisitorAddress) -> None:
 def limit_emails(session: DatabaseSession, address: VisitorAddress) -> None:
     if not allow_address(session, ACCOUNT_EMAILS_FROM_ADDRESS, address):
         raise TOO_MANY_FROM_ADDRESS
+    if not allow_address(session, ACCOUNT_EMAILS_FROM_ADDRESS_A_DAY, address):
+        raise TOO_MANY_TODAY
 
 
 def _set_cookie(response: Response, settings: Settings, token: str) -> None:
@@ -88,9 +96,13 @@ def register(
 
 @router.post("/verify-email", dependencies=[Depends(limit_passwords)])
 def verify_email(
-    data: VerifyEmailInput, response: Response, session: DatabaseSession, settings: AppSettings
+    data: VerifyEmailInput,
+    response: Response,
+    session: DatabaseSession,
+    settings: AppSettings,
+    address: VisitorAddress,
 ) -> CurrentUserOutput:
-    user, token = service.verify_email(session, data.token, data.password)
+    user, token = service.verify_email(session, data.token, data.password, address)
     _set_cookie(response, settings, token)
     return _describe(user)
 
@@ -103,8 +115,9 @@ def login(
     settings: AppSettings,
     mailer: AppMailer,
     old_token: SessionToken,
+    address: VisitorAddress,
 ) -> CurrentUserOutput:
-    result = service.login(session, data, settings.public_url)
+    result = service.login(session, data, settings.public_url, address)
     if result is None or isinstance(result, Mail):
         if result:
             # Sent now, not in the background: background work is skipped when we raise an error.
@@ -144,11 +157,13 @@ def logout_everywhere(
 @router.post("/forgot-password", status_code=202, dependencies=[Depends(limit_emails)])
 def forgot_password(
     data: ForgotPasswordInput,
+    session: DatabaseSession,
     settings: AppSettings,
     mailer: AppMailer,
     engine: Annotated[Engine, Depends(get_engine)],
     tasks: BackgroundTasks,
 ) -> Accepted:
+    service.check_emails_left(session, RESET_EMAILS)
     tasks.add_task(service.send_reset_email, engine, mailer, data.email, settings.public_url)
     return Accepted()
 
@@ -160,6 +175,7 @@ def reset_password(
     settings: AppSettings,
     mailer: AppMailer,
     tasks: BackgroundTasks,
+    address: VisitorAddress,
 ) -> None:
-    mail = service.reset_password(session, data.token, data.password, settings.public_url)
+    mail = service.reset_password(session, data.token, data.password, settings.public_url, address)
     tasks.add_task(mailer.send, mail)

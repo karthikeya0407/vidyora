@@ -1,6 +1,6 @@
 # Development status
 
-Last updated: 26 December 2026
+Last updated: 30 December 2026
 
 ## Phase 0: Foundation
 
@@ -305,16 +305,15 @@ Before students use the real AI:
 
 ## Must be done before real users
 
-- **Hosting: online for testing since 28 December 2026** at https://vidyora-five.vercel.app, on four free services: Vercel, Render, Neon and Brevo. The owner registered there, confirmed the email and logged in. Settings, limits and dates to remember: [HOSTING.md](HOSTING.md). Each push to `main` updates the website by itself, and Render too when `apps/api` changes. **The AI is off online**, because no AI key is saved on Render. Do not share the address with students before the points below are done.
+- **Hosting: online for testing since 28 December 2026** at https://vidyora-five.vercel.app, on four free services: Vercel, Render, Neon and Brevo. The owner registered there, confirmed the email and logged in. Settings, limits and dates to remember: [HOSTING.md](HOSTING.md). Each push to `main` updates the website by itself, and Render too when `apps/api` changes. **The AI is on online** since 29 December 2026, with its own limit of $5 a month, apart from the $5 for the owner's computer. Anyone who registers can use it up to that limit. Do not share the address with students before the points below are done.
 - Terms of use, written with legal advice, and agreement to them at registration.
 - **The privacy page** (`/privacy`) says what the program really does today. It still needs a lawyer's check, an address for questions and the owner's legal name. Change it whenever we store, send or delete something new.
 - Changing the email address of an account. Today a person must create a new account.
-- Automatic backups of the online database. `scripts/backup.ps1` saves the database on this computer, restores it into a test database to prove that it works, and removes its own copies older than 30 days, but only when someone runs it. The copies are not encrypted, so keep the computer safe.
+- **Automatic backups of the online database: built on 30 December 2026, waiting for the owner to run `scripts/setup-online-backup.ps1` once.** Rehearsed on a pretend Neon, not yet on the real one. How it works: [HOSTING.md](HOSTING.md). The copies are on one computer only. `scripts/backup.ps1` is still there for this computer's own database; those copies are not locked, so keep the computer safe.
 - A virus scan for uploaded PDFs.
-- File storage that receives PDFs piece by piece. Four uploads of 19 MB at once used about 720 MB of the backend's 1 GB on 26 December 2026, so many at once could still stop it.
+- File storage that receives PDFs piece by piece, once there are many students. Since 30 December 2026 large requests can no longer stop the backend: see "Loopholes" below.
 - A way to report and remove PDFs that break copyright.
 - Emails come from a Gmail address through Brevo. The first one reached a Gmail inbox, but Brevo warns that such emails may land in Spam. An own domain name would solve this, but costs money each year.
-- Someone could lock a known email out of login for 15 minutes by guessing wrongly on purpose. Resetting the password lifts it.
 
 Done for the launch:
 
@@ -346,6 +345,34 @@ Done for the launch:
 - Familiar names for education levels exist for India only. Other countries see general names. Add more in `apps/web/src/features/onboarding/choices.ts`.
 - The questions are in English. Answers can be in any language.
 - Age is not asked again, because everyone is an adult for now.
+
+## Loopholes
+
+Searched for on 30 December 2026 by attacking a local copy. Another student's PDFs, chats, photos, tests, essays and plans stayed closed. Closed the same day, each with a test in `test_loopholes.py`:
+
+- **Large requests** could stop the backend without a login. Now 256 KB at most, 10 KB for account pages, and photos and PDFs are read only after checking the login: two at a time for each student and 40 MB for everyone together (`request_size.py`). Thirty huge requests at once used 277 MB of 512 without a login, and 357 MB with one.
+- **Our emails** could carry a stranger's words through the name box. Emails to an unconfirmed address no longer contain the name.
+- **Storage:** photos and PDF pages in chats now count towards the same space as PDFs, and files stop when the database reaches 800 MB.
+- **Written work:** each student can hand in 40 writings, start 100 tests and add 300 PDF notes a day.
+- **Emails** for new accounts can no longer use up those for new passwords. One connection can ask for 100 a day, and one address gets 6. Several connections together could still use up a day's new accounts.
+- **The AI:** two answers at once for each student. There is still no message limit, as the owner wants, so one student could use up the month's budget over time.
+- **Login lockout:** wrong guesses count for the email address and the internet connection together. Only someone on the same connection, or guessing from many, can still lock a person out.
+- **Unconfirmed accounts** are deleted after a week, when the next person registers.
+- **Content rules** (CSP) limit what a page may load. Next.js needs inline scripts, so they cannot stop every injected script.
+
+Still open: the age check believes any date of birth, which needs the legal advice. Chats have no limit, as the owner wants, so over months they could fill the free database.
+
+## Small faults
+
+Every page was opened on a computer and a phone size on 30 December 2026. Fixed:
+
+- On phones the menu filled almost half of every page. Now a "Menu" button opens it.
+- An unknown address showed a bare "404". Now it shows a VIDYORA page with a way home (`not-found.tsx`).
+- Browser tabs said only "Career" or "Reading". Now they name the career, job, test, PDF or chat.
+- The status page told visitors to start Docker. It says that only while developing.
+- When the free backend is waking up, error pages say so.
+
+Tests: `e2e/tests/pages.spec.ts`.
 
 ## Not verified
 

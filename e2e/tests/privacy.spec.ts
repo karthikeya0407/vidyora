@@ -1,6 +1,6 @@
 import { expect, test } from "@playwright/test";
 import { readFile } from "node:fs/promises";
-import { expectGoodPage, field, logInAsNewStudent, PASSWORD } from "./helpers";
+import { expectGoodPage, field, logInAsNewStudent, openFromMenu, PASSWORD } from "./helpers";
 
 test("anyone can read the privacy page before registering", async ({ page }) => {
   await page.goto("/register");
@@ -17,9 +17,9 @@ test("a student corrects their name, downloads their data and deletes the accoun
   await field(page, "Your name").fill("Asha Rao");
   await page.getByRole("button", { name: "Save name" }).click();
   await expect(page.getByText("Name saved")).toBeVisible();
-  await page.getByRole("link", { name: "Dashboard", exact: true }).click();
+  await openFromMenu(page, "Dashboard");
   await expect(page.getByRole("heading", { name: "Welcome, Asha Rao" })).toBeVisible();
-  await page.getByRole("link", { name: "Account" }).click();
+  await openFromMenu(page, "Account");
 
   const downloading = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download my data" }).click();

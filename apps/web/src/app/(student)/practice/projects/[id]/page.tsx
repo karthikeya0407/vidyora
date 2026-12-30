@@ -5,9 +5,16 @@ import { sizeText, type ProjectPage } from "@/features/projects/project";
 import { Workspace } from "@/features/projects/workspace";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "Project | VIDYORA" };
-
 type Params = Promise<{ id: string }>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+async function readProject(params: Params) {
+  return readPrivate<ProjectPage>(`/projects/${encodeURIComponent((await params).id)}`);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  return { title: `${(await readProject(params)).project.title} | VIDYORA` };
+}
 
 export default function Page({ params }: { params: Params }) {
   return (
@@ -24,7 +31,7 @@ export default function Page({ params }: { params: Params }) {
 
 async function Project({ params }: { params: Params }) {
   const { id } = await params;
-  const page = await readPrivate<ProjectPage>(`/projects/${encodeURIComponent(id)}`);
+  const page = await readProject(params);
   const { title, summary, careful, need, learn, checks } = page.project;
   return (
     <>

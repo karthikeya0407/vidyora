@@ -1,5 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
-import { expectGoodPage, logInAsNewStudent } from "./helpers";
+import { expectGoodPage, logInAsNewStudent, openFromMenu } from "./helpers";
 
 const headers = { origin: "http://localhost:3100" };
 
@@ -16,7 +16,7 @@ async function takeTest(page: Page, subject: string) {
 test("the Skill Passport gives a level only after enough answers and shows the proof", async ({ page, request }) => {
   await logInAsNewStudent(page, request);
   await page.goto("/dashboard");
-  await page.getByRole("link", { name: "Skills", exact: true }).click();
+  await openFromMenu(page, "Skills");
   await expect(page.getByRole("heading", { level: 1, name: "Skill Passport" })).toBeVisible();
   await expect(page.getByText("No level yet")).toHaveCount(4);
   await expect(page.getByText("No finished steps yet.")).toBeVisible();

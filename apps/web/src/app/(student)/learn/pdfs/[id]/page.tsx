@@ -7,9 +7,18 @@ import type { Pdf } from "@/features/pdfs/pdf";
 import { Reader } from "@/features/pdfs/reader";
 import { readPrivate } from "@/lib/backend";
 
-export const metadata: Metadata = { title: "Reading | VIDYORA" };
-
 type Params = Promise<{ id: string }>;
+
+// Read for the title and again for the page. Next.js asks the backend only once.
+async function readPdf(params: Params) {
+  const { id } = await params;
+  if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
+  return readPrivate<Pdf>(`/pdfs/${id}`);
+}
+
+export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
+  return { title: `${(await readPdf(params)).title} | VIDYORA` };
+}
 
 export default function PdfPage({ params }: { params: Params }) {
   return (
@@ -26,8 +35,7 @@ export default function PdfPage({ params }: { params: Params }) {
 
 async function OnePdf({ params }: { params: Params }) {
   const { id } = await params;
-  if (!/^[0-9a-f-]{36}$/.test(id)) notFound();
-  const pdf = await readPrivate<Pdf>(`/pdfs/${id}`);
+  const pdf = await readPdf(params);
   return (
     <>
       <h1 className="type-display mt-6 text-3xl break-words sm:text-4xl">{pdf.title}</h1>

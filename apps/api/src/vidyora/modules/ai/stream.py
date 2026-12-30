@@ -3,10 +3,11 @@
 import asyncio
 import json
 import logging
-from collections.abc import AsyncIterator, Callable
+from collections.abc import AsyncIterator, Callable, Iterator
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import suppress
+from contextlib import contextmanager, suppress
 from threading import Lock
+from time import monotonic
 from typing import Any
 from uuid import UUID, uuid4
 
@@ -22,6 +23,8 @@ log = logging.getLogger("vidyora.ai")
 
 # Answers are written here, apart from the web requests, so they never slow down other pages.
 writers = ThreadPoolExecutor(32, thread_name_prefix="answer")
+MOST_AT_ONCE = 2  # answers for one student, so nobody can take the AI away from everyone else
+LONGEST = 600  # seconds after which an answer no longer counts, in case its end was missed
 STILL_HERE = 10  # seconds of silence before we send an empty line to keep the connection open
 
 
@@ -81,6 +84,40 @@ def stop(user_id: UUID, answer_id: UUID) -> None:
         listener.stop()
 
 
+# When each student's running answers began.
+_running: dict[UUID, list[float]] = {}
+_running_lock = Lock()
+
+WAIT = AppError(
+    429, "answers_running", "Two answers are still being written. Wait until one is finished."
+)
+
+
+@contextmanager
+def one_more_answer(user_id: UUID) -> Iterator[None]:
+    """Counts an answer before it costs anything. It counts until "_run" has finished it."""
+    now = monotonic()
+    with _running_lock:
+        running = [began for began in _running.get(user_id, []) if began > now - LONGEST]
+        if len(running) >= MOST_AT_ONCE:
+            raise WAIT
+        _running[user_id] = [*running, now]
+    try:
+        yield
+    except BaseException:
+        _one_less_answer(user_id)
+        raise
+
+
+def _one_less_answer(user_id: UUID) -> None:
+    with _running_lock:
+        rest = _running.get(user_id, [])[1:]
+        if rest:
+            _running[user_id] = rest
+        else:
+            _running.pop(user_id, None)
+
+
 def answer_in_pieces(bind: Engine | Connection, user_id: UUID, work: Work) -> StreamingResponse:
     """The answer arrives as lines of JSON: "started", many "text", then "done" or "error"."""
     return StreamingResponse(
@@ -116,3 +153,4 @@ def _run(bind: Engine | Connection, answer_id: UUID, listener: Listener, work: W
         listener.send({"type": "error", "code": no_answer.code, "message": no_answer.message})
     finally:
         _listeners.pop(answer_id, None)
+        _one_less_answer(listener.user_id)

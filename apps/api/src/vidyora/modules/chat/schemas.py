@@ -29,6 +29,8 @@ Note = Annotated[
 
 MOST_PAGES = 5
 LARGEST_PICTURE = 2 * 1024 * 1024
+# The pictures arrive as text, a third longer than they are. The rest is room for the words.
+LARGEST_MESSAGE = MOST_PAGES * (LARGEST_PICTURE * 4 // 3 + 100) + 64 * 1024
 
 
 def _jpeg(text: object) -> bytes:

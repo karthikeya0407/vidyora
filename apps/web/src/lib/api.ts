@@ -4,7 +4,7 @@ export type ApiResult = { ok: true } | ApiFailure;
 const NO_CONNECTION: ApiFailure = {
   ok: false,
   code: "no_connection",
-  message: "VIDYORA could not be reached. Check your connection and try again.",
+  message: "VIDYORA could not be reached. Check your connection, or try again in a minute.",
   fields: [],
 };
 

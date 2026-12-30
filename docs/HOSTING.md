@@ -68,8 +68,10 @@ Backend (Render, Docker, folder `apps/api`, health check `/health/live`):
 | `POSTGRES_SSLMODE`, `PGSSLROOTCERT` | `verify-full`, `/etc/ssl/certs/ca-certificates.crt`. The backend then talks only to the real Neon |
 | `PROXY_SECRET` | a long random text, the same one on Vercel |
 | `BREVO_API_KEY`, `MAIL_FROM` | from Brevo |
-| `AI_API_KEY`, `AI_MONTHLY_LIMIT_USD` | optional. Without a key the AI is off |
+| `AI_API_KEY`, `AI_MONTHLY_LIMIT_USD` | optional. Without a key the AI is off. Without a limit it is $5. Online now: a key, and no limit setting |
 | `PDF_LARGEST_MB`, `PDF_SPACE_MB` | `4`, `20` |
+| `FILES_UNTIL_MB` | optional, 800. No more PDFs and photos once the database is this large, so written work can always be saved |
+| `EMAILS_A_DAY` | optional, 300, what Brevo sends for free. New accounts get 60% of them and new passwords 25% |
 | `NEWS_IN_BACKEND` | `true` |
 | `LIGHT_PASSWORDS` | `true` |
 
@@ -85,10 +87,30 @@ The database must be prepared before the first start and after every update that
 
 It asks for Neon's connection string without showing or saving it, creates the tables and the restricted account, loads the careers, jobs and study resources, and checks that the restricted account sees no student without a login. Running it again keeps the same secrets.
 
+## Daily backups of the online database
+
+Neon's free plan can only go back 6 hours and has no scheduled backups, so the owner's computer makes its own copies. Set it up once, with Docker Desktop open:
+
+```powershell
+.\scripts\setup-online-backup.ps1
+```
+
+It asks for Neon's connection string (hidden, never saved) and a new backup password. **Write that password on paper. Without it nobody can open the copies.** It then makes the account `vidyora_backup` at Neon, takes a first copy and adds the Windows task "VIDYORA online backup", every day at 20:00 or when the computer is next used.
+
+- Each copy is restored into an empty database in memory and counted, then locked and saved in `backups\online`. Copies are removed after 29 days, so none is older than the 30 days the privacy page promises, unless the computer stays off.
+- `vidyora_backup` can read every row but cannot change, delete or create anything. Its password is in `backups\online\settings.xml`, locked to the owner's Windows account.
+- The computer can lock copies but not open them. A stolen copy is useless without the backup password.
+- If a backup fails, a window says so. The last result is in `backups\online\last-result.txt`.
+- Run one now: `.\scripts\backup-online.ps1`. Stop the daily task: `Unregister-ScheduledTask 'VIDYORA online backup'`.
+- Running the setup again changes the password for new copies only. Older copies keep the older password.
+- **Weak point:** the copies are on one computer. If Neon and this computer fail together, everything is lost. Copy the newest `.locked` file to a USB stick now and then.
+
+To get data back, open a copy with `.\scripts\open-online-backup.ps1`. It asks for the password and makes a `.dump` file, which `pg_restore` can put into an empty database. That file has no lock, so delete it afterwards. Ask for help before restoring into the live database, because it can overwrite newer work.
+
 ## Rehearsed on 28 December 2026
 
 On the owner's computer, with 512 MB of memory, a tenth of a processor, an encrypted database and a main account without full powers: preparing the database, registering, logging in, opening pages, adding a PDF, refusing one that is too large, reading the news and refusing visitors who go around the website.
 
-**Seen on the real services on 28 December 2026:** the website reaches the backend and the database, and the owner registered, confirmed the email and logged in.
+**Seen on the real services on 28 December 2026:** the website reaches the backend and the database, and the owner registered, confirmed the email and logged in. On 29 December 2026 the real AI answered a first question in the chat, with a chemistry equation.
 
-**Not tried there yet:** whether Vercel passes on chat answers piece by piece, uploads of up to 4 MB and chat photos, and whether emails also reach the inbox of other email services. The first one reached a Gmail inbox.
+**Not tried there yet:** whether chat answers appear piece by piece, uploads of up to 4 MB and chat photos, and whether emails also reach the inbox of other email services. The first one reached a Gmail inbox.

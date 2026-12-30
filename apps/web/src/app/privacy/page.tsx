@@ -29,12 +29,13 @@ export default function PrivacyPage() {
         websites.
       </p>
       <p className="mt-4 rounded-lg bg-mist px-5 py-4">
-        VIDYORA is online for testing and not open to the public yet. A lawyer still has to check this page. Written on 28 December 2026.
+        VIDYORA is online for testing and not open to the public yet. A lawyer still has to check this page. Changed on 30 December 2026.
       </p>
 
       <Part title="What we keep">
         <List>
           <li>Your name, your email address, and your password in a scrambled form that we cannot read.</li>
+          <li>If you never confirm your email address, we delete that account after about a week.</li>
           <li>That you are 18 or over. We check your date of birth once and do not keep it.</li>
           <li>What you tell us in your profile, such as your education, interests and study time.</li>
           <li>
@@ -81,8 +82,8 @@ export default function PrivacyPage() {
 
       <Part title="Your internet address">
         <p>
-          We use it to stop people who guess passwords. We count tries under a scrambled form of the address, and each
-          count ends within an hour. It is not linked to your account.
+          We use it to stop people who guess passwords or make many accounts. We count tries under a scrambled form of the
+          address, and each count ends within a day. It is not linked to your account.
         </p>
       </Part>
 
@@ -92,8 +93,8 @@ export default function PrivacyPage() {
           <li>Correct your name and profile at any time.</li>
           <li>Turn the AI off. This deletes your chats, with their photos and pages.</li>
           <li>
-            Delete your account. Everything linked to you is removed at once. Safety copies of the database are kept for
-            up to 30 days.
+            Delete your account. Everything linked to you is removed at once. Locked safety copies of the database are
+            kept on the computer of VIDYORA’s owner for up to 30 days.
           </li>
         </List>
       </Part>

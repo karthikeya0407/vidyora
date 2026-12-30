@@ -37,6 +37,12 @@ export async function logInAsNewStudent(page: Page, request: APIRequestContext) 
   return email;
 }
 
+/** Opens a page from the student's menu. Below 1024 pixels a button shows the menu first. */
+export async function openFromMenu(page: Page, name: string) {
+  if (page.viewportSize()!.width < 1024) await page.getByRole("button", { name: "Menu" }).click();
+  await page.getByRole("link", { name, exact: true }).filter({ visible: true }).click();
+}
+
 /** No detectable accessibility problems, and nothing wider than the screen. */
 export async function expectGoodPage(page: Page) {
   await page.waitForLoadState("networkidle");
